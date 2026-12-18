@@ -1,0 +1,33 @@
+# Spikes
+
+A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, so that the model and the handoffs rest on what Wolverine does, not on what was read about it.
+
+## Rules
+
+- One folder for each spike, `spikes/<number>-<slug>/`, outside the solution. It uses the repo's pins, and a package it first needs is pinned as a ruled step.
+- A spike is not product code. Nothing under `src/` or `tests/` references it, and it is never tidied into a slice.
+- A spike's handoff gives its question and what must be measured. It does not give the code.
+- A spike ends with `FINDINGS.md` in its folder, in the form below. Without one it is not done.
+- A spike that shows a bug or a gap in a JasperFx product keeps a repro small enough to attach to an issue.
+
+## The findings note
+
+- **Question:** the one question the spike answers.
+- **Built:** what was written, in a few lines, and how to run it.
+- **Measured:** the commands that were run and what they printed.
+- **Finding:** the answer, in a sentence or two.
+- **For the model:** what this changes in how CritterCabs is modelled or built, or "nothing".
+- **For JasperFx:** an issue or a pull request, drafted here and linked once Erik has opened it, or "none".
+- **Posts:** links to published posts that draw on it, or "none yet".
+
+## Box 1's spikes
+
+What was read before them is in `docs/research/wolverine-7-actors-sagas-grpc.md`.
+
+| No. | Question |
+|---|---|
+| 1 | When a gRPC unary call carries a message that an actor handles, what does Wolverine's gRPC shim do with it, and what shape lets the call be acknowledged while the message still goes through the actor's mailbox? |
+| 2 | How does an actor make a call to another service that survives a failure: a cascaded message, a typed gRPC client and `[Deduplicated]`? And does Wolverine have a gRPC message transport? |
+| 3 | Can Bobcat's steps specify an event-sourced actor, with given events, when a message, then events, and a reminder that fires when time passes? |
+| 4 | Can two hosts started with Alba in one spec run call each other by gRPC? |
+| 5 | With two nodes sharing actor slots on PostgreSQL queues, what happens to a cab actor when its node stops, and what does CritterWatch show? |
