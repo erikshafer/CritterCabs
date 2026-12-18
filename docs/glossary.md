@@ -1,0 +1,63 @@
+# Glossary
+
+- **Actor.** In Wolverine, a saga that is kept in memory on one node, with a mailbox that handles its messages one at a time and in order. Its state is still saved on every message. From the WolverineFx.Actors package.
+- **Alba.** The JasperFx library for testing an ASP.NET Core app through its HTTP endpoints.
+- **Archive.** One of the closed projects: CritterMart, CritterBids or CritterCab. Each is tagged `<name>-closed` and archived on GitHub, read by that tag and never written to.
+- **Bobcat.** The JasperFx tool that renders tests as specifications and binds each to a slice of the Event Model.
+- **Box.** A timebox counted in sessions. It has a session count, a good state named for each item, and one deliverable. It is cut, never extended.
+- **Broker.** A separate message server, such as Azure Service Bus, Kafka or RabbitMQ. V1 uses none.
+- **Cab.** One of the company's own vehicles. In v1 a cab is an actor.
+- **Canvas.** The board the Event Model is drawn on. It is the model's source.
+- **Card.** One decision put to Erik: one question, two to four options, the recommended one first.
+- **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
+- **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
+- **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
+- **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. Pinned, and not yet used.
+- **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.
+- **Deviation.** One departure from a handoff, or one choice the handoff left open, numbered in the report.
+- **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
+- **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
+- **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo before the charter session.
+- **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread.
+- **Findings note.** The file `FINDINGS.md` that ends a spike, in the form `spikes/README.md` gives.
+- **Floor.** The lowest version of another package that a package declares it needs.
+- **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
+- **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
+- **gRPC.** A way for one service to call another over HTTP/2, with contracts written as protobuf. Wolverine's support for it is the WolverineFx.Grpc package.
+- **Handoff.** The frozen instructions one pass works from, kept in `docs/handoffs/`.
+- **Implementing thread.** A separate session that works one handoff on its own branch.
+- **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
+- **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
+- **Look-over.** The coordinator's check of a finished pass against its handoff's "Done when". It reruns the commands the handoff names, and ends in merge or hold.
+- **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict, on Erik's yes that names the pull request.
+- **Marten.** The Critter Stack's event store and document database, on PostgreSQL.
+- **Model invocation.** Claude loading a skill by its own choice, because a request seems to match it. `disable-model-invocation: true` turns it off.
+- **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
+- **Pass.** One implementing thread's work on one handoff.
+- **Pin.** An exact version, written in one place.
+- **Pinned list.** Things that came up mid-box, one line each on the state page. It has nothing to do with version pins.
+- **PostgreSQL queues.** Wolverine's queues kept in PostgreSQL tables, in place of a broker. V1 carries its messages on them.
+- **Prerelease.** A version with a label after a hyphen, such as 7.0.0-rc.1, published ahead of its release. A stable version has no label.
+- **Report.** What a pass writes back: its plan and projected spend, written before the work; then what was done under each of the handoff's headings; then a summary of what was verified, what deviated and what was spent.
+- **Retrospective.** A short look back at a box, a pass, a spike or a slice, held in a thread, in chat, and written down as one file under `docs/retros/`.
+- **Ride.** One trip a customer asks the company for, from the request to its end. In v1 a ride is a saga.
+- **Ruled step.** A step taken only on a ruling, such as moving a pin.
+- **Ruling.** Erik's decision, recorded as one entry under `docs/rulings/`.
+- **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
+- **Script.** One file in `scripts/` for mechanical work the coordinator repeats: C# by default, and Python only on a named reason.
+- **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
+- **Service.** One separately run app of CritterCabs. Services call each other by gRPC. Which services v1 has is ruled in the charter.
+- **Session.** One sitting of Erik's attention with a stated outcome. An unattended run does not count; reviewing it does.
+- **Skill.** A folder of instructions, with a `SKILL.md`, that Claude can load to do one kind of task.
+- **Skills log.** A table of every skill a thread ran, one row for each run: the time in UTC, the skill, what it was run over, what it changed and what it found. A handoff keeps the log of the thread that wrote it, and a report the log of its pass.
+- **Slice.** One unit of the Event Model that is specified, built and checked by itself. Its exact shape is set in the modelling session.
+- **Spec.** A test, written before the code, that states what a slice must do.
+- **Spend.** What a step costs, in seven currencies: wall-clock time, compute, Erik's attention, context and tokens, the record (what gets written to the repo), scope, and account usage (what it draws from the Claude plan).
+- **Spike.** A small experiment, kept under `spikes/` and outside the solution, that answers one question by measuring. It is not product code.
+- **Stage.** How far one slice has got. The stage names are ruled in the charter.
+- **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
+- **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. Where the triage file lives is set when the first skill comes in.
+- **Trigger.** The named event that reopens a parked item or moves a pin.
+- **TUnit.** The test runner the specs run on.
+- **Verified.** The part of a report's summary that gives each check its handoff names, as the command and its output.
+- **Wolverine.** The Critter Stack's framework for handling commands and messages, WolverineFx on NuGet.
