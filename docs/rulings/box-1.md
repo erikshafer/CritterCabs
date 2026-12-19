@@ -11,3 +11,7 @@ One entry per ruling, as in `pre-footing.md`.
 - WolverineFx.Marten and WolverineFx.RuntimeCompilation are pinned at 7.2.0, the newest on NuGet. (Spike 1, 2026-12-18.)
 - The PostgreSQL image is `postgres:19.0`, the newest release of 19 on Docker Hub. Moving it is a ruled step. (Spike 1, 2026-12-18.)
 - Spike 1 measures code-first contracts only. Which contract style CritterCabs uses stays with the charter. (Spike 1, 2026-12-18.)
+
+## Proposed in spike 2's handoff, and ruled by its freeze
+
+- Spike 2 measures code-first contracts only, and adds no pin. Whether CritterCabs' services use typed contracts or Wolverine's gRPC message transport stays with the charter. (Spike 2, 2026-12-18.)
