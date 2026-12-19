@@ -235,24 +235,24 @@ A caller should treat a call refused as a duplicate as "claimed, outcome unknown
 
 - A cab never calls another service in its own handler. It cascades a message, and the outcome comes back to it as another message.
 - Each such call has three outcomes to model: done, refused for good, and unknown. `Handle(Fault<T>)` on the cab tells it when its message ends as a dead letter.
-- The other service claims the key in the transaction that saves its work. With Wolverine today that is `[Deduplicated]` on the handler, and the caller needs a way to ask what became of a key.
+- The other service claims the key in the transaction that saves its work. With Wolverine today that is `[Deduplicated]` on the handler, and the caller needs a way to ask what became of a key. A repeat then reaches the caller as `Cancelled`, and Wolverine's idempotency page calls deduplication on a handler "fire-and-forget only", so a caller that waits for a reply is outside what it promises.
 - The key here was the cascaded message's id, which is the same on every retry. A key from the business, such as the cab and the number of the ask, would also catch a cab that asks twice. That was not measured.
 - The other service does not get the messages in the order they were cascaded. Order has to be in the data, or the queue has to keep it, which was not measured.
 
-**Against what was read.** Two lines of Wolverine's docs at 7.2.0 do not hold here:
+**Against what was read.** Two lines of Wolverine's docs at 7.2.0 need a caveat here:
 
-- The gRPC deduplication page says, under "Failed calls do not poison the key", that "a retry with the same key gets through". After a hard kill it did not, 5 times out of 5 (measure 7). The idempotency page does name this case.
-- The runtime page calls inline endpoints "safer" for delivery when there is no durable inbox or outbox. On the gRPC transport, with the service down, inline lost the message 3 times out of 3 and buffered delivered it 3 times out of 3 (measure 2).
+- The gRPC deduplication page says, under "Failed calls do not poison the key", that "a retry with the same key gets through". After a hard kill it did not, 5 times out of 5 (measure 7). The sentence is about a call that throws, so the page leaves the hard kill out and does not deny it. The idempotency page names it.
+- The runtime page calls inline endpoints "safer" for delivery when there is no durable inbox or outbox. On the gRPC transport, with the service down, inline lost the message 3 times out of 3 and buffered delivered it 3 times out of 3 (measure 2). The verification below found why: Wolverine's inline sender tries again for about 0.4 seconds, and then drops the message.
 
 Nothing contradicts `docs/research/wolverine-7-actors-sagas-grpc.md`, but two of its lines can now be read with more behind them. Line 51, on the durable shape, holds, but a key on the gRPC method is not safe when the other service is killed. Line 62 asks whether a gRPC message transport exists, and it does.
 
 ## For JasperFx
 
-Posted on JasperFx/wolverine on 2026-12-18 (US Central), on Erik's yes. Each holds its repro in full.
+Posted on JasperFx/wolverine on 2026-12-18 (US Central), on Erik's yes. Each holds its repro in full. An independent thread then checked them and ran every repro again: none was wrong in its main point, and three needed corrections, which were posted as comments on Erik's choice.
 
-1. [JasperFx/wolverine#6762](https://github.com/JasperFx/wolverine/issues/6762), an issue. A hard kill strands a `[Deduplicated]` gRPC key, and the docs say that a retry gets through. It asks for the docs to say so. The closed [#4566](https://github.com/JasperFx/wolverine/issues/4566) explains why the claim on a gRPC method cannot be in a transaction.
-2. [JasperFx/wolverine#6763](https://github.com/JasperFx/wolverine/issues/6763), an issue. The gRPC message transport has no docs page and is never durable, and the durability policies skip it without a warning.
-3. [A comment on JasperFx/wolverine#6759](https://github.com/JasperFx/wolverine/issues/6759#issuecomment-7859522437). A duplicate that a `[Deduplicated]` handler discards reaches the gRPC caller as `Cancelled`, like any handler that gives no response.
+1. [JasperFx/wolverine#6762](https://github.com/JasperFx/wolverine/issues/6762), an issue. A hard kill strands a `[Deduplicated]` gRPC key, and the docs say that a retry gets through. It asks for the docs to say so. The closed [#4566](https://github.com/JasperFx/wolverine/issues/4566) explains why the claim on a gRPC method cannot be in a transaction. [Corrected in a comment](https://github.com/JasperFx/wolverine/issues/6762#issuecomment-7860079425): the typed client sends `id` and not `message-id`, and the handler variant has the cost named under "For the model".
+2. [JasperFx/wolverine#6763](https://github.com/JasperFx/wolverine/issues/6763), an issue. The gRPC message transport has no docs page and is never durable, and the durability policies skip it without a warning. [Corrected in a comment](https://github.com/JasperFx/wolverine/issues/6763#issuecomment-7860080065), with the cause of the inline loss.
+3. [A comment on JasperFx/wolverine#6759](https://github.com/JasperFx/wolverine/issues/6759#issuecomment-7859522437). A duplicate that a `[Deduplicated]` handler discards reaches the gRPC caller as `Cancelled`, like any handler that gives no response. [A second comment](https://github.com/JasperFx/wolverine/issues/6759#issuecomment-7860079774) adds to the issue and corrects the first.
 
 ## Posts
 
