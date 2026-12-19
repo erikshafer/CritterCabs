@@ -9,6 +9,8 @@
     <PackageVersion Include="WolverineFx.Actors" Version="7.2.0" />
     <PackageVersion Include="WolverineFx.Grpc" Version="7.2.0" />
     <PackageVersion Include="WolverineFx.Bobcat" Version="7.2.0" />
+    <PackageVersion Include="WolverineFx.Marten" Version="7.2.0" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.2.0" />
     <PackageVersion Include="Marten" Version="10.4.0" />
     <PackageVersion Include="Bobcat" Version="1.5.2" />
     <PackageVersion Include="Bobcat.TUnit" Version="1.5.2" />

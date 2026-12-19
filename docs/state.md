@@ -26,7 +26,7 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 |---|---|
 | The charter list: the services and their names, how the cab actor is stored, the company's name, the stage names, v1's exit and scope, proto-first or code-first contracts, which canvas, whether the board goes through the `critterstack` import and Wolverine's `write-specs` and `scaffold`, when Aspire and CritterWatch come in, where a pass's "Verified" comes from, which skills come in, the licence, CI | The charter session |
 | Packages not yet pinned, such as WolverineFx.Http, WolverineFx.Postgresql, the gRPC tooling and Aspire | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
-| The PostgreSQL image | The first spike or spec that starts PostgreSQL; it is pinned at an exact tag of 19 |
+| The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | The experience brief, `docs/brief/crittercab.md` in the CritterCards repo | Carried into `docs/brief/` before the charter session |
 | TUnit 1.95.1, behind NuGet's 1.95.6 on 2026-12-18 | The handoff that adds the first project that needs it; it moves there with the other pins |
