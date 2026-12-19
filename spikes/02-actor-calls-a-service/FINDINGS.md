@@ -48,7 +48,9 @@ dotnet run --project spikes/02-actor-calls-a-service
 | 6 | The caller is killed after the work | **Done twice** | **Done twice** | Done once; refused as a duplicate | Done once; the cab was told of a failure | | |
 | 7 | The other service is killed in the work | | | **Never done**; refused as a duplicate | Done once | | |
 | 8 | The work is refused for good | The cab is not told | The cab is told, by a fault | As B | As B | As B | As B |
-| 9 | 20 messages at once | | Out of order | Out of order | Out of order | Out of order in 1 of 3 | In order |
+| 9 | 20 messages at once | | Order not kept | Order not kept | Order not kept | Out of order in 1 of 3 | In order |
+
+**Two measures vary between runs.** In measure 9, how far B, C and D leave the order changes with the run: on the look-over's run B and C mostly kept it. Read the row as "order is not promised", and not as "always out of order". In measure 7 the caller makes two calls or four, depending on what else is running. With `-- only 7` it makes two. The outcome was the same in every repeat.
 
 In measure 8 no shape tried the work again. In A the cab's own message ended as a dead letter, and its event was not saved.
 
@@ -237,67 +239,20 @@ A caller should treat a call refused as a duplicate as "claimed, outcome unknown
 - The key here was the cascaded message's id, which is the same on every retry. A key from the business, such as the cab and the number of the ask, would also catch a cab that asks twice. That was not measured.
 - The other service does not get the messages in the order they were cascaded. Order has to be in the data, or the queue has to keep it, which was not measured.
 
-**Against what was read.** Nothing measured contradicts `docs/research/wolverine-7-actors-sagas-grpc.md` or Wolverine's docs at 7.2.0. Two lines of the research note can now be read with more behind them. Line 51, on the durable shape, holds, but a key on the gRPC method is not safe when the other service is killed. Line 62 asks whether a gRPC message transport exists, and it does. In Wolverine's docs, the gRPC deduplication page says of a failed call that "a retry with the same key gets through", and leaves out the hard kill that the idempotency page names.
+**Against what was read.** Two lines of Wolverine's docs at 7.2.0 do not hold here:
+
+- The gRPC deduplication page says, under "Failed calls do not poison the key", that "a retry with the same key gets through". After a hard kill it did not, 5 times out of 5 (measure 7). The idempotency page does name this case.
+- The runtime page calls inline endpoints "safer" for delivery when there is no durable inbox or outbox. On the gRPC transport, with the service down, inline lost the message 3 times out of 3 and buffered delivered it 3 times out of 3 (measure 2).
+
+Nothing contradicts `docs/research/wolverine-7-actors-sagas-grpc.md`, but two of its lines can now be read with more behind them. Line 51, on the durable shape, holds, but a key on the gRPC method is not safe when the other service is killed. Line 62 asks whether a gRPC message transport exists, and it does.
 
 ## For JasperFx
 
-Two issues and one comment drafted for JasperFx/wolverine. None is opened. A search of its issues on 2026-12-18 found neither issue reported.
+Posted on JasperFx/wolverine on 2026-12-18 (US Central), on Erik's yes. Each holds its repro in full.
 
-### 1. gRPC: a hard kill strands a `[Deduplicated]` key, and the retry is told the call "has already been handled"
-
-A `[Deduplicated]` gRPC method commits its claim before the handler runs. If the process is killed in the handler, the claim stays. Every retry with the same key is then refused with `AlreadyExists: A call with this 'idempotency-key' has already been handled`, for 24 hours by default, though the work was never done. In 5 kills out of 5, the work was lost.
-
-The idempotency page says so, in its last point under "When a node dies mid-handler". The gRPC deduplication page does not. Under "Failed calls do not poison the key" it says that a retry with the same key gets through.
-
-Versions: WolverineFx.Grpc and WolverineFx.Marten 7.2.0, Marten 10.4.0, .NET SDK 11.0.101, PostgreSQL 19.0.
-
-Repro: `repro/stranded-key.cs`, run twice against an empty database. The first run kills itself in the handler. It prints:
-
-```text
-First run: the handler will kill this process
-```
-
-```text
-The caller got AlreadyExists: A call with this 'idempotency-key' has already been handled
-Orders saved: 0
-```
-
-The ask: say on the gRPC page that a hard kill strands the key, and show `[Deduplicated]` on a handler that commits through Marten, whose claim is in the handler's transaction. In the same measure that variant did the work once, 5 times out of 5.
-
-Possible follow-ups:
-
-- A refusal that does not say "handled" while the first call's outcome is not known.
-- Let a retry of the same message take the claim over, as a recovered message does in a handler. The typed client already sends `message-id` with each call.
-
-### 2. Docs: the gRPC message transport has no page, and is not durable
-
-`ListenAtGrpcPort()` and `ToGrpcEndpoint()` are public in WolverineFx.Grpc 7.2.0, and the docs do not mention them. Someone who finds them has no way to learn these things:
-
-- They accept inline and buffered modes only. `UseDurableOutbox()` and `UseDurableInbox()` are refused at startup, but `UseDurableOutboxOnAllSendingEndpoints()` and `UseDurableInboxOnAllListeners()` skip them and say nothing.
-- A message is lost when the sender is killed between its commit and the send: 10 out of 10. With `SendInline()` it is also lost when the receiver is down: 3 out of 3, with an error in the log and no dead letter.
-- The listener binds every network interface, without TLS.
-
-Versions: WolverineFx.Grpc 7.2.0, .NET SDK 11.0.101.
-
-Repro, with no database: `repro/not-durable.cs`. It prints, beside a warning that no handlers were found:
-
-```text
-UseDurableOutbox(): InvalidOperationException: Endpoint of type GrpcEndpoint does not support EndpointMode.Durable
-UseDurableOutboxOnAllSendingEndpoints(): accepted, and the endpoint is BufferedInMemory
-```
-
-The ask: a page for the transport that says when to use it and what it does not promise.
-
-Possible follow-ups:
-
-- A warning at startup when a durability policy skips an endpoint.
-- Durable mode for the gRPC transport.
-
-### 3. A comment for [JasperFx/wolverine#6759](https://github.com/JasperFx/wolverine/issues/6759)
-
-> A duplicate meets this too. When a gRPC method's request is handled by a `[Deduplicated]` message handler, a repeat is discarded, `InvokeAsync<T>()` gives no response, and the caller gets `Cancelled: No message returned from method.` It cannot tell "already done" from a cancelled call, so it tries again and fails every time. In a measurement with a reply lost after the work was saved, all 5 retries ended this way, 3 times out of 3. `AlreadyExists`, which a `[Deduplicated]` gRPC method answers, would say it.
-
-Repro: this spike, with `-- only 3`, shape "C, key in the handler".
+1. [JasperFx/wolverine#6762](https://github.com/JasperFx/wolverine/issues/6762), an issue. A hard kill strands a `[Deduplicated]` gRPC key, and the docs say that a retry gets through. It asks for the docs to say so. The closed [#4566](https://github.com/JasperFx/wolverine/issues/4566) explains why the claim on a gRPC method cannot be in a transaction.
+2. [JasperFx/wolverine#6763](https://github.com/JasperFx/wolverine/issues/6763), an issue. The gRPC message transport has no docs page and is never durable, and the durability policies skip it without a warning.
+3. [A comment on JasperFx/wolverine#6759](https://github.com/JasperFx/wolverine/issues/6759#issuecomment-7859522437). A duplicate that a `[Deduplicated]` handler discards reaches the gRPC caller as `Cancelled`, like any handler that gives no response.
 
 ## Posts
 
