@@ -156,7 +156,7 @@ Three issues drafted for JasperFx/wolverine, and opened on 2026-12-19 with the r
 
 Opened as [JasperFx/wolverine#6759](https://github.com/JasperFx/wolverine/issues/6759).
 
-With WolverineFx.Grpc 7.2.0, when a handler succeeds but returns no response, `InvokeAsync<T>` returns null, the generated shim passes the null on, and the caller gets `Cancelled: No message returned from method.` The work is committed. A client that retries does it twice, and by the docs' table a typed client sees an `OperationCanceledException`.
+With WolverineFx.Grpc 7.2.0, when a handler succeeds but returns no response, `InvokeAsync<T>` returns null, the generated shim passes the null on, and the caller gets `Cancelled: No message returned from method.` The work is committed. A client that retries does it twice. A typed client from `AddWolverineGrpcClient<T>()` gets an `OperationCanceledException`, measured on 2026-12-19. Read in the source, the proto-first shim and a hand-written service that returns `Bus.InvokeAsync<T>()` behave the same. Only code-first was run.
 
 It is easy to meet with an event-sourced saga or actor, whose return values are events and not responses.
 
@@ -168,7 +168,7 @@ The handler finished 1 time(s)
 InvokeAsync<Taken>() on the bus returned null
 ```
 
-Suggested: have the shim answer with an error that names the message type and says that the handler gave no response, or refuse at startup where no handler for the request can return the reply type.
+Suggested: have the shim answer with an error that names the message type and says that the handler gave no response. A startup check can't be exact, because a reply is matched at run time by the type of what the handler cascades. A warning where the handler's return types plainly can't hold the reply is as far as it goes (see the issue's comment of 2026-12-19).
 
 ### 2. `UnknownSagaException` reaches a gRPC caller as `Internal`
 
