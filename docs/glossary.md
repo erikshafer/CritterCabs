@@ -9,7 +9,9 @@
 - **Cab.** One of the company's own vehicles. In v1 a cab is an actor.
 - **Canvas.** The board the Event Model is drawn on. It is the model's source.
 - **Card.** One decision put to Erik: one question, two to four options, the recommended one first.
+- **Cascade.** A message that a handler returns, which Wolverine sends once the handler's own work is saved.
 - **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
+- **Claim.** The record that an idempotency key has been used, which Wolverine saves before the work it guards.
 - **Code-first.** gRPC contracts written as C# interfaces and classes, with no `.proto` file. Its opposite is proto-first.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
@@ -17,6 +19,7 @@
 - **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.
 - **Deviation.** One departure from a handoff, or one choice the handoff left open, numbered in the report.
 - **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
+- **Endpoint mode.** How Wolverine treats the messages at one endpoint: inline, with no queue; buffered, in memory; or durable, saved in the database.
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
 - **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo before the charter session.
 - **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread.
@@ -26,6 +29,7 @@
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
 - **gRPC.** A way for one service to call another over HTTP/2, with contracts written as protobuf. Wolverine's support for it is the WolverineFx.Grpc package.
 - **Handoff.** The frozen instructions one pass works from, kept in `docs/handoffs/`.
+- **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
@@ -33,8 +37,10 @@
 - **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict, on Erik's yes that names the pull request.
 - **Mailbox.** The queue in memory where an actor's messages wait, so that they are handled one at a time and in order.
 - **Marten.** The Critter Stack's event store and document database, on PostgreSQL.
+- **Message transport.** What carries Wolverine's messages from one service to another, such as PostgreSQL queues. WolverineFx.Grpc has one that uses gRPC.
 - **Model invocation.** Claude loading a skill by its own choice, because a request seems to match it. `disable-model-invocation: true` turns it off.
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
+- **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
 - **Pin.** An exact version, written in one place.
 - **Pinned list.** Things that came up mid-box, one line each on the state page. It has nothing to do with version pins.
@@ -65,6 +71,7 @@
 - **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. Where the triage file lives is set when the first skill comes in.
 - **Trigger.** The named event that reopens a parked item or moves a pin.
 - **TUnit.** The test runner the specs run on.
+- **Typed client.** A gRPC client made from a contract's C# interface, which Wolverine registers and adds its own headers and error handling to.
 - **Unary call.** A gRPC call with one request and one reply, and no stream.
 - **Verified.** The part of a report's summary that gives each check its handoff names, as the command and its output.
 - **Wolverine.** The Critter Stack's framework for handling commands and messages, WolverineFx on NuGet.
