@@ -136,14 +136,11 @@ An event-sourced actor's return value is an event, so in A the cab's handler has
 
 ## Finding
 
-Wolverine's generated shim invokes the actor's message, so the message runs at once, beside the actor's mailbox and not through it. Calls that overlap then fight over the stream's version: of 20 calls at once, 18 were refused and their work was never done.
-
-Sending instead of forwarding fixes it. B and C both acknowledged within milliseconds, kept the mailbox's order, saved every event once, and lost nothing when the host was killed after the reply. The measurements do not tell B and C apart, and support B as the one with less code.
-
-The acknowledgement means only that the message was stored. A handler that throws, and a call for a cab that is not on shift, are both acknowledged, and then end as dead letters that the caller never hears of.
+Wolverine's generated shim invokes the actor's message, so it runs at once, beside the actor's mailbox and not through it, and calls that overlap are refused: 18 of 20 in measure 5. Sending instead of forwarding lets the call be acknowledged in milliseconds while the mailbox keeps its order and loses nothing, even when the host is killed. B and C both do that and the measurements do not tell them apart, so they support B, as the one with less code.
 
 ## For the model
 
+- The acknowledgement means only that the message is stored. A handler that throws, and a call for a cab that is not on shift, are both acknowledged, and then end as dead letters that the caller never hears of.
 - No gRPC contract should use an actor's own message as its request with a generated shim. It compiles, and passes any test that makes one call at a time.
 - A call into a cab is a command that is accepted, not answered. What came of it needs its own way back to the caller: an event, a message or a query.
 - Whether a cab is on shift has to be checked before the reply, or handled by a `NotFound` method on the actor, if the caller is to be told. Neither was measured.
@@ -157,7 +154,7 @@ Three issues drafted for JasperFx/wolverine. None is opened. A search of its iss
 
 ### 1. A unary gRPC call whose handler returns nothing fails with `Cancelled`, after the work is done
 
-With WolverineFx.Grpc 7.2.0, when a handler succeeds but returns no response, `InvokeAsync<T>` returns null, the generated shim passes the null on, and the caller gets `Cancelled: No message returned from method.` The work is committed. A client that retries does it twice, and a typed client sees an `OperationCanceledException`.
+With WolverineFx.Grpc 7.2.0, when a handler succeeds but returns no response, `InvokeAsync<T>` returns null, the generated shim passes the null on, and the caller gets `Cancelled: No message returned from method.` The work is committed. A client that retries does it twice, and by the docs' table a typed client sees an `OperationCanceledException`.
 
 It is easy to meet with an event-sourced saga or actor, whose return values are events and not responses.
 
