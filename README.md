@@ -1,6 +1,7 @@
 # CritterCabs
 
 [![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](global.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PostgreSQL 19](https://img.shields.io/badge/PostgreSQL-19-4169E1.svg)](spikes/README.md)
 [![Stage: spikes](https://img.shields.io/badge/stage-spikes-orange.svg)](docs/state.md)
 
@@ -79,4 +80,4 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 
 ## License
 
-Not chosen yet. The licence is on the charter list in [`docs/state.md`](docs/state.md), to be ruled before the repo is opened to contributions.
+MIT. See [`LICENSE`](LICENSE).

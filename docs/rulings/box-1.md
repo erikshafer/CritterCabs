@@ -15,3 +15,8 @@ One entry per ruling, as in `pre-footing.md`.
 ## Proposed in spike 2's handoff, and ruled by its freeze
 
 - Spike 2 measures code-first contracts only, and adds no pin. Whether CritterCabs' services use typed contracts or Wolverine's gRPC message transport stays with the charter. (Spike 2, 2026-12-18.)
+
+## The GitHub page
+
+- CritterCabs is licensed MIT, as CritterCards is, with the same copyright line. (2026-12-19; Erik's own.)
+- The repo's description, website, topics and settings follow CritterCards': merges are squash only and the wiki is off. (2026-12-19; the option Claude recommended.)
