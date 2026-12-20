@@ -1,3 +1,82 @@
 # CritterCabs
 
-A reference project for the JasperFx Critter Stack: one cab company's dispatch system, modelled with Event Modeling and built one slice at a time. Its focus is Wolverine's actors and its gRPC support between services.
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](global.json)
+[![PostgreSQL 19](https://img.shields.io/badge/PostgreSQL-19-4169E1.svg)](spikes/README.md)
+[![Stage: spikes](https://img.shields.io/badge/stage-spikes-orange.svg)](docs/state.md)
+
+A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
+
+- **Where it stands:** box 1, the first timebox. The footing is in, and two of the five spikes are measured, each with its findings note. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
+- **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one `dotnet run`. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
+- **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
+
+CritterCabs is one cab company with its own cabs, not a ride-sharing marketplace. A cab on shift is a Wolverine actor, which handles its messages one at a time, in order, from its own mailbox. A ride is a saga, a long-running workflow that follows one trip from the request to the drop-off. The services call each other by gRPC, and their messages wait in PostgreSQL queues: there is no message broker in the first version. Its data is kept in Marten, on PostgreSQL, and its specs are written in Bobcat's steps before the code they measure.
+
+## Spikes first
+
+Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls in and out of them, before it models anything. The model and the build passes then rest on what Wolverine does, not on what was read about it. Each spike keeps its code, the commands it ran, what they printed and what it found, in [`spikes/`](spikes).
+
+| No. | Question | Finding |
+|---|---|---|
+| 1 | [gRPC into an actor](spikes/01-grpc-into-an-actor/FINDINGS.md): what does Wolverine's gRPC shim do with a message that an actor handles, and how can the call be acknowledged while the message still goes through the actor's mailbox? | The generated shim runs the message beside the mailbox, not through it, and refused 18 of 20 calls that overlapped. Sending the message and replying at once keeps the mailbox's order and loses nothing, even when the host is killed. |
+| 2 | [An actor calls another service](spikes/02-actor-calls-a-service/FINDINGS.md): which shape of call survives a failure, and does Wolverine have a gRPC message transport? | Cascading to a durable local queue, whose handler makes the call, never lost the cab's request or held its mailbox, but no shape got the work done exactly once through every failure. The gRPC transport exists and is not durable. |
+| 3 | Can Bobcat's steps specify an event-sourced actor, with a reminder that fires when time passes? | Not yet run |
+| 4 | Can two hosts started with Alba in one spec run call each other by gRPC? | Not yet run |
+| 5 | With two nodes sharing actor slots on PostgreSQL queues, what happens to a cab when its node stops, and what does CritterWatch show? | Not yet run |
+
+What the spikes found in Wolverine went back to JasperFx as issues, each with a small repro: [#6759](https://github.com/JasperFx/wolverine/issues/6759), [#6760](https://github.com/JasperFx/wolverine/issues/6760), [#6761](https://github.com/JasperFx/wolverine/issues/6761), [#6762](https://github.com/JasperFx/wolverine/issues/6762) and [#6763](https://github.com/JasperFx/wolverine/issues/6763).
+
+## Run a spike
+
+You need:
+
+- **The .NET SDK 11.0.101, exactly.** [`global.json`](global.json) pins it with roll-forward disabled, so no other version builds the repo.
+- **Docker, running.** A spike starts PostgreSQL in a container from the image `postgres:19.0`, and removes it when the run ends.
+
+Then, from the repo root:
+
+```sh
+git clone https://github.com/erikshafer/CritterCabs.git
+cd CritterCabs
+dotnet run --project spikes/01-grpc-into-an-actor
+```
+
+Each spike takes about 70 seconds and prints one line for each measure and repeat. `-- only 3 5` runs only those measures. The repros under a spike's `repro/` folder run by themselves.
+
+## How it is built
+
+CritterCabs is the second project of a refresh of Erik's Critter Stack reference apps. It starts from the process that [CritterCards](https://github.com/erikshafer/CritterCards), a trading-card shop, settled on, and hardens it.
+
+The work runs in short timeboxes, each planned with points where it could stop and still be worth having. Spikes come first. Then each chapter of the company's story is laid out on an Event Model, its screens, commands, events and views in slices along a timeline, before any of it is built. Each slice is declared in code with its specs pending, handed off, and built until its specs pass.
+
+CritterCabs is built by Erik Shafer with AI assistance. Erik brings the ideas, the high-level design and code examples, then works with Claude, which drafts the outputs for each step, such as plans, handoffs and decision cards, while Erik makes or approves every decision, and each one is recorded as a ruling. Each build pass works from a frozen handoff (finished, and never edited again) on its own branch and opens a pull request, and a separate look-over reruns its checks before Erik says yes to the merge. The coding passes run locally on Erik's machine, which has the [Critter Stack AI Skills](https://ai-skills.jasperfx.net/) installed, a commercial product from JasperFX Software LLC. The skills themselves are not in this repo, since they are JasperFX's product. Every handoff, report, ruling and retrospective is kept under [`docs/`](docs), so the reasoning behind each choice can be read alongside the code. [`AGENTS.md`](AGENTS.md) holds the rules the Claude sessions work by.
+
+The process is written up as it happens, for a series of posts on [AppendOnly.net](https://www.appendonly.net/) and, ideally, a user group or conference talk.
+
+## Where things are
+
+| Path | Holds |
+|---|---|
+| [`spikes`](spikes) | The spikes, one folder each, outside the solution, each ending with its findings note |
+| [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
+| [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope and its exit, written at the charter session |
+| [`docs/rulings`](docs/rulings) | Every decision, one entry each, with when it was made, in one file for each box |
+| [`docs/handoffs`](docs/handoffs) | The frozen instructions each pass worked from, and its report |
+| [`docs/research`](docs/research) | What was read about the tools before they were measured, with its date and sources |
+| [`docs/glossary.md`](docs/glossary.md) | Every term the docs use |
+| [`docs/cut-list.md`](docs/cut-list.md) | What was parked, each with the trigger that would bring it back |
+| [`docs/tooling-triggers.md`](docs/tooling-triggers.md) | Tools not yet built or adopted, each with its trigger |
+| [`docs/retros`](docs/retros) | One file for each retrospective |
+| [`Directory.Packages.props`](Directory.Packages.props) | Every package version, pinned in one place |
+| [`AGENTS.md`](AGENTS.md) | The rules the project's Claude sessions work by |
+
+## Further reading
+
+- [Actors](https://wolverinefx.net/guide/durability/actors) and [gRPC](https://wolverinefx.net/guide/grpc/) in Wolverine's docs.
+- [Actors in Wolverine 7](https://jasperfx.net/news/actors-in-wolverine-7) and [Wolverine for long-running workflows](https://jasperfx.net/news/wolverine-for-long-running-workflows), from JasperFx.
+- [Wolverine for Orleans and Akka.NET Users](https://wolverinefx.net/introduction/from-orleans-and-akka), for those who know another actor framework.
+- [eventmodeling.org](https://eventmodeling.org), where Event Modeling is described.
+
+## License
+
+Not chosen yet. The licence is on the charter list in [`docs/state.md`](docs/state.md), to be ruled before the repo is opened to contributions.
