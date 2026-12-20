@@ -16,6 +16,12 @@ One entry per ruling, as in `pre-footing.md`.
 
 - Spike 2 measures code-first contracts only, and adds no pin. Whether CritterCabs' services use typed contracts or Wolverine's gRPC message transport stays with the charter. (Spike 2, 2026-12-18.)
 
+## Proposed in spike 3's handoff, and ruled by its freeze
+
+- TUnit moves from 1.95.1 to 1.95.9, the newest on NuGet on 2026-12-20, since spike 3 is the first project that needs it. Every other pin is already the newest, so none moves with it. (Spike 3, 2026-12-20.)
+- Spike 3 adds no package. The clock its shape B moves is the spike's own code, not Microsoft.Extensions.TimeProvider.Testing. (Spike 3, 2026-12-20.)
+- Spike 3's pass picks its JasperFx AI skills from those listed on Erik's PC that cover Bobcat specs, Wolverine actors, or event-sourced or time-based testing, and logs them by name, since the handoff was drafted where the skills are not. (Spike 3, 2026-12-20.)
+
 ## The GitHub page
 
 - CritterCabs is licensed MIT, as CritterCards is, with the same copyright line. (2026-12-19; Erik's own.)
