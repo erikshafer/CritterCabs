@@ -29,7 +29,7 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | The experience brief, `docs/brief/crittercab.md` in the CritterCards repo | Carried into `docs/brief/` before the charter session |
-| TUnit 1.95.1, behind NuGet's 1.95.6 on 2026-12-18 | The handoff that adds the first project that needs it; it moves there with the other pins |
+| TUnit 1.95.1, behind NuGet's 1.95.9 on 2026-12-20 | Spike 3's pass moves it to 1.95.9, as its handoff rules; this row goes when that pass merges |
 | A check that the spec names on the canvas match the code, which CritterCards' last retrospective found missing | The first snapshot of the canvas is in the repo |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
