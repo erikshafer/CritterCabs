@@ -25,7 +25,7 @@ Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls 
 | 4 | Can two hosts started with Alba in one spec run call each other by gRPC? | Not yet run |
 | 5 | With two nodes sharing actor slots on PostgreSQL queues, what happens to a cab when its node stops, and what does CritterWatch show? | Not yet run |
 
-What the spikes found in Wolverine went back to JasperFx as issues, each with a small repro: [#6759](https://github.com/JasperFx/wolverine/issues/6759), [#6760](https://github.com/JasperFx/wolverine/issues/6760), [#6761](https://github.com/JasperFx/wolverine/issues/6761), [#6762](https://github.com/JasperFx/wolverine/issues/6762) and [#6763](https://github.com/JasperFx/wolverine/issues/6763).
+What the spikes found in Wolverine went back to JasperFx as issues, each with a small repro: [#6759](https://github.com/JasperFx/wolverine/issues/6759), [#6760](https://github.com/JasperFx/wolverine/issues/6760), [#6761](https://github.com/JasperFx/wolverine/issues/6761), [#6762](https://github.com/JasperFx/wolverine/issues/6762) and [#6763](https://github.com/JasperFx/wolverine/issues/6763). All five are fixed in Wolverine 7.3.0, which CritterCabs now uses. The findings above were measured on 7.2.0, and each note says what changed.
 
 ## Run a spike
 

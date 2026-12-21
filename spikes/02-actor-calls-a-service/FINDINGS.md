@@ -246,9 +246,19 @@ A caller should treat a call refused as a duplicate as "claimed, outcome unknown
 
 Nothing contradicts `docs/research/wolverine-7-actors-sagas-grpc.md`, but two of its lines can now be read with more behind them. Line 51, on the durable shape, holds, but a key on the gRPC method is not safe when the other service is killed. Line 62 asks whether a gRPC message transport exists, and it does.
 
+**On WolverineFx 7.3.0.** The spike and the stranded-key repro were run again on 2026-12-21 on Erik's PC, with Marten 10.5.0 and everything else as above. Everything above this paragraph is as measured on 7.2.0. What changed:
+
+- **C, key in the handler: the caller can now tell a duplicate from a failure.** In measures 3 and 6, in every repeat, a repeat reaches the caller as `AlreadyExists`, after 2 calls and not 6 or 7, and the cab learns "refused as a duplicate" and not a fault. The work is still done once.
+- **C, key on the method: a hard kill still strands the key by default.** Measure 7 is still never done, 5 times out of 5. 7.3.0 adds a lease, off unless asked for: with `[Deduplicated(LeaseInSeconds = 10)]` in the stranded-key repro, a retry 1.9 seconds after the kill was refused, and one 22.8 seconds after it got a reply, with the order saved. Without the lease, a retry 41.5 seconds after the kill was still refused.
+- **The lease has a cost, read in the docs and not measured:** a call that runs longer than its lease can be taken over by a retry, and then the work is done twice.
+
+What did not change: the cab still cascades to a durable local queue, the gRPC message transport is still not durable, and a call refused as a duplicate still means "claimed, outcome unknown". Whether CritterCabs claims the key in the handler or on the method with a lease is not ruled. The measurements support the handler, which needs no lease to size.
+
+Two notes above did not hold in this run. In measure 9, D was out of order in 2 of 3 repeats and not 1. In measure 7, `-- only 7` made four calls in one of its repeats and two in the others.
+
 ## For JasperFx
 
-Posted on JasperFx/wolverine on 2026-12-18 (US Central), on Erik's yes. Each holds its repro in full. An independent thread then checked them and ran every repro again: none was wrong in its main point, and three needed corrections, which were posted as comments on Erik's choice.
+Posted on JasperFx/wolverine on 2026-12-18 (US Central), on Erik's yes. Each holds its repro in full. An independent thread then checked them and ran every repro again: none was wrong in its main point, and three needed corrections, which were posted as comments on Erik's choice. All are closed in 7.3.0: the docs now say what was asked, a discarded duplicate is `AlreadyExists`, and the lease is the way out of a stranded key.
 
 1. [JasperFx/wolverine#6762](https://github.com/JasperFx/wolverine/issues/6762), an issue. A hard kill strands a `[Deduplicated]` gRPC key, and the docs say that a retry gets through. It asks for the docs to say so. The closed [#4566](https://github.com/JasperFx/wolverine/issues/4566) explains why the claim on a gRPC method cannot be in a transaction. [Corrected in a comment](https://github.com/JasperFx/wolverine/issues/6762#issuecomment-7860079425): the typed client sends `id` and not `message-id`, and the handler variant has the cost named under "For the model".
 2. [JasperFx/wolverine#6763](https://github.com/JasperFx/wolverine/issues/6763), an issue. The gRPC message transport has no docs page and is never durable, and the durability policies skip it without a warning. [Corrected in a comment](https://github.com/JasperFx/wolverine/issues/6763#issuecomment-7860080065), with the cause of the inline loss.

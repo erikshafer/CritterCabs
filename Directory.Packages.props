@@ -5,13 +5,13 @@
   <ItemGroup>
     <PackageVersion Include="CritterWatch" Version="2.1.0" />
     <PackageVersion Include="Wolverine.CritterWatch" Version="2.1.0" />
-    <PackageVersion Include="WolverineFx" Version="7.2.0" />
-    <PackageVersion Include="WolverineFx.Actors" Version="7.2.0" />
-    <PackageVersion Include="WolverineFx.Grpc" Version="7.2.0" />
-    <PackageVersion Include="WolverineFx.Bobcat" Version="7.2.0" />
-    <PackageVersion Include="WolverineFx.Marten" Version="7.2.0" />
-    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.2.0" />
-    <PackageVersion Include="Marten" Version="10.4.0" />
+    <PackageVersion Include="WolverineFx" Version="7.3.0" />
+    <PackageVersion Include="WolverineFx.Actors" Version="7.3.0" />
+    <PackageVersion Include="WolverineFx.Grpc" Version="7.3.0" />
+    <PackageVersion Include="WolverineFx.Bobcat" Version="7.3.0" />
+    <PackageVersion Include="WolverineFx.Marten" Version="7.3.0" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.3.0" />
+    <PackageVersion Include="Marten" Version="10.5.0" />
     <PackageVersion Include="Bobcat" Version="1.5.2" />
     <PackageVersion Include="Bobcat.TUnit" Version="1.5.2" />
     <PackageVersion Include="Alba" Version="9.0.1" />

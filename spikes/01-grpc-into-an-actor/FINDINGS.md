@@ -148,9 +148,16 @@ Wolverine's generated shim invokes the actor's message, so it runs at once, besi
 
 Nothing measured contradicts `docs/research/wolverine-7-actors-sagas-grpc.md` or Wolverine's docs at 7.2.0. The docs' tip that `InvokeAsync()` on an actor's message "still works" leaves out what measure 5 shows, and neither the actors page nor the gRPC pages say that a generated shim does just that.
 
+**On WolverineFx 7.3.0.** The spike was run again on 2026-12-21 on Erik's PC, with Marten 10.5.0 and everything else as above. The finding and the shape it supports stand. Two results changed, each in 3 of 3 repeats, and both are fixes to the issues below:
+
+- Measure 2, a cab that gives no reply: the caller now gets `Internal`, with a message that says the request was handled and its work may have been done. It was `Cancelled`.
+- Measure 7, shape A, no such cab: the caller now gets `NotFound`. It was `Internal`.
+
+Everything above this paragraph is as measured on 7.2.0.
+
 ## For JasperFx
 
-Three issues drafted for JasperFx/wolverine, and opened on 2026-12-19 with the repros in full. A search of its issues on 2026-12-18 found none of them reported.
+Three issues drafted for JasperFx/wolverine, and opened on 2026-12-19 with the repros in full. A search of its issues on 2026-12-18 found none of them reported. All three are fixed in 7.3.0, the third in the docs, so the two repros now print the new answers and not the ones shown here.
 
 ### 1. A unary gRPC call whose handler returns nothing fails with `Cancelled`, after the work is done
 

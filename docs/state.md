@@ -29,6 +29,7 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | The experience brief, `docs/brief/crittercab.md` in the CritterCards repo | Carried into `docs/brief/` before the charter session |
+| Spike 3's handoff is `docs/handoffs/box-1-pass-4-revised.md`, for WolverineFx 7.3.0. It replaces `box-1-pass-4.md`, which was never run | Spike 3's pass merges; this row goes then |
 | TUnit 1.95.1, behind NuGet's 1.95.9 on 2026-12-20 | Spike 3's pass moves it to 1.95.9, as its handoff rules; this row goes when that pass merges |
 | A check that the spec names on the canvas match the code, which CritterCards' last retrospective found missing | The first snapshot of the canvas is in the repo |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
