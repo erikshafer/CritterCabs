@@ -22,6 +22,15 @@ One entry per ruling, as in `pre-footing.md`.
 - Spike 3 adds no package. The clock its shape B moves is the spike's own code, not Microsoft.Extensions.TimeProvider.Testing. (Spike 3, 2026-12-20.)
 - Spike 3's pass picks its JasperFx AI skills from those listed on Erik's PC that cover Bobcat specs, Wolverine actors, or event-sourced or time-based testing, and logs them by name, since the handoff was drafted where the skills are not. (Spike 3, 2026-12-20.)
 
+## Wolverine 7.3.0
+
+- The six WolverineFx packages move from 7.2.0 to 7.3.0, the newest on NuGet. (2026-12-21; Erik's own.)
+
+Proposed in the upgrade's pull request, and ruled by its merge:
+
+- Marten moves with them, from 10.4.0 to 10.5.0, the newest on NuGet, since WolverineFx.Marten 7.3.0 needs 10.5.0 or later. No other pin moves. (2026-12-21.)
+- Spike 3 runs from `docs/handoffs/box-1-pass-4-revised.md`. The first handoff, `box-1-pass-4.md`, was never run, and its appendix would move the pins back to 7.2.0. (2026-12-21.)
+
 ## The GitHub page
 
 - CritterCabs is licensed MIT, as CritterCards is, with the same copyright line. (2026-12-19; Erik's own.)
