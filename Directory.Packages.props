@@ -15,7 +15,7 @@
     <PackageVersion Include="Bobcat" Version="1.5.2" />
     <PackageVersion Include="Bobcat.TUnit" Version="1.5.2" />
     <PackageVersion Include="Alba" Version="9.0.1" />
-    <PackageVersion Include="TUnit" Version="1.95.1" />
+    <PackageVersion Include="TUnit" Version="1.95.9" />
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
   </ItemGroup>
 </Project>
