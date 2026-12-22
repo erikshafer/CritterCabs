@@ -15,10 +15,12 @@
 - **Claim.** The record that an idempotency key has been used, which Wolverine saves before the work it guards.
 - **Code-first.** gRPC contracts written as C# interfaces and classes, with no `.proto` file. Its opposite is proto-first.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
+- **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
 - **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. Pinned, and not yet used.
 - **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.
 - **Dead letter.** A message Wolverine has stopped trying to handle, kept aside in its message storage with the error that stopped it.
+- **Deadline.** The time by which a gRPC call must be answered. When it passes, the caller stops waiting.
 - **Deviation.** One departure from a handoff, or one choice the handoff left open, numbered in the report.
 - **Domain exception.** An exception a handler throws to refuse a command on a business rule, such as a cab that is not on shift refusing a ride.
 - **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
@@ -35,6 +37,7 @@
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
+- **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
 - **Look-over.** The coordinator's check of a finished pass against its handoff's "Done when". It reruns the commands the handoff names, and ends in merge or hold.
 - **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict, on Erik's yes that names the pull request.
@@ -74,7 +77,9 @@
 - **Spike.** A small experiment, kept under `spikes/` and outside the solution, that answers one question by measuring. It is not product code.
 - **Stage.** How far one slice has got. The stage names are ruled in the charter.
 - **Step.** One Given, When or Then line of a Bobcat spec, which Bobcat renders as a sentence of the specification.
+- **Test server.** ASP.NET Core's in-memory stand-in for a web server, which Alba runs an app on. It opens no port.
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
+- **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.
 - **Tracked session.** Wolverine's testing tool that runs an act and waits until every message it caused has been handled, recording what happened.
 - **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. Where the triage file lives is set when the first skill comes in.
 - **Trigger.** The named event that reopens a parked item or moves a pin.

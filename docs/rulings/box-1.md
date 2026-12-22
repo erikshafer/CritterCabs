@@ -22,6 +22,12 @@ One entry per ruling, as in `pre-footing.md`.
 - Spike 3 adds no package. The clock its shape B moves is the spike's own code, not Microsoft.Extensions.TimeProvider.Testing. (Spike 3, 2026-12-20.)
 - Spike 3's pass picks its JasperFx AI skills from those listed on Erik's PC that cover Bobcat specs, Wolverine actors, or event-sourced or time-based testing, and logs them by name, since the handoff was drafted where the skills are not. (Spike 3, 2026-12-20.)
 
+## Proposed in spike 4's handoff, and ruled by its freeze
+
+- Spike 4 stays on WolverineFx 7.3.0 and moves no pin, though 7.4.0 is on NuGet. (Spike 4, 2026-12-22.)
+- Spike 4 measures code-first contracts only, and adds no package. Its control over a real connection uses what Alba already brings with it. (Spike 4, 2026-12-22.)
+- Spike 4's pass picks its JasperFx AI skills from those listed on Erik's PC that cover Alba, gRPC, or tests over more than one host, and logs them by name, since the handoff was drafted where the skills are not. (Spike 4, 2026-12-22.)
+
 ## Wolverine 7.3.0
 
 - The six WolverineFx packages move from 7.2.0 to 7.3.0, the newest on NuGet. (2026-12-21; Erik's own.)

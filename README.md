@@ -7,8 +7,8 @@
 
 A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
 
-- **Where it stands:** box 1, the first timebox. The footing is in, and two of the five spikes are measured, each with its findings note. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
-- **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one `dotnet run`. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
+- **Where it stands:** box 1, the first timebox. The footing is in, and three of the five spikes are measured, each with its findings note. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
+- **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
 - **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
 
 CritterCabs is one cab company with its own cabs, not a ride-sharing marketplace. A cab on shift is a Wolverine actor, which handles its messages one at a time, in order, from its own mailbox. A ride is a saga, a long-running workflow that follows one trip from the request to the drop-off. The services call each other by gRPC, and their messages wait in PostgreSQL queues: there is no message broker in the first version. Its data is kept in Marten, on PostgreSQL, and its specs are written in Bobcat's steps before the code they measure.
@@ -21,7 +21,7 @@ Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls 
 |---|---|---|
 | 1 | [gRPC into an actor](spikes/01-grpc-into-an-actor/FINDINGS.md): what does Wolverine's gRPC shim do with a message that an actor handles, and how can the call be acknowledged while the message still goes through the actor's mailbox? | The generated shim runs the message beside the mailbox, not through it, and refused 18 of 20 calls that overlapped. Sending the message and replying at once keeps the mailbox's order and loses nothing, even when the host is killed. |
 | 2 | [An actor calls another service](spikes/02-actor-calls-a-service/FINDINGS.md): which shape of call survives a failure, and does Wolverine have a gRPC message transport? | Cascading to a durable local queue, whose handler makes the call, never lost the cab's request or held its mailbox, but no shape got the work done exactly once through every failure. The gRPC transport exists and is not durable. |
-| 3 | Can Bobcat's steps specify an event-sourced actor, with a reminder that fires when time passes? | Not yet run |
+| 3 | [Bobcat specifies an actor](spikes/03-bobcat-specs-an-actor/FINDINGS.md): can Bobcat's steps specify an event-sourced actor, with a reminder that fires when time passes? | Yes, on two conditions. The host needs a clock of its own for a reminder to fire inside its step, and each spec needs a host of its own, because an earlier spec's reminders stay in the host. |
 | 4 | Can two hosts started with Alba in one spec run call each other by gRPC? | Not yet run |
 | 5 | With two nodes sharing actor slots on PostgreSQL queues, what happens to a cab when its node stops, and what does CritterWatch show? | Not yet run |
 
@@ -42,7 +42,7 @@ cd CritterCabs
 dotnet run --project spikes/01-grpc-into-an-actor
 ```
 
-Each spike takes about 70 seconds and prints one line for each measure and repeat. `-- only 3 5` runs only those measures. The repros under a spike's `repro/` folder run by themselves.
+Spikes 1 and 2 take about 70 seconds each and print one line for each measure and repeat. `-- only 3 5` runs only those measures. Spike 3 is a test project, so it runs with `dotnet test --project spikes/03-bobcat-specs-an-actor`, in about 55 seconds. Some of its specs fail on purpose: each failure is a measurement. The repros under a spike's `repro/` folder run by themselves.
 
 ## How it is built
 
