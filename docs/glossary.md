@@ -1,11 +1,13 @@
 # Glossary
 
+- **Acceptance spec.** A spec that runs before its slice is built. Bobcat reports its failure as not yet passing and TUnit as skipped, so the build stays green.
 - **Act.** In a spec, the one When step whose effects the Then steps judge, such as a message the app receives.
 - **Actor.** In Wolverine, a saga that is kept in memory on one node, with a mailbox that handles its messages one at a time and in order. Its state is still saved on every message. From the WolverineFx.Actors package.
 - **Alba.** The JasperFx library for testing an ASP.NET Core app through its HTTP endpoints.
 - **Appendix.** A section of a handoff that holds one file's full text between two four-backtick lines, placed with the awk line.
 - **Archive.** One of the closed projects: CritterMart, CritterBids or CritterCab. Each is tagged `<name>-closed` and archived on GitHub, read by that tag and never written to.
 - **Aspire.** .NET's tool for starting an app's services and its database together. It comes in with the first slice that uses both services.
+- **Audit.** The test in the specs project that compares the names of the specs in the code with those in the Event Model, and fails when they differ.
 - **Awk line.** The command in the template, and in every handoff with appendices, that places one appendix as its file.
 - **Base commit.** The commit on `main` that adds a pass's handoff, named by its hash. A pass's checks compare against it, never against a local `main`, which may be behind.
 - **Board file.** The Event Model written out from the canvas in a form that the import reads.
@@ -89,6 +91,7 @@
 - **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
+- **Pending spec.** A spec in the Declared stage: an acceptance spec whose body holds its Given, When and Then as comments, and throws until its slice is built.
 - **Pin.** An exact version, written in one place.
 - **Pinned list.** Things that came up mid-box, one line each on the state page. It has nothing to do with version pins.
 - **Position.** Where a cab says it is. In v1 it is a zone.
