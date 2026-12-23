@@ -8,7 +8,7 @@ Build spike 6 and write its findings note. The spike answers one question by mea
 
 > Do spike 1's call into the cab and spike 4's two services in one spec run still work with `.proto` contracts?
 
-A trial before the freeze says yes to both, and found four things that C# contracts did not have (see Context). So the spike's weight is on what changes: what a service, a spec and a message must do differently because the contract is a `.proto` file. This handoff gives what must be measured. How the specs are written is the pass's to choose, and those choices are not deviations.
+A trial before the freeze says yes to both, and found six things that C# contracts did not have (see Context). So the spike's weight is on what changes: what a service, a spec and a message must do differently because the contract is a `.proto` file. This handoff gives what must be measured. How the specs are written is the pass's to choose, and those choices are not deviations.
 
 **First:** commit `docs/handoffs/box-1-pass-9-report.md` holding only `## Plan` and `## Projected spend` (the seven currencies the glossary's "Spend" names).
 
