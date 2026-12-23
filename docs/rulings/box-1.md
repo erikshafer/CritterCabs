@@ -132,3 +132,22 @@ Proposed in the model's pull request, and ruled by its merge:
 - A spec's name in the code is the one the import gives it, such as `StartShift/starts a shift`. One test, the audit, fails when the names in the code and in the model differ. (Pass 10, 2026-12-23.)
 - Good state 4, chapter 1 modelled and declared, is box 1's fourth session, since sessions are counted by result. (Pass 10, 2026-12-23.)
 - Pass 10 picks its JasperFx AI skills from those listed on Erik's PC that cover Event Modeling or Bobcat specs, and logs them by name, since the handoff was drafted where the skills are not. (Pass 10, 2026-12-23.)
+
+## The first slice, Start a shift
+
+Ruled on a card on 2026-12-23:
+
+- Fleet's specs share one host, run one at a time, and start from a reset. They move Bobcat's clock. (Pass 11, 2026-12-23; the option Claude recommended.)
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- A start is posted to `/cabs/{cabId}/shifts`. When it passes the check it is answered 202, with no body, once the message to the cab is saved. The address says which cab it is, whatever the command says. (Pass 11, 2026-12-23.)
+- A refusal is a problem answer whose detail is the reason, as the specs word it. An unknown cab is 404. A zone, a sent time, a driver or a terminal that cannot be right is 400. A clash with something as it stands now is 409: the cab or the driver is on shift already, or the terminal is another cab's. (Pass 11, 2026-12-23.)
+- A start the cab has had before is not checked again. It goes to the cab, which ignores it, and it is answered 202. (Pass 11, 2026-12-23.)
+- A command that leaves a field out is refused by Wolverine, with 422, and is not read as an empty id or the year 1. (Pass 11, 2026-12-23.)
+- The cab is kept in four slots, on PostgreSQL queues. The number is not tuned. (Pass 11, 2026-12-23.)
+- `scaffold` is not used for a slice on the cab. On WolverineFx 7.4.2 it writes an HTTP endpoint that appends to the cab's stream beside the cab's mailbox. The code is written by hand. (Pass 11, 2026-12-23.)
+- WolverineFx.Bobcat.Http is pinned at 7.4.2, with the rest of WolverineFx. It has the steps that post a command and read the answer. (Pass 11, 2026-12-23.)
+- `ShiftEnded`'s cab id gets the identity mark in the model that the import lost. (Pass 11, 2026-12-23.)
+- Good state 5, the first slice built, is box 1's fifth session, since sessions are counted by result. (Pass 11, 2026-12-23.)
+- Pass 11 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as pass 10 did. (Pass 11, 2026-12-23.)

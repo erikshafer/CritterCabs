@@ -62,6 +62,7 @@
 - **handoff-lint.** The skill, carried over from CritterCards, that checks a handoff against the template, and the files a pass placed against the handoff's hash list. Its tool is `.claude/skills/handoff-lint/scripts/handoff-lint.cs`. It reports, and changes nothing.
 - **Harness.** The script that runs a skill's EC over a set of cases and says which pass. `handoff-lint`'s is in CritterCards.
 - **Hash list.** The Done when check that lists a sha256 for each file a pass places.
+- **HTTP endpoint.** An address of a service that takes an HTTP request and answers it. In Wolverine.HTTP it is one method of a class.
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **Import.** `critterstack import-event-model`, the JasperFx command that turns a board file into C#.
@@ -100,8 +101,10 @@
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
 - **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
+- **Refusal.** An answer that turns a command down in the same call, with the reason in words.
 - **Report.** What a pass writes back: its plan and projected spend, written before the work; then what was done under each of the handoff's headings; then a summary of what was verified, what deviated and what was spent.
 - **Report skeleton.** The last part of the template, and of a handoff: the headings that the pass's report has, with what goes under each.
+- **Reset.** What Bobcat does before each spec on a shared host: it clears the events, the documents and the saved messages, and forgets the actors and their reminders.
 - **Retrospective.** A short look back at a box, a pass, a spike or a slice, held in a thread, in chat, and written down as one file under `docs/retros/`.
 - **Ride.** One trip a customer asks the company for, from the request to its end. In v1 a ride is a saga, held by Dispatch.
 - **Ruled step.** A step taken only on a ruling, such as moving a pin.
@@ -120,6 +123,7 @@
 - **Skills log.** A table of every skill a thread ran, one row for each run: the time in UTC, the skill, what it was run over, what it changed and what it found. A handoff keeps the log of the thread that wrote it, and a report the log of its pass.
 - **Slice.** One unit of the Event Model that is specified, built and checked by itself. Its exact shape is set in the modelling session.
 - **Slot.** One of a fixed number of shares that the actors of an app are divided into. One node owns a slot, and every actor in it, at a time.
+- **Snapshot.** The state worked out from an event stream, saved as a document beside it. An inline snapshot is saved in the same transaction as the events, so it is never behind them.
 - **Spec.** A test, written before the code, that states what a slice must do.
 - **Spend.** What a step costs, in seven currencies: wall-clock time, compute, Erik's attention, context and tokens, the record (what gets written to the repo), scope, and account usage (what it draws from the Claude plan).
 - **Spike.** A small experiment, kept under `spikes/` and outside the solution, that answers one question by measuring. It is not product code.
