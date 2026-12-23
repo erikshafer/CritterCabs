@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <DefineConstants Condition="'$(SharedHost)' == 'true'">$(DefineConstants);SHARED_HOST</DefineConstants>
+    <DefineConstants Condition="'$(ResetFirst)' == 'true'">$(DefineConstants);RESET_FIRST</DefineConstants>
+    <DefineConstants Condition="'$(ClockInParallel)' == 'true'">$(DefineConstants);CLOCK_IN_PARALLEL</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
