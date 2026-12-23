@@ -29,7 +29,7 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
 | `handoff-lint`, carried over from CritterCards. It has not been run on this repo's handoffs | Before the first slice's handoff is frozen |
 | The cap on boxes | Box 1 closes |
-| Whether the unique index on a cab's number holds in Fleet as it did on Marten alone, and what a clash of two terminals does | The handoff for Add a cab, and the one for Register a terminal |
+| Whether the unique indexes on a cab's number and on its terminal hold in Fleet as they did on Marten alone, and what the cab does when two registrations of one terminal clash | The handoff for Add a cab, and the one for Register a terminal |
 | An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
 | Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |

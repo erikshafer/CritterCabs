@@ -110,7 +110,7 @@ Ruled by Erik on 2026-12-23, on cards unless an entry says otherwise. The model 
 
 Proposed in the model's pull request, and ruled by its merge:
 
-- The five specs of Register a terminal, which were written after Erik's yes to the model. A cab has one terminal, and registering another replaces it. Only a start is checked against the terminal, since a position and an end need the shift's id. (Modelling chapter 1, 2026-12-23.)
+- The five specs of Register a terminal, and two of Start a shift: it refuses a terminal that belongs to another cab, and a terminal Fleet doesn't know. All seven were written after Erik's yes to the model. A cab has one terminal, and registering another replaces it. Only a start is checked against the terminal. A position and an end need the shift's id, which a terminal set up as the wrong cab doesn't have. A terminal that is replaced during a shift does have it: it can go on reporting and end that shift. The new terminal cannot take the shift over, so the office ends it. (Modelling chapter 1, 2026-12-23.)
 - The cab's terminal makes a shift's id, time-ordered, so that a start sent twice is known for a repeat. (Modelling chapter 1, 2026-12-23.)
 - A time is too far ahead when it is more than 5 minutes ahead of Fleet's clock. Starts and positions are checked for it, and an end is not, so that a wrong clock cannot keep a shift open. (Modelling chapter 1, 2026-12-23.)
 - `ShiftStarted` carries the cab's and the driver's numbers beside their ids, as they were at the start. (Modelling chapter 1, 2026-12-23.)
