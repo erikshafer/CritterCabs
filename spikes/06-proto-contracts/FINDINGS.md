@@ -702,7 +702,7 @@ Four drafted, and none opened. On 2026-12-23 a search of JasperFx/wolverine's op
 >
 > The cause looks like `WolverineGrpcClientExtensions.cs`, lines 132 to 135. `httpBuilder.AddInterceptor(sp => new WolverineGrpcClientPropagationInterceptor(sp, …))` names no scope, and Grpc.Net.ClientFactory's default is `InterceptorScope.Channel`. The interceptor is then made once, and `sp` is not the calling handler's scope.
 >
-> Suggested: `AddInterceptor(InterceptorScope.Client, sp => …)` for that interceptor. Give the exception interceptor the same scope, or it is no longer the outermost one, which the comment above it asks for. Adding it a second time that way, from the outside, carried both ids in 12 of 12 calls. A test would need two messages with different ids through one host, since one is not enough to show an id that sticks.
+> Suggested: `AddInterceptor(InterceptorScope.Client, sp => …)` for that interceptor. Give the exception interceptor the same scope, or it is no longer the outermost one, which the comment above it asks for. Adding the propagation interceptor a second time that way, from the outside, carried both ids in 12 of 12 calls. A test would need two messages with different ids through one host, since one is not enough to show an id that sticks.
 >
 > Repro: `propagation.cs`, with the `Protos` project.
 
