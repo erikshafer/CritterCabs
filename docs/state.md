@@ -27,7 +27,6 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 | Item | Trigger |
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
-| `handoff-lint`, carried over from CritterCards. It has not been run on this repo's handoffs | Before the first slice's handoff is frozen |
 | The cap on boxes | Box 1 closes |
 | Whether a cab's stream covers one shift or its whole life | The modelling session |
 | Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
