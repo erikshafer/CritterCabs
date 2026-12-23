@@ -24,6 +24,8 @@ dotnet test --project spikes/03-bobcat-specs-an-actor
 
 `-p:SharedHost=true` puts all specs of one clock on one host. `BOBCAT_SPEC_CONSOLE_FILE=<file>` writes the rendered specifications to a file. The repro is `repro/reminders.cs`.
 
+Two more switches came with the rerun on 7.4.1. `-p:ResetFirst=true` calls `ResetAsync()` before each spec, and `-p:ClockInParallel=true` takes `[NotInParallel]` off the specs that move or read Bobcat's clock. Neither touches measure 7's specs, and both are off unless asked for.
+
 **How a spec knew.** In shape B the act waits until Wolverine has handled the reminder's message (`WaitForExecutionOf`). "Not handled" has nothing to wait for, so there the act stays open for 2.5 seconds of real time. That is more than two of the slot's polls, which come once a second. In both shapes "handled in the step" is read from the act's own tracked session, and the event from the cab's stream.
 
 **One thing the specs work around.** Bobcat.TUnit 1.5.2 does not fail a test whose steps found a wrong. In the first trial TUnit said 2 of 2 passed, while Bobcat's own report said FAILED. The specs' base class has an `[After(Test)]` hook that throws what Bobcat gathered. Without it all 84 specs would be green.
@@ -239,6 +241,8 @@ Skipped: none. The number is the spec's repeats. The classes of measure 7 end in
 
 ## Finding
 
+*As measured on 7.3.0. On 7.4.1 the last point and the paragraph after it have changed: see "On WolverineFx 7.4.1", at the end of "For the model".*
+
 - **Given events: yes, for what the events carry.** `GivenEvents` puts the cab on shift, and the cab decides on it. It does not set reminders. A deadline or a recurring reminder exists only if a message set it, so a spec about time begins with a When.
 - **When a message: yes.** `WhenReceived` goes through the cab's mailbox and waits for it, and a refusal is seen as the domain exception.
 - **Then events: yes.** `ThenEvents` shows exactly what the cab appended, and cascaded messages have their own step. No step shows that a reminder was set. A spec can read it from `IActorRegistry`, in a step of our own.
@@ -254,14 +258,54 @@ Skipped: none. The number is the spec's repeats. The classes of measure 7 end in
 - A spec that says "nothing happens before the deadline" costs about 2.5 seconds of real time, unless `ReminderPollingTime` is set lower on the specs' host. That option was read, and not tried.
 - To specify a recurring reminder, move the clock one interval at a time.
 
+**On WolverineFx 7.4.1.** The spike and its repro were run again on 2026-12-22 (US Central) on Erik's PC, with Marten 10.6.0 and everything else as above. Everything above this paragraph is as measured on 7.3.0. Both workarounds can go, and the price is of the same kind for each: the specs it concerns then run one at a time.
+
+*What changed*, in every run of the project as it is. 66 specs pass and 18 fail, where it was 63 and 21:
+
+- **Measures 5 and 6, shape A: the reminder is now handled inside `WhenTimePasses`.** `ThenHandled` and `ThenEvents` pass for the deadline, and 3.5 minutes give all three check-ins in one step. The host's own clock, moved 3.5 minutes at once, still gives one.
+- **Measure 7, after `ResetAsync`: the first spec's reminder no longer fires**, on either clock.
+- **Measure 7, without a reset, shape A: the first spec's reminder now fires inside the second spec's step**, as it already did in shape B. These six specs passed on 7.3.0, because the reminder came just after the step, and now fail.
+
+*What did not change:* measures 1 to 4, shape B, and that a cab given on shift as an event has no recurring reminder. `ThenMessageScheduled` still does not see a reminder. Of the 18 that fail, 12 are measure 7's second specs with no reset between the two, 3 are `ThenMessageScheduled`, and 3 are the host's own clock moved 3.5 minutes at once.
+
+*What each layout gave.* The times are TUnit's. The lines are compared with those of the last run of layout 1, apart from times and the cabs' ids:
+
+| Layout | Runs | Passed | Failed | Time | Lines that differ |
+|---|---|---|---|---|---|
+| 1. A host for each spec, in parallel; those on Bobcat's clock one at a time | 5 | 66 | 18 | 59 to 62 s | None |
+| 2. One host for each clock, one spec at a time, a reset before each | 5 | 66 | 18 | 102 to 103 s | None |
+| 3. The same without the reset | 1 | 58 | 26 | 102 s | 10. Eight more specs fail, on reminders that earlier specs left |
+| 4. One host for each clock, in parallel | 3 | 39 | 45 | 38 to 42 s | 30 in each run. 27 more specs fail, the same in each run. Most of their acts report nothing, because another spec had the host's tracked session |
+| 5. A host for each spec, in parallel, those on Bobcat's clock too | 3 | 66 | 18 | 28 to 34 s | 3, 6 and 3. See below |
+| 1, only the 12 time specs on Bobcat's clock | 3 | 12 | 0 | 29 s | None |
+| 1, only the 12 time specs on the host's own clock | 3 | 9 | 3 | 14 s | None |
+
+- **The host's own clock can go.** `ShareClock()` and `WhenTimePasses` do its work, with no step of our own. The price is that Bobcat's clock is one for the whole process, so the specs that move it run one at a time: 29 seconds for 12 specs, where 12 on the host's own clock take 14 in parallel. About 15 of the 29 are this spike's own: six of the specs stay open for 2.5 seconds after their steps, to see if anything comes late. The steps themselves need no wait. In one more run that rendered these specs, the step "14 minutes 59 seconds passes" took a millisecond at most, and on the host's own clock the same step takes 2.5 seconds.
+- **The one-at-a-time rule for Bobcat's clock cannot go, though layout 5 looks green.** The same specs passed as in layout 1, and their lines show another spec's clock. In all three runs a reminder due in 15 minutes fired after only 14 minutes and 59 seconds of its own spec's time, in 1, 3 and 1 of its 3 repeats, and a fourth check-in arrived in 2, 3 and 2 of 3. Each came after the step had ended, so no step saw it. That is timing and not a guarantee, and the runs did not agree with each other.
+- **A host for each spec can go,** on either clock, if all the specs that share the host run one at a time with `ResetAsync()` before each. The price here is about 40 seconds on a run of about 60, since the whole run is then one at a time. Without the reset, earlier reminders fire in later specs. In parallel, the specs take each other's messages, with or without reminders.
+
+*Of the points above,* these still hold: a slice about time takes two steps, and its Given is events only; the cab's handlers ask for `TimeProvider`; a step that reads a reminder from the registry; and the `[After(Test)]` hook, since Bobcat.TUnit is still 1.5.2. These now hold only for a host with its own clock: a clock with `Advance`, a step of our own in which time passes, the 2.5 seconds for "nothing happens", and moving the clock one interval at a time.
+
+Which layout CritterCabs uses is not ruled.
+
 ## For JasperFx
 
-Drafted, and none of them opened. A search of the open and closed issues on 2026-12-22 found none of the three. The first two are shown by `repro/reminders.cs`, which printed the same on three runs:
+Three were drafted, and all three are now issues. The first is [JasperFx/wolverine#6900](https://github.com/JasperFx/wolverine/issues/6900) and the second [JasperFx/wolverine#6901](https://github.com/JasperFx/wolverine/issues/6901), both opened on Erik's yes and closed with 7.4.1. The third is [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991), opened by Jeremy Miller, a JasperFx maintainer, and open on 2026-12-22. The drafts below are as they were written on 7.3.0.
+
+The first two are shown by `repro/reminders.cs`. On 7.3.0 it printed the same on three runs:
 
 ```text
 1. ShareClock: the reminder was handled inside WhenTimePasses: False
    The clock itself: the reminder was handled inside WhenTimePasses: True
 2. After ResetAsync the registry has 0 reminders, and 1 was handled when it came due
+```
+
+On 7.4.1 it prints this, in one run, so both are fixed:
+
+```text
+1. ShareClock: the reminder was handled inside WhenTimePasses: True
+   The clock itself: the reminder was handled inside WhenTimePasses: True
+2. After ResetAsync the registry has 0 reminders, and 0 was handled when it came due
 ```
 
 ### 1. JasperFx/wolverine: `WhenTimePasses` does not play an actor's reminders on a host that calls `ShareClock()`
@@ -286,12 +330,12 @@ Erik's repro for it is <https://github.com/erikshafer/bobcat-tunit-false-green-a
 
 ### A gap, and lines in the documentation
 
-- **No Then step for a reminder.** WolverineFx.Bobcat has no step that says a reminder was set, and its guide does not mention actors. `ThenMessageScheduled` does not see one, and `ThenNoMessageScheduled` passes beside one. This could be a fourth issue.
+- **No Then step for a reminder.** WolverineFx.Bobcat has no step that says a reminder was set, and its guide does not mention actors. `ThenMessageScheduled` does not see one, and `ThenNoMessageScheduled` passes beside one. This could be a fourth issue. *On 7.4.1* there is still no such step, and both steps do as they did. The guide now mentions an actor's reminders, near lines 109 and 304.
 - **Wolverine, `docs/guide/durability/actors.md`, lines 608 and 609** at `V7.3.0`: "Actor housekeeping stays on the real clock". The source at 7.3.0 judges idle time and the registry's times on the application's clock (GH-6821). Read, and not measured.
-- **Wolverine, `docs/guide/testing-with-bobcat.md`, lines 69 to 71**: "the adapter fails the test once at the end". Not on TUnit.
-- **The same guide, lines 302 and 303**: an application that uses `ShareClock()` sees the time that `WhenTimePasses` moves. That holds, but its actors' reminders are not played in the step.
-- **The same guide, line 1423**: "For real parallelism, use `WolverineScenario`". Specs in parallel on one host lost each other's messages here, so that needs a host for each spec that runs at the same time.
-- **`docs/research/wolverine-7-actors-sagas-grpc.md`** is not contradicted. Its line 57 says that Bobcat has `WhenTimePasses`, and that needs the limit above. Its line 61 asks if WolverineFx.Bobcat has steps for actors. It has none.
+- **Wolverine, `docs/guide/testing-with-bobcat.md`, lines 69 to 71**: "the adapter fails the test once at the end". Not on TUnit. *At `V7.4.1`* line 70 says the same, and it is still not so on TUnit.
+- **The same guide, lines 302 and 303**: an application that uses `ShareClock()` sees the time that `WhenTimePasses` moves. That holds, but its actors' reminders are not played in the step. *On 7.4.1* they are, and the guide says so near line 304. Near line 109 it now also says that `ResetAsync()` forgets an actor's reminders, as measured.
+- **The same guide, line 1423**: "For real parallelism, use `WolverineScenario`". Specs in parallel on one host lost each other's messages here, so that needs a host for each spec that runs at the same time. *On 7.4.1* this is the same, and the line is 1434.
+- **`docs/research/wolverine-7-actors-sagas-grpc.md`** is not contradicted. Its line 57 says that Bobcat has `WhenTimePasses`, and that needs the limit above, which 7.4.1 lifts. Its line 61 asks if WolverineFx.Bobcat has steps for actors. It has none.
 
 ## Posts
 
