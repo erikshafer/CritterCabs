@@ -107,6 +107,7 @@ Ruled by Erik on 2026-12-23, on cards unless an entry says otherwise. The model 
 - All six points of the review of the model are taken. Fleet makes the ids of cabs and drivers, time-ordered, and no two cabs or drivers share a number. The office can end a shift, since the view shows its id. A message for a shift the cab never had is refused. Sent times put positions in order, within one shift, and nothing else; a shift that ended never starts again; and a time too far ahead is refused. A spec that expects nothing to be recorded also states that the cab handled the message. A cab's reminders are set when a shift starts and cancelled when it ends, never declared on its type. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
 - A second cab with a number in use is refused at once. (Modelling chapter 1, 2026-12-23; Erik's own, in the project chat.)
 - Each terminal is registered to one cab, and a start from another cab's terminal is refused, so that a cab set up as the wrong one is caught. It is a slice of chapter 1. (Modelling chapter 1, 2026-12-23, in the project chat; not what Claude recommended, which was the cut list.)
+- A start from a terminal that was replaced is refused, and Start a shift has a spec for it. Registrations are not put in order by sent time, so a late repeat of an old one can still undo a replacement, and the office then registers the new terminal again. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
 
 Proposed in the model's pull request, and ruled by its merge:
 

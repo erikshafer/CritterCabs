@@ -248,6 +248,21 @@
           ]
         },
         {
+          "title": "Refuses a terminal that was replaced",
+          "given": [
+            {"title": "CabAdded", "type": "SPEC_EVENT", "linkedId": "CabAdded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "addedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalRegistered", "type": "SPEC_EVENT", "linkedId": "TerminalRegistered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "registeredAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "TerminalRegistered", "type": "SPEC_EVENT", "linkedId": "TerminalRegistered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e13"}, {"name": "registeredAt", "example": "2027-01-01T09:10:00Z"}]},
+            {"title": "DriverAdded", "type": "SPEC_EVENT", "linkedId": "DriverAdded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "addedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such terminal", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
           "title": "Refuses a terminal Fleet does not know",
           "given": [
             {"title": "CabAdded", "type": "SPEC_EVENT", "linkedId": "CabAdded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "addedAt", "example": "2027-01-01T09:00:00Z"}]},

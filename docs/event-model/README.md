@@ -4,7 +4,7 @@ The model is drawn on a canvas outside the repo, the Claude whiteboard [CritterC
 
 | Chapter | Board file | Slices | Specs |
 |---|---|---|---|
-| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Add a cab, Add a driver, Register a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 41 |
+| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Add a cab, Add a driver, Register a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 42 |
 
 ## The import
 
@@ -14,7 +14,7 @@ The board file is in the EM Spec JSON format, which carries the type of each fie
 critterstack import-event-model docs/event-model/chapter-1.json --model Fleet --namespace CritterCabs.Fleet --aggregate StartShift=Cab RegisterTerminal=Cab --starts-stream AddCab=Cab AddDriver=Driver --out <folder>
 ```
 
-It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 41 specs, and the C# compiled against Marten 10.6.0. It printed one line to check, `inferred: TerminalRegistered is on the same stream as CabAdded`, and that guess is right. The generated C# is not in the repo yet.
+It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 specs, and the C# compiled against Marten 10.6.0. It printed one line to check, `inferred: TerminalRegistered is on the same stream as CabAdded`, and that guess is right. The generated C# is not in the repo yet.
 
 - `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
 - Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route.
@@ -30,5 +30,6 @@ What the modelling settled or found that a spec does not show:
 - **Ended shifts.** The cab has to remember the ids of the shifts it has ended, to tell a shift that is over from one it never had.
 - **Numbers in use.** A unique index on the cab's inline snapshot refuses a second cab with the same number. On Marten 10.6.0 alone, 8 adds of one number at the same instant saved one cab in each of 25 rounds, and the others got a `DocumentAlreadyExistsException`. It was not tried with Wolverine. To refuse in the same call, the endpoint has to write `CabAdded` itself, and not send it to the cab's mailbox. The same goes for a driver.
 - **Terminals.** A cab's own message registers its terminal, so the endpoint's check refuses a terminal that belongs to another cab. Two registrations at the same instant can both pass that check. A unique index on the snapshot's terminal can stop the second, but only after the call was answered. On Marten 10.6.0 alone, one terminal registered to two cabs at the same instant was saved for one cab and refused for the other with a `DocumentAlreadyExistsException`, in each of 25 rounds. It was not tried with Wolverine.
+- **A late repeat of a registration.** Registrations are not put in order by sent time. When an old terminal's registration arrives again after the terminal was replaced, the old one is the cab's terminal once more, and the office has to register the new one again.
 - **The gap at the check.** Two starts can both pass while the first waits for its cab. On one node that is milliseconds. Spike 5 measured about 5 seconds between two nodes on an ordinary day, and 71 after a kill.
 - **Reminders.** They are set when a shift starts and cancelled when it ends, never declared with `[ActorReminder]`, which is written only when an actor is created.
