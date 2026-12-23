@@ -31,6 +31,10 @@ await spec.WhenTracked("a call that is refused, and whose caller catches it", as
 });
 Print<Throws>("Throws");
 
+// For comparison, the same message by a queue
+await spec.WhenPublished(new Throws());
+Print<Throws>("Throws");
+
 void Print<T>(string name)
 {
     Console.WriteLine($"{name}: records: {string.Join(", ", spec.LastAct.Session!.AllRecordsInOrder().Select(x => $"{x.MessageEventType} (exception: {x.Exception?.GetType().Name ?? "none"})"))}");
