@@ -1,21 +1,45 @@
 # Charter
 
+*Ruled on cards on 2026-12-23. Each ruling is in `docs/rulings/box-1.md`, under "The charter".*
+
 ## Purpose
 
-Not yet written. See docs/rulings/ for what is ruled so far.
+A reference project for the JasperFx Critter Stack: one cab company's dispatch system, modelled with Event Modeling and built one slice at a time. The company is called CritterCabs, the same as the repo. It is one company with its own cabs, not a ride-sharing marketplace.
+
+Its focus is Wolverine's actors and Wolverine's gRPC support for calls between services. Its process is documented as it happens, since blog posts, and ideally a talk, will draw on it.
 
 ## Scope
 
-Not yet written. See docs/rulings/ for what is ruled so far.
+- **One shift and one ride, from start to end.** A cab starts a shift. A customer asks for a ride, and a cab is offered it. The cab accepts, declines or lets the offer lapse, or the ride is cancelled. The cab picks the customer up and drops them off, and in time its shift ends.
+- **Two services.** Fleet holds the cab, which is an actor. Dispatch holds the ride, which is a saga.
+- **Backend only.** The system is reached over HTTP, with no app and no screen built.
+- Anything else is out of scope unless a ruling adds it. A parked item is on the cut list with its trigger. Fares and payment are parked there.
+
+## How v1 is built
+
+- Services call each other by gRPC and carry their messages on PostgreSQL queues. There is no broker.
+- The gRPC contracts are `.proto` files, called through typed clients. Wolverine's gRPC message transport is not used, since it is not durable.
+- Each cab is stored as a Marten event stream, on PostgreSQL.
+- Every message to a cab carries the time its sender sent it. The cab remembers the newest it has seen and ignores an older position. An offer that comes too late, or after the shift ended, is an ordinary case and not an error.
+- Aspire and CritterWatch come in with the first slice that uses both services.
 
 ## Exit
 
-Not yet written. See docs/rulings/ for what is ruled so far.
+V1 exits when that shift and that ride run end to end across both services, with every slice's specs green. Its cap, in boxes, is ruled when box 1 closes, once one slice's real cost is known.
 
 ## Stages
 
-Not yet written. See docs/rulings/ for what is ruled so far.
+A slice moves through four stages, in this order:
+
+1. **Modelled.** It is on the canvas.
+2. **Declared.** It is in code, with its specs pending.
+3. **Handed off.** It is in a frozen handoff.
+4. **Green.** Its specs pass.
+
+The canvas is a Claude whiteboard. A board file is written from it, which `critterstack import-event-model` turns into C#. Chapter 1 tries this. If it does not work, the chapter is declared by hand.
 
 ## Oracle
 
-Not yet written. See docs/rulings/ for what is ruled so far.
+- Specs written before the code are the measure of a slice.
+- A pass's "Verified" comes from commands its handoff names. The report pastes each command's output, and the look-over reruns the commands before it says merge.
+- From the pass that adds the first specs, one GitHub Actions workflow builds the solution and runs the specs on each pull request. It does not run the spikes.
