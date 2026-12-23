@@ -7,7 +7,7 @@
 
 A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
 
-- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Modelling chapter 1, a cab's shift, is next. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
+- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Chapter 1, a cab's shift, is [modelled](docs/event-model/README.md) in seven slices, and declaring it in code is next. There is no product code yet. [The state page](docs/state.md) says where it stands today.
 - **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
 - **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
 
@@ -61,6 +61,7 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | [`spikes`](spikes) | The spikes, one folder each, outside the solution, each ending with its findings note |
 | [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
 | [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope, its exit and a slice's stages |
+| [`docs/event-model`](docs/event-model/README.md) | The board file of each chapter of the Event Model, and the link to the canvas |
 | [`docs/rulings`](docs/rulings) | Every decision, one entry each, with when it was made, in one file for each box |
 | [`docs/handoffs`](docs/handoffs) | The frozen instructions each pass worked from, and its report |
 | [`docs/brief`](docs/brief) | What CritterCab, the archived project before this one, knew and chose. It is reference, and nothing is copied from it |
