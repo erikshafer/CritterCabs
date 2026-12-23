@@ -15,7 +15,7 @@ CritterCabs is one cab company with its own cabs, not a ride-sharing marketplace
 
 ## Spikes first
 
-Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls in and out of them, before it models anything. The model and the build passes then rest on what Wolverine does, not on what was read about it. Each spike keeps its code, the commands it ran, what they printed and what it found, in [`spikes/`](spikes).
+Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls in and out of them, before it models anything. One exception, a sixth spike on `.proto` contracts, runs before the first slice that uses gRPC. The model and the build passes then rest on what Wolverine does, not on what was read about it. Each spike keeps its code, the commands it ran, what they printed and what it found, in [`spikes/`](spikes).
 
 | No. | Question | Finding |
 |---|---|---|

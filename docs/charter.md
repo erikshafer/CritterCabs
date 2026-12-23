@@ -25,7 +25,7 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 
 ## Exit
 
-V1 exits when that shift and that ride run end to end across both services, with every slice's specs green. Its cap, in boxes, is ruled when box 1 closes, once one slice's real cost is known.
+V1 exits when a shift and a ride run end to end across both services, from the start of the shift to the drop-off, with every slice's specs green. Its cap, in boxes, is ruled when box 1 closes, once one slice's real cost is known.
 
 ## Stages
 

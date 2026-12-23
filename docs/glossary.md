@@ -108,7 +108,7 @@
 - **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. Where the triage file lives is set when the first skill comes in.
 - **Trigger.** The named event that reopens a parked item or moves a pin.
 - **TUnit.** The test runner the specs run on.
-- **Typed client.** A gRPC client made from a contract's C# interface, which Wolverine registers and adds its own headers and error handling to.
+- **Typed client.** A gRPC client made from a contract: the class generated from a `.proto` file, or, for a code-first contract, its C# interface. Wolverine registers it and adds its own headers and error handling to.
 - **Unary call.** A gRPC call with one request and one reply, and no stream.
 - **Verified.** The part of a report's summary that gives each check its handoff names, as the command and its output.
 - **Wolverine.** The Critter Stack's framework for handling commands and messages, WolverineFx on NuGet.

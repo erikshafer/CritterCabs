@@ -19,7 +19,7 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 | Box | Session | Date | Outcome |
 |---|---|---|---|
 | 1 | 1 | 2026-12-18 | The pass 1 handoff, pass 1 and the PR 1 merge: good state 1 |
-| 1 | 2 | 2026-12-18 | The five spikes, with their handoffs, merges and pin moves: good state 2 |
+| 1 | 2 | 2026-12-18 to 2026-12-23 | The five spikes, with their handoffs, merges and pin moves: good state 2 |
 | 1 | 3 | 2026-12-23 | The charter's cards and its pull request: good state 3 |
 
 ## Open items
@@ -30,6 +30,7 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 | `handoff-lint`, carried over from CritterCards. It has not been run on this repo's handoffs | Before the first slice's handoff is frozen |
 | The cap on boxes | Box 1 closes |
 | Whether a cab's stream covers one shift or its whole life | The modelling session |
+| Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
