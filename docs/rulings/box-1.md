@@ -37,6 +37,15 @@ Proposed in the upgrade's pull request, and ruled by its merge:
 - Marten moves with them, from 10.4.0 to 10.5.0, the newest on NuGet, since WolverineFx.Marten 7.3.0 needs 10.5.0 or later. No other pin moves. (2026-12-21.)
 - Spike 3 runs from `docs/handoffs/box-1-pass-4-revised.md`. The first handoff, `box-1-pass-4.md`, was never run, and its appendix would move the pins back to 7.2.0. (2026-12-21.)
 
+## Wolverine 7.4.1
+
+- The six WolverineFx packages move from 7.3.0 to 7.4.1, and Marten from 10.5.0 to 10.6.0, which WolverineFx.Marten 7.4 needs. Spike 3 runs again on them. (2026-12-22; the option Claude recommended.)
+
+Proposed in the handoff, `docs/handoffs/box-1-pass-6.md`, and ruled by its freeze:
+
+- TUnit stays at 1.95.9, with 1.95.10 on NuGet, so that a change in spike 3's results can only come from Wolverine or Marten. (2026-12-22.)
+- Spike 3's project gains two switches, for a reset before each spec and for running the specs on Bobcat's clock in parallel. Without them it runs as before. (2026-12-22.)
+
 ## The GitHub page
 
 - CritterCabs is licensed MIT, as CritterCards is, with the same copyright line. (2026-12-19; Erik's own.)
