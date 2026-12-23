@@ -9,7 +9,7 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 ## Plan: box 1's good states, cut from the bottom
 
 1. Footing: rules file, governing docs, state page, pins, the spikes folder, and an empty solution that builds. Done 2026-12-18.
-2. The five spikes in `spikes/README.md`, each with its findings note. Spikes 1 to 3 are done, the third on 2026-12-22. Spike 4's handoff is `docs/handoffs/box-1-pass-5.md`.
+2. The five spikes in `spikes/README.md`, each with its findings note. Spikes 1 to 4 are done, the fourth on 2026-12-22, and spike 3 was run again on WolverineFx 7.4.1. Spike 5 is next, and its handoff is not written.
 3. Charter ruled on cards.
 4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending.
 5. Its first slice built from a frozen handoff, with its specs green.
@@ -30,7 +30,10 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | The experience brief, `docs/brief/crittercab.md` in the CritterCards repo | Carried into `docs/brief/` before the charter session |
 | The sessions spent since the first one. The ledger has none after 2026-12-18, and pull requests merged on each day from then to 2026-12-22 | Erik says how to count them |
-| Newer versions on NuGet on 2026-12-22: WolverineFx 7.4.0, Marten 10.6.0 and TUnit 1.95.10 | WolverineFx 7.4.1 is on NuGet; the pins move as a ruled step, and spike 3 runs again, since its two workarounds may no longer be needed |
+| TUnit 1.95.10, on NuGet since 2026-12-22. 1.95.9 is pinned | The next pass that moves a pin |
+| How a cab's specs are hosted: a host for each spec, in parallel, or, since WolverineFx 7.4.1, one shared host, one spec at a time with a reset before each. And which clock they move: the host's own, or, since 7.4.1, Bobcat's, which only one spec at a time can move. Spike 3's note has the times | The first slice's handoff |
+| The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
+| Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
 | A check that the spec names on the canvas match the code, which CritterCards' last retrospective found missing | The first snapshot of the canvas is in the repo |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
