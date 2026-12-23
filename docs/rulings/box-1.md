@@ -34,6 +34,12 @@ One entry per ruling, as in `pre-footing.md`.
 - Spike 5 runs CritterWatch in `Development`, without a licence key, and sends its telemetry over PostgreSQL queues, since v1 has no broker. When CritterWatch comes into CritterCabs stays with the charter. (Spike 5, 2026-12-22.)
 - Spike 5's pass picks its JasperFx AI skills from those listed on Erik's PC that cover actors, more than one node, PostgreSQL queues or CritterWatch, and logs them by name, since the handoff was drafted where the skills are not. (Spike 5, 2026-12-22.)
 
+## Proposed in spike 6's handoff, and ruled by its freeze
+
+- Grpc.Tools is pinned at 2.86.0, the newest on NuGet, since a `.proto` file needs it to become C#. No pin moves. Google.Protobuf and the Grpc.Net packages stay at the versions WolverineFx.Grpc brings with it, and are not pinned. (Spike 6, 2026-12-23.)
+- Spike 6 compares `.proto` contracts with spikes 1 and 4, run again as they stand on the same pins. It does not repeat spike 1's kills, since Wolverine generates the same line of code for both kinds of contract. (Spike 6, 2026-12-23.)
+- Spike 6's pass uses the JasperFx AI skill `wolverine-integrations-grpc`, and picks any others from those listed on Erik's PC that cover `.proto` contracts, message serialization or tests over more than one host, and logs them by name. (Spike 6, 2026-12-23.)
+
 ## Wolverine 7.3.0
 
 - The six WolverineFx packages move from 7.2.0 to 7.3.0, the newest on NuGet. (2026-12-21; Erik's own.)
