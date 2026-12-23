@@ -18,6 +18,7 @@
     <PackageVersion Include="Marten" Version="10.6.0" />
     <PackageVersion Include="Marten.PgVector" Version="10.6.0" />
     <PackageVersion Include="Bobcat" Version="1.5.2" />
+    <PackageVersion Include="Bobcat.Generators" Version="1.5.2" />
     <PackageVersion Include="Bobcat.TUnit" Version="1.5.2" />
     <PackageVersion Include="Alba" Version="9.0.1" />
     <PackageVersion Include="TUnit" Version="1.95.9" />

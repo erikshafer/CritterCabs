@@ -14,12 +14,12 @@ The board file is in the EM Spec JSON format, which carries the type of each fie
 critterstack import-event-model docs/event-model/chapter-1.json --model Fleet --namespace CritterCabs.Fleet --aggregate StartShift=Cab InstallTerminal=Cab --starts-stream CommissionCab=Cab OnboardDriver=Driver --out <folder>
 ```
 
-It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 specs, and the C# compiled against Marten 10.6.0. It printed one line to check, `inferred: TerminalInstalled is on the same stream as CabCommissioned`, and that guess is right. The generated C# is not in the repo yet.
+It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 specs, and the C# compiled against Marten 10.6.0. It printed one line to check, `inferred: TerminalInstalled is on the same stream as CabCommissioned`, and that guess is right. The C# is in `src/CritterCabs.Fleet/Features/CabShift/` since box 1's pass 10, and is edited by hand from then on.
 
 - `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
 - Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route.
 - The events a view reads are listed in the view's own slice. Without them the import says that the view reads none.
-- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Ten specs are like this. Each says so in its note, and the outcome is added by hand when the slice is declared.
+- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Ten specs are like this. Each says so in its note, and pass 10 added the outcome to each.
 
 ## For the handoffs
 
