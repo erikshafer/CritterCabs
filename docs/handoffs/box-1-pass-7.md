@@ -25,7 +25,7 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
 **Then build the spike**, in `spikes/05-a-node-stops/`, outside the solution:
 
 - The cab service, a program with the cab as an `EventSourcedActor` on Marten, in `DurabilityMode.Balanced`, with four slots on PostgreSQL queues. Two processes of it, on one database and with one service name, are the two nodes.
-- The CritterWatch console, a program and a project of its own, so that the cab service references only `Wolverine.CritterWatch`. The console's project references the five new pins directly, so that no WolverineFx or Marten package in it is older than the repo's.
+- The CritterWatch console, a program and a project of its own, so that the cab service references only `Wolverine.CritterWatch`. The console's project references WolverineFx.Actors and the five new pins directly, so that no WolverineFx or Marten package in it is older than the repo's.
 - The program that measures. It starts the others as processes, stops or kills them, and prints one line for each measure, way of stopping, timing and repeat, in the form spikes 1 and 2 used.
 - One command runs it from start to finish: `dotnet run --project spikes/05-a-node-stops/Run`. `-- only 3 5` runs only those measures. It builds what it starts, and it starts and removes its own PostgreSQL, `postgres:19.0`, with Testcontainers. Runs that go side by side each have a database and a console of their own.
 - It references only packages pinned in `Directory.Packages.props`.
@@ -122,6 +122,7 @@ You are measuring, for an owner who will model a cab's whole shift on what you f
   - The Actor Explorer's "At a glance" said that the service cannot count its actors and needs a newer `Wolverine.CritterWatch`, though the service was on 2.1.0, announced the feature, and the console's API answered with the counts. If the pass sees the same, draft it.
   - The API is under `/api/critterwatch/`: `services/{name}`, `services/{name}/agents`, `services/{name}/actors/summary`, `services/{name}/actors/actor?uri=actor://cab/{id}`, `services/{name}/actors/history?uri=…`, `alerts` and `timeline`. The actor routes ask the service itself and can take 5 seconds to answer, or time out while a node is dead, so read them apart from the others.
   - A page fills only once it has connected to the console, some seconds after it loads. Chrome's own `--screenshot` took it too early; a browser driven by a script, with a wait, did not.
+- In a rerun by the look-over, one database with its two nodes and a console held up to 36 connections. PostgreSQL allows 100 unless told otherwise, so more than two databases side by side need a higher `max_connections` on the spike's container. The trial and the rerun set it to 500.
 - Windows has no `SIGTERM` for a clean stop from outside. The trial's nodes read their commands, `stop` among them, from standard input.
 - Newer versions on NuGet on 2026-12-22, and not used: TUnit 1.95.10. This spike has no specs, so TUnit does not matter to it. Every other pin is the newest.
 - Skills run while drafting: none. This handoff was drafted in a cloud thread, where the JasperFx AI skills are not, and it holds no code for them to check.
