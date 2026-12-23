@@ -58,6 +58,14 @@ Proposed in the handoff, `docs/handoffs/box-1-pass-6.md`, and ruled by its freez
 - TUnit stays at 1.95.9, with 1.95.10 on NuGet, so that a change in spike 3's results can only come from Wolverine or Marten. (2026-12-22.)
 - Spike 3's project gains two switches, for a reset before each spec and for running the specs on Bobcat's clock in parallel. Without them it runs as before. (2026-12-22.)
 
+## Wolverine 7.4.2
+
+Erik asked on 2026-12-23 to move to the latest. Proposed in the upgrade's pull request, and ruled by its merge:
+
+- The ten WolverineFx packages move from 7.4.1 to 7.4.2, and Marten and Marten.PgVector from 10.6.0 to 10.7.0, which WolverineFx.Marten 7.4.2 needs. (2026-12-23.)
+- TUnit moves from 1.95.9 to 1.95.10. Every pin is then the newest on NuGet. (2026-12-23.)
+- The spikes' notes stay as they are. What was run again is in `docs/research/wolverine-7.4.2.md`. (2026-12-23.)
+
 ## The GitHub page
 
 - CritterCabs is licensed MIT, as CritterCards is, with the same copyright line. (2026-12-19; Erik's own.)
