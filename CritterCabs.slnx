@@ -1,2 +1,8 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CritterCabs.Fleet/CritterCabs.Fleet.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CritterCabs.Fleet.Specs/CritterCabs.Fleet.Specs.csproj" />
+  </Folder>
 </Solution>
