@@ -10,7 +10,7 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 
 ## Scope
 
-- **One shift and one ride, from start to end.** A cab starts a shift. A customer asks for a ride, and a cab is offered it. The cab accepts, declines or lets the offer lapse, or the ride is cancelled. The cab picks the customer up and drops them off, and in time its shift ends.
+- **One shift and one ride, from start to end.** The office commissions a cab, installs its terminal and onboards a driver, and the cab starts a shift. A customer asks for a ride, and a cab is offered it. The cab accepts, declines or lets the offer lapse, or the ride is cancelled. The cab picks the customer up and drops them off, and in time its shift ends.
 - **Two services.** Fleet holds the cab, which is an actor. Dispatch holds the ride, which is a saga.
 - **Backend only.** The system is reached over HTTP, with no app and no screen built.
 - Anything else is out of scope unless a ruling adds it. A parked item is on the cut list with its trigger. Fares and payment are parked there.
@@ -19,8 +19,8 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 
 - Services call each other by gRPC and carry their messages on PostgreSQL queues. There is no broker.
 - The gRPC contracts are `.proto` files, called through typed clients. Wolverine's gRPC message transport is not used, since it is not durable.
-- Each cab is stored as a Marten event stream, on PostgreSQL.
-- Every message to a cab carries the time its sender sent it. The cab remembers the newest it has seen and ignores an older position. An offer that comes too late, or after the shift ended, is an ordinary case and not an error.
+- Each cab is stored as a Marten event stream, on PostgreSQL. One stream covers the cab's whole life.
+- Every message to a cab carries the time its sender sent it. That time puts positions in order, within one shift, and nothing else: the cab remembers its newest position and ignores one that is no newer. An offer that comes too late, or after the shift ended, is an ordinary case and not an error.
 - Aspire and CritterWatch come in with the first slice that uses both services.
 
 ## Exit

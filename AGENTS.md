@@ -16,6 +16,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 |---|---|
 | `docs/state.md` | Where the project stands |
 | `docs/charter.md` | Why, scope and exit |
+| `docs/event-model/` | The board file of each chapter, and the link to the canvas |
 | `docs/rulings/` | Every ruling, one entry each, one file for each box |
 | `docs/cut-list.md` | Parked items and their triggers |
 | `docs/glossary.md` | Every term a rule, a handoff or a skill uses |

@@ -12,7 +12,7 @@
 - **Bobcat.** The JasperFx tool that renders tests as specifications and binds each to a slice of the Event Model.
 - **Box.** A timebox counted in sessions. It has a session count, a good state named for each item, and one deliverable. It is cut, never extended.
 - **Broker.** A separate message server, such as Azure Service Bus, Kafka or RabbitMQ. V1 uses none.
-- **Cab.** One of the company's own vehicles. In v1 a cab is an actor, held by Fleet.
+- **Cab.** One of the company's own vehicles, with a number that no other cab has. In v1 a cab is an actor, held by Fleet.
 - **Canvas.** The board the Event Model is drawn on, a Claude whiteboard. It is the model's source.
 - **Card.** One decision put to Erik: one question, two to four options, the recommended one first.
 - **Cascade.** A message that a handler returns, which Wolverine sends once the handler's own work is saved.
@@ -22,6 +22,8 @@
 - **Claim.** The record that an idempotency key has been used, which Wolverine saves before the work it guards.
 - **Clean stop.** A node that is told to stop, finishes or gives back what it holds, and ends by itself, as in a deployment. Its opposite is a kill.
 - **Code-first.** gRPC contracts written as C# interfaces and classes, with no `.proto` file. Its opposite is proto-first.
+- **COMB.** An id that starts with the time it was made, so that ids sort in the order they were made. CritterCabs uses its standard form, UUID version 7.
+- **Commission.** To make a vehicle one of the company's cabs, with its number. It is done once for each cab, and is not a shift.
 - **Console.** CritterWatch's own app, which receives telemetry from the watched services and shows it on its pages.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
@@ -34,8 +36,10 @@
 - **Deviation.** One departure from a handoff, or one choice the handoff left open, numbered in the report.
 - **Dispatch.** The service that takes a customer's request and holds the ride.
 - **Domain exception.** An exception a handler throws to refuse a command on a business rule, such as a cab that is not on shift refusing a ride.
+- **Driver.** A person who takes a cab out for a shift. Fleet knows a driver by a number and keeps no name.
 - **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
 - **Ejection.** The removal of a node that has stopped reporting, by the other nodes. The messages it had taken in are released, and its slots go to other nodes.
+- **EM Spec JSON.** The format of the board file: slices with typed fields and their specs, as eventmodelers.ai exports them.
 - **Endpoint mode.** How Wolverine treats the messages at one endpoint: inline, with no queue; buffered, in memory; or durable, saved in the database.
 - **Eval set.** The cases a skill's EC are checked on, such as real handoffs and seeded faults.
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
@@ -59,6 +63,7 @@
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **Import.** `critterstack import-event-model`, the JasperFx command that turns a board file into C#.
+- **Install.** To make a terminal the one that speaks for a cab. Installing another replaces it.
 - **Interceptor.** Code that runs around every gRPC call of a client or a service. Wolverine adds its headers and its error handling with them.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
@@ -80,10 +85,13 @@
 - **Node.** One running process of a service. A service with two nodes shares its actors' slots between them.
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
 - **Offer.** Dispatch asking a cab to take a ride. It holds until a time it states, and the cab accepts it, declines it or lets it lapse.
+- **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift and can end a shift.
+- **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
 - **Pin.** An exact version, written in one place.
 - **Pinned list.** Things that came up mid-box, one line each on the state page. It has nothing to do with version pins.
+- **Position.** Where a cab says it is. In v1 it is a zone.
 - **PostgreSQL queues.** Wolverine's queues kept in PostgreSQL tables, in place of a broker. V1 carries its messages on them.
 - **Prerelease.** A version with a label after a hyphen, such as 7.0.0-rc.1, published ahead of its release. A stable version has no label.
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
@@ -117,6 +125,7 @@
 - **Stop.** A result that halts a pass: it finishes its report and opens its pull request instead of working around it.
 - **Telemetry.** What a watched service sends to CritterWatch about itself: its nodes, its messages and its health.
 - **Template.** The form that every handoff follows, `docs/handoffs/template.md`.
+- **Terminal.** The device in a cab that sends its messages. It has an id of its own and is installed in one cab.
 - **Test server.** ASP.NET Core's in-memory stand-in for a web server, which Alba runs an app on. It opens no port.
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
 - **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.
@@ -126,5 +135,7 @@
 - **TUnit.** The test runner the specs run on.
 - **Typed client.** A gRPC client made from a contract: the class generated from a `.proto` file, or, for a code-first contract, its C# interface. Wolverine registers it and adds its own headers and error handling.
 - **Unary call.** A gRPC call with one request and one reply, and no stream.
+- **Unique index.** A rule in the database that no two rows have the same value, such as a cab's number.
 - **Verified.** The part of a report's summary that gives each check its handoff names, as the command and its output.
 - **Wolverine.** The Critter Stack's framework for handling commands and messages, WolverineFx on NuGet.
+- **Zone.** A named part of the city: Harbour, Old Town, Station or Airport.

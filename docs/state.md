@@ -11,7 +11,7 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 1. Footing: rules file, governing docs, state page, pins, the spikes folder, and an empty solution that builds. Done 2026-12-18.
 2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it.
 3. Charter ruled on cards. Done 2026-12-23.
-4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. This is next.
+4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. Modelled 2026-12-23, in seven slices. Declaring it is next.
 5. Its first slice built from a frozen handoff, with its specs green.
 
 ## Ledger
@@ -28,7 +28,8 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
 | The cap on boxes | Box 1 closes |
-| Whether a cab's stream covers one shift or its whole life | The modelling session |
+| Whether the unique indexes on a cab's number and on its terminal hold in Fleet as they did on Marten alone, and what the cab does when two installs of one terminal clash | The handoff for Commission a cab, and the one for Install a terminal |
+| An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
 | Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
@@ -45,7 +46,17 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 
 ## Slice stages
 
-None yet. The four stages are in `docs/charter.md`.
+The four stages are in `docs/charter.md`. The slices are in chapter order, not the order they are built in.
+
+| Chapter | Slice | Stage |
+|---|---|---|
+| 1, a cab's shift | Commission a cab | Modelled |
+| 1, a cab's shift | Onboard a driver | Modelled |
+| 1, a cab's shift | Install a terminal | Modelled |
+| 1, a cab's shift | Start a shift | Modelled |
+| 1, a cab's shift | Enter a zone | Modelled |
+| 1, a cab's shift | See the cabs on shift | Modelled |
+| 1, a cab's shift | End a shift | Modelled |
 
 ## Pinned list
 

@@ -95,3 +95,30 @@ Proposed in the charter's pull request, and ruled by its merge:
 - The tool gains one change: a handoff with no appendix needs no awk line, since it places no file. Two of box 1's handoffs, for spikes 2 and 4, have none. (Pass 8, 2026-12-23.)
 - From pass 8 on, a handoff ends with the template's report skeleton, as the template asks. The seven that were frozen without it, of passes 2 to 7 and pass 4's revised one, are `handoff-lint`'s known findings, and none of them is edited. (Pass 8, 2026-12-23.)
 - The triage of skills is kept in `docs/skills/triage.md`. (Pass 8, 2026-12-23.)
+
+## Modelling chapter 1
+
+Ruled by Erik on 2026-12-23, on cards unless an entry says otherwise. The model is on the canvas, and `docs/event-model/` links to it:
+
+- One event stream covers a cab's whole life. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- A cab says where it is by zone, not by coordinates. The zones are Harbour, Old Town, Station and Airport. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- Chapter 1 has these slices: start a shift, enter a zone, see the cabs on shift, end a shift. It has no timed step. The entries below add three more. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- A call is checked against the cab's saved state before it is answered, and a refusal comes back in the same call. The cab still ignores a second start that gets past the check. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- Fleet has to know a cab and its driver before a shift, so commissioning a cab and onboarding a driver are slices. (Modelling chapter 1, 2026-12-23; not the option Claude recommended, which was to take both as given.)
+- Fleet keeps a driver's number and no name. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- A driver who is on shift in one cab is refused a start in another, at the endpoint's check. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- A cab and a driver are known by a generated id, and the number is one of their facts. (Modelling chapter 1, 2026-12-23; not the option Claude recommended, which was the number itself.)
+- All six points of the review of the model are taken. Fleet makes the ids of cabs and drivers, time-ordered, and no two cabs or drivers share a number. The office can end a shift, since the view shows its id. A message for a shift the cab never had is refused. Sent times put positions in order, within one shift, and nothing else; a shift that ended never starts again; and a time too far ahead is refused. A spec that expects nothing to be recorded also states that the cab handled the message. A cab's reminders are set when a shift starts and cancelled when it ends, never declared on its type. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- A second cab with a number in use is refused at once. (Modelling chapter 1, 2026-12-23; Erik's own, in the project chat.)
+- Each terminal is installed in one cab, and a start from another cab's terminal is refused, so that a cab set up as the wrong one is caught. It is a slice of chapter 1. (Modelling chapter 1, 2026-12-23, in the project chat; not what Claude recommended, which was the cut list.)
+- A start from a terminal that was replaced is refused, and Start a shift has a spec for it. Installs are not put in order by sent time, so a late repeat of an old one can still undo a replacement, and the office then installs the new terminal again. (Modelling chapter 1, 2026-12-23; the option Claude recommended.)
+- Names come from the cab trade's own language where they can, without copying the trade one to one. (Modelling chapter 1, 2026-12-23; Erik's own, in the thread.)
+- A cab is commissioned, a driver is onboarded and a terminal is installed, in place of add and register. (Modelling chapter 1, 2026-12-23; the option Claude recommended. "Onboard" is Erik's.)
+
+Proposed in the model's pull request, and ruled by its merge:
+
+- The five specs of Install a terminal, and two of Start a shift: it refuses a terminal that belongs to another cab, and a terminal Fleet doesn't know. All seven were written after Erik's yes to the model. A cab has one terminal, and installing another replaces it. Only a start is checked against the terminal. A position and an end need the shift's id, which a terminal set up as the wrong cab doesn't have. A terminal that is replaced during a shift does have it: it can go on reporting and end that shift. The new terminal cannot take the shift over, so the office ends it. (Modelling chapter 1, 2026-12-23.)
+- The cab's terminal makes a shift's id, time-ordered, so that a start sent twice is known for a repeat. (Modelling chapter 1, 2026-12-23.)
+- A time is too far ahead when it is more than 5 minutes ahead of Fleet's clock. Starts and positions are checked for it, and an end is not, so that a wrong clock cannot keep a shift open. (Modelling chapter 1, 2026-12-23.)
+- `ShiftStarted` carries the cab's and the driver's numbers beside their ids, as they were at the start. (Modelling chapter 1, 2026-12-23.)
+- Start a shift is the first slice built, with what comes before it given as events. (Modelling chapter 1, 2026-12-23.)

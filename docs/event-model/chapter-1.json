@@ -1,0 +1,679 @@
+{
+  "context": "Fleet",
+  "slices": [
+    {
+      "title": "Commission a cab",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "The office commissions one of the company's cabs.",
+      "aggregates": ["Cab"],
+      "commands": [
+        {"id": "CommissionCab", "title": "CommissionCab", "type": "COMMAND", "apiEndpoint": "POST /cabs", "fields": [{"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "sentAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "events": [
+        {"id": "CabCommissioned", "title": "CabCommissioned", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "commissionedAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Commissions a cab",
+          "given": [],
+          "when": [
+            {"title": "CommissionCab", "type": "SPEC_COMMAND", "linkedId": "CommissionCab", "fields": [{"name": "cabNumber", "example": "12"}, {"name": "sentAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Refuses a number that is in use",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "CommissionCab", "type": "SPEC_COMMAND", "linkedId": "CommissionCab", "fields": [{"name": "cabNumber", "example": "12"}, {"name": "sentAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is already a cab 12", "type": "SPEC_ERROR", "fields": []}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Onboard a driver",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "The office onboards a driver, by number and with no name.",
+      "aggregates": ["Driver"],
+      "commands": [
+        {"id": "OnboardDriver", "title": "OnboardDriver", "type": "COMMAND", "apiEndpoint": "POST /drivers", "fields": [{"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "sentAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "events": [
+        {"id": "DriverOnboarded", "title": "DriverOnboarded", "type": "EVENT", "aggregate": "Driver", "fields": [{"name": "driverId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "onboardedAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Onboards a driver",
+          "given": [],
+          "when": [
+            {"title": "OnboardDriver", "type": "SPEC_COMMAND", "linkedId": "OnboardDriver", "fields": [{"name": "driverNumber", "example": "4"}, {"name": "sentAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Refuses a number that is in use",
+          "given": [
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "OnboardDriver", "type": "SPEC_COMMAND", "linkedId": "OnboardDriver", "fields": [{"name": "driverNumber", "example": "4"}, {"name": "sentAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is already a driver 4", "type": "SPEC_ERROR", "fields": []}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Install a terminal",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "The office installs a cab's terminal, so that no other cab can use it.",
+      "aggregates": ["Cab"],
+      "commands": [
+        {"id": "InstallTerminal", "title": "InstallTerminal", "type": "COMMAND", "apiEndpoint": "PUT /cabs/{cabId}/terminal", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "terminalId", "type": "UUID", "cardinality": "Single"}, {"name": "sentAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "events": [
+        {"id": "TerminalInstalled", "title": "TerminalInstalled", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "terminalId", "type": "UUID", "cardinality": "Single"}, {"name": "installedAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Installs a cab's terminal",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "InstallTerminal", "type": "SPEC_COMMAND", "linkedId": "InstallTerminal", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "sentAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "then": [
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ]
+        },
+        {
+          "title": "Replaces a cab's terminal",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "when": [
+            {"title": "InstallTerminal", "type": "SPEC_COMMAND", "linkedId": "InstallTerminal", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e13"}, {"name": "sentAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "then": [
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e13"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ]
+        },
+        {
+          "title": "Refuses a terminal that belongs to another cab",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "when": [
+            {"title": "InstallTerminal", "type": "SPEC_COMMAND", "linkedId": "InstallTerminal", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "sentAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "then": [
+            {"title": "This terminal is installed in cab 7", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Does nothing the second time",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "when": [
+            {"title": "InstallTerminal", "type": "SPEC_COMMAND", "linkedId": "InstallTerminal", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "sentAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Refuses a cab Fleet does not know",
+          "given": [],
+          "when": [
+            {"title": "InstallTerminal", "type": "SPEC_COMMAND", "linkedId": "InstallTerminal", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c99"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "sentAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such cab", "type": "SPEC_ERROR", "fields": []}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Start a shift",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "A driver takes a cab out.",
+      "aggregates": ["Cab"],
+      "commands": [
+        {"id": "StartShift", "title": "StartShift", "type": "COMMAND", "apiEndpoint": "POST /cabs/{cabId}/shifts", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverId", "type": "UUID", "cardinality": "Single"}, {"name": "terminalId", "type": "UUID", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "sentAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "events": [
+        {"id": "ShiftStarted", "title": "ShiftStarted", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverId", "type": "UUID", "cardinality": "Single"}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "startedAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Starts a shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Starts the next shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-05T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-05T06:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Refuses a second shift while one is open",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T07:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "Cab 12 is already on shift", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a driver who is on shift in another cab",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T07:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "Driver 4 is on shift in cab 7", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a terminal that belongs to another cab",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "This terminal is installed in cab 7", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a terminal that was replaced",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e13"}, {"name": "installedAt", "example": "2027-01-01T09:10:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such terminal", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a terminal Fleet does not know",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e99"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such terminal", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a cab Fleet does not know",
+          "given": [
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c99"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such cab", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a driver Fleet does not know",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-000000000d99"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such driver", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a zone Fleet does not know",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Moon"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no zone called Moon", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Ignores a second shift that got past the check",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T07:00:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The message reaches the cab itself. The cab handles it and records nothing"
+        },
+        {
+          "title": "Does nothing the second time",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Does not start an ended shift again",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Refuses a time too far ahead",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-000000000e12"}, {"name": "zone", "example": "Harbour"}, {"name": "sentAt", "example": "2027-01-04T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "The sent time is more than 5 minutes ahead", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "Fleet's clock says 6:00 AM"
+        }
+      ]
+    },
+    {
+      "title": "Enter a zone",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "The cab says which zone it has driven into.",
+      "aggregates": ["Cab"],
+      "commands": [
+        {"id": "EnterZone", "title": "EnterZone", "type": "COMMAND", "apiEndpoint": "POST /cabs/{cabId}/shifts/{shiftId}/zones", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "sentAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "events": [
+        {"id": "ZoneEntered", "title": "ZoneEntered", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "enteredAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Records a new zone",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "sentAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "then": [
+            {"title": "ZoneEntered", "type": "SPEC_EVENT", "linkedId": "ZoneEntered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "enteredAt", "example": "2027-01-04T06:20:00Z"}]}
+          ]
+        },
+        {
+          "title": "Ignores an older position",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ZoneEntered", "type": "SPEC_EVENT", "linkedId": "ZoneEntered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Harbour"}, {"name": "enteredAt", "example": "2027-01-04T06:30:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "sentAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Does nothing the second time",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ZoneEntered", "type": "SPEC_EVENT", "linkedId": "ZoneEntered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "enteredAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "sentAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Ignores a position after the shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Station"}, {"name": "sentAt", "example": "2027-01-04T18:05:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Ignores a position from an earlier shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-05T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Station"}, {"name": "sentAt", "example": "2027-01-05T06:10:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Refuses a cab Fleet does not know",
+          "given": [],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c99"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Station"}, {"name": "sentAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such cab", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a zone Fleet does not know",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Moon"}, {"name": "sentAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no zone called Moon", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a shift the cab never had",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "zone", "example": "Station"}, {"name": "sentAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "then": [
+            {"title": "Cab 12 has no such shift", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses a time too far ahead",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EnterZone", "type": "SPEC_COMMAND", "linkedId": "EnterZone", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "sentAt", "example": "2027-01-04T09:20:00Z"}]}
+          ],
+          "then": [
+            {"title": "The sent time is more than 5 minutes ahead", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "Fleet's clock says 6:20 AM"
+        }
+      ]
+    },
+    {
+      "title": "See the cabs on shift",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_VIEW",
+      "description": "The office sees every cab at work now.",
+      "aggregates": [],
+      "commands": [],
+      "events": [
+        {"id": "ShiftStarted", "title": "ShiftStarted", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverId", "type": "UUID", "cardinality": "Single"}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "startedAt", "type": "DateTime", "cardinality": "Single"}]},
+        {"id": "ZoneEntered", "title": "ZoneEntered", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "enteredAt", "type": "DateTime", "cardinality": "Single"}]},
+        {"id": "ShiftEnded", "title": "ShiftEnded", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "endedAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [
+        {"id": "CabOnShift", "title": "CabOnShift", "type": "READMODEL", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "since", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "specifications": [
+        {
+          "title": "Lists each cab on shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "zone", "example": "Station"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": [], "examples": [{"cabId": "01a2d07a-3680-7000-8000-000000000c12", "cabNumber": "12", "shiftId": "01a2df48-7f00-7000-8000-000000000001", "driverNumber": "4", "zone": "Harbour", "since": "2027-01-04T06:00:00Z"}, {"cabId": "01a2d07a-3680-7000-8000-0000000000c7", "cabNumber": "7", "shiftId": "01a2df3f-5740-7000-8000-000000000003", "driverNumber": "9", "zone": "Station", "since": "2027-01-04T06:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Shows the newest zone",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ZoneEntered", "type": "SPEC_EVENT", "linkedId": "ZoneEntered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Old Town"}, {"name": "enteredAt", "example": "2027-01-04T06:20:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Old Town"}, {"name": "since", "example": "2027-01-04T06:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Leaves out a cab whose shift ended",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": []}
+          ],
+          "expectEmptyList": true
+        }
+      ]
+    },
+    {
+      "title": "End a shift",
+      "chapter": "Cab shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "The driver brings the cab back.",
+      "aggregates": ["Cab"],
+      "commands": [
+        {"id": "EndShift", "title": "EndShift", "type": "COMMAND", "apiEndpoint": "POST /cabs/{cabId}/shifts/{shiftId}/end", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "sentAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "events": [
+        {"id": "ShiftEnded", "title": "ShiftEnded", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "endedAt", "type": "DateTime", "cardinality": "Single"}]}
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Ends the shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Lets the office end a shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "contextNote": "The office takes the shift id from the board"
+        },
+        {
+          "title": "Ends a shift whose last position has a later time",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ZoneEntered", "type": "SPEC_EVENT", "linkedId": "ZoneEntered", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "zone", "example": "Station"}, {"name": "enteredAt", "example": "2027-01-04T18:03:00Z"}]}
+          ],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ]
+        },
+        {
+          "title": "Refuses a shift the cab never had",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "Cab 12 has no such shift", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Does nothing the second time",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Leaves the next shift alone",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2e46e-db00-7000-8000-000000000002"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-05T06:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The cab handles it and records nothing, and shift 2 goes on"
+        },
+        {
+          "title": "Refuses a cab Fleet does not know",
+          "given": [],
+          "when": [
+            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c99"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is no such cab", "type": "SPEC_ERROR", "fields": []}
+          ]
+        }
+      ]
+    }
+  ]
+}

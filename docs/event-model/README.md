@@ -1,0 +1,35 @@
+# The Event Model
+
+The model is drawn on a canvas outside the repo, the Claude whiteboard [CritterCabs event model](https://claude.ai/artifact/M5jFknoCoTkZE9gdpsUcgj). The canvas is the source. This folder holds the board file written from it, one for each chapter.
+
+| Chapter | Board file | Slices | Specs |
+|---|---|---|---|
+| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 42 |
+
+## The import
+
+The board file is in the EM Spec JSON format, which carries the type of each field. This turns it into C#, in a folder `Features/CabShift` under `<folder>`:
+
+```sh
+critterstack import-event-model docs/event-model/chapter-1.json --model Fleet --namespace CritterCabs.Fleet --aggregate StartShift=Cab InstallTerminal=Cab --starts-stream CommissionCab=Cab OnboardDriver=Driver --out <folder>
+```
+
+It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 specs, and the C# compiled against Marten 10.6.0. It printed one line to check, `inferred: TerminalInstalled is on the same stream as CabCommissioned`, and that guess is right. The generated C# is not in the repo yet.
+
+- `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
+- Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route.
+- The events a view reads are listed in the view's own slice. Without them the import says that the view reads none.
+- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Ten specs are like this. Each says so in its note, and the outcome is added by hand when the slice is declared.
+
+## For the handoffs
+
+What the modelling settled or found that a spec does not show:
+
+- **Which slice is first.** Start a shift, with the cab, its terminal and the driver given as events. It shows the cost of a slice better than Commission a cab does.
+- **Nothing recorded.** A spec that expects this also states that the cab handled the message. Without that it would pass when the message never arrived. In spike 4, `ThenHandled<T>(by)` failed for an invoked message, while `ThenHandled<T>()` passed.
+- **Ended shifts.** The cab has to remember the ids of the shifts it has ended, to tell a shift that is over from one it never had.
+- **Numbers in use.** A unique index on the cab's inline snapshot refuses a second cab with the same number. On Marten 10.6.0 alone, one number sent 8 times at the same instant saved one cab in each of 25 rounds, and the others got a `DocumentAlreadyExistsException`. It was not tried with Wolverine. To refuse in the same call, the endpoint has to write `CabCommissioned` itself, and not send it to the cab's mailbox. The same goes for a driver.
+- **Terminals.** A cab's own message installs its terminal, so the endpoint's check refuses a terminal that belongs to another cab. Two installs of one terminal at the same instant can both pass that check. A unique index on the snapshot's terminal can stop the second, but only after the call was answered. On Marten 10.6.0 alone, one terminal installed in two cabs at the same instant was saved for one cab and refused for the other with a `DocumentAlreadyExistsException`, in each of 25 rounds. It was not tried with Wolverine.
+- **A late repeat of an install.** Installs are not put in order by sent time. When an old terminal's `InstallTerminal` arrives again after the terminal was replaced, the old one is the cab's terminal once more, and the office has to install the new one again.
+- **The gap at the check.** Two starts can both pass while the first waits for its cab. On one node that is milliseconds. Spike 5 measured about 5 seconds between two nodes on an ordinary day, and 71 after a kill.
+- **Reminders.** They are set when a shift starts and cancelled when it ends, never declared with `[ActorReminder]`, which is written only when an actor is created.
