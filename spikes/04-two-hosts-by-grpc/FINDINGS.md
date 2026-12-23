@@ -450,6 +450,8 @@ Throws: records: Sent (exception: none), Received (exception: none), ExecutionSt
 Throws: ThenHandled<Throws>() fails; ThenHandled<Throws>("other") fails
 ```
 
+**Checked again on WolverineFx 7.4.0 and 7.4.1,** each with Marten 10.6.0, which they need. This was done outside the repo, and no pin moved. The repro prints the same six lines on both. All 147 specs ran once on each: the same 126 pass and the same 21 fail, and no line holds an answer that 7.3.0 had not given. The code behind both issues is unchanged at `V7.4.1`. In `docs/guide/testing-with-bobcat.md` the lines named below have moved down by 10, to 504 and 665, and say the same.
+
 ### 1. JasperFx/wolverine: `ThenHandled<T>()` passes when the handler of an invoked message threw
 
 > With WolverineFx.Bobcat 7.3.0, a message is invoked with `InvokeAsync`, its handler throws, and the code that invoked it catches the exception. `ThenHandled<T>()` passes, and the guide says that it means "handled successfully" and "at least one execution completed without an exception". The same happens to a gRPC call that the other service refuses, since a gRPC service invokes. A specification can be green over a handler that failed.

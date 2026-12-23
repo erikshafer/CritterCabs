@@ -36,7 +36,8 @@ The Finding says what the measurements support, and rules nothing. The specs cha
 - What the handoff's trial saw held when measured again: `Internal` against `Unavailable` in an outage, the trace id that does not cross in A, and `ThenHandled<T>(by)` failing on a call.
 - Two issues for JasperFx/wolverine are drafted in `FINDINGS.md`. Issue 1 was found in this pass: `ThenHandled<T>()` passes on a call that was refused. Neither is opened.
 - One of the 23 repeated runs had an extra failure, where a host could not open a connection to PostgreSQL. The likely cause is inferred, and `FINDINGS.md` says how.
-- NuGet has the same newer versions that the handoff names, and no others.
+- NuGet had the same newer versions that the handoff names, and no others, when check 2 was run. WolverineFx 7.4.1 came out during the pass.
+- After the pull request was open, Erik asked whether the findings hold on 7.4.0. They do, on 7.4.0 and on 7.4.1, as `FINDINGS.md` says under "For JasperFx". That was run in copies outside the repo, and no pin moved.
 - From the skills:
   - `wolverine-integrations-grpc` says that the caller catches the same exception type that the handler threw. Measured, it catches only the base type that Wolverine's table maps, and any other exception arrives as `RpcException`.
   - `wolverine-testing-integration` says that an exception in the other host fails the test by default. A refused call does not: its record holds no exception, which is the cause of the first drafted issue.
