@@ -47,7 +47,7 @@ sed -i '/model\.Shape<ShiftEnded>()/{n;s/\.OfType<Guid>()$/.OfType<Guid>().Ident
 | `Directory.Packages.props` | The first line goes straight above the one for WolverineFx.Http |
 | `README.md` | The stage badge, "Where it stands", and the rows for `src` and `tests` under "Where things are" are replaced |
 | `docs/event-model/README.md` | The three lines from "A slice on the cab, as built" on go at the end of the file, after "Reminders" |
-| `docs/state.md` | The line under "Box" and good state 5 are replaced, the ledger gains a row at its end, one open item goes and the next one is replaced, and Start a shift goes from Handed off to Green |
+| `docs/state.md` | The line under "Box" and good state 5 are replaced, the ledger gains a row at its end, one open item goes, another is replaced and a third loses the end of its trigger, and Start a shift goes from Handed off to Green |
 
 ```diff
 +    <PackageVersion Include="WolverineFx.Bobcat.Http" Version="7.4.2" />
@@ -68,7 +68,9 @@ sed -i '/model\.Shape<ShiftEnded>()/{n;s/\.OfType<Guid>()$/.OfType<Guid>().Ident
 +5. Its first slice built from a frozen handoff, with its specs green. Start a shift, done DATE.
 +| 1 | 5 | DATE | The first slice, Start a shift, built with its 14 specs green: good state 5 |
 -| Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
+-| Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them, and the first slice's handoff |
 -| How a cab's specs are hosted: a host for each spec, in parallel, or, since WolverineFx 7.4.1, one shared host, one spec at a time with a reset before each. And which clock they move: the host's own, or, since 7.4.1, Bobcat's, which only one spec at a time can move. Spike 3's note has the times | The first slice's handoff |
++| Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
 +| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
 -| 1, a cab's shift | Start a shift | Handed off |
 +| 1, a cab's shift | Start a shift | Green |
@@ -175,16 +177,18 @@ You are placing the first slice of this repo that runs, for an owner whose yes o
   - Twenty different starts for one cab at the same instant were all answered 202, and one shift started.
   - Fleet was killed once, when 15 starts had been answered. Seventeen answers had gone out by then, and 8 of those shifts were saved. After a restart all 17 were saved, each once, but the other 9 only came about 70 to 76 seconds later. That is the wait spike 5 measured after a kill.
   - With `ThenEvents` in place of `ThenEventsOn<Cab>`, `starts a shift` fails, since the endpoint itself records nothing.
-  - This handoff was carried out as written, on Linux, in a clean clone with the move to WolverineFx 7.4.2 put in, and every check that can run there came out as written above.
+  - This handoff was carried out as written, on Linux, in a clean clone of the branch that holds the move to WolverineFx 7.4.2, and every check that can run there came out as written above.
   - Not tried: this handoff on Windows, and the CI workflow with Docker.
-- Checked on NuGet on 2026-12-23: WolverineFx.Bobcat.Http 7.4.2 is the newest and is listed. With the pins of the move to WolverineFx 7.4.2, every other package this pass uses is at its newest too.
-- **This handoff waits for that move.** It was drafted before the move's pull request had merged, and it freezes only after it. The first step checks that.
+- Checked on NuGet on 2026-12-23: WolverineFx.Bobcat.Http 7.4.2 is the newest and is listed. Every other package this pass uses is at its newest too.
+- This handoff was drafted while the move to WolverineFx 7.4.2 was still open, and was brought onto it once it had merged, as cd22205. The first step checks for those versions.
+- **The cab's own check is in its handler on purpose.** On WolverineFx 7.4.2 an instance `Validate` on an actor runs after the handler and the commit, as `docs/research/wolverine-7.4.2.md` says, so it would stop nothing.
 - Three findings about Wolverine's Event Model tools came up while drafting. `scaffold` writes an endpoint that goes round an actor's mailbox. `describe-event-model` says that a cab publishes the event it records. `help scaffold` stops with an exception. Each is drafted with a repro, outside the repo, and none is filed.
 - Skills run while drafting: `handoff-lint`, which `AGENTS.md` has the coordinator run on a handoff that names it. The JasperFx AI skills were not used, since they are not in the cloud.
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 22:23 | `handoff-lint` | This handoff, as a draft | Nothing | No findings |
+| 23:16 | `handoff-lint` | The same, on the merged `main` | Nothing | No findings |
 
 - From earlier reports, still true: the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity, `Claude <noreply@anthropic.com>`. It also names its own working branch, `claude/project-thread-…`; the pass uses the branch this handoff names. The hidden comment, and anything the tooling adds by itself, is not a deviation. The pass adds no attribution of its own. The look-over thread keeps all of it out of the squash commit, and the squash merge carries Erik's name. The pass may open its pull request with a placeholder body and then set the body to the report's Summary. A NuGet check line that differs from the handoff's only in a version that NuGet gained since the freeze, stable or prerelease, is a finding when every pinned version is still listed and every floor is met: the report names it under Context, not as a numbered deviation.
 
