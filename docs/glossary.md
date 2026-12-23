@@ -13,6 +13,7 @@
 - **Canvas.** The board the Event Model is drawn on, a Claude whiteboard. It is the model's source.
 - **Card.** One decision put to Erik: one question, two to four options, the recommended one first.
 - **Cascade.** A message that a handler returns, which Wolverine sends once the handler's own work is saved.
+- **Channel.** What a gRPC client keeps to reach one service: its address, its connection and its settings. Many calls share one.
 - **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
 - **CI.** Continuous integration: the GitHub Actions workflow that builds the solution and runs the specs on each pull request.
 - **Claim.** The record that an idempotency key has been used, which Wolverine saves before the work it guards.
@@ -44,12 +45,14 @@
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
 - **Green.** The last stage of a slice: its specs pass.
 - **gRPC.** A way for one service to call another over HTTP/2, with contracts written as protobuf. Wolverine's support for it is the WolverineFx.Grpc package.
+- **Grpc.Tools.** The package that turns a `.proto` file into C# when a project builds: a class for each message, a typed client and a base class for the service.
 - **Handed off.** The third stage of a slice: it is in a frozen handoff.
 - **Handoff.** The frozen instructions one pass works from, kept in `docs/handoffs/`.
 - **handoff-lint.** CritterCards' skill that checks a handoff against the template, and a pass's files against the handoff's hashes.
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **Import.** `critterstack import-event-model`, the JasperFx command that turns a board file into C#.
+- **Interceptor.** Code that runs around every gRPC call of a client or a service. Wolverine adds its headers and its error handling with them.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
@@ -76,6 +79,7 @@
 - **PostgreSQL queues.** Wolverine's queues kept in PostgreSQL tables, in place of a broker. V1 carries its messages on them.
 - **Prerelease.** A version with a label after a hyphen, such as 7.0.0-rc.1, published ahead of its release. A stable version has no label.
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
+- **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Report.** What a pass writes back: its plan and projected spend, written before the work; then what was done under each of the handoff's headings; then a summary of what was verified, what deviated and what was spent.
 - **Retrospective.** A short look back at a box, a pass, a spike or a slice, held in a thread, in chat, and written down as one file under `docs/retros/`.
