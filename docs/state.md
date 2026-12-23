@@ -9,7 +9,7 @@ Box 1: seven sessions, four spent. Deliverable: chapter 1's first slice built, w
 ## Plan: box 1's good states, cut from the bottom
 
 1. Footing: rules file, governing docs, state page, pins, the spikes folder, and an empty solution that builds. Done 2026-12-18.
-2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it.
+2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it. It moved to WolverineFx 7.4.2 and Marten 10.7.0 on 2026-12-23.
 3. Charter ruled on cards. Done 2026-12-23.
 4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. Modelled 2026-12-23 and declared 2026-12-23, in seven slices with 42 specs.
 5. Its first slice built from a frozen handoff, with its specs green.
@@ -37,7 +37,7 @@ Box 1: seven sessions, four spent. Deliverable: chapter 1's first slice built, w
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
 | Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls | The first run with two nodes of a service |
-| TUnit 1.95.10, on NuGet since 2026-12-22. 1.95.9 is pinned | The next pass that moves a pin. Spike 5's added pins and moved none |
+| Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them, and the first slice's handoff |
 | How a cab's specs are hosted: a host for each spec, in parallel, or, since WolverineFx 7.4.1, one shared host, one spec at a time with a reset before each. And which clock they move: the host's own, or, since 7.4.1, Bobcat's, which only one spec at a time can move. Spike 3's note has the times | The first slice's handoff |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
