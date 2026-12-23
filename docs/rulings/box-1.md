@@ -28,6 +28,12 @@ One entry per ruling, as in `pre-footing.md`.
 - Spike 4 measures code-first contracts only, and adds no package. Its control over a real connection uses what Alba already brings with it. (Spike 4, 2026-12-22.)
 - Spike 4's pass picks its JasperFx AI skills from those listed on Erik's PC that cover Alba, gRPC, or tests over more than one host, and logs them by name, since the handoff was drafted where the skills are not. (Spike 4, 2026-12-22.)
 
+## Proposed in spike 5's handoff, and ruled by its freeze
+
+- Five packages are pinned that CritterWatch 2.1.0 brings with it: WolverineFx.AI, WolverineFx.Http, WolverineFx.Http.Marten and WolverineFx.SignalR at 7.4.1, and Marten.PgVector at 10.6.0, the newest on NuGet. Without the pins they would stay at 7.2.0 and 10.3.1, older than the rest. No pin moves. (Spike 5, 2026-12-22.)
+- Spike 5 runs CritterWatch in `Development`, without a licence key, and sends its telemetry over PostgreSQL queues, since v1 has no broker. When CritterWatch comes into CritterCabs stays with the charter. (Spike 5, 2026-12-22.)
+- Spike 5's pass picks its JasperFx AI skills from those listed on Erik's PC that cover actors, more than one node, PostgreSQL queues or CritterWatch, and logs them by name, since the handoff was drafted where the skills are not. (Spike 5, 2026-12-22.)
+
 ## Wolverine 7.3.0
 
 - The six WolverineFx packages move from 7.2.0 to 7.3.0, the newest on NuGet. (2026-12-21; Erik's own.)

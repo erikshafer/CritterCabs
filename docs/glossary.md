@@ -13,7 +13,9 @@
 - **Cascade.** A message that a handler returns, which Wolverine sends once the handler's own work is saved.
 - **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
 - **Claim.** The record that an idempotency key has been used, which Wolverine saves before the work it guards.
+- **Clean stop.** A node that is told to stop, finishes or gives back what it holds, and ends by itself, as in a deployment. Its opposite is a kill.
 - **Code-first.** gRPC contracts written as C# interfaces and classes, with no `.proto` file. Its opposite is proto-first.
+- **Console.** CritterWatch's own app, which receives telemetry from the watched services and shows it on its pages.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
@@ -24,6 +26,7 @@
 - **Deviation.** One departure from a handoff, or one choice the handoff left open, numbered in the report.
 - **Domain exception.** An exception a handler throws to refuse a command on a business rule, such as a cab that is not on shift refusing a ride.
 - **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
+- **Ejection.** The removal of a node that has stopped reporting, by the other nodes. The messages it had taken in are released, and its slots go to other nodes.
 - **Endpoint mode.** How Wolverine treats the messages at one endpoint: inline, with no queue; buffered, in memory; or durable, saved in the database.
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
 - **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo before the charter session.
@@ -38,7 +41,9 @@
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
+- **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
 - **Layout.** In a spike's specs, one way of giving them hosts and ordering them: a host for each spec or one they share, in parallel or one at a time, with a reset or without.
+- **Leader.** The one node that decides which node owns each slot. Another takes over when it stops.
 - **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
 - **Look-over.** The coordinator's check of a finished pass against its handoff's "Done when". It reruns the commands the handoff names, and ends in merge or hold.
 - **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict, on Erik's yes that names the pull request.
@@ -47,6 +52,7 @@
 - **Message storage.** The tables where Wolverine keeps a service's incoming, outgoing, scheduled and dead-letter messages, for its outbox and its durable queues.
 - **Message transport.** What carries Wolverine's messages from one service to another, such as PostgreSQL queues. WolverineFx.Grpc has one that uses gRPC.
 - **Model invocation.** Claude loading a skill by its own choice, because a request seems to match it. `disable-model-invocation: true` turns it off.
+- **Node.** One running process of a service. A service with two nodes shares its actors' slots between them.
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
@@ -78,6 +84,7 @@
 - **Spike.** A small experiment, kept under `spikes/` and outside the solution, that answers one question by measuring. It is not product code.
 - **Stage.** How far one slice has got. The stage names are ruled in the charter.
 - **Step.** One Given, When or Then line of a Bobcat spec, which Bobcat renders as a sentence of the specification.
+- **Telemetry.** What a watched service sends to CritterWatch about itself: its nodes, its messages and its health.
 - **Test server.** ASP.NET Core's in-memory stand-in for a web server, which Alba runs an app on. It opens no port.
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
 - **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.
