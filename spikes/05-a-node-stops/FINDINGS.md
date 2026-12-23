@@ -1,6 +1,6 @@
 # Spike 5: a node stops
 
-*Measured on 2026-12-22 (US Central) on Erik's PC, with WolverineFx 7.4.1, Marten 10.6.0, CritterWatch 2.1.0, SDK 11.0.101 and `postgres:19.0`. Two nodes of one cab service, four slots on PostgreSQL queues, ten databases side by side.*
+*Measured on 2026-12-22 (US Central) on Erik's PC, with WolverineFx 7.4.1, Marten 10.6.0, CritterWatch 2.1.0, SDK 11.0.101 and `postgres:19.0`. Two nodes of one cab service, four slots on PostgreSQL queues, ten databases side by side. The look-over ran it again on 2026-12-23 in a cloud container with four cores, and corrected five places in this note, each marked "look-over". The lines below are Erik's PC's.*
 
 ## Question
 
@@ -193,7 +193,7 @@ CritterWatch shows the move within seconds and keeps a true record of it. But fo
   - *A cab's position:* keep the newest, and ignore an older one. Otherwise the cab jumps forward and then drives the last minute again.
   - *An offered ride:* the offer can come after its own withdrawal, or a minute after it was made. It needs an id and a time until which it holds, and the cab checks both on arrival.
   - *The end of a shift:* it can come before positions and offers sent earlier. Those then find a cab that is off shift, and that has to be an ordinary case and not an error. What Wolverine does with a message for a finished actor was not measured here.
-- **Twice.** The cab's own events are safe, since only one of the runs saves. Anything else that a handler does is not, and it can happen three times. So a cab's handler only decides, and a call goes to the durable local queue, as spike 2 has it. That work can start twice as well, after a kill, so the call needs its deduplication.
+- **Twice.** The cab's own events are safe, since only one of the runs saves. Anything else that a handler does is not, and it can happen three times. So a cab's handler only decides, and a call goes to the durable local queue, as spike 2 has it. That work can start twice as well, after a kill, so the call needs its deduplication. *Look-over:* on the slower machine it also started twice after a clean stop, in all three repeats on the short timings, and was saved once.
 - **Reminders.** They survive the move and fire once, but late: by seconds on the short timings, and by over a minute after a kill on Wolverine's own, as the handoff's trial had it. One handler can set only one reminder until issue 1 is fixed.
 
 **How long a cab can be silent, and what short costs.** On Wolverine's own timings a cab can be silent for 12 s in a deployment, 17 s when both nodes are replaced, and 71 s after a kill. On the short ones it is 2.4 s and 3.4 s. Short costs two things:
@@ -215,7 +215,7 @@ So a cab that must not be silent needs a check of its own, such as a reminder th
 **What the measurements contradict:**
 
 - Wolverine, `docs/guide/durability/actors.md`, line 16: an actor "processes its own messages strictly one at a time, in order". Not when its slot moves, on a clean stop too.
-- The same page, lines 319 and 320: the old owner waits for the running messages, "and only then lets the slot go". `docs/guide/messaging/partitioning.md`, lines 1057 to 1060, says the same and that it keeps a group from running in two places at once. Measure 3 has both, with a `StaleNodeTimeout` shorter than the handler.
+- The same page, lines 319 and 320: the old owner waits for the running messages, "and only then lets the slot go". In measure 3 the slot went, and the message ran on the other node, while the old owner's handler was still running, with a `StaleNodeTimeout` shorter than the handler. *Look-over:* `docs/guide/messaging/partitioning.md`, lines 1057 to 1060, says that this wait keeps a group from running in two places at once, but only of slots with native acknowledgement, which this spike does not use. So it is not contradicted here.
 - CritterWatch, `docs/ui/actor-explorer.md`, line 166: the history "never presents a short list as the whole story". In one run it did.
 - CritterWatch, `docs/ui/services.md`, line 268, and its page: the last health check of a node, while the node is dead.
 
@@ -223,13 +223,13 @@ Nothing contradicts `docs/research/wolverine-7-actors-sagas-grpc.md`. `partition
 
 ## For JasperFx
 
-Seven issues drafted, none opened. A search of both trackers on 2026-12-22 found none of them reported. Causes given as "read in the source" were read at `V7.4.1` and not proved by a fix.
+Seven issues drafted, none opened. A search of both trackers on 2026-12-22 found none of them reported. *Look-over:* number 5 is reported, in CritterWatch's own tracker, as JasperFx/CritterWatch#1763, and closed on 2026-12-20. The newest CritterWatch on NuGet is still 2.1.0, which has it. Causes given as "read in the source" were read at `V7.4.1` and not proved by a fix.
 
 ### 1. JasperFx/wolverine: an actor's handler that changes two reminders always fails on Marten
 
 With WolverineFx.Marten 7.4.1, a handler that calls `ScheduleReminder` twice fails with `42601: cannot insert multiple commands into a prepared statement`. It is retried and then dead-lettered, so neither the reminders nor the actor's state are saved. `docs/guide/durability/actors.md` shows reminders as something a handler sets freely.
 
-Read in the source: `ApplyActorReminderChanges.ConfigureCommand` writes every change into one command, each with its own semicolon. With one change it works, which may be why no test saw it.
+Read in the source: `ApplyActorReminderChanges.ConfigureCommand` writes every change into one command, each with its own semicolon. With one change it works, which may be why no test saw it. *Look-over:* any two changes fail, not only two calls to `ScheduleReminder`. A handler that cancels one reminder and sets another fails the same way, and so does the message that creates an actor with an `[ActorReminder]`, if it sets one more.
 
 Repro: `repro/two-reminders.cs`. It prints:
 
@@ -274,11 +274,11 @@ Suggested: go on with the health checks until the drain has ended. Or warn at st
 
 ### 4. JasperFx/ProductSupport: a killed node's "Last health check" says "0s ago" for a minute
 
-CritterWatch 2.1.0. After a node is killed, the Cluster tab goes on showing its last health check as "0s ago", with a green dot, until its agents are moved. The living node beside it says up to 11 s at the same moments. It looks as if the reports that the living node sends about all agents count for the node that owns them. The dot is as documented, green for 60 s, but the text makes a dead node look healthier than a living one.
+CritterWatch 2.1.0. After a node is killed, the Cluster tab goes on showing its last health check as "0s ago", with a green dot, until its agents are moved. The living node beside it says up to 11 s at the same moments. *Look-over:* in two more kills the text went up to 24 s and then back to "0s ago". It went back just as the console sent the page an `agent_health_changed` message that held the dead node's agents beside the living node's. The living node's own report held only its own agents. So it looks as if the console sends its stored results again, and the page takes each arrival as a new check. The dot is as documented, green for 60 s, but the text makes a dead node look healthier than a living one.
 
 Repro: this spike, with `-- hold`. Open `/service/cabs?tab=cluster` at the address it prints, type `kill`, and watch node 1 for a minute.
 
-Suggested: count only what the node itself has sent.
+Suggested: go by the time at which the node itself last reported, and not by when the page got the message.
 
 ### 5. JasperFx/ProductSupport: Actor Explorer's "At a glance" says that a service on 2.1.0 needs a newer client
 
