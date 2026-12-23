@@ -29,7 +29,7 @@
 - **Ejection.** The removal of a node that has stopped reporting, by the other nodes. The messages it had taken in are released, and its slots go to other nodes.
 - **Endpoint mode.** How Wolverine treats the messages at one endpoint: inline, with no queue; buffered, in memory; or durable, saved in the database.
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
-- **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo before the charter session.
+- **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo, in `docs/brief/`.
 - **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread.
 - **Findings note.** The file `FINDINGS.md` that ends a spike, in the form `spikes/README.md` gives.
 - **Floor.** The lowest version of another package that a package declares it needs.

@@ -23,6 +23,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 | `docs/handoffs/` | Frozen handoffs and their reports |
 | `docs/retros/` | One file for each retrospective |
 | `docs/research/` | What was read about the tools, with its date and sources |
+| `docs/brief/` | The experience brief: what the archived CritterCab knew and chose |
 | `spikes/` | Spikes, each with its findings note |
 
 ## Decisions
