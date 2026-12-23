@@ -85,6 +85,10 @@ Proposed in the charter's pull request, and ruled by its merge:
 - Fares and payment are parked on the cut list until a scenario first needs a price on a ride. (Charter, 2026-12-23.)
 - Two questions the spikes left open wait for a trigger, on the state page: where a service claims an idempotency key, and which of the measured timings the nodes run on. (Charter, 2026-12-23.)
 
+## Where scripts live
+
+- A script that a skill owns lives in that skill's folder, `.claude/skills/<skill>/scripts/`. `scripts/` is for scripts that no skill owns. `handoff-lint`'s tool, which pass 8 had placed in `scripts/`, moves into its skill's folder. (Pass 8's thread, 2026-12-23; Erik's own.)
+
 ## Proposed in the handoff checker's handoff, and ruled by its freeze
 
 - `handoff-lint` comes in as two files, its tool and its `SKILL.md`. Its EC, its eval set and its harness stay in CritterCards. A change to the tool here is first run through that harness. (Pass 8, 2026-12-23.)

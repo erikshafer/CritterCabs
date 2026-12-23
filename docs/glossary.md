@@ -53,7 +53,7 @@
 - **Grpc.Tools.** The package that turns a `.proto` file into C# when a project builds: a class for each message, a typed client and a base class for the service.
 - **Handed off.** The third stage of a slice: it is in a frozen handoff.
 - **Handoff.** The frozen instructions one pass works from, kept in `docs/handoffs/`.
-- **handoff-lint.** The skill, carried over from CritterCards, that checks a handoff against the template, and the files a pass placed against the handoff's hash list. Its tool is `scripts/handoff-lint.cs`. It reports, and changes nothing.
+- **handoff-lint.** The skill, carried over from CritterCards, that checks a handoff against the template, and the files a pass placed against the handoff's hash list. Its tool is `.claude/skills/handoff-lint/scripts/handoff-lint.cs`. It reports, and changes nothing.
 - **Harness.** The script that runs a skill's EC over a set of cases and says which pass. `handoff-lint`'s is in CritterCards.
 - **Hash list.** The Done when check that lists a sha256 for each file a pass places.
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
@@ -96,7 +96,7 @@
 - **Ruled step.** A step taken only on a ruling, such as moving a pin.
 - **Ruling.** Erik's decision, recorded as one entry under `docs/rulings/`.
 - **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
-- **Script.** One file in `scripts/` for mechanical work the coordinator repeats: C# by default, and Python only on a named reason.
+- **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
 - **Seeded fault.** A mistake put into a copy of a handoff on purpose, to see whether a check finds it.
 - **Service.** One separately run app of CritterCabs. Services call each other by gRPC. V1 has two, Dispatch and Fleet.

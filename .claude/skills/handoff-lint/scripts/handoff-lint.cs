@@ -2,9 +2,9 @@
 // against the handoff's hash list. Carried over from CritterCards at c779642, with one change, to R4. Its rules, R1 to R5,
 // are in https://github.com/erikshafer/CritterCards/blob/c779642/docs/skills/handoff-lint/ec.md.
 // Run at the repo root:
-//   dotnet run scripts/handoff-lint.cs -- <handoff>                                    a draft, as it stands on disk
-//   dotnet run scripts/handoff-lint.cs -- <handoff> --base <commit>                    a frozen handoff, at its base commit
-//   dotnet run scripts/handoff-lint.cs -- <handoff> --base <commit> --against <commit> and each file placed, at a commit
+//   dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- <handoff>                                    a draft, as it stands on disk
+//   dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- <handoff> --base <commit>                    a frozen handoff, at its base commit
+//   dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- <handoff> --base <commit> --against <commit> and each file placed, at a commit
 // The template is read where the handoff is: on disk for a draft, at the base commit for a frozen one.
 // --template-at <commit> reads it at another commit. --hashes prints each appendix's hash and nothing else.
 // Exit code: 0 with no findings, 1 with findings, 2 when the handoff, the template or a commit cannot be read; 2 wins.
