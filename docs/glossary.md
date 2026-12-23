@@ -3,8 +3,11 @@
 - **Act.** In a spec, the one When step whose effects the Then steps judge, such as a message the app receives.
 - **Actor.** In Wolverine, a saga that is kept in memory on one node, with a mailbox that handles its messages one at a time and in order. Its state is still saved on every message. From the WolverineFx.Actors package.
 - **Alba.** The JasperFx library for testing an ASP.NET Core app through its HTTP endpoints.
+- **Appendix.** A section of a handoff that holds one file's full text between two four-backtick lines, placed with the awk line.
 - **Archive.** One of the closed projects: CritterMart, CritterBids or CritterCab. Each is tagged `<name>-closed` and archived on GitHub, read by that tag and never written to.
 - **Aspire.** .NET's tool for starting an app's services and its database together. It comes in with the first slice that uses both services.
+- **Awk line.** The command in the template, and in every handoff with appendices, that places one appendix as its file.
+- **Base commit.** The commit on `main` that adds a pass's handoff, named by its hash. A pass's checks compare against it, never against a local `main`, which may be behind.
 - **Board file.** The Event Model written out from the canvas in a form that the import reads.
 - **Bobcat.** The JasperFx tool that renders tests as specifications and binds each to a slice of the Event Model.
 - **Box.** A timebox counted in sessions. It has a session count, a good state named for each item, and one deliverable. It is cut, never extended.
@@ -33,26 +36,31 @@
 - **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
 - **Ejection.** The removal of a node that has stopped reporting, by the other nodes. The messages it had taken in are released, and its slots go to other nodes.
 - **Endpoint mode.** How Wolverine treats the messages at one endpoint: inline, with no queue; buffered, in memory; or durable, saved in the database.
+- **Eval set.** The cases a skill's EC are checked on, such as real handoffs and seeded faults.
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
 - **Event stream.** The ordered events of one thing, such as a cab, kept in Marten. Its state is worked out from them.
 - **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo, in `docs/brief/`.
-- **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread.
+- **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread. Also, one line that `handoff-lint` prints for a rule that a handoff breaks; that kind can be a stop.
 - **Findings note.** The file `FINDINGS.md` that ends a spike, in the form `spikes/README.md` gives.
 - **Fleet.** The service that holds the company's cabs and their shifts.
 - **Floor.** The lowest version of another package that a package declares it needs.
 - **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
+- **Freeze.** A handoff is frozen when the pull request that adds it merges to `main`; it is not edited after.
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
 - **Green.** The last stage of a slice: its specs pass.
 - **gRPC.** A way for one service to call another over HTTP/2, with contracts written as protobuf. Wolverine's support for it is the WolverineFx.Grpc package.
 - **Handed off.** The third stage of a slice: it is in a frozen handoff.
 - **Handoff.** The frozen instructions one pass works from, kept in `docs/handoffs/`.
-- **handoff-lint.** CritterCards' skill that checks a handoff against the template, and a pass's files against the handoff's hashes.
+- **handoff-lint.** The skill, carried over from CritterCards, that checks a handoff against the template, and the files a pass placed against the handoff's hash list. Its tool is `scripts/handoff-lint.cs`. It reports, and changes nothing.
+- **Harness.** The script that runs a skill's EC over a set of cases and says which pass. `handoff-lint`'s is in CritterCards.
+- **Hash list.** The Done when check that lists a sha256 for each file a pass places.
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **Import.** `critterstack import-event-model`, the JasperFx command that turns a board file into C#.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
+- **Known finding.** A finding on a frozen handoff that Erik has ruled stays. The list changes only by his ruling.
 - **Layout.** In a spike's specs, one way of giving them hosts and ordering them: a host for each spec or one they share, in parallel or one at a time, with a reset or without.
 - **Leader.** The one node that decides which node owns each slot. Another takes over when it stops.
 - **Lease.** A time limit on a claim, after which another call may take the work over.
@@ -78,6 +86,7 @@
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Report.** What a pass writes back: its plan and projected spend, written before the work; then what was done under each of the handoff's headings; then a summary of what was verified, what deviated and what was spent.
+- **Report skeleton.** The last part of the template, and of a handoff: the headings that the pass's report has, with what goes under each.
 - **Retrospective.** A short look back at a box, a pass, a spike or a slice, held in a thread, in chat, and written down as one file under `docs/retros/`.
 - **Ride.** One trip a customer asks the company for, from the request to its end. In v1 a ride is a saga, held by Dispatch.
 - **Ruled step.** A step taken only on a ruling, such as moving a pin.
@@ -85,6 +94,7 @@
 - **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
 - **Script.** One file in `scripts/` for mechanical work the coordinator repeats: C# by default, and Python only on a named reason.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
+- **Seeded fault.** A mistake put into a copy of a handoff on purpose, to see whether a check finds it.
 - **Service.** One separately run app of CritterCabs. Services call each other by gRPC. V1 has two, Dispatch and Fleet.
 - **Session.** One sitting of Erik's attention with a stated outcome. An unattended run does not count; reviewing it does. Box 1's are counted by result, on Erik's ruling: its five spikes are one session.
 - **Shape.** In a spike, one of the ways of building a thing that its measurements compare.
@@ -100,15 +110,17 @@
 - **Spike.** A small experiment, kept under `spikes/` and outside the solution, that answers one question by measuring. It is not product code.
 - **Stage.** How far one slice has got: Modelled, Declared, Handed off or Green.
 - **Step.** One Given, When or Then line of a Bobcat spec, which Bobcat renders as a sentence of the specification.
+- **Stop.** A result that halts a pass: it finishes its report and opens its pull request instead of working around it.
 - **Telemetry.** What a watched service sends to CritterWatch about itself: its nodes, its messages and its health.
+- **Template.** The form that every handoff follows, `docs/handoffs/template.md`.
 - **Test server.** ASP.NET Core's in-memory stand-in for a web server, which Alba runs an app on. It opens no port.
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
 - **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.
 - **Tracked session.** Wolverine's testing tool that runs an act and waits until every message it caused has been handled, recording what happened.
-- **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. Where the triage file lives is set when the first skill comes in.
+- **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. The rows are in `docs/skills/triage.md`.
 - **Trigger.** The named event that reopens a parked item or moves a pin.
 - **TUnit.** The test runner the specs run on.
-- **Typed client.** A gRPC client made from a contract: the class generated from a `.proto` file, or, for a code-first contract, its C# interface. Wolverine registers it and adds its own headers and error handling to.
+- **Typed client.** A gRPC client made from a contract: the class generated from a `.proto` file, or, for a code-first contract, its C# interface. Wolverine registers it and adds its own headers and error handling.
 - **Unary call.** A gRPC call with one request and one reply, and no stream.
 - **Verified.** The part of a report's summary that gives each check its handoff names, as the command and its output.
 - **Wolverine.** The Critter Stack's framework for handling commands and messages, WolverineFx on NuGet.

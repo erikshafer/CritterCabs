@@ -78,3 +78,10 @@ Proposed in the charter's pull request, and ruled by its merge:
 
 - Fares and payment are parked on the cut list until a scenario first needs a price on a ride. (Charter, 2026-12-23.)
 - Two questions the spikes left open wait for a trigger, on the state page: where a service claims an idempotency key, and which of the measured timings the nodes run on. (Charter, 2026-12-23.)
+
+## Proposed in the handoff checker's handoff, and ruled by its freeze
+
+- `handoff-lint` comes in as two files, its tool and its `SKILL.md`. Its EC, its eval set and its harness stay in CritterCards. A change to the tool here is first run through that harness. (Pass 8, 2026-12-23.)
+- The tool gains one change: a handoff with no appendix needs no awk line, since it places no file. Two of box 1's handoffs, for spikes 2 and 4, have none. (Pass 8, 2026-12-23.)
+- From pass 8 on, a handoff ends with the template's report skeleton, as the template asks. The seven that were frozen without it, of passes 2 to 7 and pass 4's revised one, are `handoff-lint`'s known findings, and none of them is edited. (Pass 8, 2026-12-23.)
+- The triage of skills is kept in `docs/skills/triage.md`. (Pass 8, 2026-12-23.)
