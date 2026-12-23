@@ -34,7 +34,7 @@ The Finding says what the measurements support, and rules nothing. The specs cha
 ## Context
 
 - What the handoff's trial saw held when measured again: `Internal` against `Unavailable` in an outage, the trace id that does not cross in A, and `ThenHandled<T>(by)` failing on a call.
-- Two issues for JasperFx/wolverine are drafted in `FINDINGS.md`. The second was found in this pass: `ThenHandled<T>()` passes on a call that was refused. Neither is opened.
+- Two issues for JasperFx/wolverine are drafted in `FINDINGS.md`. Issue 1 was found in this pass: `ThenHandled<T>()` passes on a call that was refused. Neither is opened.
 - One of the 23 repeated runs had an extra failure, where a host could not open a connection to PostgreSQL. The likely cause is inferred, and `FINDINGS.md` says how.
 - NuGet has the same newer versions that the handoff names, and no others.
 - From the skills:
