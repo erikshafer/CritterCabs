@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Spike04</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- It brings protobuf-net.Grpc, which code-first contracts are written with -->
+  <ItemGroup>
+    <PackageReference Include="WolverineFx.Grpc" />
+  </ItemGroup>
+
+</Project>
