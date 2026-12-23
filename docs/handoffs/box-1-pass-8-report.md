@@ -179,15 +179,15 @@ $ git status --porcelain
 
 ### Deviations
 
-1. **When the checks ran.** A report cannot hold a check of its own commit, so the outputs above are from `98c9e19`, the last commit before the report's. Checks 1, 2, 6 and 7 run again on the report's commit.
+1. **When the checks ran.** A report cannot hold a check of its own commit, so the outputs above are from `98c9e19`, the last commit before the report's. Checks 1, 2, 6 and 7 ran again on the report's first commit, `2e9247e`, and came out the same.
 2. **The skill ran once, and its command more than once.** `SKILL.md` was read and followed once, as the skills log says. The command of check 6 ran again to take its output for this report, and again on the report's commit.
 3. **How the four files were edited.** By a short Python script kept outside the repo, which took the lines from the handoff and stopped unless each line to go was there exactly once. The handoff left the way open.
 4. **Pasted output.** The tool's CRLF line endings are LF in this report, as `.gitattributes` has it.
 
 ### Spent against projected
 
-- **Wall-clock:** About 2 minutes. Projected: 10 to 15.
-- **Compute:** One build of the script and 21 runs of it. The nine runs of checks 4 and 5 took about 5 seconds. Projected: one build and about ten runs.
+- **Wall-clock:** About 2 minutes, from the plan's commit to the report. Projected: 10 to 15.
+- **Compute:** One build of the script and 22 runs of it. The nine runs of checks 4 and 5 took about 5 seconds. Projected: one build and about ten runs.
 - **Erik's attention:** None so far, as projected. The pull request needs one read and one merge verdict.
 - **Context and tokens:** One session, inside one context window. As projected; tokens were not measured.
 - **The record:** Two new files, four edited ones and this report, on one branch, with one pull request. As projected.
