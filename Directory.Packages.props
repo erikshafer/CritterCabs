@@ -10,6 +10,7 @@
     <PackageVersion Include="WolverineFx.Grpc" Version="7.4.2" />
     <PackageVersion Include="WolverineFx.AI" Version="7.4.2" />
     <PackageVersion Include="WolverineFx.Bobcat" Version="7.4.2" />
+    <PackageVersion Include="WolverineFx.Bobcat.Http" Version="7.4.2" />
     <PackageVersion Include="WolverineFx.Http" Version="7.4.2" />
     <PackageVersion Include="WolverineFx.Http.Marten" Version="7.4.2" />
     <PackageVersion Include="WolverineFx.Marten" Version="7.4.2" />

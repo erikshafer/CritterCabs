@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 1: seven sessions, four spent. Deliverable: chapter 1's first slice built, with its specs green.
+Box 1: seven sessions, five spent. Deliverable: chapter 1's first slice built, with its specs green.
 
 ## Plan: box 1's good states, cut from the bottom
 
@@ -12,7 +12,7 @@ Box 1: seven sessions, four spent. Deliverable: chapter 1's first slice built, w
 2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it. It moved to WolverineFx 7.4.2 and Marten 10.7.0 on 2026-12-23.
 3. Charter ruled on cards. Done 2026-12-23.
 4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. Modelled 2026-12-23 and declared 2026-12-23, in seven slices with 42 specs.
-5. Its first slice built from a frozen handoff, with its specs green.
+5. Its first slice built from a frozen handoff, with its specs green. Start a shift, done 2026-12-23.
 
 ## Ledger
 
@@ -22,6 +22,7 @@ Box 1: seven sessions, four spent. Deliverable: chapter 1's first slice built, w
 | 1 | 2 | 2026-12-18 to 2026-12-23 | The five spikes, with their handoffs, merges and pin moves: good state 2 |
 | 1 | 3 | 2026-12-23 | The charter's cards and its pull request: good state 3 |
 | 1 | 4 | 2026-12-23 | Chapter 1 modelled, and declared in code with its specs pending: good state 4 |
+| 1 | 5 | 2026-12-23 | The first slice, Start a shift, built with its 14 specs green: good state 5 |
 
 ## Open items
 
@@ -31,14 +32,13 @@ Box 1: seven sessions, four spent. Deliverable: chapter 1's first slice built, w
 | The cap on boxes | Box 1 closes |
 | Whether the unique indexes on a cab's number and on its terminal hold in Fleet as they did on Marten alone, and what the cab does when two installs of one terminal clash | The handoff for Commission a cab, and the one for Install a terminal |
 | An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
-| Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
 | Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls | The first run with two nodes of a service |
-| Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them, and the first slice's handoff |
-| How a cab's specs are hosted: a host for each spec, in parallel, or, since WolverineFx 7.4.1, one shared host, one spec at a time with a reset before each. And which clock they move: the host's own, or, since 7.4.1, Bobcat's, which only one spec at a time can move. Spike 3's note has the times | The first slice's handoff |
+| Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
+| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
 | A check that the spec names on the canvas match the board file. The audit in Fleet's specs compares the model with the code, and nothing compares the canvas with either | Chapter 2's board file is written |
@@ -54,7 +54,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Commission a cab | Declared |
 | 1, a cab's shift | Onboard a driver | Declared |
 | 1, a cab's shift | Install a terminal | Declared |
-| 1, a cab's shift | Start a shift | Handed off |
+| 1, a cab's shift | Start a shift | Green |
 | 1, a cab's shift | Enter a zone | Declared |
 | 1, a cab's shift | See the cabs on shift | Declared |
 | 1, a cab's shift | End a shift | Declared |
