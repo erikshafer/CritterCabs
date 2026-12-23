@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option csharp_namespace = "Repro";
+
+package repro;
+
+service Greeter {
+  rpc Greet (Hello) returns (Greeting);
+}
+
+message Hello {
+  string name = 1;
+}
+
+message Greeting {
+  string text = 1;
+}
+
+message Parcel {
+  repeated string tags = 1;
+  optional int32 rating = 2;
+  oneof place {
+    string street = 3;
+    int32 stand = 4;
+  }
+}
