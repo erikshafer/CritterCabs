@@ -23,6 +23,7 @@
 - **Clean stop.** A node that is told to stop, finishes or gives back what it holds, and ends by itself, as in a deployment. Its opposite is a kill.
 - **Code-first.** gRPC contracts written as C# interfaces and classes, with no `.proto` file. Its opposite is proto-first.
 - **COMB.** An id that starts with the time it was made, so that ids sort in the order they were made. CritterCabs uses its standard form, UUID version 7.
+- **Commission.** To make a vehicle one of the company's cabs, with its number. It is done once for each cab, and is not a shift.
 - **Console.** CritterWatch's own app, which receives telemetry from the watched services and shows it on its pages.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
@@ -62,6 +63,7 @@
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **Import.** `critterstack import-event-model`, the JasperFx command that turns a board file into C#.
+- **Install.** To make a terminal the one that speaks for a cab. Installing another replaces it.
 - **Interceptor.** Code that runs around every gRPC call of a client or a service. Wolverine adds its headers and its error handling with them.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
@@ -83,7 +85,8 @@
 - **Node.** One running process of a service. A service with two nodes shares its actors' slots between them.
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
 - **Offer.** Dispatch asking a cab to take a ride. It holds until a time it states, and the cab accepts it, declines it or lets it lapse.
-- **Office.** The people who run the company's cabs. They add cabs and drivers, register terminals, see the cabs on shift and can end a shift.
+- **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift and can end a shift.
+- **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
 - **Pin.** An exact version, written in one place.
@@ -122,7 +125,7 @@
 - **Stop.** A result that halts a pass: it finishes its report and opens its pull request instead of working around it.
 - **Telemetry.** What a watched service sends to CritterWatch about itself: its nodes, its messages and its health.
 - **Template.** The form that every handoff follows, `docs/handoffs/template.md`.
-- **Terminal.** The device in a cab that sends its messages. It has an id of its own and is registered to one cab.
+- **Terminal.** The device in a cab that sends its messages. It has an id of its own and is installed in one cab.
 - **Test server.** ASP.NET Core's in-memory stand-in for a web server, which Alba runs an app on. It opens no port.
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
 - **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.

@@ -10,7 +10,7 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 
 ## Scope
 
-- **One shift and one ride, from start to end.** The office adds a cab, its terminal and a driver, and the cab starts a shift. A customer asks for a ride, and a cab is offered it. The cab accepts, declines or lets the offer lapse, or the ride is cancelled. The cab picks the customer up and drops them off, and in time its shift ends.
+- **One shift and one ride, from start to end.** The office commissions a cab, installs its terminal and onboards a driver, and the cab starts a shift. A customer asks for a ride, and a cab is offered it. The cab accepts, declines or lets the offer lapse, or the ride is cancelled. The cab picks the customer up and drops them off, and in time its shift ends.
 - **Two services.** Fleet holds the cab, which is an actor. Dispatch holds the ride, which is a saga.
 - **Backend only.** The system is reached over HTTP, with no app and no screen built.
 - Anything else is out of scope unless a ruling adds it. A parked item is on the cut list with its trigger. Fares and payment are parked there.
