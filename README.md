@@ -59,7 +59,6 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | Path | Holds |
 |---|---|
 | [`spikes`](spikes) | The spikes, one folder each, outside the solution, each ending with its findings note |
-| [`scripts`](scripts) | Single-file C# scripts, run with `dotnet run`: for now `handoff-lint`, which checks a handoff against the template and a pass's files against its hash list |
 | [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
 | [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope, its exit and a slice's stages |
 | [`docs/rulings`](docs/rulings) | Every decision, one entry each, with when it was made, in one file for each box |
@@ -71,7 +70,7 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | [`docs/tooling-triggers.md`](docs/tooling-triggers.md) | Tools not yet built or adopted, each with its trigger |
 | [`docs/retros`](docs/retros) | One file for each retrospective |
 | [`docs/skills`](docs/skills) | The triage of the repo's own skills: what each is for, and the verdict on it |
-| [`.claude/skills`](.claude/skills) | The repo's own skills, each a `SKILL.md`: for now `handoff-lint` |
+| [`.claude/skills`](.claude/skills) | The repo's own skills, each a `SKILL.md` with the scripts it owns: for now `handoff-lint`, which checks a handoff against the template and a pass's files against its hash list |
 | [`Directory.Packages.props`](Directory.Packages.props) | Every package version, pinned in one place |
 | [`AGENTS.md`](AGENTS.md) | The rules the project's Claude sessions work by |
 

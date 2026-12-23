@@ -25,8 +25,8 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 | `docs/research/` | What was read about the tools, with its date and sources |
 | `docs/brief/` | The experience brief: what the archived CritterCab knew and chose |
 | `docs/skills/` | The triage of the repo's own skills |
-| `.claude/skills/` | The repo's own skills |
-| `scripts/` | Scripts, one file each |
+| `.claude/skills/` | The repo's own skills, each with the scripts it owns |
+| `scripts/` | Scripts that no skill owns, one file each |
 | `spikes/` | Spikes, each with its findings note |
 
 ## Decisions
@@ -54,6 +54,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 ## Scripts
 
+- **A skill's script lives with the skill.** A script that exists to do one skill's work is owned by that skill and lives in `.claude/skills/<skill>/scripts/`. Any other script lives in `scripts/`, which is made with the first one. Both are run from the repo root.
 - **C# by default.** A script is one `.cs` file run with `dotnet run`, on the SDK that `global.json` pins.
 - **Python on a named reason.** Use Python only when the script is small and simple enough that a cold build is not worth it, or when the task plainly fits Python better. State the reason in the script's first comment line.
 - **No packages unless needed.** A script uses only what ships with .NET or Python. If one truly needs a NuGet or pip package, ask first, then name the package and the reason in the script's first comment lines.

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # handoff-lint
 
-Checks one handoff with `scripts/handoff-lint.cs`, and says what its findings mean. It reports. It never edits a handoff and never changes a hash.
+Checks one handoff with `.claude/skills/handoff-lint/scripts/handoff-lint.cs`, and says what its findings mean. It reports. It never edits a handoff and never changes a hash.
 
 ## Run it
 
@@ -16,19 +16,19 @@ Run one of these at the repo root. Take the handoff's path from the request, or 
 - **A draft**, before its freeze. It is read as it stands on disk:
 
   ```sh
-  dotnet run scripts/handoff-lint.cs -- docs/handoffs/<handoff>.md
+  dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- docs/handoffs/<handoff>.md
   ```
 
 - **A frozen handoff.** `BASE` is its base commit, the commit on `main` that adds it:
 
   ```sh
-  dotnet run scripts/handoff-lint.cs -- docs/handoffs/<handoff>.md --base BASE
+  dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- docs/handoffs/<handoff>.md --base BASE
   ```
 
 - **A pass's work**, by the pass itself or at a look-over. `HEAD` is the last commit of the pass's branch, not a later `main`, where other work may have changed the same files:
 
   ```sh
-  dotnet run scripts/handoff-lint.cs -- docs/handoffs/<handoff>.md --base BASE --against HEAD
+  dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- docs/handoffs/<handoff>.md --base BASE --against HEAD
   ```
 
 `docs/handoffs/box-1-pass-1.md` was written before the template came in, so it has none at its base commit and is out of scope.
