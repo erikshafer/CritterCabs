@@ -265,7 +265,7 @@ All 216 specs then ran, with the same 195 passed and 21 failed. **The wrong alia
 
 One run leaves some 5,000 behind, and Windows takes a minute or more to give them back. The third run in a row meets the limit. This is the PC and the specs, and not gRPC. What opens so many was not looked into.
 
-No other spec varied.
+In the first six, the runs after it passed again. No other spec varied.
 
 ### Every line of one run
 
@@ -637,7 +637,7 @@ The first of the six runs, which is the one the report shows. Its columns are th
 
 ## Finding
 
-**Yes, both still work.** The call into the cab answers in milliseconds and keeps the mailbox's order. The two services call each other in one spec run, and the same specs pass and fail as with code-first contracts. No repeat of measures 2 to 4, 6 or 8 disagreed with another.
+**Yes, both still work.** The call into the cab answers in milliseconds and keeps the mailbox's order. The two services call each other in one spec run, and the same specs pass and fail as with code-first contracts. No repeat of measures 2 to 4, 6 or 8 disagreed with another, apart from the times in measure 2.
 
 **But a `.proto` contract loses five things, and four of them without an error:**
 
@@ -678,7 +678,7 @@ What the first gRPC slice's handoff must hold that it would not need with C# con
 - None of the generated ones, on the default serializer. A handler turns the request into a record of its own service before it sends, publishes or cascades anything. The cab's own message is such a record already.
 - The specs will not catch a slip on a local queue, since the handler gets the object that was sent.
 
-**For the specs:** a suite of this size cannot run three times in a row on Windows without a pause. A failure that names a "socket address" is that, and not the code.
+**For the specs:** on Windows, a suite of this size can run out of local ports when it runs three times in a row without a pause. A failure that names a "socket address" is that, and not the code.
 
 **Unchanged from spikes 1 and 4:** the reply means only that the message was accepted, a handler that throws and a cab that is not on shift are answered and end as dead letters, and a few specs must be Connected.
 
