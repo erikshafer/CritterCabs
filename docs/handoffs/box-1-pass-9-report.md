@@ -38,11 +38,12 @@ The Finding says what the measurements support, and rules nothing. No failing sp
 ## Context
 
 - All six things that the handoff's trial saw held when measured again. Three went further:
-  - The correlation id does not only fail to cross. Every later call carries the first act's.
+  - The correlation id does not only fail to cross. Every call carries the one id that was made with the channel, and it is no act's.
   - The lost list and `oneof` were seen over a real PostgreSQL queue, and an `optional` number that was not set comes back as 0. A durable local queue hides all of it, since its handler gets the object that was sent.
   - The override that is never run has a companion: a `Validate` method on a service class written by hand over the `.proto` file's base class is never run either.
 - Four issues for JasperFx/wolverine are drafted in `FINDINGS.md`, each with a repro that needs no database. None is opened.
-- One of measure 10's six runs failed 42 more specs, because Windows had no local port left. Three more runs, back to back and with the ports counted, showed it again. `FINDINGS.md` has the counts.
+- One of measure 10's six runs failed 42 more specs, because Windows had no local port left. Three more runs, back to back and with the ports counted, showed it again. `FINDINGS.md` has the counts, and names the 42.
+- After the pull request was open, its look-over asked for corrections to the text of `FINDINGS.md` and this report. Each was checked against this pass's results first, two of them with a small program outside the repo: the order of two interceptors by scope, and what a `oneof` becomes for each type of last side. No code changed, and no measurement.
 - NuGet had TUnit 1.95.10, as the handoff says, and nothing else that is newer than a pin.
 - From the skills:
   - `wolverine-integrations-grpc` says that a typed client "adds envelope-header propagation". For a `.proto` client that is not so on 7.4.1. It also describes the tenant id as a round trip with no configuration, which since 7.0 needs `TrustTenantIdHeader = true`. It says it is written for 6.32.0.
@@ -68,7 +69,7 @@ Yes, both still work with `.proto` contracts. The call into the cab answers in m
 
 Five things are lost, and four of them without an error:
 
-1. Every call through a `.proto` client carries the first call's correlation id, and no tenant id. This is a bug in WolverineFx.Grpc. One registration works around it.
+1. Every call through a `.proto` client carries one correlation id that belongs to no call, and no tenant id. This is a bug in WolverineFx.Grpc. One registration works around it.
 2. A generated class that travels on a queue loses its lists, can change sides in a `oneof`, and turns a number that was not set into 0. A durable local queue hides it until a restart.
 3. A proto stub's own override of a call is never run, and neither is `Validate` on a service class written by hand.
 4. A time keeps its tick and loses its offset.

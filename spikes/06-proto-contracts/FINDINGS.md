@@ -255,7 +255,17 @@ All 216 specs then ran, with the same 195 passed and 21 failed. **The wrong alia
 | In parallel | 5 | 4 | 38 to 41 s |
 | One spec at a time | 1 | 1 | 400 s |
 
-**The third run failed 42 more specs, and none of them for its contracts.** The PC had no local port left. Every new failure is a connection to PostgreSQL or between the services that ended with "Only one usage of each socket address (protocol/network address/port) is normally permitted". Spike 4 saw this once and inferred the cause. Here it was counted, in three more runs back to back, of 16,384 ports:
+**The third run failed 42 more specs, and none of them for its contracts.** The PC had no local port left. Every new failure is a connection to PostgreSQL that could not be opened. All but one of them say "Only one usage of each socket address (protocol/network address/port) is normally permitted", and that one says only that it failed to connect. These are the 42, in every repeat of each:
+
+| Class | Spec | New failures |
+|---|---|---|
+| `OutageConnected`, `OutageInMemoryRefusing` | `a_ride_is_offered_while_the_other_service_is_down` | 12 |
+| `OwnCallConnected`, `OwnCallInMemory` | `a_cancelled_ride_is_lost_to_its_cab` | 12 |
+| `Parcels` | `a_parcel_is_sent` | 6 |
+| `WhatCrossesConnected`, `WhatCrossesInMemory` | `a_call_carries_its_ids` | 6 |
+| `WhatCrossesConnected`, `WhatCrossesInMemory` | `a_ride_is_offered_twice` | 6 |
+
+Spike 4 saw this once and inferred the cause. Here it was counted, in three more runs back to back, of 16,384 ports:
 
 | Run | Closed connections still held (`TIME_WAIT`), at the start | The most during the run | Failed specs |
 |---|---|---|---|
@@ -263,7 +273,7 @@ All 216 specs then ran, with the same 195 passed and 21 failed. **The wrong alia
 | 2 | 6,456 | 11,081 | 21 |
 | 3 | 11,003 | 14,986, with 15,268 connections in all | 62 |
 
-One run leaves some 5,000 behind, and Windows takes a minute or more to give them back. The third run in a row meets the limit. This is the PC and the specs, and not gRPC. What opens so many was not looked into.
+One run leaves some 5,000 behind, and Windows takes a minute or more to give them back. The third run in a row meets the limit. This is the PC and the specs, and not gRPC. What opens so many was not looked into. The 41 new failures of that run are of the same five specs.
 
 In the first six, the runs after it passed again. No other spec varied.
 
@@ -641,7 +651,7 @@ The first of the six runs, which is the one the report shows. Its columns are th
 
 **But a `.proto` contract loses five things, and four of them without an error:**
 
-1. **The correlation id and the tenant id of a call.** Every call through a client arrives under the correlation id of the first, and without a tenant. This is a bug in WolverineFx.Grpc, and one registration works around it.
+1. **The correlation id and the tenant id of a call.** Every call through a client arrives under one correlation id, which belongs to none of them, and without a tenant. This is a bug in WolverineFx.Grpc, and one registration works around it.
 2. **Parts of a generated class that travels on a queue.** Lists come back empty, a `oneof` changes sides, and a number that was not set becomes 0. A durable local queue hides it until a restart.
 3. **A proto stub's own code for a call,** and a `Validate` method on a service class written by hand. Neither is ever run.
 4. **The offset of a time.** The moment itself is kept to the tick.
@@ -686,13 +696,13 @@ What the first gRPC slice's handoff must hold that it would not need with C# con
 
 Four drafted, and none opened. On 2026-12-23 a search of JasperFx/wolverine's open and closed issues and pull requests found none of them. The nearest are [#6811](https://github.com/JasperFx/wolverine/issues/6811) and [#6814](https://github.com/JasperFx/wolverine/issues/6814), both closed, on what the docs say of the client's headers. The code of the client's registration, its interceptor and the three service chains is the same on `main` as at `V7.4.1`. No repro needs a database. Each runs in `repro/` with `dotnet run --file <name>.cs`.
 
-### 1. JasperFx/wolverine: a proto-first typed client sends the first call's correlation id with every call, and no tenant id
+### 1. JasperFx/wolverine: a proto-first typed client sends one correlation id with every call, and no tenant id
 
 > With WolverineFx.Grpc 7.4.1, a client registered with `AddWolverineGrpcClient<Greeter.GreeterClient>()` and called from a message handler does not send the handler's `correlation-id` or `tenant-id`. Every call through the client carries one correlation id, the one made when the channel was. So unrelated messages arrive at the other service under one correlation id, and a call made for a tenant runs there for the default one, even with `TrustTenantIdHeader = true`. A code-first client in the same handler sends the right ids.
 >
 > The cause looks like `WolverineGrpcClientExtensions.cs`, lines 132 to 135. `httpBuilder.AddInterceptor(sp => new WolverineGrpcClientPropagationInterceptor(sp, …))` names no scope, and Grpc.Net.ClientFactory's default is `InterceptorScope.Channel`. The interceptor is then made once, and `sp` is not the calling handler's scope.
 >
-> Suggested: `AddInterceptor(InterceptorScope.Client, sp => …)` for that interceptor. Adding it a second time that way, from the outside, carried both ids in 12 of 12 calls. A test would need two messages with different ids through one host, since one is not enough to show an id that sticks.
+> Suggested: `AddInterceptor(InterceptorScope.Client, sp => …)` for that interceptor. Give the exception interceptor the same scope, or it is no longer the outermost one, which the comment above it asks for. Adding it a second time that way, from the outside, carried both ids in 12 of 12 calls. A test would need two messages with different ids through one host, since one is not enough to show an id that sticks.
 >
 > Repro: `propagation.cs`, with the `Protos` project.
 
@@ -708,7 +718,7 @@ Four drafted, and none opened. On 2026-12-23 a search of JasperFx/wolverine's op
 
 ### 3. JasperFx/wolverine: the default serializer loses data from a class generated by protoc, without an error
 
-> With WolverineFx 7.4.1, a class generated from a `.proto` file can be a message on any queue. It is written with System.Text.Json, and read back with its `repeated` fields empty, its `oneof` on the last side declared, and its unset `optional` numbers set to 0. No exception is thrown. On a durable local queue the handler gets the original object, so it only shows after a restart.
+> With WolverineFx 7.4.1, a class generated from a `.proto` file can be a message on any queue. It is written with System.Text.Json, and read back with its `repeated` fields empty, its `oneof` on the last side declared, or unset if that side is a message, and its unset `optional` numbers and text set to 0 and empty. No exception is thrown. On a durable local queue the handler gets the original object, so it only shows after a restart.
 >
 > With proto-first gRPC such classes are at hand in every service, and cascading or publishing one is an easy slip.
 >
