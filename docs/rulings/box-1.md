@@ -122,3 +122,13 @@ Proposed in the model's pull request, and ruled by its merge:
 - A time is too far ahead when it is more than 5 minutes ahead of Fleet's clock. Starts and positions are checked for it, and an end is not, so that a wrong clock cannot keep a shift open. (Modelling chapter 1, 2026-12-23.)
 - `ShiftStarted` carries the cab's and the driver's numbers beside their ids, as they were at the start. (Modelling chapter 1, 2026-12-23.)
 - Start a shift is the first slice built, with what comes before it given as events. (Modelling chapter 1, 2026-12-23.)
+
+## Proposed in the handoff that declares chapter 1, and ruled by its freeze
+
+- Fleet's code goes in `src/CritterCabs.Fleet` and its specs in `tests/CritterCabs.Fleet.Specs`. Fleet is a library with no host until the first slice needs one. (Pass 10, 2026-12-23.)
+- Bobcat.Generators is pinned at 1.5.2, the newest on NuGet. Without it Bobcat does not see which slice a spec belongs to. No pin moves, though newer versions of WolverineFx, Marten and TUnit are out. (Pass 10, 2026-12-23.)
+- critterstack, the tool that runs the import, is not kept in the repo. The pass installs 1.0.0 in a temporary folder. (Pass 10, 2026-12-23.)
+- A pending spec is an acceptance spec, as in CritterCards: its body holds its Given, When and Then as comments, and throws until its slice is built. (Pass 10, 2026-12-23.)
+- A spec's name in the code is the one the import gives it, such as `StartShift/starts a shift`. One test, the audit, fails when the names in the code and in the model differ. (Pass 10, 2026-12-23.)
+- Good state 4, chapter 1 modelled and declared, is box 1's fourth session, since sessions are counted by result. (Pass 10, 2026-12-23.)
+- Pass 10 picks its JasperFx AI skills from those listed on Erik's PC that cover Event Modeling or Bobcat specs, and logs them by name, since the handoff was drafted where the skills are not. (Pass 10, 2026-12-23.)
