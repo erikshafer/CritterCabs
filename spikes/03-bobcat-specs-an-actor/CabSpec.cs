@@ -19,7 +19,8 @@ public abstract class CabSpec(CabHost app) : WolverineSpec(app.Host)
     public const SharedType Hosts = SharedType.None;
 #endif
 
-    // For specs that move Bobcat's shared clock, which is one clock for the whole process
+    // For specs that move Bobcat's shared clock, which is one clock for the whole process. -p:ClockInParallel=true takes
+    // [NotInParallel] off them, apart from measure 7's
     protected const string SharedClockKey = "Bobcat's clock";
 
     // More than two polls of the slots, which look for due reminders once a second of real time
@@ -30,6 +31,12 @@ public abstract class CabSpec(CabHost app) : WolverineSpec(app.Host)
     protected IActorRegistry Registry => Host.Services.GetRequiredService<IActorRegistry>();
 
     protected static Uri Uri(Guid id, string alias = "cab") => new($"actor://{alias}/{id}");
+
+#if RESET_FIRST
+    // With -p:ResetFirst=true. Measure 7's specs arrange their own resets
+    [Before(Test)]
+    public Task ResetFirst() => this is OneAfterAnother ? Task.CompletedTask : ResetAsync();
+#endif
 
     // Bobcat.TUnit 1.5.2 does not fail a test whose steps found a wrong, so the spec does
     [After(Test)]

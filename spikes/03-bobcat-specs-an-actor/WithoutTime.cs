@@ -108,7 +108,10 @@ public class Shift(SharedClockHost app) : CabSpec(app)
             + $"{Says("ThenEvents", () => ThenEvents(new PassengerBoarded(cab, "R1")))}; {Says("ThenMessageSent", () => ThenMessageSent(new TellDispatch(cab, "R1")))}; {Says("ThenHandled", ThenHandled<TellDispatch>)}");
     }
 
-    [Test, Arguments(1), Arguments(2), Arguments(3), NotInParallel(SharedClockKey)]
+    [Test, Arguments(1), Arguments(2), Arguments(3)]
+#if !CLOCK_IN_PARALLEL
+    [NotInParallel(SharedClockKey)]
+#endif
     public async Task a_pickup_has_a_deadline(int repeat)
     {
         var cab = Guid.NewGuid();
@@ -126,7 +129,10 @@ public class Shift(SharedClockHost app) : CabSpec(app)
             + $"the registry has: {await RemindersAsync(cab, from)}; the cab is {found?.Record.Status.ToString() ?? "not registered"}, in memory: {found?.LoadedOnThisNode}");
     }
 
-    [Test, Arguments(1), Arguments(2), Arguments(3), NotInParallel(SharedClockKey)]
+    [Test, Arguments(1), Arguments(2), Arguments(3)]
+#if !CLOCK_IN_PARALLEL
+    [NotInParallel(SharedClockKey)]
+#endif
     public async Task a_pickup_has_a_deadline_in_the_registry(int repeat)
     {
         var cab = Guid.NewGuid();

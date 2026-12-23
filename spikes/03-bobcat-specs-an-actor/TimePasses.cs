@@ -4,7 +4,10 @@ using JasperFx.Core;
 
 namespace Spike03;
 
-[BobcatFeature("Time passes, on Bobcat's shared clock"), BobcatScenario, NotInParallel(SharedClockKey)]
+[BobcatFeature("Time passes, on Bobcat's shared clock"), BobcatScenario]
+#if !CLOCK_IN_PARALLEL
+[NotInParallel(SharedClockKey)]
+#endif
 [ClassDataSource<SharedClockHost>(Shared = CabSpec.Hosts)]
 public class SharedClock(SharedClockHost app) : CabSpec(app)
 {
