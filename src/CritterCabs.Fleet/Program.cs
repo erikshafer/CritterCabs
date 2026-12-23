@@ -1,0 +1,45 @@
+using CritterCabs.Fleet.CabShift;
+using JasperFx;
+using JasperFx.Events.Projections;
+using JasperFx.Resources;
+using Marten;
+using Wolverine;
+using Wolverine.Http;
+using Wolverine.Marten;
+using Wolverine.Postgresql;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddMarten(marten =>
+{
+    marten.Connection(builder.Configuration.GetConnectionString("Fleet")
+                      ?? throw new InvalidOperationException("Fleet needs a PostgreSQL connection string named Fleet"));
+    marten.DatabaseSchemaName = "fleet";
+
+    // Wolverine keeps the cab's snapshot itself, since the cab is an actor
+    marten.Projections.Snapshot<Driver>(SnapshotLifecycle.Inline);
+}).IntegrateWithWolverine();
+
+builder.Host.UseWolverine(opts =>
+{
+    opts.ServiceName = "Fleet"; // The name of its Event Model too
+
+    // A cab lives in one of these slots, which one node owns at a time, and handles its messages one by one
+    opts.UseActors(actors => actors.GlobalPartitioned(slots => slots.UseShardedPostgresqlQueues("cabs", 4)));
+
+    // An endpoint saves the message it sends to a cab before it answers
+    opts.Policies.AutoApplyTransactions();
+});
+
+builder.Services.AddWolverineHttp();
+
+// A command that leaves a field out is refused, and not read as an empty id or the year 1
+builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);
+
+builder.Services.AddResourceSetupOnStartup();
+
+var app = builder.Build();
+app.MapWolverineEndpoints();
+return await app.RunJasperFxCommands(args);
+
+public partial class Program;

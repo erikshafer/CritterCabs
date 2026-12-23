@@ -1,0 +1,23 @@
+namespace CritterCabs.Fleet.Specs;
+
+/// <summary>
+/// The cabs, drivers, terminals and shifts of the specs, with the ids they have in the Event Model.
+/// </summary>
+public static class Known
+{
+    public static readonly Guid Cab12 = Guid.Parse("01a2d07a-3680-7000-8000-000000000c12");
+    public static readonly Guid Cab7 = Guid.Parse("01a2d07a-3680-7000-8000-0000000000c7");
+    public static readonly Guid Cab99 = Guid.Parse("01a2d07a-3680-7000-8000-000000000c99");
+    public static readonly Guid Driver4 = Guid.Parse("01a2d07a-3680-7000-8000-0000000000d4");
+    public static readonly Guid Driver9 = Guid.Parse("01a2d07a-3680-7000-8000-0000000000d9");
+    public static readonly Guid Driver99 = Guid.Parse("01a2d07a-3680-7000-8000-000000000d99");
+    public static readonly Guid Shift1 = Guid.Parse("01a2df48-7f00-7000-8000-000000000001");
+    public static readonly Guid Shift2 = Guid.Parse("01a2e46e-db00-7000-8000-000000000002");
+    public static readonly Guid Shift3 = Guid.Parse("01a2df3f-5740-7000-8000-000000000003");
+    public static readonly Guid TerminalE12 = Guid.Parse("01a2d07a-3680-7000-8000-000000000e12");
+    public static readonly Guid TerminalE13 = Guid.Parse("01a2d07a-3680-7000-8000-000000000e13");
+    public static readonly Guid TerminalE7 = Guid.Parse("01a2d07a-3680-7000-8000-0000000000e7");
+    public static readonly Guid TerminalE99 = Guid.Parse("01a2d07a-3680-7000-8000-000000000e99");
+
+    public static DateTimeOffset Jan(int day, int hour, int minute) => new(2027, 1, day, hour, minute, 0, TimeSpan.Zero);
+}

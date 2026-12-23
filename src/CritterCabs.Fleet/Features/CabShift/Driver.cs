@@ -1,14 +1,12 @@
-// Imported from an event model by `critterstack import-event-model`.
-//
-// A stub has only the fields the model names, typed from what it declares or from its
-// example values, plus an Id where the model names no identity. Add the rest as the
-// behaviour takes shape. Nothing regenerates this file, so your edits are safe.
-
-using System;
-
 namespace CritterCabs.Fleet.CabShift;
 
 /// <summary>
-/// the stream started by OnboardDriver.
+/// A person who takes the company's cabs out, known by a number and no name.
 /// </summary>
-public class Driver { public Guid Id { get; set; } }
+public class Driver
+{
+    public Guid Id { get; set; }
+    public int DriverNumber { get; set; }
+
+    public void Apply(DriverOnboarded e) => DriverNumber = e.DriverNumber;
+}
