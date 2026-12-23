@@ -24,6 +24,9 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 | `docs/retros/` | One file for each retrospective |
 | `docs/research/` | What was read about the tools, with its date and sources |
 | `docs/brief/` | The experience brief: what the archived CritterCab knew and chose |
+| `docs/skills/` | The triage of the repo's own skills |
+| `.claude/skills/` | The repo's own skills |
+| `scripts/` | Scripts, one file each |
 | `spikes/` | Spikes, each with its findings note |
 
 ## Decisions
@@ -62,7 +65,8 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 - Threads on Erik's PC that write a handoff or build Critter Stack code use his JasperFx AI skills. A thread that writes a handoff uses them to draft and check its code. A pass uses the skills its handoff names, only to review the frozen code once it is placed: it reports what they find and changes no file for them.
 - Every thread that runs a skill keeps a skills log, in its handoff or its report: one row for each run, with the time in UTC, the skill, what it was run over, what it changed and what it found.
 - The JasperFx AI skills stay on Erik's PC. They are never copied, uploaded or committed.
-- The coordinator runs a skill only when Erik's message names it.
+- The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message.
+- Claude cannot invoke a skill whose model invocation is off. A thread that is to run one reads its `SKILL.md` and follows it.
 
 ## Stops
 
