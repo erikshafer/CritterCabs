@@ -38,6 +38,7 @@
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
+- **Layout.** In a spike's specs, one way of giving them hosts and ordering them: a host for each spec or one they share, in parallel or one at a time, with a reset or without.
 - **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
 - **Look-over.** The coordinator's check of a finished pass against its handoff's "Done when". It reruns the commands the handoff names, and ends in merge or hold.
 - **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict, on Erik's yes that names the pull request.
