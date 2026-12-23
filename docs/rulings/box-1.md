@@ -56,3 +56,25 @@ Proposed in the handoff, `docs/handoffs/box-1-pass-6.md`, and ruled by its freez
 
 - CritterCabs is licensed MIT, as CritterCards is, with the same copyright line. (2026-12-19; Erik's own.)
 - The repo's description, website, topics and settings follow CritterCards': merges are squash only and the wiki is off. (2026-12-19; the option Claude recommended.)
+
+## The charter
+
+Ruled on cards on 2026-12-23, and written into `docs/charter.md`:
+
+- V1 has two services, Dispatch and Fleet. Fleet holds the cab, the actor, and Dispatch holds the ride, the saga, so every offer of a ride crosses gRPC into an actor. (Charter, 2026-12-23; the option Claude recommended.)
+- V1's scope is a shift and a ride, from the start of the shift to the drop-off, with offers that are declined, lapse or are cancelled. It exits when that runs end to end across both services, with every slice's specs green. It is backend only, reached over HTTP. Anything else is parked with a trigger. The cap on boxes is ruled when box 1 closes. (Charter, 2026-12-23; the option Claude recommended.)
+- Each cab is stored as a Marten event stream. Whether a stream covers one shift or the cab's whole life is left for the modelling session. (Charter, 2026-12-23; the option Claude recommended.)
+- The gRPC contracts are `.proto` files. They are called through typed clients, not Wolverine's gRPC message transport, which lost the cab's message in all 10 kills of spike 2. (Charter, 2026-12-23; not the option Claude recommended, which was C# interfaces.)
+- A small sixth spike measures `.proto` contracts before the first slice that uses gRPC, while chapter 1 is modelled and built. This narrows the ruling that spikes run before modelling, for this spike alone. (Charter, 2026-12-23; the option Claude recommended.)
+- Every message to a cab carries the time its sender sent it. The cab remembers the newest it has seen and ignores an older position. An offer that comes too late, or after the shift ended, is an ordinary case and not an error. (Charter, 2026-12-23; the option Claude recommended.)
+- The Event Model is drawn on a Claude whiteboard. A board file is written from it for `critterstack import-event-model`, which is tried on chapter 1. If that fails, the chapter is declared by hand. The specs are written by hand on TUnit, since Wolverine 7.4.1's `write-specs` creates xUnit projects only. (Charter, 2026-12-23; the option Claude recommended.)
+- Three rules of CritterCards' charter carry over unchanged: the stages Modelled, Declared, Handed off and Green; "Verified" as the commands a handoff names, with their output pasted in the report and rerun at the look-over; and one GitHub Actions workflow that builds and runs the specs on each pull request, added with the first specs, which does not run the spikes. (Charter, 2026-12-23; the option Claude recommended.)
+- Aspire and CritterWatch come in with the first slice that uses both services. (Charter, 2026-12-23; the option Claude recommended.)
+- CritterCards' `handoff-lint` comes into this repo before the first slice, in a small pass. A handoff that names it counts as Erik's message naming it. (Charter, 2026-12-23; the option Claude recommended.)
+- Box 1's sessions are counted by result. The footing is the first, the five spikes the second and the charter the third, which leaves four. (Charter, 2026-12-23; not the option Claude recommended, which was to count by day.)
+- The cab company is called CritterCabs, the same as the repo. (Charter, 2026-12-23; the option Claude recommended.)
+
+Proposed in the charter's pull request, and ruled by its merge:
+
+- Fares and payment are parked on the cut list until a scenario first needs a price on a ride. (Charter, 2026-12-23.)
+- Two questions the spikes left open wait for a trigger, on the state page: where a service claims an idempotency key, and which of the measured timings the nodes run on. (Charter, 2026-12-23.)

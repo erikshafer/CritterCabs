@@ -4,14 +4,14 @@
 
 ## Box
 
-Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, with its specs green.
+Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, with its specs green.
 
 ## Plan: box 1's good states, cut from the bottom
 
 1. Footing: rules file, governing docs, state page, pins, the spikes folder, and an empty solution that builds. Done 2026-12-18.
 2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it.
-3. Charter ruled on cards. This is next.
-4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending.
+3. Charter ruled on cards. Done 2026-12-23.
+4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. This is next.
 5. Its first slice built from a frozen handoff, with its specs green.
 
 ## Ledger
@@ -19,16 +19,23 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 | Box | Session | Date | Outcome |
 |---|---|---|---|
 | 1 | 1 | 2026-12-18 | The pass 1 handoff, pass 1 and the PR 1 merge: good state 1 |
+| 1 | 2 | 2026-12-18 to 2026-12-23 | The five spikes, with their handoffs, merges and pin moves: good state 2 |
+| 1 | 3 | 2026-12-23 | The charter's cards and its pull request: good state 3 |
 
 ## Open items
 
 | Item | Trigger |
 |---|---|
-| The charter list: the services and their names, how the cab actor is stored, the company's name, the stage names, v1's exit and scope, proto-first or code-first contracts, which canvas, whether the board goes through the `critterstack` import and Wolverine's `write-specs` and `scaffold`, when Aspire and CritterWatch come in, where a pass's "Verified" comes from, which skills come in, CI | The charter session |
+| Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
+| `handoff-lint`, carried over from CritterCards. It has not been run on this repo's handoffs | Before the first slice's handoff is frozen |
+| The cap on boxes | Box 1 closes |
+| Whether a cab's stream covers one shift or its whole life | The modelling session |
+| Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
-| The sessions spent since the first one. The ledger has none after 2026-12-18, and pull requests merged on each day from then to 2026-12-22 | Erik says how to count them |
+| Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
+| Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls | The first run with two nodes of a service |
 | TUnit 1.95.10, on NuGet since 2026-12-22. 1.95.9 is pinned | The next pass that moves a pin. Spike 5's added pins and moved none |
 | How a cab's specs are hosted: a host for each spec, in parallel, or, since WolverineFx 7.4.1, one shared host, one spec at a time with a reset before each. And which clock they move: the host's own, or, since 7.4.1, Bobcat's, which only one spec at a time can move. Spike 3's note has the times | The first slice's handoff |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
@@ -39,7 +46,7 @@ Box 1: seven sessions, one spent. Deliverable: chapter 1's first slice built, wi
 
 ## Slice stages
 
-None yet. Stage names are ruled in the charter.
+None yet. The four stages are in `docs/charter.md`.
 
 ## Pinned list
 

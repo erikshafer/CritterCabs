@@ -3,19 +3,19 @@
 [![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](global.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PostgreSQL 19](https://img.shields.io/badge/PostgreSQL-19-4169E1.svg)](spikes/README.md)
-[![Stage: spikes](https://img.shields.io/badge/stage-spikes-orange.svg)](docs/state.md)
+[![Stage: modelling](https://img.shields.io/badge/stage-modelling-orange.svg)](docs/state.md)
 
 A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
 
-- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. The charter is next. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
+- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Modelling chapter 1, a cab's shift, is next. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
 - **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
 - **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
 
-CritterCabs is one cab company with its own cabs, not a ride-sharing marketplace. A cab on shift is a Wolverine actor, which handles its messages one at a time, in order, from its own mailbox. A ride is a saga, a long-running workflow that follows one trip from the request to the drop-off. The services call each other by gRPC, and their messages wait in PostgreSQL queues: there is no message broker in the first version. Its data is kept in Marten, on PostgreSQL, and its specs are written in Bobcat's steps before the code they measure.
+CritterCabs is one cab company with its own cabs, not a ride-sharing marketplace. It has two services, Fleet and Dispatch. A cab on shift is a Wolverine actor in Fleet, which handles its messages one at a time, in order, from its own mailbox. A ride is a saga in Dispatch, a long-running workflow that follows one trip from the request to the drop-off. The services call each other by gRPC, on contracts written as `.proto` files, and their messages wait in PostgreSQL queues: there is no message broker in the first version. Its data is kept in Marten, on PostgreSQL, and its specs are written in Bobcat's steps before the code they measure.
 
 ## Spikes first
 
-Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls in and out of them, before it models anything. The model and the build passes then rest on what Wolverine does, not on what was read about it. Each spike keeps its code, the commands it ran, what they printed and what it found, in [`spikes/`](spikes).
+Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls in and out of them, before it models anything. One exception, a sixth spike on `.proto` contracts, runs before the first slice that uses gRPC. The model and the build passes then rest on what Wolverine does, not on what was read about it. Each spike keeps its code, the commands it ran, what they printed and what it found, in [`spikes/`](spikes).
 
 | No. | Question | Finding |
 |---|---|---|
@@ -60,7 +60,7 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 |---|---|
 | [`spikes`](spikes) | The spikes, one folder each, outside the solution, each ending with its findings note |
 | [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
-| [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope and its exit, written at the charter session |
+| [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope, its exit and a slice's stages |
 | [`docs/rulings`](docs/rulings) | Every decision, one entry each, with when it was made, in one file for each box |
 | [`docs/handoffs`](docs/handoffs) | The frozen instructions each pass worked from, and its report |
 | [`docs/brief`](docs/brief) | What CritterCab, the archived project before this one, knew and chose. It is reference, and nothing is copied from it |
