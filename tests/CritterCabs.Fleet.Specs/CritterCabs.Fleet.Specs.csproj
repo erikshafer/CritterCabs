@@ -8,10 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Alba" />
     <PackageReference Include="Bobcat.Generators" PrivateAssets="all" />
     <PackageReference Include="Bobcat.TUnit" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
     <PackageReference Include="TUnit" />
     <PackageReference Include="WolverineFx.Bobcat" />
+    <PackageReference Include="WolverineFx.Bobcat.Http" />
   </ItemGroup>
 
   <ItemGroup>

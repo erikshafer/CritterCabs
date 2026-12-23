@@ -3,11 +3,11 @@
 [![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](global.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PostgreSQL 19](https://img.shields.io/badge/PostgreSQL-19-4169E1.svg)](spikes/README.md)
-[![Stage: modelling](https://img.shields.io/badge/stage-modelling-orange.svg)](docs/state.md)
+[![Stage: building](https://img.shields.io/badge/stage-building-orange.svg)](docs/state.md)
 
 A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
 
-- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Chapter 1, a cab's shift, is [modelled](docs/event-model/README.md) in seven slices and declared in code, with its 42 specs pending. Building the first slice, Start a shift, is next. [The state page](docs/state.md) says where it stands today.
+- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Chapter 1, a cab's shift, is [modelled](docs/event-model/README.md) in seven slices and declared in code. The first slice, Start a shift, is built in Fleet, and its 14 specs pass. The chapter's other 28 are pending. [The state page](docs/state.md) says where it stands today.
 - **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
 - **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
 
@@ -59,8 +59,8 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | Path | Holds |
 |---|---|
 | [`spikes`](spikes) | The spikes, one folder each, outside the solution, each ending with its findings note |
-| [`src`](src) | The services, one project each: for now Fleet, which holds chapter 1's commands, events and view, and its Event Model as C# |
-| [`tests`](tests) | The specs, one project for each service. `dotnet test --solution CritterCabs.slnx` runs them, and needs no Docker yet |
+| [`src`](src) | The services, one project each: for now Fleet, which starts a cab's shift over HTTP. It also holds the rest of chapter 1's commands, events and view, and its Event Model as C# |
+| [`tests`](tests) | The specs, one project for each service. `dotnet test --solution CritterCabs.slnx` runs them. It needs Docker running, for PostgreSQL |
 | [`.github/workflows`](.github/workflows) | CI: one workflow, which builds the solution and runs the specs on each pull request |
 | [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
 | [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope, its exit and a slice's stages |

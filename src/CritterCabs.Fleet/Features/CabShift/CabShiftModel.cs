@@ -713,7 +713,7 @@ public class CabShiftModel : EventModelDefinition
             .Field("EnteredAt").OfType<DateTimeOffset>();
 
         model.Shape<ShiftEnded>()
-            .Field("CabId").OfType<Guid>()
+            .Field("CabId").OfType<Guid>().Identity()
             .Field("ShiftId").OfType<Guid>()
             .Field("EndedAt").OfType<DateTimeOffset>();
 
