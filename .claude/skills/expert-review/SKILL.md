@@ -64,9 +64,9 @@ The verdict follows from that:
 Someone who is asked for problems will always find some, so test each finding before you keep it:
 
 - Try to defend the rule as its author would. Drop the finding if the defence holds, and list it under Held up.
-- Look for the spec or the line that already handles it. If the work names the leftover itself and accepts it, it is not a new finding.
+- Look for the spec or the line that already handles it. A page that only names the harm does not handle it: naming is not deciding. It is settled when a ruling accepts it, or when it is an open item with a trigger that fits.
 - Style, wording and naming are not findings, unless a name would mislead someone in the trade.
-- Give each rule that hurts someone a finding of its own. Two rules folded into one hide that each needs its own change.
+- Make one finding for each change. Two rules that need two changes are two findings, or one of them gets lost. Two cases that the same change mends are one finding, with both cases in it.
 
 ## 6. Hold it against the reasons
 
@@ -85,8 +85,8 @@ Copy the form of [assets/report-template.md](assets/report-template.md): every h
 
   | Part | Budget |
   |---|---|
-  | A finding under Settle first | 80 words: one or two short sentences for each label. Four findings at most, the ones that hurt most |
-  | A finding under Can wait | 30 words. Four at most |
+  | A finding under Settle first | 80 words: one or two short sentences for each label. Four findings at most, the ones that hurt most. Name any other in one line under Not checked, as left out for room |
+  | A finding under Can wait | 30 words. Three at most |
   | Held up | Five lines of 10 words |
   | Rails, and How this was checked | 50 words each |
   | Card | 60 words |
