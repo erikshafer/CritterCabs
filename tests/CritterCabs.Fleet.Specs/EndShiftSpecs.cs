@@ -85,4 +85,58 @@ public class EndShiftSpecs
         // And nothing is recorded
         throw new NotImplementedException("Pending: declared before the behaviour it describes.");
     }
+
+    [Test]
+    public void refuses_an_end_while_the_cab_has_a_ride()
+    {
+        // Given CabCommissioned: cab 12, Jan 1, 09:00
+        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
+        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 17:59:30, offered Jan 4, 17:59
+        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 17:59:10
+        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
+        // Then it is refused: "Cab 12 has a ride"
+        // And nothing is recorded
+        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+    }
+
+    [Test]
+    public void ends_the_shift_once_the_ride_is_over()
+    {
+        // Given CabCommissioned: cab 12, Jan 1, 09:00
+        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
+        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
+        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
+        // And RideConfirmed: cab 12, ride a1, 1 Quay Street, Jan 4, 08:00:11
+        // And CustomerPickedUp: cab 12, ride a1, Jan 4, 08:10
+        // And CustomerDroppedOff: cab 12, ride a1, Jan 4, 08:25
+        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
+        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
+        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+    }
+
+    [Test]
+    public void ends_the_shift_while_an_offer_is_open()
+    {
+        // Given CabCommissioned: cab 12, Jan 1, 09:00
+        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
+        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 18:00:20, offered Jan 4, 17:59:50
+        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
+        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
+        // And the offer lapses in Dispatch
+        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+    }
+
+    [Test]
+    public void ignores_an_end_that_got_past_the_check()
+    {
+        // Given CabCommissioned: cab 12, Jan 1, 09:00
+        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
+        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 17:59:30, offered Jan 4, 17:59
+        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 17:59:10
+        // And the driver accepted the ride after the check
+        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
+        // And the message reaches the cab itself
+        // Then the cab handles it and records nothing, and it is no refusal
+        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+    }
 }
