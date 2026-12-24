@@ -4,13 +4,13 @@
 
 ## Box
 
-Box 2: seven sessions, none spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
+Box 2: seven sessions, one spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
 Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
 ## Plan: box 2's good states, cut from the bottom
 
-1. Install a terminal, green. Until then no shift starts outside the specs, since a start needs the cab's terminal.
+1. Install a terminal, green. Met on 2026-12-24: a shift can now start outside the specs.
 2. Enter a zone, green.
 3. The ride modelled on the canvas and declared in code, with its specs pending. It comes before the next two, since it says when a cab is free and what an end does during a ride.
 4. See the cabs on shift, green.
@@ -29,6 +29,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | 1 | 5 | 2026-12-23 | The first slice, Start a shift, built with its 14 specs green: good state 5 |
 | 1 | 6 | 2026-12-23 | The second slice, Commission a cab, built with its 2 specs green |
 | 1 | 7 | 2026-12-23 | The third slice, Onboard a driver, built with its 3 specs green |
+| 2 | 1 | 2026-12-24 | The fourth slice, Install a terminal, built with its 6 specs green |
 
 ## Open items
 
@@ -36,8 +37,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
 | When a cab is free, which the view of cabs on shift does not show, and what an end does while a ride is under way | The ride's modelling session |
-| Whether a unique index on a cab's terminal holds in Fleet as it did on Marten alone, and what the cab does when two installs of one terminal clash. The one on its number holds | The handoff for Install a terminal |
-| How the office learns the id of a cab or a driver when the answer that carries it is lost. The same number sent again is refused, and no view shows a cab that has never been on shift, or any driver's id | The handoff for Install a terminal, which needs the cab's id |
+| How the office sees which terminal a cab has, which no view shows. So it can't see either that a cab ignored an install that was answered 202 | The handoff for See the cabs on shift |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
 | An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
@@ -61,7 +61,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 |---|---|---|
 | 1, a cab's shift | Commission a cab | Green |
 | 1, a cab's shift | Onboard a driver | Green |
-| 1, a cab's shift | Install a terminal | Handed off |
+| 1, a cab's shift | Install a terminal | Green |
 | 1, a cab's shift | Start a shift | Green |
 | 1, a cab's shift | Enter a zone | Declared |
 | 1, a cab's shift | See the cabs on shift | Declared |
