@@ -24,7 +24,7 @@ public record DriverOnboarded(Guid DriverId, int DriverNumber, DateTimeOffset On
 public static class OnboardDriverEndpoint
 {
     public static async Task<ProblemDetails> ValidateAsync(OnboardDriver command, IQuerySession session, CancellationToken token) =>
-        await session.Query<Driver>().AnyAsync(x => x.DriverNumber == command.DriverNumber, token) ? InUse(command) : WolverineContinue.NoProblems;
+        await InUseAsync(command, session, token) ?? WolverineContinue.NoProblems;
 
     [WolverinePost("/drivers")]
     public static (Created<Guid>, StartStream<Driver>) Post(OnboardDriver command)
@@ -36,8 +36,13 @@ public static class OnboardDriverEndpoint
 
     // Two at the same instant can both pass the check. The unique index on the number, set in Program.cs, then lets only
     // one of them be saved
-    public static ProblemDetails OnCommitFailed(DocumentAlreadyExistsException _, OnboardDriver command) => InUse(command);
+    public static async Task<ProblemDetails> OnCommitFailedAsync(
+        DocumentAlreadyExistsException e, OnboardDriver command, IQuerySession session, CancellationToken token) =>
+        await InUseAsync(command, session, token) ?? throw e;
 
-    private static ProblemDetails InUse(OnboardDriver command) =>
-        new() { Status = 409, Detail = $"There is already a driver {command.DriverNumber}" };
+    // The refusal gives the driver's id too. So an office that never got the answer to its first call sends it again
+    private static async Task<ProblemDetails?> InUseAsync(OnboardDriver command, IQuerySession session, CancellationToken token) =>
+        await session.Query<Driver>().FirstOrDefaultAsync(x => x.DriverNumber == command.DriverNumber, token) is { } driver
+            ? new() { Status = 409, Detail = $"There is already a driver {driver.DriverNumber}", Extensions = { ["driverId"] = driver.Id } }
+            : null;
 }

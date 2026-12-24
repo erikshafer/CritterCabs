@@ -1,63 +1,97 @@
 using Bobcat;
 using Bobcat.TUnit;
 using CritterCabs.Fleet.CabShift;
+using static CritterCabs.Fleet.Specs.Known;
 
 namespace CritterCabs.Fleet.Specs;
 
 // Install a terminal. The office installs a cab's terminal, so that no other cab can use it.
-[BobcatFeature("InstallTerminal"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<FleetHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("InstallTerminal"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(InstallTerminal), Chapter = "Cab shift")]
-public class InstallTerminalSpecs
+public class InstallTerminalSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
-    public void installs_a_cab_s_terminal()
+    public async Task installs_a_cab_s_terminal()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // When InstallTerminal: cab 12, terminal e12, sent Jan 1, 09:05
-        // Then TerminalInstalled: cab 12, terminal e12, Jan 1, 09:05
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12, new CabCommissioned(Cab12, 12, Jan(1, 9, 0)));
+        GivenTheTimeIs(Jan(1, 9, 5));
+
+        await WhenPut(new InstallTerminal(Cab12, TerminalE12, Jan(1, 9, 5)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new TerminalInstalled(Cab12, TerminalE12, Jan(1, 9, 5)));
     }
 
     [Test]
-    public void replaces_a_cab_s_terminal()
+    public async Task replaces_a_cab_s_terminal()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And TerminalInstalled: cab 12, terminal e12, Jan 1, 09:05
-        // When InstallTerminal: cab 12, terminal e13, sent Jan 1, 09:05
-        // Then TerminalInstalled: cab 12, terminal e13, Jan 1, 09:05
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new TerminalInstalled(Cab12, TerminalE12, Jan(1, 9, 5)));
+        GivenTheTimeIs(Jan(1, 9, 5));
+
+        await WhenPut(new InstallTerminal(Cab12, TerminalE13, Jan(1, 9, 5)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new TerminalInstalled(Cab12, TerminalE13, Jan(1, 9, 5)));
     }
 
     [Test]
-    public void refuses_a_terminal_that_belongs_to_another_cab()
+    public async Task refuses_a_terminal_that_belongs_to_another_cab()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And CabCommissioned: cab 7, Jan 1, 09:00
-        // And TerminalInstalled: cab 7, terminal e7, Jan 1, 09:05
-        // When InstallTerminal: cab 12, terminal e7, sent Jan 1, 09:05
-        // Then it is refused: "This terminal is installed in cab 7"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12, new CabCommissioned(Cab12, 12, Jan(1, 9, 0)));
+        await GivenEventsOn<Cab>(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new TerminalInstalled(Cab7, TerminalE7, Jan(1, 9, 5)));
+        GivenTheTimeIs(Jan(1, 9, 5));
+
+        await WhenPut(new InstallTerminal(Cab12, TerminalE7, Jan(1, 9, 5)));
+
+        ThenRefusedWith("This terminal is installed in cab 7");
+        ThenResponseIs(409);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void does_nothing_the_second_time()
+    public async Task does_nothing_the_second_time()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And TerminalInstalled: cab 12, terminal e12, Jan 1, 09:05
-        // When InstallTerminal: cab 12, terminal e12, sent Jan 1, 09:05
-        // Then the cab handles it, and nothing is recorded
-        // And it is not refused
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new TerminalInstalled(Cab12, TerminalE12, Jan(1, 9, 5)));
+        GivenTheTimeIs(Jan(1, 9, 5));
+
+        await WhenPut(new InstallTerminal(Cab12, TerminalE12, Jan(1, 9, 5)));
+
+        ThenResponseIs(202);
+        ThenHandled<InstallTerminal>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_cab_fleet_does_not_know()
+    public async Task refuses_a_cab_fleet_does_not_know()
     {
-        // Given nothing
-        // When InstallTerminal: cab 99, terminal e12, sent Jan 1, 09:05
-        // Then it is refused: "There is no such cab"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        GivenTheTimeIs(Jan(1, 9, 5));
+
+        await WhenPut(new InstallTerminal(Cab99, TerminalE12, Jan(1, 9, 5)));
+
+        ThenRefusedWith("There is no such cab");
+        ThenResponseIs(404);
+        ThenNothingCaused();
+    }
+
+    [Test]
+    public async Task ignores_a_terminal_that_got_past_the_check()
+    {
+        await GivenEvents<Cab>(Cab12, new CabCommissioned(Cab12, 12, Jan(1, 9, 0)));
+        await GivenEventsOn<Cab>(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new TerminalInstalled(Cab7, TerminalE7, Jan(1, 9, 5)));
+        GivenTheTimeIs(Jan(1, 9, 5));
+
+        await WhenReceived(new InstallTerminal(Cab12, TerminalE7, Jan(1, 9, 5)));
+
+        ThenHandled<InstallTerminal>();
+        ThenNothingCaused();
     }
 }

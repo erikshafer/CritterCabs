@@ -34,6 +34,7 @@ public class CabShiftModel : EventModelDefinition
             })
             .LinksToSpecification("CommissionCab/refuses a number that is in use", new SpecificationBody
             {
+                Note = "The refusal gives the cab's id too, for an office that never got the answer to its first call",
                 GivenEvents =
                 [
                     new GivenEventDescriptor("CabCommissioned") { Values = new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["cabNumber"] = "12", ["commissionedAt"] = "2027-01-01T09:00:00Z" }, Stream = "Cab" },
@@ -71,6 +72,7 @@ public class CabShiftModel : EventModelDefinition
             })
             .LinksToSpecification("OnboardDriver/refuses a number that is in use", new SpecificationBody
             {
+                Note = "The refusal gives the driver's id too, for an office that never got the answer to its first call",
                 GivenEvents =
                 [
                     new GivenEventDescriptor("DriverOnboarded") { Values = new Dictionary<string, string> { ["driverId"] = "01a2d07a-3680-7000-8000-0000000000d4", ["driverNumber"] = "4", ["onboardedAt"] = "2027-01-01T09:00:00Z" }, Stream = "Driver" },
@@ -145,6 +147,21 @@ public class CabShiftModel : EventModelDefinition
                     new GivenEventDescriptor("TerminalInstalled") { Values = new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["terminalId"] = "01a2d07a-3680-7000-8000-000000000e12", ["installedAt"] = "2027-01-01T09:05:00Z" }, Stream = "Cab" },
                 ],
                 Act = SpecificationActDescriptor.HttpRequest("PUT", "/cabs/{cabId}/terminal", "InstallTerminal", new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["terminalId"] = "01a2d07a-3680-7000-8000-000000000e12", ["sentAt"] = "2027-01-01T09:05:00Z" }, new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12" }),
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.NothingEmitted(),
+                ],
+            })
+            .LinksToSpecification("InstallTerminal/ignores a terminal that got past the check", new SpecificationBody
+            {
+                Note = "The message reaches the cab itself. The cab handles it and records nothing",
+                GivenEvents =
+                [
+                    new GivenEventDescriptor("CabCommissioned") { Values = new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["cabNumber"] = "12", ["commissionedAt"] = "2027-01-01T09:00:00Z" }, Stream = "Cab" },
+                    new GivenEventDescriptor("CabCommissioned") { Values = new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-0000000000c7", ["cabNumber"] = "7", ["commissionedAt"] = "2027-01-01T09:00:00Z" }, Stream = "Cab" },
+                    new GivenEventDescriptor("TerminalInstalled") { Values = new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-0000000000c7", ["terminalId"] = "01a2d07a-3680-7000-8000-0000000000e7", ["installedAt"] = "2027-01-01T09:05:00Z" }, Stream = "Cab" },
+                ],
+                Act = SpecificationActDescriptor.MessageReceived("InstallTerminal", new Dictionary<string, string> { ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["terminalId"] = "01a2d07a-3680-7000-8000-0000000000e7", ["sentAt"] = "2027-01-01T09:05:00Z" }),
                 Outcomes =
                 [
                     SpecificationOutcomeDescriptor.NothingEmitted(),

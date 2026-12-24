@@ -35,7 +35,8 @@
           ],
           "then": [
             {"title": "There is already a cab 12", "type": "SPEC_ERROR", "fields": []}
-          ]
+          ],
+          "contextNote": "The refusal gives the cab's id too, for an office that never got the answer to its first call"
         },
         {
           "title": "Refuses the second of two at the same instant",
@@ -84,7 +85,8 @@
           ],
           "then": [
             {"title": "There is already a driver 4", "type": "SPEC_ERROR", "fields": []}
-          ]
+          ],
+          "contextNote": "The refusal gives the driver's id too, for an office that never got the answer to its first call"
         },
         {
           "title": "Refuses the second of two at the same instant",
@@ -163,6 +165,19 @@
           ],
           "then": [],
           "contextNote": "The cab handles it and records nothing, and it is no refusal"
+        },
+        {
+          "title": "Ignores a terminal that got past the check",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "TerminalInstalled", "type": "SPEC_EVENT", "linkedId": "TerminalInstalled", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "installedAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "when": [
+            {"title": "InstallTerminal", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "terminalId", "example": "01a2d07a-3680-7000-8000-0000000000e7"}, {"name": "sentAt", "example": "2027-01-01T09:05:00Z"}]}
+          ],
+          "then": [],
+          "contextNote": "The message reaches the cab itself. The cab handles it and records nothing"
         },
         {
           "title": "Refuses a cab Fleet does not know",
