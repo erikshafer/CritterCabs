@@ -4,15 +4,19 @@
 
 ## Box
 
-Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, with its specs green.
+Box 2: seven sessions, two spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
-## Plan: box 1's good states, cut from the bottom
+Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
-1. Footing: rules file, governing docs, state page, pins, the spikes folder, and an empty solution that builds. Done 2026-12-18.
-2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it.
-3. Charter ruled on cards. Done 2026-12-23.
-4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. This is next.
-5. Its first slice built from a frozen handoff, with its specs green.
+## Plan: box 2's good states, cut from the bottom
+
+1. Install a terminal, green. Met on 2026-12-24: a shift can now start outside the specs.
+2. Enter a zone, green. Met on 2026-12-24: a cab on shift says where it is.
+3. The ride modelled on the canvas and declared in code, with its specs pending. It comes before the next two, since it says when a cab is free and what an end does during a ride.
+4. See the cabs on shift, green.
+5. End a shift, green.
+
+A slice is counted as one session, and so is the ride's model. The two that are left could connect the two services.
 
 ## Ledger
 
@@ -21,32 +25,50 @@ Box 1: seven sessions, three spent. Deliverable: chapter 1's first slice built, 
 | 1 | 1 | 2026-12-18 | The pass 1 handoff, pass 1 and the PR 1 merge: good state 1 |
 | 1 | 2 | 2026-12-18 to 2026-12-23 | The five spikes, with their handoffs, merges and pin moves: good state 2 |
 | 1 | 3 | 2026-12-23 | The charter's cards and its pull request: good state 3 |
+| 1 | 4 | 2026-12-23 | Chapter 1 modelled, and declared in code with its specs pending: good state 4 |
+| 1 | 5 | 2026-12-23 | The first slice, Start a shift, built with its 14 specs green: good state 5 |
+| 1 | 6 | 2026-12-23 | The second slice, Commission a cab, built with its 2 specs green |
+| 1 | 7 | 2026-12-23 | The third slice, Onboard a driver, built with its 3 specs green |
+| 2 | 1 | 2026-12-24 | The fourth slice, Install a terminal, built with its 6 specs green |
+| 2 | 2 | 2026-12-24 | The fifth slice, Enter a zone, built with its 9 specs green |
 
 ## Open items
 
 | Item | Trigger |
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
-| `handoff-lint`, carried over from CritterCards. It has not been run on this repo's handoffs | Before the first slice's handoff is frozen |
-| The cap on boxes | Box 1 closes |
-| Whether a cab's stream covers one shift or its whole life | The modelling session |
-| Whether Wolverine's `scaffold` writes the first handler skeletons from the declared model | The first slice's handoff |
+| When a cab is free, which the view of cabs on shift does not show, and what an end does while a ride is under way | The ride's modelling session |
+| How the office sees which terminal a cab has, which no view shows. So it can't see either that a cab ignored an install that was answered 202 | The handoff for See the cabs on shift |
+| How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
+| An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
-| Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls | The first run with two nodes of a service |
-| TUnit 1.95.10, on NuGet since 2026-12-22. 1.95.9 is pinned | The next pass that moves a pin. Spike 5's added pins and moved none |
-| How a cab's specs are hosted: a host for each spec, in parallel, or, since WolverineFx 7.4.1, one shared host, one spec at a time with a reset before each. And which clock they move: the host's own, or, since 7.4.1, Bobcat's, which only one spec at a time can move. Spike 3's note has the times | The first slice's handoff |
+| Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls. With two copies of Fleet, a shift's first position can be refused for up to 5 seconds after its start was answered, since that is how often a copy looks into its queue. Either of two Wolverine settings cut that to about half a second in a trial: a `PollingInterval` of 250 milliseconds, or `EnableQueueNotifications`. Their code is in `docs/handoffs/box-2-pass-2.md`, under Context | The first run with two nodes of a service |
+| What a terminal does when a position is refused because the cab has not recorded its start yet. It has to send the position again, and it needs a limit. The refusal reads the same as one for a wrong shift, and as one for a start that was answered 202 and then ignored by the cab, where sending again never helps. After a copy of Fleet was killed, the wait was up to 54 seconds | The first program that starts a shift, such as a terminal or a simulator |
+| The same wait around the end of a shift. An end sent right after its start would find no such shift, and a start sent right after an end is refused, since the cab still counts as on shift | The handoff for End a shift |
+| Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
+| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
-| A check that the spec names on the canvas match the code, which CritterCards' last retrospective found missing | The first snapshot of the canvas is in the repo |
+| A check that the spec names on the canvas match the board file. The audit in Fleet's specs compares the model with the code, and nothing compares the canvas with either | Chapter 2's board file is written |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
 
 ## Slice stages
 
-None yet. The four stages are in `docs/charter.md`.
+The four stages are in `docs/charter.md`. The slices are in chapter order, not the order they are built in.
+
+| Chapter | Slice | Stage |
+|---|---|---|
+| 1, a cab's shift | Commission a cab | Green |
+| 1, a cab's shift | Onboard a driver | Green |
+| 1, a cab's shift | Install a terminal | Green |
+| 1, a cab's shift | Start a shift | Green |
+| 1, a cab's shift | Enter a zone | Green |
+| 1, a cab's shift | See the cabs on shift | Declared |
+| 1, a cab's shift | End a shift | Declared |
 
 ## Pinned list
 

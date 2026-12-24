@@ -16,6 +16,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 |---|---|
 | `docs/state.md` | Where the project stands |
 | `docs/charter.md` | Why, scope and exit |
+| `docs/event-model/` | The board file of each chapter, and the link to the canvas |
 | `docs/rulings/` | Every ruling, one entry each, one file for each box |
 | `docs/cut-list.md` | Parked items and their triggers |
 | `docs/glossary.md` | Every term a rule, a handoff or a skill uses |
@@ -24,6 +25,12 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 | `docs/retros/` | One file for each retrospective |
 | `docs/research/` | What was read about the tools, with its date and sources |
 | `docs/brief/` | The experience brief: what the archived CritterCab knew and chose |
+| `docs/skills/` | The triage of the repo's own skills |
+| `.claude/skills/` | The repo's own skills, each with the scripts it owns |
+| `src/` | The services, one project each |
+| `tests/` | Their specs, one project for each service |
+| `.github/workflows/` | CI, one workflow |
+| `scripts/` | Scripts that no skill owns, one file each |
 | `spikes/` | Spikes, each with its findings note |
 
 ## Decisions
@@ -51,6 +58,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 ## Scripts
 
+- **A skill's script lives with the skill.** A script that exists to do one skill's work is owned by that skill and lives in `.claude/skills/<skill>/scripts/`. Any other script lives in `scripts/`, which is made with the first one. Both are run from the repo root.
 - **C# by default.** A script is one `.cs` file run with `dotnet run`, on the SDK that `global.json` pins.
 - **Python on a named reason.** Use Python only when the script is small and simple enough that a cold build is not worth it, or when the task plainly fits Python better. State the reason in the script's first comment line.
 - **No packages unless needed.** A script uses only what ships with .NET or Python. If one truly needs a NuGet or pip package, ask first, then name the package and the reason in the script's first comment lines.
@@ -62,7 +70,8 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 - Threads on Erik's PC that write a handoff or build Critter Stack code use his JasperFx AI skills. A thread that writes a handoff uses them to draft and check its code. A pass uses the skills its handoff names, only to review the frozen code once it is placed: it reports what they find and changes no file for them.
 - Every thread that runs a skill keeps a skills log, in its handoff or its report: one row for each run, with the time in UTC, the skill, what it was run over, what it changed and what it found.
 - The JasperFx AI skills stay on Erik's PC. They are never copied, uploaded or committed.
-- The coordinator runs a skill only when Erik's message names it.
+- The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message.
+- Claude cannot invoke a skill whose model invocation is off. A thread that is to run one reads its `SKILL.md` and follows it.
 
 ## Stops
 

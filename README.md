@@ -3,12 +3,12 @@
 [![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](global.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PostgreSQL 19](https://img.shields.io/badge/PostgreSQL-19-4169E1.svg)](spikes/README.md)
-[![Stage: modelling](https://img.shields.io/badge/stage-modelling-orange.svg)](docs/state.md)
+[![Stage: building](https://img.shields.io/badge/stage-building-orange.svg)](docs/state.md)
 
 A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
 
-- **Where it stands:** box 1, the first timebox. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Modelling chapter 1, a cab's shift, is next. Nothing is modelled yet, and there is no product code. [The state page](docs/state.md) says where it stands today.
-- **What to expect:** for now, experiments and the notes they end with. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command. The dispatch system itself comes after the spikes, slice by slice, each specified before it is built.
+- **Where it stands:** box 1, the first timebox, is closed, and [its retrospective](docs/retros/box-1.md) says what it cost. The footing is in, and all five spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Chapter 1, a cab's shift, is [modelled](docs/event-model/README.md) in seven slices and declared in code. Five slices are built in Fleet, Start a shift, Commission a cab, Onboard a driver, Install a terminal and Enter a zone, and their 35 specs pass. The chapter's other 10 are pending. Box 2 finishes the chapter and models the ride. [The state page](docs/state.md) says where it stands today.
+- **What to expect:** the start of a dispatch system, and the experiments it rests on. The system grows slice by slice, each specified before it is built. So far it is one service, Fleet, reached over HTTP, and no ride can be asked for yet. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command.
 - **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
 
 CritterCabs is one cab company with its own cabs, not a ride-sharing marketplace. It has two services, Fleet and Dispatch. A cab on shift is a Wolverine actor in Fleet, which handles its messages one at a time, in order, from its own mailbox. A ride is a saga in Dispatch, a long-running workflow that follows one trip from the request to the drop-off. The services call each other by gRPC, on contracts written as `.proto` files, and their messages wait in PostgreSQL queues: there is no message broker in the first version. Its data is kept in Marten, on PostgreSQL, and its specs are written in Bobcat's steps before the code they measure.
@@ -25,7 +25,7 @@ Actors are new in Wolverine 7, so CritterCabs measures them, and the gRPC calls 
 | 4 | [Two services in one spec run](spikes/04-two-hosts-by-grpc/FINDINGS.md): can two hosts started with Alba call each other by gRPC? | Yes, in both directions, with no change to the services. In memory suits most of a slice's specs, with a few over a real connection beside them, because memory hides a server that refuses gRPC, a deadline, an outage, a stop during a call and the trace id. |
 | 5 | [A node stops](spikes/05-a-node-stops/FINDINGS.md): with two nodes sharing actor slots on PostgreSQL queues, what happens to a cab when its node stops, and what does CritterWatch show? | The cab goes on at the other node by itself, and nothing is lost or saved twice. On Wolverine's own timings it is silent for about 10 seconds after a clean stop and about a minute after a kill. The order does not hold: newer messages can be handled before older ones. CritterWatch shows the move within seconds, but shows a killed node as healthy for the first minute. |
 
-What spikes 1 to 3 found went back to JasperFx as issues, each with a small repro. From spikes 1 and 2: [#6759](https://github.com/JasperFx/wolverine/issues/6759), [#6760](https://github.com/JasperFx/wolverine/issues/6760), [#6761](https://github.com/JasperFx/wolverine/issues/6761), [#6762](https://github.com/JasperFx/wolverine/issues/6762) and [#6763](https://github.com/JasperFx/wolverine/issues/6763). All five are fixed in Wolverine 7.3.0. From spike 3: [#6900](https://github.com/JasperFx/wolverine/issues/6900) and [#6901](https://github.com/JasperFx/wolverine/issues/6901), fixed in Wolverine 7.4.1, which CritterCabs now uses, and [Bobcat's #991](https://github.com/JasperFx/bobcat/issues/991), which is open. Spikes 1 and 2 were measured on 7.2.0, spikes 3 and 4 on 7.3.0, and spike 5 on 7.4.1. Each note says what a later version changed.
+What spikes 1 to 3 found went back to JasperFx as issues, each with a small repro. From spikes 1 and 2: [#6759](https://github.com/JasperFx/wolverine/issues/6759), [#6760](https://github.com/JasperFx/wolverine/issues/6760), [#6761](https://github.com/JasperFx/wolverine/issues/6761), [#6762](https://github.com/JasperFx/wolverine/issues/6762) and [#6763](https://github.com/JasperFx/wolverine/issues/6763). All five are fixed in Wolverine 7.3.0. From spike 3: [#6900](https://github.com/JasperFx/wolverine/issues/6900) and [#6901](https://github.com/JasperFx/wolverine/issues/6901), fixed in Wolverine 7.4.1, and [Bobcat's #991](https://github.com/JasperFx/bobcat/issues/991), which is open. Spikes 1 and 2 were measured on 7.2.0, spikes 3 and 4 on 7.3.0, and spike 5 on 7.4.1. Each note says what a later version changed.
 
 ## Run a spike
 
@@ -59,8 +59,12 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | Path | Holds |
 |---|---|
 | [`spikes`](spikes) | The spikes, one folder each, outside the solution, each ending with its findings note |
+| [`src`](src) | The services, one project each: for now Fleet, which commissions a cab, onboards a driver, installs a cab's terminal, starts a shift and takes a cab's position over HTTP. It also holds the rest of chapter 1's commands, events and view, and its Event Model as C# |
+| [`tests`](tests) | The specs, one project for each service. `dotnet test --solution CritterCabs.slnx` runs them. It needs Docker running, for PostgreSQL |
+| [`.github/workflows`](.github/workflows) | CI: one workflow, which builds the solution and runs the specs on each pull request |
 | [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
 | [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope, its exit and a slice's stages |
+| [`docs/event-model`](docs/event-model/README.md) | The board file of each chapter of the Event Model, and the link to the canvas |
 | [`docs/rulings`](docs/rulings) | Every decision, one entry each, with when it was made, in one file for each box |
 | [`docs/handoffs`](docs/handoffs) | The frozen instructions each pass worked from, and its report |
 | [`docs/brief`](docs/brief) | What CritterCab, the archived project before this one, knew and chose. It is reference, and nothing is copied from it |
@@ -69,6 +73,8 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | [`docs/cut-list.md`](docs/cut-list.md) | What was parked, each with the trigger that would bring it back |
 | [`docs/tooling-triggers.md`](docs/tooling-triggers.md) | Tools not yet built or adopted, each with its trigger |
 | [`docs/retros`](docs/retros) | One file for each retrospective |
+| [`docs/skills`](docs/skills) | The triage of the repo's own skills: what each is for, and the verdict on it |
+| [`.claude/skills`](.claude/skills) | The repo's own skills, each a `SKILL.md` with the scripts it owns: for now `handoff-lint`, which checks a handoff against the template and a pass's files against its hash list |
 | [`Directory.Packages.props`](Directory.Packages.props) | Every package version, pinned in one place |
 | [`AGENTS.md`](AGENTS.md) | The rules the project's Claude sessions work by |
 

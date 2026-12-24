@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Alba" />
+    <PackageReference Include="Bobcat.Generators" PrivateAssets="all" />
+    <PackageReference Include="Bobcat.TUnit" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="WolverineFx.Bobcat" />
+    <PackageReference Include="WolverineFx.Bobcat.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/CritterCabs.Fleet/CritterCabs.Fleet.csproj" />
+  </ItemGroup>
+
+</Project>

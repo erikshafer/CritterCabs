@@ -1,0 +1,69 @@
+using JasperFx;
+using Wolverine;
+using Wolverine.Actors;
+using Wolverine.Persistence;
+
+namespace CritterCabs.Fleet.CabShift;
+
+/// <summary>
+/// One of the company's cabs, for its whole life. It is an actor, so it handles its messages one at a time, and what it
+/// decides is kept as events on its own stream.
+/// </summary>
+[Actor("cab")]
+public class Cab : EventSourcedActor
+{
+    public Guid Id { get; set; }
+    public int CabNumber { get; set; }
+    public Guid? TerminalId { get; set; }
+
+    /// <summary>The shift that is open now, and who drives it</summary>
+    public Guid? ShiftId { get; set; }
+
+    public Guid? DriverId { get; set; }
+
+    /// <summary>When the newest position of the open shift was sent. The start gives the first one</summary>
+    public DateTimeOffset NewestPositionAt { get; set; }
+
+    /// <summary>The shifts that are over, to tell a late message for one from a message for a shift the cab never had</summary>
+    public HashSet<Guid> EndedShifts { get; set; } = [];
+
+    public bool Had(Guid shiftId) => ShiftId == shiftId || EndedShifts.Contains(shiftId);
+
+    // Two starts can both pass the endpoint's check while the first waits for the cab. So the cab looks again, and
+    // ignores the second, as it ignores a start it has already had
+    public ShiftStarted? Handle(StartShift command, [Entity(nameof(StartShift.DriverId))] Driver driver) =>
+        ShiftId is not null || Had(command.ShiftId)
+            ? null
+            : new ShiftStarted(Id, CabNumber, command.ShiftId, driver.Id, driver.DriverNumber, command.Zone, command.SentAt);
+
+    // Positions can arrive in another order than they were sent, or twice. One that is no newer is ignored. A newer one is
+    // recorded even when the zone is the same, or an older one that comes after it would be taken for a move
+    public ZoneEntered? Handle(EnterZone command) =>
+        ShiftId == command.ShiftId && command.SentAt > NewestPositionAt
+            ? new ZoneEntered(Id, command.ShiftId, command.Zone, command.SentAt)
+            : null;
+
+    public TerminalInstalled? Handle(InstallTerminal command) =>
+        TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
+
+    // Two cabs can both be sent one terminal at the same instant, and both pass the endpoint's check. The unique index on
+    // the terminal, set in Program.cs, then lets only one of them save it. The other ends up here, and ignores its install.
+    // Wolverine calls this for any message to the cab, and the terminal is the only thing of the cab's that can clash
+    public static void OnCommitFailed(DocumentAlreadyExistsException _)
+    {
+    }
+
+    public void Apply(CabCommissioned e) => CabNumber = e.CabNumber;
+
+    public void Apply(TerminalInstalled e) => TerminalId = e.TerminalId;
+
+    public void Apply(ShiftStarted e) => (ShiftId, DriverId, NewestPositionAt) = (e.ShiftId, e.DriverId, e.StartedAt);
+
+    public void Apply(ZoneEntered e) => NewestPositionAt = e.EnteredAt;
+
+    public void Apply(ShiftEnded e)
+    {
+        EndedShifts.Add(e.ShiftId);
+        (ShiftId, DriverId) = (null, null);
+    }
+}
