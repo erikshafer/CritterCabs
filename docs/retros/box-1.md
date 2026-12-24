@@ -58,4 +58,4 @@ The clock runs from a part's first thread to its last merge. Each slice took two
 
 ## Put to Erik
 
-The cap on boxes for v1, on a card. It had no answer when this was written.
+The cap on boxes for v1, on a card: four boxes in all, three in all, or ruled after box 2. Claude guessed that v1 needs about 15 more sessions; three boxes would leave 14, and four leave 21. Erik picked four.

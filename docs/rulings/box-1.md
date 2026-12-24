@@ -193,6 +193,7 @@ Proposed in the slice's handoff, and ruled by its freeze:
 
 ## Box 1's close
 
-Ruled on a card on 2026-12-23:
+Ruled on cards on 2026-12-23:
 
 - Box 1 closes, with its deliverable met and its seven sessions spent. Its retrospective is `docs/retros/box-1.md`. (Box 1's close, 2026-12-23; the option Claude recommended.)
+- V1's cap is four boxes in all, box 1 included. If v1 reaches the cap before its exit, scope is cut and the cap stays. (Box 1's close, 2026-12-23; the option Claude recommended.)
