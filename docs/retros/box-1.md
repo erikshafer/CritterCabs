@@ -59,3 +59,5 @@ The clock runs from a part's first thread to its last merge. Each slice took two
 ## Put to Erik
 
 The cap on boxes for v1, on a card: four boxes in all, three in all, or ruled after box 2. Claude guessed that v1 needs about 15 more sessions; three boxes would leave 14, and four leave 21. Erik picked four.
+
+Box 2's goal, on a card: finish the shift and model the ride midway, model it last, or get a first ride accepted. Erik leaned to finishing the shift, and first asked whether "an actual Cab Driver and Operator" would see sense in it. An independent review found that a dispatcher would miss which cabs are free, so the ride's model moved ahead of the last two slices. Erik picked that order.

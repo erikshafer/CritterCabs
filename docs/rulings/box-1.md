@@ -197,3 +197,4 @@ Ruled on cards on 2026-12-23:
 
 - Box 1 closes, with its deliverable met and its seven sessions spent. Its retrospective is `docs/retros/box-1.md`. (Box 1's close, 2026-12-23; the option Claude recommended.)
 - V1's cap is four boxes in all, box 1 included. If v1 reaches the cap before its exit, scope is cut and the cap stays. (Box 1's close, 2026-12-23; the option Claude recommended.)
+- Box 2 is seven sessions with one goal: finish chapter 1 and model the ride. The order is Install a terminal, Enter a zone, the ride modelled and declared in code, See the cabs on shift, End a shift. If the box runs short, the goal is cut and the box isn't extended. (Box 1's close, 2026-12-23; the option Claude recommended, after a review that Erik asked for held the goal against real cab work.)
