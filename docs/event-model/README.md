@@ -23,20 +23,21 @@ It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 
 - `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
 - Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route. A spec whose message got past the endpoint's check leaves it out on its command on purpose, so that the C# has a message to the cab there and not an HTTP request.
 - The events a view reads are listed in the view's own slice. Without them the import says that the view reads none.
-- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Eleven specs in chapter 1's C# are like this, and each says so in its note. Pass 10 added the outcome to ten of them, and the eleventh was written with it. Another 40 came with chapter 2: 22 in Dispatch's file, 17 in Fleet's and one in End a shift.
+- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Eleven specs in chapter 1's C# are like this, and each says so in its note. Pass 10 added the outcome to ten of them, and the eleventh was written with it. Another 40 came with chapter 2: 22 in Dispatch's file, 17 in Fleet's and one in End a shift. Box 2's pass 3 added theirs.
 
 ### Chapter 2
 
 ```sh
-critterstack import-event-model docs/event-model/chapter-2-dispatch.json --model Dispatch --namespace CritterCabs.Dispatch --starts-stream RequestRide=Ride --out <folder>
-critterstack import-event-model docs/event-model/chapter-2-fleet.json --model Fleet --namespace CritterCabs.Fleet --out <folder>
+critterstack import-event-model docs/event-model/chapter-2-dispatch.json --model Dispatch --namespace CritterCabs.Dispatch --starts-stream RequestRide=Ride --out src/CritterCabs.Dispatch
+critterstack import-event-model docs/event-model/chapter-2-fleet.json --model Fleet --namespace CritterCabs.Fleet --out src/CritterCabs.Fleet
 ```
 
-Both were tried on 2026-12-24 with critterstack 1.0.0. They gave nine slices and 60 specs, and nine slices and 74. The C# of each compiled against Marten 10.7.0. The first prints two lines to check, that `OfferTurnedDown` and `OfferLapsed` are on the ride's stream, and both guesses are right.
+Both were tried on 2026-12-24 with critterstack 1.0.0. They gave nine slices and 60 specs, and nine slices and 74. The C# of each compiled against Marten 10.7.0. The first prints two lines to check, that `OfferTurnedDown` and `OfferLapsed` are on the ride's stream, and both guesses are right. The C# is in the repo since box 2's pass 3, and is edited by hand from then on.
 
 - Both write to a folder `Features/CabRide`.
-- Fleet's import writes `Cab.cs`, `ShiftStarted.cs`, `ZoneEntered.cs` and `ShiftEnded.cs` again, since its specs start from chapter 1's events. The ones in `Features/CabShift` stay, and these four go.
-- Chapter 1's eight new specs go into its C# by hand, with the view's two new fields. An import of the changed file guesses that End a shift works on two streams that don't exist, `Offer` and `Ride`.
+- Fleet's import needs `Cab`, `ShiftStarted`, `ZoneEntered` and `ShiftEnded`, since its specs start from chapter 1's events. With `src/CritterCabs.Fleet` as `--out` it finds the ones in `Features/CabShift`, uses them and says so. With an empty folder it writes them again.
+- **What the import loses,** and pass 3 put back: the 39 outcomes of this chapter's specs that expect nothing to be recorded, the mark of 11 events' own id as their identity, the stream of `CabCommissioned` in 78 Givens, and the empty address in "Refuses a ride with no address".
+- Chapter 1's eight new specs went into its C# by hand, with the view's two new fields. An import of the changed file into the same folder leaves the eight out without a word. It also guesses that End a shift works on two streams that don't exist, `Offer` and `Ride`.
 
 ## For the handoffs
 

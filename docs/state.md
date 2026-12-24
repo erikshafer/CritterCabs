@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 2: seven sessions, two spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
+Box 2: seven sessions, three spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
 Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
@@ -12,7 +12,7 @@ Box 1 closed on 2026-12-23, with its deliverable and all five of its good states
 
 1. Install a terminal, green. Met on 2026-12-24: a shift can now start outside the specs.
 2. Enter a zone, green. Met on 2026-12-24: a cab on shift says where it is.
-3. The ride modelled on the canvas and declared in code, with its specs pending. It comes before the next two, since it says when a cab is free and what an end does during a ride.
+3. The ride modelled on the canvas and declared in code, with its specs pending. Met on 2026-12-24, with 18 slices and 134 specs. It comes before the next two, since it says when a cab is free and what an end does during a ride.
 4. See the cabs on shift, green.
 5. End a shift, green.
 
@@ -31,13 +31,13 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | 1 | 7 | 2026-12-23 | The third slice, Onboard a driver, built with its 3 specs green |
 | 2 | 1 | 2026-12-24 | The fourth slice, Install a terminal, built with its 6 specs green |
 | 2 | 2 | 2026-12-24 | The fifth slice, Enter a zone, built with its 9 specs green |
+| 2 | 3 | 2026-12-24 | The ride modelled in 18 slices, and declared in code with its 134 specs pending |
 
 ## Open items
 
 | Item | Trigger |
 |---|---|
 | What spike 6 measured has to reach the first gRPC slice's handoff: the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant | The handoff for the first slice that uses gRPC |
-| Chapter 1's eight new specs, and the status and the ride id in its view of cabs on shift. They are in the board file and not in the C#, so See the cabs on shift and End a shift are declared without them | The handoff that declares the ride |
 | How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | How long a claimed cab waits when Dispatch is down. It has a ride until Dispatch answers, so it can't end its shift | The handoff for Accept an offer |
@@ -80,24 +80,24 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Enter a zone | Green |
 | 1, a cab's shift | See the cabs on shift | Declared |
 | 1, a cab's shift | End a shift | Declared |
-| 2, a ride | Request a ride, in Dispatch | Modelled |
-| 2, a ride | Find a free cab, in Fleet | Modelled |
-| 2, a ride | Offer the ride to a cab, in Dispatch | Modelled |
-| 2, a ride | Put the offer to the cab, in Fleet | Modelled |
-| 2, a ride | See the terminal, in Fleet | Modelled |
-| 2, a ride | Accept an offer, in Fleet | Modelled |
-| 2, a ride | Assign the ride, in Dispatch | Modelled |
-| 2, a ride | Confirm the ride to the cab, in Fleet | Modelled |
-| 2, a ride | Decline an offer, in Fleet | Modelled |
-| 2, a ride | Take a cab's no, in Dispatch | Modelled |
-| 2, a ride | Let an offer lapse, in Dispatch | Modelled |
-| 2, a ride | Pick the customer up, in Fleet | Modelled |
-| 2, a ride | Record the pick-up, in Dispatch | Modelled |
-| 2, a ride | Drop the customer off, in Fleet | Modelled |
-| 2, a ride | Record the drop-off, in Dispatch | Modelled |
-| 2, a ride | Cancel a ride, in Dispatch | Modelled |
-| 2, a ride | Release a cab, in Fleet | Modelled |
-| 2, a ride | See a ride, in Dispatch | Modelled |
+| 2, a ride | Request a ride, in Dispatch | Declared |
+| 2, a ride | Find a free cab, in Fleet | Declared |
+| 2, a ride | Offer the ride to a cab, in Dispatch | Declared |
+| 2, a ride | Put the offer to the cab, in Fleet | Declared |
+| 2, a ride | See the terminal, in Fleet | Declared |
+| 2, a ride | Accept an offer, in Fleet | Declared |
+| 2, a ride | Assign the ride, in Dispatch | Declared |
+| 2, a ride | Confirm the ride to the cab, in Fleet | Declared |
+| 2, a ride | Decline an offer, in Fleet | Declared |
+| 2, a ride | Take a cab's no, in Dispatch | Declared |
+| 2, a ride | Let an offer lapse, in Dispatch | Declared |
+| 2, a ride | Pick the customer up, in Fleet | Declared |
+| 2, a ride | Record the pick-up, in Dispatch | Declared |
+| 2, a ride | Drop the customer off, in Fleet | Declared |
+| 2, a ride | Record the drop-off, in Dispatch | Declared |
+| 2, a ride | Cancel a ride, in Dispatch | Declared |
+| 2, a ride | Release a cab, in Fleet | Declared |
+| 2, a ride | See a ride, in Dispatch | Declared |
 
 ## Pinned list
 
