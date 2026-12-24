@@ -32,6 +32,7 @@ public class EveryEndpoint(FleetHost fleet)
     public static IEnumerable<(string, string, object)> CommandsToShift1(Guid cab, Guid address) =>
     [
         ("POST", $"/cabs/{cab}/shifts/{address}/zones", new EnterZone(Cab12, Shift1, "Old Town", Jan(4, 6, 20))),
+        ("POST", $"/cabs/{cab}/shifts/{address}/end", new EndShift(Cab12, Shift1, Jan(4, 18, 0))),
     ];
 
     public static IEnumerable<(string, string, object)> CommandsSentToAnotherCab() => CommandsToCab12(Cab7);

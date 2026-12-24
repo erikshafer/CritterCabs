@@ -1,142 +1,218 @@
 using Bobcat;
 using Bobcat.TUnit;
+using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
+using static CritterCabs.Fleet.Specs.Known;
 
 namespace CritterCabs.Fleet.Specs;
 
 // End a shift. The driver brings the cab back.
-[BobcatFeature("EndShift"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<FleetHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("EndShift"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(EndShift), Chapter = "Cab shift")]
-public class EndShiftSpecs
+public class EndShiftSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
-    public void ends_the_shift()
+    public async Task ends_the_shift()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
     }
 
     [Test]
-    public void lets_the_office_end_a_shift()
+    public async Task lets_the_office_end_a_shift()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // And the office sends it, with the shift id from CabOnShift
-        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        // The office takes the shift's id from its board
+        var board = await WhenReading<CabOnShift[]>("/cabs/on-shift");
+        await WhenPosted(new EndShift(Cab12, board!.Single().ShiftId, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
     }
 
     [Test]
-    public void ends_a_shift_whose_last_position_has_a_later_time()
+    public async Task ends_a_shift_whose_last_position_has_a_later_time()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ZoneEntered: cab 12, shift 1, Station, Jan 4, 18:03
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ZoneEntered(Cab12, Shift1, "Station", Jan(4, 18, 3)));
+        GivenTheTimeIs(Jan(4, 18, 3));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
     }
 
     [Test]
-    public void refuses_a_shift_the_cab_never_had()
+    public async Task takes_an_end_whose_time_is_too_far_ahead()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When EndShift: cab 12, shift 2, sent Jan 4, 18:00
-        // Then it is refused: "Cab 12 has no such shift"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 15, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
     }
 
     [Test]
-    public void does_nothing_the_second_time()
+    public async Task refuses_a_shift_the_cab_never_had()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then the cab handles it, and nothing is recorded
-        // And it is not refused
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift2, Jan(4, 18, 0)));
+
+        ThenRefusedWith("Cab 12 has no such shift");
+        ThenResponseIs(404);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void leaves_the_next_shift_alone()
+    public async Task does_nothing_the_second_time()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        // And ShiftStarted: cab 12, shift 2, driver 4, Harbour, Jan 5, 06:00
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then the cab handles it, nothing is recorded, and shift 2 goes on
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenHandled<EndShift>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_cab_fleet_does_not_know()
+    public async Task leaves_the_next_shift_alone()
     {
-        // Given nothing
-        // When EndShift: cab 99, shift 1, sent Jan 4, 18:00
-        // Then it is refused: "There is no such cab"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)),
+            new ShiftStarted(Cab12, 12, Shift2, Driver4, 4, "Harbour", Jan(5, 6, 0)));
+        GivenTheTimeIs(Jan(5, 6, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenHandled<EndShift>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_an_end_while_the_cab_has_a_ride()
+    public async Task refuses_a_cab_fleet_does_not_know()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 17:59:30, offered Jan 4, 17:59
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 17:59:10
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then it is refused: "Cab 12 has a ride"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab99, Shift1, Jan(4, 18, 0)));
+
+        ThenRefusedWith("There is no such cab");
+        ThenResponseIs(404);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void ends_the_shift_once_the_ride_is_over()
+    public async Task refuses_an_end_while_the_cab_has_a_ride()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // And RideConfirmed: cab 12, ride a1, 1 Quay Street, Jan 4, 08:00:11
-        // And CustomerPickedUp: cab 12, ride a1, Jan 4, 08:10
-        // And CustomerDroppedOff: cab 12, ride a1, Jan 4, 08:25
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 17, 59, 30), Jan(4, 17, 59)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 17, 59, 10)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenRefusedWith("Cab 12 has a ride");
+        ThenResponseIs(409);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void ends_the_shift_while_an_offer_is_open()
+    public async Task ends_the_shift_once_the_ride_is_over()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 18:00:20, offered Jan 4, 17:59:50
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // Then ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        // And the offer lapses in Dispatch
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CustomerPickedUp(Cab12, Ride1, Jan(4, 8, 10)),
+            new CustomerDroppedOff(Cab12, Ride1, Jan(4, 8, 25)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
     }
 
     [Test]
-    public void ignores_an_end_that_got_past_the_check()
+    public async Task ends_the_shift_after_the_cab_lost_its_ride()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 17:59:30, offered Jan 4, 17:59
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 17:59:10
-        // And the driver accepted the ride after the check
-        // When EndShift: cab 12, shift 1, sent Jan 4, 18:00
-        // And the message reaches the cab itself
-        // Then the cab handles it and records nothing, and it is no refusal
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
+    }
+
+    [Test]
+    public async Task ends_the_shift_while_an_offer_is_open()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 18, 0, 20), Jan(4, 17, 59, 50)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
+    }
+
+    [Test]
+    public async Task ignores_an_end_that_got_past_the_check()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 17, 59, 30), Jan(4, 17, 59)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 17, 59, 10)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenReceived(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenHandled<EndShift>();
+        ThenNothingCaused();
     }
 }
