@@ -51,7 +51,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 
 | Chapter | Slice | Stage |
 |---|---|---|
-| 1, a cab's shift | Commission a cab | Declared |
+| 1, a cab's shift | Commission a cab | Handed off |
 | 1, a cab's shift | Onboard a driver | Declared |
 | 1, a cab's shift | Install a terminal | Declared |
 | 1, a cab's shift | Start a shift | Green |
