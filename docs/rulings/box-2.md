@@ -93,6 +93,18 @@ Proposed in the model's pull request, and ruled by its merge:
 - An expert reviews each chapter's model before it merges, and each box when it closes. The rule is in `AGENTS.md`. (Challenge the ride's model, 2026-12-24; the option Claude recommended.)
 - The wording in `AGENTS.md` works for now. Later it becomes a skill, which is on the pinned list. (Challenge the ride's model, 2026-12-24, in the thread.)
 
+## The expert review as a skill
+
+- Its EC, 8 hard and 5 soft, and its 4 cases are as pass 6's handoff gives them. Erik found them acceptable. They may change, on his ruling, once the first scores are in. (2026-12-24, in the project's chat.)
+
+Proposed in the handoff that builds the skill, and ruled by its freeze:
+
+- The expert review becomes one skill, not one for each subject. Spikes, event modeling, event sourcing with data modeling, and messaging are question lists inside it. A list becomes a skill of its own when it is needed by itself. (Pass 6, 2026-12-24.)
+- It grades a finding as "Settle first" or "Can wait", and the work as Sound, Change first or Off the rails. It gives no score. (Pass 6, 2026-12-24.)
+- `claude plugin eval` runs the EC on Erik's PC, so no harness is written. (Pass 6, 2026-12-24.)
+- `AGENTS.md` keeps its four lines until Erik has read the scores. After that they shrink to when the review happens, and a pointer to the skill. (Pass 6, 2026-12-24.)
+- The pass spends none of box 2's seven sessions, as `handoff-lint`'s pass spent none of box 1's. (Pass 6, 2026-12-24.)
+
 ## Declaring the ride
 
 Ruled on a card on 2026-12-24:

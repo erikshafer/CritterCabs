@@ -104,4 +104,4 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 
 ## Pinned list
 
-- Turn the expert review into a skill, so that its behaviour is reproducible: how it grades, how it responds, and a contract for the format of its report. Until then the rule in `AGENTS.md` holds. Comes up again at box 2's close. (Erik, 2026-12-24.)
+- Turn the expert review into a skill, so that its behaviour is reproducible: how it grades, how it responds, and a contract for the format of its report. Until then the rule in `AGENTS.md` holds. `docs/handoffs/box-2-pass-6.md` builds it, after End a shift. This stays until Erik has read its scores. Comes up again at box 2's close. (Erik, 2026-12-24.)
