@@ -36,6 +36,17 @@
           "then": [
             {"title": "There is already a cab 12", "type": "SPEC_ERROR", "fields": []}
           ]
+        },
+        {
+          "title": "Refuses the second of two at the same instant",
+          "given": [],
+          "when": [
+            {"title": "CommissionCab", "type": "SPEC_COMMAND", "linkedId": "CommissionCab", "fields": [{"name": "cabNumber", "example": "12"}, {"name": "sentAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is already a cab 12", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "Another call commissions cab 12 at the same instant, after this one has looked for the number"
         }
       ]
     },
@@ -74,6 +85,17 @@
           "then": [
             {"title": "There is already a driver 4", "type": "SPEC_ERROR", "fields": []}
           ]
+        },
+        {
+          "title": "Refuses the second of two at the same instant",
+          "given": [],
+          "when": [
+            {"title": "OnboardDriver", "type": "SPEC_COMMAND", "linkedId": "OnboardDriver", "fields": [{"name": "driverNumber", "example": "4"}, {"name": "sentAt", "example": "2027-01-01T09:00:00Z"}]}
+          ],
+          "then": [
+            {"title": "There is already a driver 4", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "Another call onboards driver 4 at the same instant, after this one has looked for the number"
         }
       ]
     },

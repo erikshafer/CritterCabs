@@ -1,30 +1,52 @@
 using Bobcat;
 using Bobcat.TUnit;
 using CritterCabs.Fleet.CabShift;
+using static CritterCabs.Fleet.Specs.Known;
 
 namespace CritterCabs.Fleet.Specs;
 
 // Onboard a driver. The office onboards a driver, by number and with no name.
-[BobcatFeature("OnboardDriver"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<FleetHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("OnboardDriver"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(OnboardDriver), Chapter = "Cab shift")]
-public class OnboardDriverSpecs
+public class OnboardDriverSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
-    public void onboards_a_driver()
+    public async Task onboards_a_driver()
     {
-        // Given nothing
-        // When OnboardDriver: driver 4, sent Jan 1, 09:00
-        // Then DriverOnboarded: driver 4, Jan 1, 09:00
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        GivenTheTimeIs(Jan(1, 9, 0));
+
+        // Fleet makes the driver's id, and answers with it
+        var driverId = await WhenPosted<Guid>(new OnboardDriver(4, Jan(1, 9, 0)));
+
+        ThenResponseIs(201);
+        ThenEventsOn<Driver>(driverId, new DriverOnboarded(driverId, 4, Jan(1, 9, 0)));
     }
 
     [Test]
-    public void refuses_a_number_that_is_in_use()
+    public async Task refuses_a_number_that_is_in_use()
     {
-        // Given DriverOnboarded: driver 4, Jan 1, 09:00
-        // When OnboardDriver: driver 4, sent Jan 1, 09:00
-        // Then it is refused: "There is already a driver 4"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Driver>(Driver4, new DriverOnboarded(Driver4, 4, Jan(1, 9, 0)));
+        GivenTheTimeIs(Jan(1, 9, 0));
+
+        await WhenPosted(new OnboardDriver(4, Jan(1, 9, 0)));
+
+        ThenRefusedWith("There is already a driver 4");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+    }
+
+    // The other call saves its driver after this one has looked for the number, so the unique index refuses this one
+    [Test]
+    public async Task refuses_the_second_of_two_at_the_same_instant()
+    {
+        GivenTheTimeIs(Jan(1, 9, 0));
+        WhileActingOn<Driver>(Driver4, new DriverOnboarded(Driver4, 4, Jan(1, 9, 0)));
+
+        await WhenPosted(new OnboardDriver(4, Jan(1, 9, 0)));
+
+        ThenRefusedWith("There is already a driver 4");
+        ThenResponseIs(409);
+        ThenNothingCaused();
     }
 }

@@ -18,6 +18,7 @@ public class EveryEndpoint(FleetHost fleet)
     public static IEnumerable<(string, object)> Commands() =>
     [
         ("/cabs", new CommissionCab(12, Jan(1, 9, 0))),
+        ("/drivers", new OnboardDriver(4, Jan(1, 9, 0))),
         .. CommandsToCab12(Cab12),
     ];
 

@@ -35,4 +35,18 @@ public class CommissionCabSpecs(FleetHost fleet) : FleetSpec(fleet)
         ThenResponseIs(409);
         ThenNothingCaused();
     }
+
+    // The other call saves its cab after this one has looked for the number, so the unique index refuses this one
+    [Test]
+    public async Task refuses_the_second_of_two_at_the_same_instant()
+    {
+        GivenTheTimeIs(Jan(1, 9, 0));
+        WhileActingOn<Cab>(Cab12, new CabCommissioned(Cab12, 12, Jan(1, 9, 0)));
+
+        await WhenPosted(new CommissionCab(12, Jan(1, 9, 0)));
+
+        ThenRefusedWith("There is already a cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+    }
 }
