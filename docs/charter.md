@@ -17,7 +17,7 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 
 ## How v1 is built
 
-- Services call each other by gRPC and carry their messages on PostgreSQL queues. There is no broker.
+- Services send each other everything by gRPC. Each carries its own messages on PostgreSQL queues, in its own database. There is no broker.
 - The gRPC contracts are `.proto` files, called through typed clients. Wolverine's gRPC message transport is not used, since it is not durable.
 - Each cab is stored as a Marten event stream, on PostgreSQL. One stream covers the cab's whole life.
 - Every message to a cab carries the time its sender sent it. That time puts positions in order, within one shift, and nothing else: the cab remembers its newest position and ignores one that is no newer. An offer that comes too late, or after the shift ended, is an ordinary case and not an error.

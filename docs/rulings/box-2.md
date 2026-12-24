@@ -30,3 +30,33 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - The limit of 5 minutes ahead is in one place, `SentTime.cs`, for starts and positions. (Pass 2, 2026-12-24.)
 - Enter a zone is box 2's second session, since sessions are counted by result. (Pass 2, 2026-12-24.)
 - Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as pass 1 did. (Pass 2, 2026-12-24.)
+
+## Modelling the ride
+
+Ruled on cards on 2026-12-24:
+
+- The offer goes to the free cab that has waited longest in the ride's zone, or in any zone when that one has none. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Dispatch alone decides that a cab has the ride. A cab's yes is a claim until Dispatch confirms it. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Dispatch finds a free cab by asking Fleet each time, in one gRPC call. It keeps no copy of the cabs. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Everything that Dispatch and Fleet send each other goes by gRPC, and each has its own database. This settles the charter's line on PostgreSQL queues, which could be read two ways: the queues are inside each service. (Modelling the ride, 2026-12-24; the option Claude recommended.) Erik added that a queue stays open: "I am very open to using queues in the future if we need to change functionality behavior or find gRPC is not ideal for something." `docs/state.md` holds it as an open item.
+- An end of a shift is refused while the cab has a ride, with "Cab 12 has a ride". The driver finishes the ride first, or the office cancels it or records its drop-off. The view of cabs on shift says which cabs are free. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- One cancel, with a reason, covers a customer who changes their mind, a no-show and a cab that can't come. The customer or the office sends it, until the pick-up. Handing a ride back and a driver's own no-show are on the cut list. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Dispatch looks for a cab every 30 seconds for up to 10 minutes. Then the ride ends with no cab found, and the customer is told. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+
+Proposed in the model's pull request, and ruled by its merge:
+
+- Chapter 2, a ride, has 18 slices, nine in Dispatch and nine in Fleet, with 121 specs. It has a board file for each service, since the import takes one service at a time. (Modelling the ride, 2026-12-24.)
+- Chapter 1 gets eight more specs, four in See the cabs on shift and four in End a shift, and has 53. Its view of cabs on shift gains a status and a ride id. (Modelling the ride, 2026-12-24.)
+- The ride is a saga kept as an event stream, one for each ride. (Modelling the ride, 2026-12-24.)
+- Whoever asks for a ride makes its id, so that a request sent twice is one ride. (Modelling the ride, 2026-12-24.)
+- An offer holds for 30 seconds. A cab gets the same ride offered once at most, and no second offer while one is open. (Modelling the ride, 2026-12-24.)
+- Dispatch's own clock decides when an offer lapses and when a ride is given up. Fleet's clock decides whether a yes is in time and how long a cab has waited. No sent time decides any of these. (Modelling the ride, 2026-12-24.)
+- A cab's wait starts again when it is free again, or enters another zone. The same zone reported again changes nothing. (Modelling the ride, 2026-12-24.)
+- The offer shows the driver the zone. The address comes with the confirmation. (Modelling the ride, 2026-12-24.)
+- When Fleet refuses an offer, Dispatch takes it as a no and looks for another cab. (Modelling the ride, 2026-12-24.)
+- A pick-up beats a cancel that crosses it: the customer is on board, so the ride goes on. A drop-off may reach Dispatch before its pick-up, and completes the ride. (Modelling the ride, 2026-12-24.)
+- The reasons for a cancel are Customer cancelled, No-show and Cab can't come. The terminal shows the driver why a ride is gone. (Modelling the ride, 2026-12-24.)
+- The office can record a drop-off for a cab whose terminal is dead, with the ride id from the view of cabs on shift. (Modelling the ride, 2026-12-24.)
+- V1 has no destination, no customer's name and no step for arriving at the door. (Modelling the ride, 2026-12-24.)
+- Both ends of a crossing are built in one session. That makes about 8 sessions for the ride and not 18. It is an estimate, and box 2's close looks at it again. (Modelling the ride, 2026-12-24.)
+- The model and its declaration in code are together box 2's third session. (Modelling the ride, 2026-12-24.)
