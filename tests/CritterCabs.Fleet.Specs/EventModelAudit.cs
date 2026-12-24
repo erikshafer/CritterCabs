@@ -1,4 +1,5 @@
 using Bobcat;
+using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using JasperFx.Events.EventModeling;
 
@@ -15,6 +16,7 @@ public class EventModelAudit
     {
         var model = new EventModelBuilder();
         new CabShiftModel().Configure(model);
+        new CabRideModel().Configure(model);
 
         var audit = SpecIdentityAudit.Compare(model.Build("Fleet"), typeof(EventModelAudit).Assembly);
 

@@ -11,4 +11,4 @@ namespace CritterCabs.Fleet.CabShift;
 /// <summary>
 /// the read model of CabOnShift.
 /// </summary>
-public record CabOnShift(Guid CabId, int CabNumber, Guid ShiftId, int DriverNumber, string Zone, DateTimeOffset Since);
+public record CabOnShift(Guid CabId, int CabNumber, Guid ShiftId, int DriverNumber, string Zone, DateTimeOffset Since, string Status, Guid RideId);

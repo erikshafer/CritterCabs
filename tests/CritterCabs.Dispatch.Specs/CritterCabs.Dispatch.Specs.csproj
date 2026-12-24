@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Bobcat.Generators" PrivateAssets="all" />
+    <PackageReference Include="Bobcat.TUnit" />
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="WolverineFx.Bobcat" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/CritterCabs.Dispatch/CritterCabs.Dispatch.csproj" />
+  </ItemGroup>
+
+</Project>
