@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 2: seven sessions, four spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
+Box 2: seven sessions, five spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
 Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
@@ -14,7 +14,7 @@ Box 1 closed on 2026-12-23, with its deliverable and all five of its good states
 2. Enter a zone, green. Met on 2026-12-24: a cab on shift says where it is.
 3. The ride modelled on the canvas and declared in code, with its specs pending. Met on 2026-12-24, with 18 slices and 134 specs. It comes before the next two, since it says when a cab is free and what an end does during a ride.
 4. See the cabs on shift, green. Met on 2026-12-24: the office sees every cab at work, and which are free.
-5. End a shift, green.
+5. End a shift, green. Met on 2026-12-24: a driver or the office ends a shift, but not during a ride. All seven slices of chapter 1 are built.
 
 A slice is counted as one session, and so is the ride's model. The two that are left could connect the two services.
 
@@ -33,6 +33,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | 2 | 2 | 2026-12-24 | The fifth slice, Enter a zone, built with its 9 specs green |
 | 2 | 3 | 2026-12-24 | The ride modelled in 18 slices, and declared in code with its 134 specs pending |
 | 2 | 4 | 2026-12-24 | The sixth slice, See the cabs on shift, built with its 12 specs green |
+| 2 | 5 | 2026-12-24 | The seventh slice, End a shift, built with its 13 specs green, and chapter 1 finished |
 
 ## Open items
 
@@ -84,7 +85,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Start a shift | Green |
 | 1, a cab's shift | Enter a zone | Green |
 | 1, a cab's shift | See the cabs on shift | Green |
-| 1, a cab's shift | End a shift | Handed off |
+| 1, a cab's shift | End a shift | Green |
 | 2, a ride | Request a ride, in Dispatch | Declared |
 | 2, a ride | Find a free cab, in Fleet | Declared |
 | 2, a ride | Offer the ride to a cab, in Dispatch | Declared |
