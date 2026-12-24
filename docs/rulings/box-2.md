@@ -48,6 +48,18 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - See the cabs on shift is box 2's fourth session, since sessions are counted by result. (Pass 4, 2026-12-24.)
 - Pass 4 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 3 did. (Pass 4, 2026-12-24.)
 
+## The seventh slice, End a shift
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- An end is posted to `/cabs/{cabId}/shifts/{shiftId}/end`, by the driver or by the office. The endpoint checks the call and answers 202, with no body, once the message to the cab is saved. The cab then records the end or ignores it, as the specs say. (Pass 5, 2026-12-24.)
+- An unknown cab, or a shift the cab never had, is refused with 404. A cab that has a ride is refused with 409. An end for a shift that is over is no refusal, even when the cab has a ride in its next shift. (Pass 5, 2026-12-24.)
+- The cab keeps the id of its ride, from the driver's yes until the drop-off or a release. An open offer is not a ride. This slice reads those events, though no slice records them yet. (Pass 5, 2026-12-24.)
+- An end that comes before the cab has recorded its start is refused as an unknown shift, and one that comes before it has recorded the drop-off is refused with "Cab 12 has a ride". The sender sends it again, as with a position after a start. (Pass 5, 2026-12-24.)
+- End a shift has two specs more than it was modelled with, "Takes an end whose time is too far ahead" and "Ends the shift after the cab lost its ride". The first is ruled in `box-1.md`, under "Modelling chapter 1", and had no spec. Chapter 1 has 60 specs with them. (Pass 5, 2026-12-24.)
+- End a shift is box 2's fifth session, since sessions are counted by result. (Pass 5, 2026-12-24.)
+- Pass 5 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 4 did. (Pass 5, 2026-12-24.)
+
 ## Modelling the ride
 
 Ruled on cards on 2026-12-24:
