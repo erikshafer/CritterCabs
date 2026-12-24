@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 1: seven sessions, seven spent. Deliverable: chapter 1's first slice built, with its specs green.
+No box is open. Box 1 closed on 2026-12-23, with its deliverable met, chapter 1's first slice built with its specs green, and its seven sessions spent. Its retrospective is `docs/retros/box-1.md`.
 
 ## Plan: box 1's good states, cut from the bottom
 
@@ -31,7 +31,7 @@ Box 1: seven sessions, seven spent. Deliverable: chapter 1's first slice built, 
 | Item | Trigger |
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
-| The cap on boxes | Box 1 closes |
+| The cap on boxes, and box 2's goal | Erik's answers on the cards at box 1's close |
 | Whether a unique index on a cab's terminal holds in Fleet as it did on Marten alone, and what the cab does when two installs of one terminal clash. The one on its number holds | The handoff for Install a terminal |
 | How the office learns the id of a cab or a driver when the answer that carries it is lost. The same number sent again is refused, and no view shows a cab that has never been on shift, or any driver's id | The handoff for Install a terminal, which needs the cab's id |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |

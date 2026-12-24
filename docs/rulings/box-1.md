@@ -190,3 +190,9 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - That spec is named "Refuses the second of two at the same instant", and a note on it says what the other call saves, since the model has no field for it. A driver gets no plain test beside it, and the one for a cab stays. (Pass 13, 2026-12-23.)
 - Onboard a driver is box 1's seventh session, and its last, since sessions are counted by result. (Pass 13, 2026-12-23.)
 - Pass 13 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 10 to 12 did. (Pass 13, 2026-12-23.)
+
+## Box 1's close
+
+Ruled on a card on 2026-12-23:
+
+- Box 1 closes, with its deliverable met and its seven sessions spent. Its retrospective is `docs/retros/box-1.md`. (Box 1's close, 2026-12-23; the option Claude recommended.)
