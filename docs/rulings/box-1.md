@@ -178,13 +178,15 @@ Proposed in the slice's handoff, and ruled by its freeze:
 
 ## The third slice, Onboard a driver
 
-Ruled on a card on 2026-12-23:
+Ruled on cards on 2026-12-23:
 
 - Onboard a driver is the slice built after Commission a cab. (Pass 13, 2026-12-23; the option Claude recommended.)
+- The Event Model gets a spec for two commissions of one cab number at the same instant, and the same one for a driver, in this slice's pass. Chapter 1 has 44 specs with them. (Pass 13, 2026-12-23; the option Claude recommended.)
 
 Proposed in the slice's handoff, and ruled by its freeze:
 
 - A driver is onboarded by a post to `/drivers`. The endpoint writes `DriverOnboarded` itself, and answers 201 once the driver is saved. The body is the driver's id, and the `Location` header is `/drivers/{driverId}`, which nothing answers yet. (Pass 13, 2026-12-23.)
 - A driver's number in use is refused with 409, "There is already a driver 4", by a look and by a unique index on the driver's snapshot, as a cab's number is. (Pass 13, 2026-12-23.)
+- That spec is named "Refuses the second of two at the same instant", and a note on it says what the other call saves, since the model has no field for it. A driver gets no plain test beside it, and the one for a cab stays. (Pass 13, 2026-12-23.)
 - Onboard a driver is box 1's seventh session, and its last, since sessions are counted by result. (Pass 13, 2026-12-23.)
 - Pass 13 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 10 to 12 did. (Pass 13, 2026-12-23.)
