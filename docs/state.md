@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 1: seven sessions, six spent. Deliverable: chapter 1's first slice built, with its specs green.
+Box 1: seven sessions, seven spent. Deliverable: chapter 1's first slice built, with its specs green.
 
 ## Plan: box 1's good states, cut from the bottom
 
@@ -24,6 +24,7 @@ Box 1: seven sessions, six spent. Deliverable: chapter 1's first slice built, wi
 | 1 | 4 | 2026-12-23 | Chapter 1 modelled, and declared in code with its specs pending: good state 4 |
 | 1 | 5 | 2026-12-23 | The first slice, Start a shift, built with its 14 specs green: good state 5 |
 | 1 | 6 | 2026-12-23 | The second slice, Commission a cab, built with its 2 specs green |
+| 1 | 7 | 2026-12-23 | The third slice, Onboard a driver, built with its 3 specs green |
 
 ## Open items
 
@@ -32,7 +33,8 @@ Box 1: seven sessions, six spent. Deliverable: chapter 1's first slice built, wi
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
 | The cap on boxes | Box 1 closes |
 | Whether a unique index on a cab's terminal holds in Fleet as it did on Marten alone, and what the cab does when two installs of one terminal clash. The one on its number holds | The handoff for Install a terminal |
-| How the office learns a cab's id when the answer to its commission is lost. The same number sent again is refused, and no view shows a cab that has never been on shift | The handoff for Install a terminal, which needs the id |
+| How the office learns the id of a cab or a driver when the answer that carries it is lost. The same number sent again is refused, and no view shows a cab that has never been on shift, or any driver's id | The handoff for Install a terminal, which needs the cab's id |
+| How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
 | An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
@@ -54,7 +56,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | Chapter | Slice | Stage |
 |---|---|---|
 | 1, a cab's shift | Commission a cab | Green |
-| 1, a cab's shift | Onboard a driver | Handed off |
+| 1, a cab's shift | Onboard a driver | Green |
 | 1, a cab's shift | Install a terminal | Declared |
 | 1, a cab's shift | Start a shift | Green |
 | 1, a cab's shift | Enter a zone | Declared |
