@@ -7,6 +7,7 @@ What each case is for, and the bar it is held to, is in `docs/skills/expert-revi
 | `case-1` | `ride-rule` | `b109d99` |
 | `case-2` | `ride-before` | `b109d99` |
 | `case-3` | `ride-after` | `f030c35` |
+| `case-4` | `ride-seeded` | `f030c35`, with `case-4/seeded.patch` on top |
 
 ## Before a run
 
@@ -17,6 +18,7 @@ E=.claude/skills/expert-review/evals
 git fetch origin refs/pull/40/head
 fill() { mkdir -p $E/$1/files && git archive $2 AGENTS.md docs/charter.md docs/cut-list.md docs/glossary.md docs/state.md docs/event-model docs/rulings docs/retros | tar -x -C $E/$1/files; }
 fill case-1 b109d99; fill case-2 b109d99; fill case-3 f030c35
+fill case-4 f030c35; patch -p1 -d $E/case-4/files < $E/case-4/seeded.patch
 ```
 
 A run starts in an empty folder elsewhere, so its prompt needs the full path. Write it in for the run, and take it out again after:
