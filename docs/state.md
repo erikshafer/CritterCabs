@@ -44,7 +44,9 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
-| Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls | The first run with two nodes of a service |
+| Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls. With two copies of Fleet, a shift's first position can be refused for up to 5 seconds after its start was answered, since that is how often a copy looks into its queue. Either of two Wolverine settings cut that to about half a second in a trial: a `PollingInterval` of 250 milliseconds, or `EnableQueueNotifications`. Their code is in `docs/handoffs/box-2-pass-2.md`, under Context | The first run with two nodes of a service |
+| What a terminal does when a position is refused because the cab has not recorded its start yet. It has to send the position again, and it needs a limit. The refusal reads the same as one for a wrong shift, and as one for a start that was answered 202 and then ignored by the cab, where sending again never helps. After a copy of Fleet was killed, the wait was up to 54 seconds | The first program that starts a shift, such as a terminal or a simulator |
+| The same wait around the end of a shift. An end sent right after its start would find no such shift, and a start sent right after an end is refused, since the cab still counts as on shift | The handoff for End a shift |
 | Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
 | How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
@@ -63,7 +65,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Onboard a driver | Green |
 | 1, a cab's shift | Install a terminal | Green |
 | 1, a cab's shift | Start a shift | Green |
-| 1, a cab's shift | Enter a zone | Declared |
+| 1, a cab's shift | Enter a zone | Handed off |
 | 1, a cab's shift | See the cabs on shift | Declared |
 | 1, a cab's shift | End a shift | Declared |
 

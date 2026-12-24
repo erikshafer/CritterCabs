@@ -17,3 +17,16 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - Install a terminal is box 2's first session, since sessions are counted by result. (Pass 1, 2026-12-24.)
 - A handoff may give a small change to a file as a patch, with the hash of the whole file, and not as an appendix. (Pass 1, 2026-12-24.)
 - Pass 1 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as box 1's passes 10 to 13 did. (Pass 1, 2026-12-24.)
+
+## The fifth slice, Enter a zone
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- A position is posted to `/cabs/{cabId}/shifts/{shiftId}/zones`. The endpoint checks the call and answers 202, with no body, once the message to the cab is saved. The cab then records the position or ignores it, as the specs say. (Pass 2, 2026-12-24.)
+- An unknown cab, or a shift the cab never had, is refused with 404, since the address names both. An unknown zone, or a time too far ahead, is refused with 400. (Pass 2, 2026-12-24.)
+- A command whose shift id differs from the address's is refused with 400, as one that names another cab is. One test covers every endpoint that has a shift in its address. (Pass 2, 2026-12-24.)
+- A newer position is recorded even when the zone is the same. Otherwise an older one that comes after it would be taken for a move. The start's own sent time counts as the first position. (Pass 2, 2026-12-24.)
+- A position that comes before the cab has recorded its start is refused as an unknown shift, and its sender sends it again. Fleet does not pass it on to the cab, where it can get ahead of the start and be lost. (Pass 2, 2026-12-24.)
+- The limit of 5 minutes ahead is in one place, `SentTime.cs`, for starts and positions. (Pass 2, 2026-12-24.)
+- Enter a zone is box 2's second session, since sessions are counted by result. (Pass 2, 2026-12-24.)
+- Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as pass 1 did. (Pass 2, 2026-12-24.)
