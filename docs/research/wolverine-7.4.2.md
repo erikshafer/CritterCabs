@@ -16,7 +16,7 @@
 | 3 | 66 pass and 18 fail, as on 7.4.1 |
 | 4 | 126 pass and the same 21 fail as on 7.4.1, run beside it |
 | 5 | Nothing lost and nothing saved twice, as in its note. The times are of the same size, on a slower machine. Messages came late in more runs than on Erik's PC, and about as often as with 7.4.1 in this container |
-| 6 | 195 pass and the same 21 fail as on 7.4.1, run beside it. Its code is in a pull request that is not merged yet |
+| 6 | 195 pass and the same 21 fail as on 7.4.1, run beside it |
 
 The repros of the spikes print what their notes give for the newest version each names. So the Wolverine issues drafted there and not opened still hold. CritterWatch did not move and was not looked at again.
 

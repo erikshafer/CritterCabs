@@ -36,7 +36,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 
 | Item | Trigger |
 |---|---|
-| Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
+| What spike 6 measured has to reach the first gRPC slice's handoff: the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant | The handoff for the first slice that uses gRPC |
 | Chapter 1's eight new specs, and the status and the ride id in its view of cabs on shift. They are in the board file and not in the C#, so See the cabs on shift and End a shift are declared without them | The handoff that declares the ride |
 | How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
@@ -63,6 +63,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
+| Four issues on WolverineFx.Grpc and `.proto` contracts, drafted for JasperFx/wolverine in spike 6's note and not opened | Erik says whether to open them |
 | A check that the spec names on the canvas match the board file. The audit in Fleet's specs compares the model with the code, and nothing compares the canvas with either | The handoff that declares the ride |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
