@@ -26,9 +26,17 @@ public class EveryEndpoint(FleetHost fleet)
     [
         ("PUT", $"/cabs/{address}/terminal", new InstallTerminal(Cab12, TerminalE12, Jan(1, 9, 5))),
         ("POST", $"/cabs/{address}/shifts", new StartShift(Cab12, Shift1, Driver4, TerminalE12, "Harbour", Jan(4, 6, 0))),
+        .. CommandsToShift1(address, Shift1),
+    ];
+
+    public static IEnumerable<(string, string, object)> CommandsToShift1(Guid cab, Guid address) =>
+    [
+        ("POST", $"/cabs/{cab}/shifts/{address}/zones", new EnterZone(Cab12, Shift1, "Old Town", Jan(4, 6, 20))),
     ];
 
     public static IEnumerable<(string, string, object)> CommandsSentToAnotherCab() => CommandsToCab12(Cab7);
+
+    public static IEnumerable<(string, string, object)> CommandsSentToAnotherShift() => CommandsToShift1(Cab12, Shift2);
 
     // A field that is left out is not read as an empty id or the year 1
     [Test]
@@ -57,6 +65,16 @@ public class EveryEndpoint(FleetHost fleet)
 
         await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
         await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two cabs");
+    }
+
+    [Test]
+    [MethodDataSource(nameof(CommandsSentToAnotherShift))]
+    public async Task A_command_that_names_another_shift_than_its_address_is_refused(string method, string address, object command)
+    {
+        using var answer = await SendAsync(method, address, command);
+
+        await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
+        await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two shifts");
     }
 
     private async Task<HttpResponseMessage> SendAsync(string method, string address, object body)

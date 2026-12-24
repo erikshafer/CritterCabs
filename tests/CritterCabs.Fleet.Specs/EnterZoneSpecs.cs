@@ -1,114 +1,149 @@
 using Bobcat;
 using Bobcat.TUnit;
 using CritterCabs.Fleet.CabShift;
+using static CritterCabs.Fleet.Specs.Known;
 
 namespace CritterCabs.Fleet.Specs;
 
 // Enter a zone. The cab says which zone it has driven into.
-[BobcatFeature("EnterZone"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<FleetHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("EnterZone"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(EnterZone), Chapter = "Cab shift")]
-public class EnterZoneSpecs
+public class EnterZoneSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
-    public void records_a_new_zone()
+    public async Task records_a_new_zone()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When EnterZone: cab 12, shift 1, Old Town, sent Jan 4, 06:20
-        // Then ZoneEntered: cab 12, shift 1, Old Town, Jan 4, 06:20
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 6, 20));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Old Town", Jan(4, 6, 20)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ZoneEntered(Cab12, Shift1, "Old Town", Jan(4, 6, 20)));
     }
 
     [Test]
-    public void ignores_an_older_position()
+    public async Task ignores_an_older_position()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ZoneEntered: cab 12, shift 1, Harbour, Jan 4, 06:30
-        // When EnterZone: cab 12, shift 1, Old Town, sent Jan 4, 06:20
-        // Then the cab handles it, and nothing is recorded
-        // And it is not refused
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ZoneEntered(Cab12, Shift1, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 6, 30));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Old Town", Jan(4, 6, 20)));
+
+        ThenResponseIs(202);
+        ThenHandled<EnterZone>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void does_nothing_the_second_time()
+    public async Task does_nothing_the_second_time()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ZoneEntered: cab 12, shift 1, Old Town, Jan 4, 06:20
-        // When EnterZone: cab 12, shift 1, Old Town, sent Jan 4, 06:20
-        // Then the cab handles it, and nothing is recorded
-        // And it is not refused
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ZoneEntered(Cab12, Shift1, "Old Town", Jan(4, 6, 20)));
+        GivenTheTimeIs(Jan(4, 6, 20));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Old Town", Jan(4, 6, 20)));
+
+        ThenResponseIs(202);
+        ThenHandled<EnterZone>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void ignores_a_position_after_the_shift()
+    public async Task ignores_a_position_after_the_shift()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        // When EnterZone: cab 12, shift 1, Station, sent Jan 4, 18:05
-        // Then the cab handles it, and nothing is recorded
-        // And it is not refused
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
+        GivenTheTimeIs(Jan(4, 18, 5));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Station", Jan(4, 18, 5)));
+
+        ThenResponseIs(202);
+        ThenHandled<EnterZone>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void ignores_a_position_from_an_earlier_shift()
+    public async Task ignores_a_position_from_an_earlier_shift()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And ShiftEnded: cab 12, shift 1, Jan 4, 18:00
-        // And ShiftStarted: cab 12, shift 2, driver 4, Harbour, Jan 5, 06:00
-        // When EnterZone: cab 12, shift 1, Station, sent Jan 5, 06:10
-        // Then the cab handles it, and nothing is recorded
-        // And it is not refused
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)),
+            new ShiftStarted(Cab12, 12, Shift2, Driver4, 4, "Harbour", Jan(5, 6, 0)));
+        GivenTheTimeIs(Jan(5, 6, 10));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Station", Jan(5, 6, 10)));
+
+        ThenResponseIs(202);
+        ThenHandled<EnterZone>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_cab_fleet_does_not_know()
+    public async Task refuses_a_cab_fleet_does_not_know()
     {
-        // Given nothing
-        // When EnterZone: cab 99, shift 1, Station, sent Jan 4, 06:20
-        // Then it is refused: "There is no such cab"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        GivenTheTimeIs(Jan(4, 6, 20));
+
+        await WhenPosted(new EnterZone(Cab99, Shift1, "Station", Jan(4, 6, 20)));
+
+        ThenRefusedWith("There is no such cab");
+        ThenResponseIs(404);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_zone_fleet_does_not_know()
+    public async Task refuses_a_zone_fleet_does_not_know()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When EnterZone: cab 12, shift 1, Moon, sent Jan 4, 06:20
-        // Then it is refused: "There is no zone called Moon"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 6, 20));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Moon", Jan(4, 6, 20)));
+
+        ThenRefusedWith("There is no zone called Moon");
+        ThenResponseIs(400);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_shift_the_cab_never_had()
+    public async Task refuses_a_shift_the_cab_never_had()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When EnterZone: cab 12, shift 2, Station, sent Jan 4, 06:20
-        // Then it is refused: "Cab 12 has no such shift"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 6, 20));
+
+        await WhenPosted(new EnterZone(Cab12, Shift2, "Station", Jan(4, 6, 20)));
+
+        ThenRefusedWith("Cab 12 has no such shift");
+        ThenResponseIs(404);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_time_too_far_ahead()
+    public async Task refuses_a_time_too_far_ahead()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And Fleet's clock says Jan 4, 06:20
-        // When EnterZone: cab 12, shift 1, Old Town, sent Jan 4, 09:20
-        // Then it is refused: "The sent time is more than 5 minutes ahead"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 6, 20));
+
+        await WhenPosted(new EnterZone(Cab12, Shift1, "Old Town", Jan(4, 9, 20)));
+
+        ThenRefusedWith("The sent time is more than 5 minutes ahead");
+        ThenResponseIs(400);
+        ThenNothingCaused();
     }
 }

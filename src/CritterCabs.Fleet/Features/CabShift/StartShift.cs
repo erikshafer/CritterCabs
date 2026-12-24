@@ -22,8 +22,6 @@ public record ShiftStarted(Guid CabId, int CabNumber, Guid ShiftId, Guid DriverI
 /// </summary>
 public static class StartShiftEndpoint
 {
-    private static readonly TimeSpan FurthestAhead = TimeSpan.FromMinutes(5);
-
     public static async Task<ProblemDetails> ValidateAsync(
         Guid cabId, StartShift command, IQuerySession session, TimeProvider time, CancellationToken token)
     {
@@ -34,7 +32,7 @@ public static class StartShiftEndpoint
         if (cab.Had(command.ShiftId)) return WolverineContinue.NoProblems;
 
         if (!Zones.Has(command.Zone)) return Refused(400, $"There is no zone called {command.Zone}");
-        if (command.SentAt > time.GetUtcNow() + FurthestAhead) return Refused(400, "The sent time is more than 5 minutes ahead");
+        if (SentTime.IsTooFarAhead(command.SentAt, time)) return Refused(400, SentTime.TooFarAhead);
 
         if (await session.LoadAsync<Driver>(command.DriverId, token) is not { } driver) return Refused(400, "There is no such driver");
 

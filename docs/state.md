@@ -4,14 +4,14 @@
 
 ## Box
 
-Box 2: seven sessions, one spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
+Box 2: seven sessions, two spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
 Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
 ## Plan: box 2's good states, cut from the bottom
 
 1. Install a terminal, green. Met on 2026-12-24: a shift can now start outside the specs.
-2. Enter a zone, green.
+2. Enter a zone, green. Met on 2026-12-24: a cab on shift says where it is.
 3. The ride modelled on the canvas and declared in code, with its specs pending. It comes before the next two, since it says when a cab is free and what an end does during a ride.
 4. See the cabs on shift, green.
 5. End a shift, green.
@@ -30,6 +30,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | 1 | 6 | 2026-12-23 | The second slice, Commission a cab, built with its 2 specs green |
 | 1 | 7 | 2026-12-23 | The third slice, Onboard a driver, built with its 3 specs green |
 | 2 | 1 | 2026-12-24 | The fourth slice, Install a terminal, built with its 6 specs green |
+| 2 | 2 | 2026-12-24 | The fifth slice, Enter a zone, built with its 9 specs green |
 
 ## Open items
 
@@ -65,7 +66,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Onboard a driver | Green |
 | 1, a cab's shift | Install a terminal | Green |
 | 1, a cab's shift | Start a shift | Green |
-| 1, a cab's shift | Enter a zone | Handed off |
+| 1, a cab's shift | Enter a zone | Green |
 | 1, a cab's shift | See the cabs on shift | Declared |
 | 1, a cab's shift | End a shift | Declared |
 
