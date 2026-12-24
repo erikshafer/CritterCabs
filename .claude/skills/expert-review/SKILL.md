@@ -27,7 +27,7 @@ Walk one working day through the model three times, step by step: as the driver,
 
 - **Take every rule that this merge would also settle, one at a time,** and ask who in the trade it hurts. Rules hide in glossary entries, notes on specs and lists of proposals, and nobody has argued for them on a card. Now is when changing one is cheapest.
 - **Compare a card's fine print with its option's name.** The option was picked by its name.
-- **Check the trade against real sources, and link them.** Search for how dispatch products and cab companies do it. These have held up: TaxiCaller's [help](https://www.taxicaller.com/en/help) and [admin manual](https://www.taxicaller.com/manuals/admin-panel/3/en), and SmartMove's [manual and driver handbook](https://smhelp.smartmovetaxis.com/). Look for the trade, not for this project: its own pages would give you someone else's review.
+- **Check the trade against real sources, and link them.** Search for how dispatch products and cab companies do it. These have held up: TaxiCaller's [help](https://www.taxicaller.com/en/help) and [admin manual](https://www.taxicaller.com/manuals/admin-panel/3/en), and SmartMove's [manual and driver handbook](https://smhelp.smartmovetaxis.com/). Look for the trade, not for this project: its own pages would give you someone else's review. If a page refuses the fetch, take another source.
 - **A sentence on what the trade does carries its link, right there.** Without a source, leave the sentence out, or say what this model does to a person instead. That needs no source.
 
 ## 3. Ask the questions
@@ -79,7 +79,17 @@ Now read the reasons, and give each finding its status:
 Copy the form of [assets/report-template.md](assets/report-template.md): every heading, in its order, with no other heading, and the labels as they stand. The fixed form lets Erik compare one review with the next. An empty section says "None."
 
 - **Your last message is the report, and nothing else.** It starts at the title. No other message of yours is read.
-- **At most 1,000 words,** counted over the whole report, links and labels too. Aim for 800. When it runs long, cut the weakest findings and not the evidence.
+- **At most 1,000 words,** counted over the whole report, links and labels too. Reports run longer than they feel, and there may be no way to count here. So write to this budget, which comes to about 800:
+
+  | Part | Budget |
+  |---|---|
+  | A finding under Settle first | 90 words: one or two short sentences for each label. Four findings at most, the ones that hurt most |
+  | A finding under Can wait | 30 words. Four at most |
+  | Held up | Five lines of 12 words |
+  | Rails, and How this was checked | 60 words each |
+  | Card | 70 words |
+
+  Before you send it, go through it once and cut: a second example, a sentence that repeats a label, the weakest finding. Keep the evidence.
 - **One card at most,** with one question in one line. When several findings stand under Settle first, the card asks about them together, such as "Take all three changes?". No question to decide means "None."
 - **Evidence** starts with one word. *Read:* a line, a spec or a source shows it. *Run:* you ran something that shows it. *Inferred:* you worked it out, and it could be wrong.
 - Write plainly, in whole sentences, for someone who is still learning the trade. Name a cab, a time and a person.
