@@ -4,15 +4,19 @@
 
 ## Box
 
-Box 1: seven sessions, seven spent. Deliverable: chapter 1's first slice built, with its specs green.
+Box 2: seven sessions, none spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
-## Plan: box 1's good states, cut from the bottom
+Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
-1. Footing: rules file, governing docs, state page, pins, the spikes folder, and an empty solution that builds. Done 2026-12-18.
-2. The five spikes in `spikes/README.md`, each with its findings note. Done 2026-12-23, when spike 5's results merged. The repo moved to WolverineFx 7.4.1 on 2026-12-22, and spike 3 was run again on it. It moved to WolverineFx 7.4.2 and Marten 10.7.0 on 2026-12-23.
-3. Charter ruled on cards. Done 2026-12-23.
-4. Chapter 1, a cab's shift, modelled on a canvas and declared in code, with its specs pending. Modelled 2026-12-23 and declared 2026-12-23, in seven slices with 42 specs.
-5. Its first slice built from a frozen handoff, with its specs green. Start a shift, done 2026-12-23.
+## Plan: box 2's good states, cut from the bottom
+
+1. Install a terminal, green. Until then no shift starts outside the specs, since a start needs the cab's terminal.
+2. Enter a zone, green.
+3. The ride modelled on the canvas and declared in code, with its specs pending. It comes before the next two, since it says when a cab is free and what an end does during a ride.
+4. See the cabs on shift, green.
+5. End a shift, green.
+
+A slice is counted as one session, and so is the ride's model. The two that are left could connect the two services.
 
 ## Ledger
 
@@ -31,7 +35,7 @@ Box 1: seven sessions, seven spent. Deliverable: chapter 1's first slice built, 
 | Item | Trigger |
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
-| The cap on boxes | Box 1 closes |
+| When a cab is free, which the view of cabs on shift does not show, and what an end does while a ride is under way | The ride's modelling session |
 | Whether a unique index on a cab's terminal holds in Fleet as it did on Marten alone, and what the cab does when two installs of one terminal clash. The one on its number holds | The handoff for Install a terminal |
 | How the office learns the id of a cab or a driver when the answer that carries it is lost. The same number sent again is refused, and no view shows a cab that has never been on shift, or any driver's id | The handoff for Install a terminal, which needs the cab's id |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
