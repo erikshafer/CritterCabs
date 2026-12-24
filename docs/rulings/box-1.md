@@ -159,3 +159,19 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - `ShiftEnded`'s cab id gets the identity mark in the model that the import lost. (Pass 11, 2026-12-23.)
 - Good state 5, the first slice built, is box 1's fifth session, since sessions are counted by result. (Pass 11, 2026-12-23.)
 - Pass 11 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as pass 10 did. (Pass 11, 2026-12-23.)
+
+## The second slice, Commission a cab
+
+Ruled on cards on 2026-12-23:
+
+- Commission a cab is the slice built after Start a shift. (Pass 12, 2026-12-23; the option Claude recommended.)
+- A start that names two different cabs, one in its address and one in its command, is refused with 400, and a test covers the 422 for a field that is left out. This replaces "The address says which cab it is, whatever the command says", under "The first slice, Start a shift" above. (Pass 12, 2026-12-23; the option Claude recommended.)
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- The refusal of two cabs reads "The address and the command name two cabs", and is checked before anything else. A later endpoint that has a cab's id in its address does the same. (Pass 12, 2026-12-23.)
+- A cab is commissioned by a post to `/cabs`. The endpoint writes `CabCommissioned` itself, and answers 201 once the cab is saved. The body is the cab's id, and the `Location` header is `/cabs/{cabId}`, which nothing answers yet. (Pass 12, 2026-12-23.)
+- A number in use is refused with 409. The endpoint looks for the number first, and a unique index on the cab's snapshot refuses the second of two at the same instant with the same answer. (Pass 12, 2026-12-23.)
+- A rule that belongs to no slice, or that needs more than one act, is tested by a plain TUnit test beside the specs, and the audit does not count it. (Pass 12, 2026-12-23.)
+- Commission a cab is box 1's sixth session, since sessions are counted by result. (Pass 12, 2026-12-23.)
+- Pass 12 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 10 and 11 did. (Pass 12, 2026-12-23.)
