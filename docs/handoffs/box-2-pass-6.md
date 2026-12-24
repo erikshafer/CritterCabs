@@ -21,12 +21,16 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
 | A | `docs/skills/expert-review/ec.md` | New: the EC, and the cases |
 | B | `.claude/skills/expert-review/assets/report-template.md` | New: the report's contract |
 
-2. Write the cases `ride-rule`, `ride-before` and `ride-after` with their graders, and fill their files as Context says. Run `ride-rule` once, with a `SKILL.md` that holds only its front matter. Start it yourself. If it is refused with "is not a trusted plugin directory", Claude Code has to ask Erik once whether the repo is trusted, and a thread cannot answer. Then give Erik the whole command on one line, to run in a terminal at the repo root and answer with `y`. That run is then the first one, and nothing else in this pass needs Erik to type. Do not pass `--trust-plugin`, since that answer is Erik's. The run shows what the rule finds by itself, before the skill exists. Say in the thread what that run cost and how long it took.
-3. Write `SKILL.md` and its question lists, from the material Context names.
-4. Run `ride-before` and `ride-after` once each, read both reports and transcripts, and improve the skill. Three such rounds at most.
-5. Freeze the skill's words. Only then have a new agent plant the three faults, in a copy of `f030c35`'s files outside the repo. It gets the EC's line on `ride-seeded`, and not this handoff, the skill or the repo. None of the faults is K1, K2 or K3, and each is planted in every file that states the rule, so that comparing two files does not give it away. It returns a patch, and one line for each fault. Write that case.
-6. Run all four cases, three runs each, with nothing changed between runs.
-7. Report the scores, with the reports of one `ride-after` run and one `ride-seeded` run in full, for Erik to read.
+2. Try the eval command before building on it. Give the skill's folder its `plugin.json`, a `SKILL.md` that holds only its front matter, and one throwaway case, `case-0`: a prompt that asks for the word "ready", and one grader that matches it. Run it once, with `--model claude-haiku-5-5` in the command that Context gives.
+   - **Erik's one step comes here, if at all.** Start the command yourself. If it is refused with "is not a trusted plugin directory", Claude Code has to ask Erik once whether the repo is trusted, and a thread cannot answer. Then give Erik the whole command on one line, to run in a terminal at the repo root and answer with `y`. Nothing else in this pass needs Erik to type. Do not pass `--trust-plugin`, since that answer is Erik's.
+   - **If the run fails to start,** the stop clause holds, before any case is written. On Windows an open bug can fail every run with `ENAMETOOLONG` ([claude-code 116563](https://github.com/anthropics/claude-code/issues/116563)).
+   - Delete `case-0` once it has passed. Its cost counts, but it is not one of the 19 runs.
+3. Write the cases `ride-rule`, `ride-before` and `ride-after` with their graders, and fill their files as Context says. Run `ride-rule` once, with a `SKILL.md` that holds only its front matter. It shows what the rule finds by itself, before the skill exists. Say in the thread what that run cost and how long it took.
+4. Write `SKILL.md` and its question lists, from the material Context names.
+5. Run `ride-before` and `ride-after` once each, read both reports and transcripts, and improve the skill. Three such rounds at most.
+6. Freeze the skill's words. Only then have a new agent plant the three faults, in a copy of `f030c35`'s files outside the repo. It gets the EC's line on `ride-seeded`, and not this handoff, the skill or the repo. None of the faults is K1, K2 or K3, and each is planted in every file that states the rule, so that comparing two files does not give it away. It returns a patch, and one line for each fault. Write that case.
+7. Run all four cases, three runs each, with nothing changed between runs.
+8. Report the scores, with the reports of one `ride-after` run and one `ride-seeded` run in full, for Erik to read.
 
 **Done when.** Checks that are commands go into the report's Verified, each as the command and its full output. The rest are for the look-over to judge. `BASE` is the hash of the commit on `main` that adds this handoff; the report names it.
 
@@ -90,20 +94,20 @@ git archive b109d99 AGENTS.md docs/charter.md docs/cut-list.md docs/glossary.md 
 ```
 
 - **Not in this pass.** `AGENTS.md` keeps its rule until Erik has read the scores. A skill for each subject, a cold reader and a mutation critic as skills, and a reviewer on another maker's model all wait.
-- **Checked before the freeze,** on 2026-12-24. Both commits hold the paths above, 18 entries each. In Claude Code 2.1.358, a skill with model invocation off is listed as a command under both names above. The look-over ran one case to its end against a stand-in for the model, on Linux: the prompt started the skill, the run could read its case's files and the skill's own, and it was refused its graders and the rest of the repo. The trust question came once, for the whole repo. No case has run on a real model, since the cloud container is not signed in, and none on Windows. Nobody has looked at Erik's PC for its version of Claude Code.
+- **Checked before the freeze,** on 2026-12-24. Both commits hold the paths above, 18 entries each. In Claude Code 2.1.358, a skill with model invocation off is listed as a command under both names above. The look-over ran one case to its end against a stand-in for the model, on Linux: the prompt started the skill, the run could read its case's files and the skill's own, and it was refused its graders and the rest of the repo. The trust question came once, for the whole repo. No case has run on a real model, since the cloud container is not signed in, and none on Windows. That is why step 2 comes first. Nobody has looked at Erik's PC for its version of Claude Code.
 - **Skills run while drafting:** `handoff-lint`, over this handoff, as its pull request says.
 - **From earlier reports, still true:** the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity. None of that is a deviation. The pass adds no attribution of its own.
 
 ## Constraints
 
 - Touch nothing this handoff does not name: no project, no package, no CI workflow, no other skill.
-- **Cost.** Up to 19 runs are planned: 1, then 3 rounds of 2, then 12. The pass may spend 100 dollars at list price in all. More than that needs Erik's yes first. Add up `costUsd` from each `aggregate-result.json`, with thrown-away runs and the judge's calls in it. After the first run, and again after each round, take that total and add every run still planned, at the price of the dearest run so far. If that passes 100, stop and ask Erik before the next run. `--max-cost-usd` is the backstop: it starts no new run once the money is gone, and the command then ends with exit code 2. That is a stop too.
+- **Cost.** Up to 19 runs are planned: 1, then 3 rounds of 2, then 12. The pass may spend 100 dollars at list price in all. More than that needs Erik's yes first. Add up `costUsd` from each `aggregate-result.json`, with thrown-away runs and the judge's calls in it. After the first run of `ride-rule`, and again after each round, take that total and add every run still planned, at the price of the dearest run so far. If that passes 100, stop and ask Erik before the next run. `--max-cost-usd` is the backstop: it starts no new run once the money is gone, and the command then ends with exit code 2. That is a stop too.
 - **A run that broke off is not a score.** One that ends on an API error or a usage limit scores 0 and is not graded. Run it again once the limit has reset, count what both cost, and say so.
 - **The answers must not leak.** They stand in this repo, in pull request 40 and in the EC. A run gets its case's folder and nothing else of this repo. If a transcript shows that a run read this repo's files anywhere else, on disk or on the web, throw that run away and say so.
 - Do not edit this file, the EC or the report's template, and do not merge. Where the EC or the template turns out wrong, propose the change in the report.
 - Every departure from this handoff, and every choice it left open that a reader would want to know, is one numbered deviation in the report.
 - Commit messages and the pull request body carry no AI attribution.
-- Stop clause: if `claude plugin eval` cannot run on Erik's PC, stop. Finish the report's Summary with what you found, push the branch and open the pull request, so the stop arrives as a report.
+- Stop clause: if `claude plugin eval` cannot run on Erik's PC, stop, and write no harness in its place. Finish the report's Summary with what you found, push the branch and open the pull request, so the stop arrives as a report.
 
 ---
 
