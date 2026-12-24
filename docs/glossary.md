@@ -55,7 +55,7 @@
 - **Fleet.** The service that holds the company's cabs and their shifts.
 - **Floor.** The lowest version of another package that a package declares it needs.
 - **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
-- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts when it becomes free or enters another zone.
+- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it enters another zone, drops a customer off, or its driver says no to an offer or doesn't answer it. A cab that loses a ride goes on with the wait it had, unless it can't come.
 - **Freeze.** A handoff is frozen when the pull request that adds it merges to `main`; it is not edited after.
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
 - **Green.** The last stage of a slice: its specs pass.
@@ -76,7 +76,7 @@
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
 - **Known finding.** A finding on a frozen handoff that Erik has ruled stays. The list changes only by his ruling.
-- **Lapse.** What an offer does when nobody answers it in time.
+- **Lapse.** What an offer does when nobody answers it in time. Dispatch lets it lapse 6 seconds after the time the driver was given.
 - **Layout.** In a spike's specs, one way of giving them hosts and ordering them: a host for each spec or one they share, in parallel or one at a time, with a reset or without.
 - **Leader.** The one node that decides which node owns each slot. Another takes over when it stops.
 - **Lease.** A time limit on a claim, after which another call may take the work over.

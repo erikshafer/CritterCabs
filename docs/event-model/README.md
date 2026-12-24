@@ -5,8 +5,8 @@ The model is drawn on a canvas outside the repo, the Claude whiteboard [CritterC
 | Chapter | Board file | Slices | Specs |
 |---|---|---|---|
 | 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 53 |
-| 2, a ride: Dispatch | [`chapter-2-dispatch.json`](chapter-2-dispatch.json) | Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse, Record the pick-up, Record the drop-off, Cancel a ride, See a ride | 54 |
-| 2, a ride: Fleet | [`chapter-2-fleet.json`](chapter-2-fleet.json) | Find a free cab, Put the offer to the cab, See the terminal, Accept an offer, Confirm the ride to the cab, Decline an offer, Pick the customer up, Drop the customer off, Release a cab | 67 |
+| 2, a ride: Dispatch | [`chapter-2-dispatch.json`](chapter-2-dispatch.json) | Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse, Record the pick-up, Record the drop-off, Cancel a ride, See a ride | 60 |
+| 2, a ride: Fleet | [`chapter-2-fleet.json`](chapter-2-fleet.json) | Find a free cab, Put the offer to the cab, See the terminal, Accept an offer, Confirm the ride to the cab, Decline an offer, Pick the customer up, Drop the customer off, Release a cab | 74 |
 
 Chapter 2 has a file for each service, since the import's `--model` is one service's name. Its slices run in one timeline on the canvas. Eight specs of chapter 1 came with chapter 2 on 2026-12-24: four in See the cabs on shift and four in End a shift.
 
@@ -32,7 +32,7 @@ critterstack import-event-model docs/event-model/chapter-2-dispatch.json --model
 critterstack import-event-model docs/event-model/chapter-2-fleet.json --model Fleet --namespace CritterCabs.Fleet --out <folder>
 ```
 
-Both were tried on 2026-12-24 with critterstack 1.0.0. They gave nine slices and 54 specs, and nine slices and 67. The C# of each compiled against Marten 10.7.0. The first prints two lines to check, that `OfferTurnedDown` and `OfferLapsed` are on the ride's stream, and both guesses are right.
+Both were tried on 2026-12-24 with critterstack 1.0.0. They gave nine slices and 60 specs, and nine slices and 74. The C# of each compiled against Marten 10.7.0. The first prints two lines to check, that `OfferTurnedDown` and `OfferLapsed` are on the ride's stream, and both guesses are right.
 
 - Both write to a folder `Features/CabRide`.
 - Fleet's import writes `Cab.cs`, `ShiftStarted.cs`, `ZoneEntered.cs` and `ShiftEnded.cs` again, since its specs start from chapter 1's events. The ones in `Features/CabShift` stay, and these four go.
@@ -63,15 +63,18 @@ None of this is built. It comes from the modelling, the spikes, and a simulation
 - **Dispatch decides.** A cab's yes is a claim. Dispatch confirms it, or releases the cab. It answers every yes, also for a ride that is over, or the cab waits for ever. In the simulation, leaving out that release left cabs stuck.
 - **A crossing** goes by gRPC. A queue stays open for one that gRPC turns out not to suit (`docs/rulings/box-2.md`). The sender saves the message in its own queue, and a handler makes the gRPC call, as spike 2 found. A confirmation, a release and the three notices to Dispatch are sent again until they arrive, with no limit, since each frees something. An offer is sent again only until its time is over.
 - **Asking for a cab.** The saga doesn't call Fleet itself. It sends a message to an ordinary handler, which asks and brings the answer back.
-- **The ride id is the key.** A ride is offered to a cab once at most, so the ride id and the cab id tell a repeat from a new offer. The cab has to remember its last ride, to know a repeated drop-off or decline.
+- **The offer id is the key.** A cab can get the same ride offered twice, so the ride id and the cab id don't tell a repeat from a new offer. Dispatch makes an id for each offer, and the offer, its answers, its lapse, the confirmation and the release carry it. Pick-ups and drop-offs go by the ride id, since a ride is assigned once. The cab has to remember its last offer and its last ride, to know a repeat. In the simulation, telling offers apart by the ride alone left rides stuck.
+- **Who is asked again.** Only a driver's own no rules a cab out for a ride. Dispatch gives Fleet two lists: the cabs whose driver said no, which are left out, and the cabs asked already, which come last. Find a free cab has to read the same saved state as the check of an offer. Otherwise a cab that Fleet has just refused could be found again at once, over and over.
+- **Giving up.** After 10 minutes Dispatch asks Fleet no more, even if a cab is free. Otherwise a cab that never answers would be asked for ever. An offer that is open at that moment runs to its end first.
+- **A yes on its way.** The driver has 30 seconds, and Dispatch lets the offer lapse after 36. That covers one wait of up to 5 seconds between two copies of Fleet. In the simulation a yes could meet two such waits in a row, and 2% of the yeses still lost the ride, against 22% at 30 seconds. With one copy none did.
 - **A repeated offer is not a no.** Fleet looks first whether the cab has had this offer, and only then whether the cab is free. Otherwise the repeat of an offer that the driver accepted would come back as a refusal.
-- **A no without a driver.** When Fleet refuses an offer, Dispatch takes it as a no, and looks for the next cab.
+- **A no without a driver.** When Fleet refuses an offer, Dispatch takes it as a no from Fleet, and looks for the next cab. The cab can be asked again.
 - **Whose clock.** Dispatch's clock decides when an offer lapses and when a ride is given up. Fleet's clock decides whether a yes is in time, and how long a cab has waited. A terminal's sent time decides neither. The two services' clocks have to agree to within a second or two.
 - **A pick-up beats a cancel.** The two can cross. A customer who is on board has a ride, so the cab ignores the release, and Dispatch starts the ride it had cancelled. So a ride's saga can't be closed when it is cancelled.
 - **A drop-off can overtake its pick-up,** since the calls between the services don't keep their order.
 - **The wait between two copies of Fleet.** A cab's message can wait up to 5 seconds, and up to 54 were measured after a copy was killed (see "A position right after its start" above). For a ride that means:
   - An offer can lose up to 5 of its 30 seconds before the driver sees it. After a kill it can come too late, and the cab ignores it.
-  - A yes can take that long too, and lose the ride although it was sent in time.
+  - A yes can take that long too. The 6 seconds that Dispatch waits longer cover the first 5, but not a killed copy, so a yes can still lose the ride although it was sent in time.
   - A cab is found only once its start is recorded, so no offer can get ahead of a start. One whose end was answered but not yet recorded can still be found. It ignores the offer, which then lapses.
   - An end sent right after a drop-off is refused with "Cab 12 has a ride" until the drop-off is recorded. The sender sends it again, as with a position after a start.
 - **A dead terminal.** The office takes the ride id from the view of cabs on shift. It cancels the ride before the pick-up, or records the drop-off after it. Then it can end the shift.

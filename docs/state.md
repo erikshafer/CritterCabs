@@ -38,9 +38,14 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
 | Chapter 1's eight new specs, and the status and the ride id in its view of cabs on shift. They are in the board file and not in the C#, so See the cabs on shift and End a shift are declared without them | The handoff that declares the ride |
-| How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is about 8, which is an estimate | Box 2's close |
+| How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | How long a claimed cab waits when Dispatch is down. It has a ride until Dispatch answers, so it can't end its shift | The handoff for Accept an offer |
+| The office's board says On the way after a driver's yes, while the cab's own terminal says Waiting, since Dispatch has not decided yet. The expert's review proposes Waiting on both | The handoff for See the cabs on shift |
+| No spec says that a cab's wait goes by Fleet's clock. Every example has one time for both clocks, so code that used the terminal's time would pass | The handoff for Find a free cab |
+| A cab that can't come stands free after the cancel and is offered the next ride, until the office ends its shift | The handoff for Cancel a ride |
+| The time of a pick-up or a drop-off is not checked. A start or a position more than 5 minutes ahead is refused | The handoff for Pick the customer up |
+| Twelve specs of chapter 2 say the same thing, that an unknown cab or ride is refused. One test for each service would do | The handoff that declares the ride |
 | How the office sees which terminal a cab has, which no view shows. So it can't see either that a cab ignored an install that was answered 202 | The handoff for See the cabs on shift |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
 | An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
