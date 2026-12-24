@@ -18,6 +18,7 @@
 - **Canvas.** The board the Event Model is drawn on, a Claude whiteboard. It is the model's source.
 - **Card.** One decision put to Erik: one question, two to four options, the recommended one first.
 - **Cascade.** A message that a handler returns, which Wolverine sends once the handler's own work is saved.
+- **Case.** One prompt with its files and graders, on which a skill is tested.
 - **Channel.** What a gRPC client keeps to reach one service: its address, its connection and its settings. Many calls share one.
 - **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
 - **CI.** Continuous integration: the GitHub Actions workflow that builds the solution and runs the specs on each pull request.
@@ -59,6 +60,7 @@
 - **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it enters another zone, drops a customer off, or its driver says no to an offer or doesn't answer it. A cab that loses a ride goes on with the wait it had, unless it can't come.
 - **Freeze.** A handoff is frozen when the pull request that adds it merges to `main`; it is not edited after.
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
+- **Grader.** One pass or fail check on what a run of a case produced. A pattern, a count of tool calls or a judge decides it.
 - **Green.** The last stage of a slice: its specs pass.
 - **gRPC.** A way for one service to call another over HTTP/2, with contracts written as protobuf. Wolverine's support for it is the WolverineFx.Grpc package.
 - **Grpc.Tools.** The package that turns a `.proto` file into C# when a project builds: a class for each message, a typed client and a base class for the service.
@@ -74,6 +76,7 @@
 - **Install.** To make a terminal the one that speaks for a cab. Installing another replaces it.
 - **Interceptor.** Code that runs around every gRPC call of a client or a service. Wolverine adds its headers and its error handling with them.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
+- **Judge.** A model that grades one soft EC, by two votes of three.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
 - **Known finding.** A finding on a frozen handoff that Erik has ruled stays. The list changes only by his ruling.
@@ -104,12 +107,15 @@
 - **Pending spec.** A spec in the Declared stage: an acceptance spec whose body holds its Given, When and Then as comments, and throws until its slice is built.
 - **Pin.** An exact version, written in one place.
 - **Pinned list.** Things that came up mid-box, one line each on the state page. It has nothing to do with version pins.
+- **Plugin.** The form in which `claude plugin eval` loads a skill: the skill's folder with a `.claude-plugin/plugin.json` in it.
 - **Position.** Where a cab says it is. In v1 it is a zone.
 - **PostgreSQL queues.** Wolverine's queues kept in PostgreSQL tables, in place of a broker. V1 carries its messages on them.
 - **Prerelease.** A version with a label after a hyphen, such as 7.0.0-rc.1, published ahead of its release. A stable version has no label.
 - **Projection.** In Marten, the code that works a view or a snapshot out from events. An inline projection does it in the same transaction that saves the events.
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
 - **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
+- **Question list.** The questions an expert review asks about one subject, such as messaging. It is a file of the skill.
+- **Rails.** The goal, the charter and the session budget. Work that conflicts with one of the first two is off the rails.
 - **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Refusal.** An answer that turns a command down in the same call, with the reason in words.
@@ -123,9 +129,10 @@
 - **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
 - **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
-- **Seeded fault.** A mistake put into a copy of a handoff on purpose, to see whether a check finds it.
+- **Seeded fault.** A mistake put into a copy of a handoff or a model on purpose, to see whether a check finds it.
 - **Service.** One separately run app of CritterCabs. Services call each other by gRPC. V1 has two, Dispatch and Fleet.
 - **Session.** One sitting of Erik's attention with a stated outcome. An unattended run does not count; reviewing it does. Box 1's are counted by result, on Erik's ruling: its five spikes are one session.
+- **Settle first, Can wait.** The two grades of a finding in an expert review. Its verdict on the work is Sound, Change first or Off the rails. The EC of `expert-review` defines all five.
 - **Shape.** In a spike, one of the ways of building a thing that its measurements compare.
 - **Shared clock.** Bobcat's clock that a spec moves, registered in the app with `ShareClock()`, so that the app and the spec read the same time.
 - **Shift.** The time a cab is at work, from when it starts until it ends. A cab takes rides only on shift.
@@ -148,6 +155,7 @@
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
 - **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.
 - **Tracked session.** Wolverine's testing tool that runs an act and waits until every message it caused has been handled, recording what happened.
+- **Transcript.** The record of all that a run did and said.
 - **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. The rows are in `docs/skills/triage.md`.
 - **Trigger.** The named event that reopens a parked item or moves a pin.
 - **TUnit.** The test runner the specs run on.
