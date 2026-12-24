@@ -37,7 +37,17 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | Item | Trigger |
 |---|---|
 | Spike 6, `.proto` contracts: a call into the cab through an ordinary handler, and two services in one spec run on `.proto` clients | Before the first slice that uses gRPC, while chapter 1 goes on |
-| When a cab is free, which the view of cabs on shift does not show, and what an end does while a ride is under way | The ride's modelling session |
+| Chapter 1's eight new specs, and the status and the ride id in its view of cabs on shift. They are in the board file and not in the C#, so See the cabs on shift and End a shift are declared without them | The handoff that declares the ride |
+| How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
+| A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
+| How long a claimed cab waits when Dispatch is down. It has a ride until Dispatch answers, so it can't end its shift | The handoff for Accept an offer |
+| The office's board says On the way after a driver's yes, while the cab's own terminal says Waiting, since Dispatch has not decided yet. The expert's review proposes Waiting on both. The board also says Free while an offer is open, and by the glossary such a cab is not free | The handoff for See the cabs on shift |
+| No spec says that a cab's wait goes by Fleet's clock. Every example has one time for both clocks, so code that used the terminal's time would pass | The handoff for Find a free cab |
+| No spec says that a cancel is refused once no cab was found. The canvas says it, and the board file's example has only a completed ride | The handoff for Cancel a ride |
+| A driver's no that reaches Dispatch after the lapse is ignored. So the cab can be asked again for the ride although its driver said no, and the driver has to say no again | The handoff for Take a cab's no |
+| A cab that can't come stands free after the cancel and is offered the next ride, until the office ends its shift | The handoff for Cancel a ride |
+| The time of a pick-up or a drop-off is not checked. A start or a position more than 5 minutes ahead is refused | The handoff for Pick the customer up |
+| Twelve specs of chapter 2 say the same thing, that an unknown cab or ride is refused. One test for each service would do | The handoff that declares the ride |
 | How the office sees which terminal a cab has, which no view shows. So it can't see either that a cab ignored an install that was answered 202 | The handoff for See the cabs on shift |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
 | An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
@@ -47,12 +57,13 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
 | Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls. With two copies of Fleet, a shift's first position can be refused for up to 5 seconds after its start was answered, since that is how often a copy looks into its queue. Either of two Wolverine settings cut that to about half a second in a trial: a `PollingInterval` of 250 milliseconds, or `EnableQueueNotifications`. Their code is in `docs/handoffs/box-2-pass-2.md`, under Context | The first run with two nodes of a service |
 | What a terminal does when a position is refused because the cab has not recorded its start yet. It has to send the position again, and it needs a limit. The refusal reads the same as one for a wrong shift, and as one for a start that was answered 202 and then ignored by the cab, where sending again never helps. After a copy of Fleet was killed, the wait was up to 54 seconds | The first program that starts a shift, such as a terminal or a simulator |
-| The same wait around the end of a shift. An end sent right after its start would find no such shift, and a start sent right after an end is refused, since the cab still counts as on shift | The handoff for End a shift |
+| The same wait around the end of a shift. An end sent right after its start would find no such shift, and a start sent right after an end is refused, since the cab still counts as on shift. An end sent right after a drop-off is refused too, since the cab still has the ride | The handoff for End a shift |
+| What a terminal does when its clock ran ahead, by less than the limit of 5 minutes, and is then put right. The cab ignores its true positions, which are answered 202, until the true time passes the newest one. Measured at 4 minutes | The first program that starts a shift, such as a terminal or a simulator |
 | Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
 | How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
-| A check that the spec names on the canvas match the board file. The audit in Fleet's specs compares the model with the code, and nothing compares the canvas with either | Chapter 2's board file is written |
+| A check that the spec names on the canvas match the board file. The audit in Fleet's specs compares the model with the code, and nothing compares the canvas with either | The handoff that declares the ride |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
 
@@ -69,6 +80,24 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Enter a zone | Green |
 | 1, a cab's shift | See the cabs on shift | Declared |
 | 1, a cab's shift | End a shift | Declared |
+| 2, a ride | Request a ride, in Dispatch | Modelled |
+| 2, a ride | Find a free cab, in Fleet | Modelled |
+| 2, a ride | Offer the ride to a cab, in Dispatch | Modelled |
+| 2, a ride | Put the offer to the cab, in Fleet | Modelled |
+| 2, a ride | See the terminal, in Fleet | Modelled |
+| 2, a ride | Accept an offer, in Fleet | Modelled |
+| 2, a ride | Assign the ride, in Dispatch | Modelled |
+| 2, a ride | Confirm the ride to the cab, in Fleet | Modelled |
+| 2, a ride | Decline an offer, in Fleet | Modelled |
+| 2, a ride | Take a cab's no, in Dispatch | Modelled |
+| 2, a ride | Let an offer lapse, in Dispatch | Modelled |
+| 2, a ride | Pick the customer up, in Fleet | Modelled |
+| 2, a ride | Record the pick-up, in Dispatch | Modelled |
+| 2, a ride | Drop the customer off, in Fleet | Modelled |
+| 2, a ride | Record the drop-off, in Dispatch | Modelled |
+| 2, a ride | Cancel a ride, in Dispatch | Modelled |
+| 2, a ride | Release a cab, in Fleet | Modelled |
+| 2, a ride | See a ride, in Dispatch | Modelled |
 
 ## Pinned list
 

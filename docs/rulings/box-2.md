@@ -30,3 +30,43 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - The limit of 5 minutes ahead is in one place, `SentTime.cs`, for starts and positions. (Pass 2, 2026-12-24.)
 - Enter a zone is box 2's second session, since sessions are counted by result. (Pass 2, 2026-12-24.)
 - Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as pass 1 did. (Pass 2, 2026-12-24.)
+
+## Modelling the ride
+
+Ruled on cards on 2026-12-24:
+
+- The offer goes to the free cab that has waited longest in the ride's zone, or in any zone when that one has none. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Dispatch alone decides that a cab has the ride. A cab's yes is a claim until Dispatch confirms it. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Dispatch finds a free cab by asking Fleet each time, in one gRPC call. It keeps no copy of the cabs. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Everything that Dispatch and Fleet send each other goes by gRPC, and each has its own database. This settles the charter's line on PostgreSQL queues, which could be read two ways: the queues are inside each service. (Modelling the ride, 2026-12-24; the option Claude recommended.) Erik added that a queue stays open: "I am very open to using queues in the future if we need to change functionality behavior or find gRPC is not ideal for something." `docs/state.md` holds it as an open item.
+- An end of a shift is refused while the cab has a ride, with "Cab 12 has a ride". The driver finishes the ride first, or the office cancels it or records its drop-off. The view of cabs on shift says which cabs are free. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- One cancel, with a reason, covers a customer who changes their mind, a no-show and a cab that can't come. The customer or the office sends it, until the pick-up. Handing a ride back and a driver's own no-show are on the cut list. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+- Dispatch looks for a cab every 30 seconds for up to 10 minutes. Then the ride ends with no cab found, and the customer is told. (Modelling the ride, 2026-12-24; the option Claude recommended.)
+
+Ruled on a card on 2026-12-24, after an expert's review of the model in a thread that had no part in making it. Erik took all three changes (Modelling the ride, 2026-12-24; the option Claude recommended):
+
+- A cab that loses a ride keeps its place in the zone: after a cancel, a no-show, a yes that came too late, or an offer taken back.
+- Dispatch waits 6 seconds longer for an answer than the driver was given: 36 seconds, and the driver has 30.
+- Only a driver's own no rules a cab out for a ride. When no other cab is free, one that let the offer lapse, or that Fleet refused, may be asked again. So each offer has an id, and its messages carry it.
+
+Proposed in the model's pull request, and ruled by its merge:
+
+- Chapter 2, a ride, has 18 slices, nine in Dispatch and nine in Fleet, with 134 specs. It has a board file for each service, since the import takes one service at a time. (Modelling the ride, 2026-12-24.)
+- Chapter 1 gets eight more specs, four in See the cabs on shift and four in End a shift, and has 53. Its view of cabs on shift gains a status and a ride id. (Modelling the ride, 2026-12-24.)
+- The ride is a saga kept as an event stream, one for each ride. (Modelling the ride, 2026-12-24.)
+- Whoever asks for a ride makes its id, so that a request sent twice is one ride. (Modelling the ride, 2026-12-24.)
+- An offer holds for 30 seconds, and a cab gets no second offer while one is open. (Modelling the ride, 2026-12-24.)
+- Dispatch asks a cab that was not asked yet first, in any zone, and one that was asked already only when there is no other. (Modelling the ride, 2026-12-24.)
+- After 10 minutes Dispatch looks no more, even if a cab is free. Otherwise a cab that never answers would be asked for ever. (Modelling the ride, 2026-12-24.)
+- A cab whose ride was cancelled with the reason Cab can't come goes to the back of its zone. The review suggested this exception, and it was not on the card. So the release carries the cancel's own reason. (Modelling the ride, 2026-12-24.)
+- Dispatch's own clock decides when an offer lapses and when a ride is given up. Fleet's clock decides whether a yes is in time and how long a cab has waited. No sent time decides any of these. (Modelling the ride, 2026-12-24.)
+- A cab's wait starts again when it drops a customer off, enters another zone, or its driver says no to an offer or doesn't answer it. The same zone reported again changes nothing. (Modelling the ride, 2026-12-24.)
+- The offer shows the driver the zone. The address comes with the confirmation. (Modelling the ride, 2026-12-24.)
+- When Fleet refuses an offer, Dispatch takes it as a no and looks for another cab at once. (Modelling the ride, 2026-12-24.)
+- A pick-up beats a cancel that crosses it: the customer is on board, so the ride goes on. A drop-off may reach Dispatch before its pick-up, and completes the ride. (Modelling the ride, 2026-12-24.)
+- The reasons for a cancel are Customer cancelled, No-show and Cab can't come. The terminal shows the driver why a ride is gone. (Modelling the ride, 2026-12-24.)
+- The office can record a drop-off for a cab whose terminal is dead, with the ride id from the view of cabs on shift. (Modelling the ride, 2026-12-24.)
+- V1 has no destination, no customer's name and no step for arriving at the door. (Modelling the ride, 2026-12-24.)
+- Both ends of a crossing are built in one session. That makes 8 sessions for the ride at best, and 10 to 12 likely, and not 18. It is an estimate, and box 2's close looks at it again. (Modelling the ride, 2026-12-24.)
+- The path from the request to the drop-off is built first, and then the no, the lapse and the cancel. If the cap comes early, what is cut is then not v1's exit. (Modelling the ride, 2026-12-24.)
+- The model and its declaration in code are together box 2's third session. (Modelling the ride, 2026-12-24.)

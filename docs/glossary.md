@@ -26,11 +26,14 @@
 - **Code-first.** gRPC contracts written as C# interfaces and classes, with no `.proto` file. Its opposite is proto-first.
 - **COMB.** An id that starts with the time it was made, so that ids sort in the order they were made. CritterCabs uses its standard form, UUID version 7.
 - **Commission.** To make a vehicle one of the company's cabs, with its number. It is done once for each cab, and is not a shift.
+- **Confirm.** Dispatch telling a cab that a ride is its own. Until then the cab's yes is a claim on the ride, and the driver has no address.
 - **Console.** CritterWatch's own app, which receives telemetry from the watched services and shows it on its pages.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
 - **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. Pinned, and it comes in with the first slice that uses both services.
+- **Crossing.** One message from Dispatch to Fleet, or from Fleet to Dispatch.
+- **Customer.** A person who asks the company for a ride.
 - **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.
 - **Dead letter.** A message Wolverine has stopped trying to handle, kept aside in its message storage with the error that stopped it.
 - **Deadline.** The time by which a gRPC call must be answered. When it passes, the caller stops waiting.
@@ -52,6 +55,7 @@
 - **Fleet.** The service that holds the company's cabs and their shifts.
 - **Floor.** The lowest version of another package that a package declares it needs.
 - **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
+- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it enters another zone, drops a customer off, or its driver says no to an offer or doesn't answer it. A cab that loses a ride goes on with the wait it had, unless it can't come.
 - **Freeze.** A handoff is frozen when the pull request that adds it merges to `main`; it is not edited after.
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
 - **Green.** The last stage of a slice: its specs pass.
@@ -72,6 +76,7 @@
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
 - **Known finding.** A finding on a frozen handoff that Erik has ruled stays. The list changes only by his ruling.
+- **Lapse.** What an offer does when nobody answers it in time. Dispatch lets it lapse 6 seconds after the time the driver was given.
 - **Layout.** In a spike's specs, one way of giving them hosts and ordering them: a host for each spec or one they share, in parallel or one at a time, with a reset or without.
 - **Leader.** The one node that decides which node owns each slot. Another takes over when it stops.
 - **Lease.** A time limit on a claim, after which another call may take the work over.
@@ -85,10 +90,11 @@
 - **Model invocation.** Claude loading a skill by its own choice, because a request seems to match it. `disable-model-invocation: true` turns it off.
 - **Modelled.** The first stage of a slice: it is on the canvas.
 - **Modelling session.** A session in which a chapter is modelled on the canvas.
+- **No-show.** A customer who is not there when the cab comes. It is one of the reasons for a cancel.
 - **Node.** One running process of a service. A service with two nodes shares its actors' slots between them.
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
-- **Offer.** Dispatch asking a cab to take a ride. It holds until a time it states, and the cab accepts it, declines it or lets it lapse.
-- **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift and can end a shift.
+- **Offer.** Dispatch asking a cab to take a ride. It holds until a time it states, 30 seconds after it was made, and the cab accepts it, declines it or lets it lapse.
+- **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift, can end a shift, and can cancel a ride or record its drop-off.
 - **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
@@ -101,6 +107,7 @@
 - **Prerelease.** A version with a label after a hyphen, such as 7.0.0-rc.1, published ahead of its release. A stable version has no label.
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
 - **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
+- **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Refusal.** An answer that turns a command down in the same call, with the reason in words.
 - **Report.** What a pass writes back: its plan and projected spend, written before the work; then what was done under each of the handoff's headings; then a summary of what was verified, what deviated and what was spent.

@@ -3,3 +3,10 @@
 | Item | Parked on | Trigger |
 |---|---|---|
 | Fares and payment | 2026-12-23 | A scenario first needs a price on a ride |
+| Handing a ride back, so that Dispatch finds another cab for the same customer | 2026-12-24 | A scenario first has a cab that can't come and a customer who still waits |
+| A driver reporting a no-show, with a waiting time. Until then the driver calls the office, which cancels with that reason | 2026-12-24 | A cab first reports that it has arrived |
+| A cab saying that it has arrived at the door | 2026-12-24 | A customer first has to be told that the cab is outside |
+| A ride booked for a later time | 2026-12-24 | A customer first asks for one |
+| Rides hailed in the street, and a driver's breaks. Until then a cab whose driver is away keeps getting offers, and each costs a customer 36 seconds | 2026-12-24 | The office first needs to see them on the board |
+| A list of the rides that wait for a cab, for the office. See a ride shows one ride, to someone who has its id, and nobody in the office is told of a ride that ends with no cab | 2026-12-24 | The office first has to act on a ride that no cab takes |
+| The check of a cab before its shift, limits on a driver's hours, and cashing up | 2026-12-24 | A scenario first needs one of them |
