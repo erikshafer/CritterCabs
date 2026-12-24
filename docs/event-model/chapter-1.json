@@ -835,10 +835,10 @@
             {"title": "OfferAccepted", "type": "SPEC_EVENT", "linkedId": "OfferAccepted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "acceptedAt", "example": "2027-01-04T17:59:10Z"}]}
           ],
           "when": [
-            {"title": "EndShift", "type": "SPEC_COMMAND", "linkedId": "EndShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
+            {"title": "EndShift", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "sentAt", "example": "2027-01-04T18:00:00Z"}]}
           ],
           "then": [],
-          "contextNote": "The driver accepted a ride after the check. The cab handles it and records nothing, and it is no refusal"
+          "contextNote": "The driver accepted a ride after the check. The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal"
         }
       ]
     }

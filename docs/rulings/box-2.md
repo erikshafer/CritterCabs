@@ -75,3 +75,18 @@ Proposed in the model's pull request, and ruled by its merge:
 
 - An expert reviews each chapter's model before it merges, and each box when it closes. The rule is in `AGENTS.md`. (Challenge the ride's model, 2026-12-24; the option Claude recommended.)
 - The wording in `AGENTS.md` works for now. Later it becomes a skill, which is on the pinned list. (Challenge the ride's model, 2026-12-24, in the thread.)
+
+## Declaring the ride
+
+Ruled on a card on 2026-12-24:
+
+- The 12 specs of chapter 2 that refuse an unknown cab or ride all stay, one for each slice, as in chapter 1. One test for each service does not replace them. (Pass 3, 2026-12-24; the option Claude recommended.)
+
+Proposed in the handoff that declares the ride, and ruled by its freeze:
+
+- Dispatch starts as a library that references Marten, with a specs project of its own, as Fleet did. It gets its host and its database with its first slice. (Pass 3, 2026-12-24.)
+- Chapter 2's C# comes from the import, once for each service, and is edited by hand from then on. Chapter 1's C# is edited by hand and not imported again. (Pass 3, 2026-12-24.)
+- The 18 files of pending specs are written from the board files by a script that the handoff holds. The pass runs it outside the repo, and the repo does not keep it. Their hashes are in the handoff. (Pass 3, 2026-12-24.)
+- Five specs in which a message got past the endpoint's check say so in the board files: four in chapter 2, and one in End a shift. Their act in the C# is then a message to the cab, as in chapter 1's older ones. (Pass 3, 2026-12-24.)
+- Each service's specs have an audit of their own. Fleet's compares both chapters. (Pass 3, 2026-12-24.)
+- Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 and 2 did. (Pass 3, 2026-12-24.)

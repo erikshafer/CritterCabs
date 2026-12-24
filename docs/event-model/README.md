@@ -21,7 +21,7 @@ critterstack import-event-model docs/event-model/chapter-1.json --model Fleet --
 It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 specs, and the C# compiled against Marten 10.6.0. It printed one line to check, `inferred: TerminalInstalled is on the same stream as CabCommissioned`, and that guess is right. The C# is in `src/CritterCabs.Fleet/Features/CabShift/` since box 1's pass 10, and is edited by hand from then on.
 
 - `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
-- Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route.
+- Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route. A spec whose message got past the endpoint's check leaves it out on its command on purpose, so that the C# has a message to the cab there and not an HTTP request.
 - The events a view reads are listed in the view's own slice. Without them the import says that the view reads none.
 - **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Eleven specs in chapter 1's C# are like this, and each says so in its note. Pass 10 added the outcome to ten of them, and the eleventh was written with it. Another 40 came with chapter 2: 22 in Dispatch's file, 17 in Fleet's and one in End a shift.
 
