@@ -27,6 +27,7 @@ public static class StartShiftEndpoint
     public static async Task<ProblemDetails> ValidateAsync(
         Guid cabId, StartShift command, IQuerySession session, TimeProvider time, CancellationToken token)
     {
+        if (command.CabId != cabId) return Refused(400, "The address and the command name two cabs");
         if (await session.LoadAsync<Cab>(cabId, token) is not { } cab) return Refused(404, "There is no such cab");
 
         // A terminal that got no answer sends its start again. The cab has had it, and ignores it
@@ -53,10 +54,8 @@ public static class StartShiftEndpoint
             : Refused(409, $"Driver {driver.DriverNumber} is on shift in cab {driven.CabNumber}");
     }
 
-    // The address says which cab it is, whatever the command says
     [WolverinePost("/cabs/{cabId}/shifts")]
-    public static (Accepted, StartShift) Post(Guid cabId, StartShift command) =>
-        (TypedResults.Accepted((string?)null), command with { CabId = cabId });
+    public static (Accepted, StartShift) Post(StartShift command) => (TypedResults.Accepted((string?)null), command);
 
     private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
 }

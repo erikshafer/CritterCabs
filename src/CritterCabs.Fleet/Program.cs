@@ -18,6 +18,9 @@ builder.Services.AddMarten(marten =>
 
     // Wolverine keeps the cab's snapshot itself, since the cab is an actor
     marten.Projections.Snapshot<Driver>(SnapshotLifecycle.Inline);
+
+    // No two cabs share a number, even when both are commissioned at the same instant
+    marten.Schema.For<Cab>().UniqueIndex(cab => cab.CabNumber);
 }).IntegrateWithWolverine();
 
 builder.Host.UseWolverine(opts =>
