@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Spike06</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Compiled once, as a client and as a base class for the service -->
+  <ItemGroup>
+    <Protobuf Include="Protos/*.proto" GrpcServices="Both" />
+  </ItemGroup>
+
+  <!-- WolverineFx.Grpc brings the libraries that the generated C# uses. Grpc.Tools turns the .proto file into it -->
+  <ItemGroup>
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+    <PackageReference Include="WolverineFx.Grpc" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package spike06;
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Spike06";
+
+// Used as a Wolverine message of its own, for measure 5
+message Parcel {
+  string text = 1;
+  google.protobuf.Timestamp at = 2;
+  optional int32 rating = 3;
+  repeated string tags = 4;
+  oneof place {
+    string street = 5;
+    int32 stand = 6;
+  }
+}

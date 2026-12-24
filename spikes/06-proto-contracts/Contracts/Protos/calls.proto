@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package spike06;
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Spike06";
+
+// What the caller asks of the other service
+service RideCalls {
+  rpc Assign (AssignCab) returns (CabAccepted);
+}
+
+message AssignCab {
+  string key = 1;
+  string ride_id = 2;
+  string cab_id = 3;
+}
+
+message CabAccepted {
+  string customer = 1;
+  string driver = 2;
+}
+
+// What the other service asks of the caller
+service CabCalls {
+  // A question, answered from the cab's events. A call cannot have its request's name
+  rpc AskWhoDrives (WhoDrives) returns (Driver);
+
+  // News for the cab, acknowledged at once and sent on to its mailbox
+  rpc RideCancelled (CabsRideCancelled) returns (Acknowledged);
+}
+
+message WhoDrives {
+  string cab_id = 1;
+  google.protobuf.Timestamp sent_at = 2;
+}
+
+message Driver {
+  string name = 1;
+}
+
+message CabsRideCancelled {
+  string cab_id = 1;
+  string ride_id = 2;
+  google.protobuf.Timestamp sent_at = 3;
+}
+
+message Acknowledged {
+}
