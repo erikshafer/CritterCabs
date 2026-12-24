@@ -50,6 +50,7 @@
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
 - **Event stream.** The ordered events of one thing, such as a cab, kept in Marten. Its state is worked out from them.
 - **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo, in `docs/brief/`.
+- **Expert review.** A check of a chapter's model, or of a box at its close, by a new thread that plays a cab-trade expert and an adversary. It ends in a verdict, and changes nothing. A look-over checks a pass against its handoff; this checks the work against the trade and the goal.
 - **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread. Also, one line that `handoff-lint` prints for a rule that a handoff breaks; that kind can be a stop.
 - **Findings note.** The file `FINDINGS.md` that ends a spike, in the form `spikes/README.md` gives.
 - **Fleet.** The service that holds the company's cabs and their shifts.

@@ -79,4 +79,4 @@ None of this is built. It comes from the modelling, the spikes, and a simulation
   - An end sent right after a drop-off is refused with "Cab 12 has a ride" until the drop-off is recorded. The sender sends it again, as with a position after a start.
 - **A dead terminal.** The office takes the ride id from the view of cabs on shift. It cancels the ride before the pick-up, or records the drop-off after it. Then it can end the shift.
 - **Zones.** Dispatch and Fleet need the same list. It could go in the `.proto` file.
-- **The first gRPC slice** needs spike 6's results, in pull request 22, and brings in Aspire and CritterWatch.
+- **The first gRPC slice** needs spike 6's results, under "For the model" in `spikes/06-proto-contracts/FINDINGS.md`, and brings in Aspire and CritterWatch.

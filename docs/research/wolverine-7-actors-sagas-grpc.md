@@ -37,7 +37,7 @@ What follows for CritterCabs: a cab on shift fits. Its raw GPS feed does not; on
 
 - A gRPC service in WolverineFx.Grpc is a thin shim over `IMessageBus.InvokeAsync` or `StreamAsync`. The handler is an ordinary Wolverine handler.
 - Proto-first contracts have all four call shapes generated. Code-first contracts have unary, server streaming and client streaming generated; bidirectional is written by hand.
-- `AddWolverineGrpcClient<T>()` gives a typed client that carries Wolverine's envelope headers and maps `RpcException` to typed exceptions.
+- `AddWolverineGrpcClient<T>()` gives a typed client that carries Wolverine's envelope headers and maps `RpcException` to typed exceptions. Spike 6 measured that with a `.proto` contract it does not carry the right headers: every call has one wrong correlation id and no tenant id.
 - Errors follow AIP-193. `[Deduplicated]` gives idempotency keys.
 - A saga reached over a gRPC hop must be identified by a member of the message. The saga id header does not cross the hop.
 - Before-middleware and `Validate` are not woven into client-streaming or bidirectional methods.
