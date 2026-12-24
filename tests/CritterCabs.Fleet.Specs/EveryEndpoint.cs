@@ -15,26 +15,26 @@ namespace CritterCabs.Fleet.Specs;
 [NotInParallel("Fleet")]
 public class EveryEndpoint(FleetHost fleet)
 {
-    public static IEnumerable<(string, object)> Commands() =>
+    public static IEnumerable<(string, string, object)> Commands() =>
     [
-        ("/cabs", new CommissionCab(12, Jan(1, 9, 0))),
-        ("/drivers", new OnboardDriver(4, Jan(1, 9, 0))),
+        ("POST", "/cabs", new CommissionCab(12, Jan(1, 9, 0))),
+        ("POST", "/drivers", new OnboardDriver(4, Jan(1, 9, 0))),
         .. CommandsToCab12(Cab12),
     ];
 
-    public static IEnumerable<(string, object)> CommandsToCab12(Guid address) =>
+    public static IEnumerable<(string, string, object)> CommandsToCab12(Guid address) =>
     [
-        ($"/cabs/{address}/shifts", new StartShift(Cab12, Shift1, Driver4, TerminalE12, "Harbour", Jan(4, 6, 0))),
+        ("PUT", $"/cabs/{address}/terminal", new InstallTerminal(Cab12, TerminalE12, Jan(1, 9, 5))),
+        ("POST", $"/cabs/{address}/shifts", new StartShift(Cab12, Shift1, Driver4, TerminalE12, "Harbour", Jan(4, 6, 0))),
     ];
 
-    public static IEnumerable<(string, object)> CommandsSentToAnotherCab() => CommandsToCab12(Cab7);
+    public static IEnumerable<(string, string, object)> CommandsSentToAnotherCab() => CommandsToCab12(Cab7);
 
     // A field that is left out is not read as an empty id or the year 1
     [Test]
     [MethodDataSource(nameof(Commands))]
-    public async Task A_command_that_leaves_a_field_out_is_refused(string address, object command)
+    public async Task A_command_that_leaves_a_field_out_is_refused(string method, string address, object command)
     {
-        using var http = fleet.Host.GetTestServer().CreateClient();
         var whole = JsonSerializer.SerializeToNode(command, JsonSerializerOptions.Web)!.AsObject();
 
         foreach (var field in whole.Select(x => x.Key).ToArray())
@@ -42,7 +42,7 @@ public class EveryEndpoint(FleetHost fleet)
             var body = whole.DeepClone().AsObject();
             body.Remove(field);
 
-            var answer = await http.PostAsJsonAsync(address, body);
+            using var answer = await SendAsync(method, address, body);
 
             await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.UnprocessableEntity).Because($"{field} is left out");
             await Assert.That(await answer.Content.ReadAsStringAsync()).Contains(field);
@@ -51,13 +51,18 @@ public class EveryEndpoint(FleetHost fleet)
 
     [Test]
     [MethodDataSource(nameof(CommandsSentToAnotherCab))]
-    public async Task A_command_that_names_another_cab_than_its_address_is_refused(string address, object command)
+    public async Task A_command_that_names_another_cab_than_its_address_is_refused(string method, string address, object command)
     {
-        using var http = fleet.Host.GetTestServer().CreateClient();
-
-        var answer = await http.PostAsJsonAsync(address, command);
+        using var answer = await SendAsync(method, address, command);
 
         await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
         await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two cabs");
+    }
+
+    private async Task<HttpResponseMessage> SendAsync(string method, string address, object body)
+    {
+        using var http = fleet.Host.GetTestServer().CreateClient();
+        using var request = new HttpRequestMessage(new HttpMethod(method), address) { Content = JsonContent.Create(body) };
+        return await http.SendAsync(request);
     }
 }

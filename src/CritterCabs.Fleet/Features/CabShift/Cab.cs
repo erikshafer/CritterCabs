@@ -1,3 +1,4 @@
+using JasperFx;
 using Wolverine;
 using Wolverine.Actors;
 using Wolverine.Persistence;
@@ -31,6 +32,16 @@ public class Cab : EventSourcedActor
         ShiftId is not null || Had(command.ShiftId)
             ? null
             : new ShiftStarted(Id, CabNumber, command.ShiftId, driver.Id, driver.DriverNumber, command.Zone, command.SentAt);
+
+    public TerminalInstalled? Handle(InstallTerminal command) =>
+        TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
+
+    // Two cabs can both be sent one terminal at the same instant, and both pass the endpoint's check. The unique index on
+    // the terminal, set in Program.cs, then lets only one of them save it. The other ends up here, and ignores its install.
+    // Wolverine calls this for any message to the cab, and the terminal is the only thing of the cab's that can clash
+    public static void OnCommitFailed(DocumentAlreadyExistsException _)
+    {
+    }
 
     public void Apply(CabCommissioned e) => CabNumber = e.CabNumber;
 

@@ -24,7 +24,7 @@ public record CabCommissioned(Guid CabId, int CabNumber, DateTimeOffset Commissi
 public static class CommissionCabEndpoint
 {
     public static async Task<ProblemDetails> ValidateAsync(CommissionCab command, IQuerySession session, CancellationToken token) =>
-        await session.Query<Cab>().AnyAsync(x => x.CabNumber == command.CabNumber, token) ? InUse(command) : WolverineContinue.NoProblems;
+        await InUseAsync(command, session, token) ?? WolverineContinue.NoProblems;
 
     [WolverinePost("/cabs")]
     public static (Created<Guid>, StartStream<Cab>) Post(CommissionCab command)
@@ -36,8 +36,13 @@ public static class CommissionCabEndpoint
 
     // Two at the same instant can both pass the check. The unique index on the number, set in Program.cs, then lets only
     // one of them be saved
-    public static ProblemDetails OnCommitFailed(DocumentAlreadyExistsException _, CommissionCab command) => InUse(command);
+    public static async Task<ProblemDetails> OnCommitFailedAsync(
+        DocumentAlreadyExistsException e, CommissionCab command, IQuerySession session, CancellationToken token) =>
+        await InUseAsync(command, session, token) ?? throw e;
 
-    private static ProblemDetails InUse(CommissionCab command) =>
-        new() { Status = 409, Detail = $"There is already a cab {command.CabNumber}" };
+    // The refusal gives the cab's id too. So an office that never got the answer to its first call sends it again
+    private static async Task<ProblemDetails?> InUseAsync(CommissionCab command, IQuerySession session, CancellationToken token) =>
+        await session.Query<Cab>().FirstOrDefaultAsync(x => x.CabNumber == command.CabNumber, token) is { } cab
+            ? new() { Status = 409, Detail = $"There is already a cab {cab.CabNumber}", Extensions = { ["cabId"] = cab.Id } }
+            : null;
 }

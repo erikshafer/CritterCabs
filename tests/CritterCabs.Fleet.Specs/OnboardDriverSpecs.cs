@@ -33,6 +33,7 @@ public class OnboardDriverSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenRefusedWith("There is already a driver 4");
         ThenResponseIs(409);
+        await ThenTheRefusalGives("driverId", Driver4);
         ThenNothingCaused();
     }
 
@@ -47,6 +48,7 @@ public class OnboardDriverSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenRefusedWith("There is already a driver 4");
         ThenResponseIs(409);
+        await ThenTheRefusalGives("driverId", Driver4);
         ThenNothingCaused();
     }
 }

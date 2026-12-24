@@ -33,6 +33,7 @@ public class CommissionCabSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenRefusedWith("There is already a cab 12");
         ThenResponseIs(409);
+        await ThenTheRefusalGives("cabId", Cab12);
         ThenNothingCaused();
     }
 
@@ -47,6 +48,7 @@ public class CommissionCabSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenRefusedWith("There is already a cab 12");
         ThenResponseIs(409);
+        await ThenTheRefusalGives("cabId", Cab12);
         ThenNothingCaused();
     }
 }

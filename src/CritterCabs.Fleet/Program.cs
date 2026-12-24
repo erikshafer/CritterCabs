@@ -22,6 +22,9 @@ builder.Services.AddMarten(marten =>
     // No two cabs share a number, and no two drivers do, even when both are saved at the same instant
     marten.Schema.For<Cab>().UniqueIndex(cab => cab.CabNumber);
     marten.Schema.For<Driver>().UniqueIndex(driver => driver.DriverNumber);
+
+    // Nor do two cabs share a terminal. Any number of cabs can have none
+    marten.Schema.For<Cab>().UniqueIndex(cab => cab.TerminalId!);
 }).IntegrateWithWolverine();
 
 builder.Host.UseWolverine(opts =>
