@@ -32,7 +32,7 @@ Walk one working day through the model three times, step by step: as the driver,
 
 ## 3. Ask the questions
 
-Each list holds questions that found something in a real review. Read a list when the work has what it is about, and answer each question with a concrete case, with times and cab numbers, not with "could be a problem".
+Each list holds questions that found something in a real review. Read a list when the work has what it is about, and answer each question with a concrete case, with times and cab numbers, not with "could be a problem". These four files and the template are all there is, so there is nothing to search for.
 
 | List | Read it when the work has |
 |---|---|
@@ -52,6 +52,8 @@ Each list holds questions that found something in a real review. Read a list whe
 |---|---|
 | **Settle first** | A person in the trade, a customer or a caller is hurt, or a later change gets dearer, once this merges or closes. You can name who, and give one concrete case |
 | **Can wait** | It is true, but a named later slice or moment can settle it at no extra cost |
+
+Both can seem to fit. Then ask what the merge itself does. When it settles a rule that hurts someone, changing it later means reopening a ruling, or changing saved events and contracts: Settle first. When it only leaves a gap, such as a field, a message or a spec that a later slice has to write anyway, nobody is hurt until that slice is built: Can wait.
 
 The verdict follows from that:
 
@@ -79,15 +81,15 @@ Now read the reasons, and give each finding its status:
 Copy the form of [assets/report-template.md](assets/report-template.md): every heading, in its order, with no other heading, and the labels as they stand. The fixed form lets Erik compare one review with the next. An empty section says "None."
 
 - **Your last message is the report, and nothing else.** It starts at the title. No other message of yours is read.
-- **At most 1,000 words,** counted over the whole report, links and labels too. Reports run longer than they feel, and there may be no way to count here. So write to this budget, which comes to about 800:
+- **At most 1,000 words,** counted over the whole report, links and labels too. Reports run longer than they feel, and there may be no way to count here. So write to this budget, which comes to about 700:
 
   | Part | Budget |
   |---|---|
-  | A finding under Settle first | 90 words: one or two short sentences for each label. Four findings at most, the ones that hurt most |
+  | A finding under Settle first | 80 words: one or two short sentences for each label. Four findings at most, the ones that hurt most |
   | A finding under Can wait | 30 words. Four at most |
-  | Held up | Five lines of 12 words |
-  | Rails, and How this was checked | 60 words each |
-  | Card | 70 words |
+  | Held up | Five lines of 10 words |
+  | Rails, and How this was checked | 50 words each |
+  | Card | 60 words |
 
   Before you send it, go through it once and cut: a second example, a sentence that repeats a label, the weakest finding. Keep the evidence.
 - **One card at most,** with one question in one line. When several findings stand under Settle first, the card asks about them together, such as "Take all three changes?". No question to decide means "None."
