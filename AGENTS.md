@@ -40,6 +40,13 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 - Never attribute a verdict to Erik that he did not state.
 - A term used in a rule, a handoff or a skill is defined in `docs/glossary.md`, or it is not used.
 
+## Expert review
+
+- A chapter's model is reviewed before its pull request merges, and a box when it closes.
+- The reviewer is a new thread that had no part in the work. It forms its own view before it reads the reasons.
+- It checks three things: whether the cab trade would recognise it, against real sources; what late, repeated and wrong-clock messages do to it; and whether it still fits the goal, the charter and the session budget.
+- It changes nothing. It brings Erik one verdict and at most one card, and marks what is already ruled.
+
 ## Versions
 
 - The SDK is pinned in `global.json`. Package versions are pinned in `Directory.Packages.props` and nowhere else.

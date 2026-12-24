@@ -70,3 +70,8 @@ Proposed in the model's pull request, and ruled by its merge:
 - Both ends of a crossing are built in one session. That makes 8 sessions for the ride at best, and 10 to 12 likely, and not 18. It is an estimate, and box 2's close looks at it again. (Modelling the ride, 2026-12-24.)
 - The path from the request to the drop-off is built first, and then the no, the lapse and the cancel. If the cap comes early, what is cut is then not v1's exit. (Modelling the ride, 2026-12-24.)
 - The model and its declaration in code are together box 2's third session. (Modelling the ride, 2026-12-24.)
+
+## The expert review
+
+- An expert reviews each chapter's model before it merges, and each box when it closes. The rule is in `AGENTS.md`. (Challenge the ride's model, 2026-12-24; the option Claude recommended.)
+- The wording in `AGENTS.md` works for now. Later it becomes a skill, which is on the pinned list. (Challenge the ride's model, 2026-12-24, in the thread.)
