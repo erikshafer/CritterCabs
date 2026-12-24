@@ -44,6 +44,15 @@ public class CabShiftModel : EventModelDefinition
                     SpecificationOutcomeDescriptor.Refusal("There is already a cab 12"),
                 ],
             })
+            .LinksToSpecification("CommissionCab/refuses the second of two at the same instant", new SpecificationBody
+            {
+                Note = "Another call commissions cab 12 at the same instant, after this one has looked for the number",
+                Act = SpecificationActDescriptor.HttpRequest("POST", "/cabs", "CommissionCab", new Dictionary<string, string> { ["cabNumber"] = "12", ["sentAt"] = "2027-01-01T09:00:00Z" }),
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.Refusal("There is already a cab 12"),
+                ],
+            })
             .Describe("The office commissions one of the company's cabs.");
 
         // From chapter 'Onboard a driver', actor ''.
@@ -66,6 +75,15 @@ public class CabShiftModel : EventModelDefinition
                 [
                     new GivenEventDescriptor("DriverOnboarded") { Values = new Dictionary<string, string> { ["driverId"] = "01a2d07a-3680-7000-8000-0000000000d4", ["driverNumber"] = "4", ["onboardedAt"] = "2027-01-01T09:00:00Z" }, Stream = "Driver" },
                 ],
+                Act = SpecificationActDescriptor.HttpRequest("POST", "/drivers", "OnboardDriver", new Dictionary<string, string> { ["driverNumber"] = "4", ["sentAt"] = "2027-01-01T09:00:00Z" }),
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.Refusal("There is already a driver 4"),
+                ],
+            })
+            .LinksToSpecification("OnboardDriver/refuses the second of two at the same instant", new SpecificationBody
+            {
+                Note = "Another call onboards driver 4 at the same instant, after this one has looked for the number",
                 Act = SpecificationActDescriptor.HttpRequest("POST", "/drivers", "OnboardDriver", new Dictionary<string, string> { ["driverNumber"] = "4", ["sentAt"] = "2027-01-01T09:00:00Z" }),
                 Outcomes =
                 [
