@@ -38,6 +38,8 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | Item | Trigger |
 |---|---|
 | What spike 6 measured has to reach the first gRPC slice's handoff: the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant | The handoff for the first slice that uses gRPC |
+| The seven ride slices that cross by gRPC say `TriggerKind.MessageHandler`, which the import wrote. Keep it when a handler turns the `.proto` request into the slice's own command: Wolverine sees a message handler there too, and `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself | The handoff for the first slice that uses gRPC |
+| Fields of a view that can be empty. A free cab has no ride, and a ride has no cab before it is assigned, but the C# declares those fields as always filled | The handoffs for See the cabs on shift, See the terminal and See a ride |
 | How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | How long a claimed cab waits when Dispatch is down. It has a ride until Dispatch answers, so it can't end its shift | The handoff for Accept an offer |
