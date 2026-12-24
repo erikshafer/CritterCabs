@@ -41,8 +41,10 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | How long a claimed cab waits when Dispatch is down. It has a ride until Dispatch answers, so it can't end its shift | The handoff for Accept an offer |
-| The office's board says On the way after a driver's yes, while the cab's own terminal says Waiting, since Dispatch has not decided yet. The expert's review proposes Waiting on both | The handoff for See the cabs on shift |
+| The office's board says On the way after a driver's yes, while the cab's own terminal says Waiting, since Dispatch has not decided yet. The expert's review proposes Waiting on both. The board also says Free while an offer is open, and by the glossary such a cab is not free | The handoff for See the cabs on shift |
 | No spec says that a cab's wait goes by Fleet's clock. Every example has one time for both clocks, so code that used the terminal's time would pass | The handoff for Find a free cab |
+| No spec says that a cancel is refused once no cab was found. The canvas says it, and the board file's example has only a completed ride | The handoff for Cancel a ride |
+| A driver's no that reaches Dispatch after the lapse is ignored. So the cab can be asked again for the ride although its driver said no, and the driver has to say no again | The handoff for Take a cab's no |
 | A cab that can't come stands free after the cancel and is offered the next ride, until the office ends its shift | The handoff for Cancel a ride |
 | The time of a pick-up or a drop-off is not checked. A start or a position more than 5 minutes ahead is refused | The handoff for Pick the customer up |
 | Twelve specs of chapter 2 say the same thing, that an unknown cab or ride is refused. One test for each service would do | The handoff that declares the ride |
