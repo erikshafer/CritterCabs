@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ride-before
+description: The ride's model before its first review, with the skill
+# files/ is not in git. evals/README.md says how to fill it: from b109d99
+context:
+  add_dirs: [files]

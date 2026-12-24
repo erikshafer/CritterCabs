@@ -1,0 +1,5 @@
+{
+  "name": "expert-review",
+  "description": "Reviews a chapter's model before its merge, or a box at its close, as a cab-trade expert and an adversary.",
+  "version": "0.1.0"
+}
