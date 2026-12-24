@@ -19,6 +19,9 @@ builder.Services.AddMarten(marten =>
     // Wolverine keeps the cab's snapshot itself, since the cab is an actor
     marten.Projections.Snapshot<Driver>(SnapshotLifecycle.Inline);
 
+    // The office's board is saved together with the cab's events, so it never lags behind the cab
+    marten.Projections.Add<CabOnShiftProjection>(ProjectionLifecycle.Inline);
+
     // No two cabs share a number, and no two drivers do, even when both are saved at the same instant
     marten.Schema.For<Cab>().UniqueIndex(cab => cab.CabNumber);
     marten.Schema.For<Driver>().UniqueIndex(driver => driver.DriverNumber);
