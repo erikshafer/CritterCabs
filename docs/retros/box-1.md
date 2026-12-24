@@ -29,7 +29,7 @@ The clock runs from a part's first thread to its last merge. Each slice took two
 - The slices rest on what the spikes measured: send to the cab and answer at once, one shared host with a reset, and how long the gap at the check can be.
 - None of the three slices' look-overs found a fault in the code.
 - Findings came back as releases. The issues filed on 2026-12-18 were fixed in Wolverine 7.3.0, in use here on 2026-12-21, and those of 2026-12-22 in 7.4.1, in use that night.
-- An independent review, which Erik asked for, took the model from 27 specs to 34. His remark about a cab "programmed with the wrong identity" led to the terminal's slice.
+- An independent review, which Erik asked for, took the model from 27 specs to 34. A later remark by Erik about a cab "programmed with the wrong identity" led to the terminal's slice.
 
 ## What it taught
 
