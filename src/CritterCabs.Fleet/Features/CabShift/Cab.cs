@@ -1,3 +1,4 @@
+using CritterCabs.Fleet.CabRide;
 using JasperFx;
 using Wolverine;
 using Wolverine.Actors;
@@ -21,6 +22,9 @@ public class Cab : EventSourcedActor
 
     public Guid? DriverId { get; set; }
 
+    /// <summary>The ride the cab has, from its driver's yes until the drop-off or a release</summary>
+    public Guid? RideId { get; set; }
+
     /// <summary>When the newest position of the open shift was sent. The start gives the first one</summary>
     public DateTimeOffset NewestPositionAt { get; set; }
 
@@ -43,6 +47,12 @@ public class Cab : EventSourcedActor
             ? new ZoneEntered(Id, command.ShiftId, command.Zone, command.SentAt)
             : null;
 
+    // The driver can say yes to a ride while the end waits for the cab. So the cab looks again, and stays on shift for the ride
+    public ShiftEnded? Handle(EndShift command) =>
+        ShiftId == command.ShiftId && RideId is null
+            ? new ShiftEnded(Id, command.ShiftId, command.SentAt)
+            : null;
+
     public TerminalInstalled? Handle(InstallTerminal command) =>
         TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
 
@@ -60,6 +70,12 @@ public class Cab : EventSourcedActor
     public void Apply(ShiftStarted e) => (ShiftId, DriverId, NewestPositionAt) = (e.ShiftId, e.DriverId, e.StartedAt);
 
     public void Apply(ZoneEntered e) => NewestPositionAt = e.EnteredAt;
+
+    public void Apply(OfferAccepted e) => RideId = e.RideId;
+
+    public void Apply(CabReleased _) => RideId = null;
+
+    public void Apply(CustomerDroppedOff _) => RideId = null;
 
     public void Apply(ShiftEnded e)
     {
