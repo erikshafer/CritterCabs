@@ -39,17 +39,17 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 |---|---|
 | What spike 6 measured has to reach the first gRPC slice's handoff: the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant | The handoff for the first slice that uses gRPC |
 | The seven ride slices that cross by gRPC say `TriggerKind.MessageHandler`, which the import wrote. Keep it when a handler turns the `.proto` request into the slice's own command: Wolverine sees a message handler there too, and `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself | The handoff for the first slice that uses gRPC |
-| Fields of a view that can be empty. A free cab has no ride, and a ride has no cab before it is assigned, but the C# declares those fields as always filled | The handoffs for See the cabs on shift, See the terminal and See a ride |
+| Fields of a view that can be empty. A cab's terminal has no ride until there is one, and a ride has no cab before it is assigned, but the C# declares those fields as always filled. In See the cabs on shift, `"optional": true` on the field in the board file settled it | The handoffs for See the terminal and See a ride |
 | How many sessions the ride's slices take. One session a slice is 18, and v1 has 16 left after box 2's last two slices. With both ends of a crossing built in one session it is 8 at best, and 10 to 12 likely, which is an estimate | Box 2's close |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | How long a claimed cab waits when Dispatch is down. It has a ride until Dispatch answers, so it can't end its shift | The handoff for Accept an offer |
-| The office's board says On the way after a driver's yes, while the cab's own terminal says Waiting, since Dispatch has not decided yet. The expert's review proposes Waiting on both. The board also says Free while an offer is open, and by the glossary such a cab is not free | The handoff for See the cabs on shift |
+| The second at which an offer's time is over. The office's board counts it as over, and no spec of any slice has that second as its example. The slices that judge an offer have to agree on it, or the board says Free while the driver can still say yes | The handoffs for See the terminal and Accept an offer |
 | No spec says that a cab's wait goes by Fleet's clock. Every example has one time for both clocks, so code that used the terminal's time would pass | The handoff for Find a free cab |
 | No spec says that a cancel is refused once no cab was found. The canvas says it, and the board file's example has only a completed ride | The handoff for Cancel a ride |
 | A driver's no that reaches Dispatch after the lapse is ignored. So the cab can be asked again for the ride although its driver said no, and the driver has to say no again | The handoff for Take a cab's no |
 | A cab that can't come stands free after the cancel and is offered the next ride, until the office ends its shift | The handoff for Cancel a ride |
 | The time of a pick-up or a drop-off is not checked. A start or a position more than 5 minutes ahead is refused | The handoff for Pick the customer up |
-| How the office sees which terminal a cab has, which no view shows. So it can't see either that a cab ignored an install that was answered 202 | The handoff for See the cabs on shift |
+| No view shows which terminal a cab has, so the office can't see by itself that a cab ignored an install that was answered 202. It can send the install again: if another cab has the terminal, that is refused with that cab's number, as it was in 16 of 16 rounds of a trial | The office first has to look up which terminal a cab has |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
 | Issues on Bobcat's import: the lost outcome of a spec that expects nothing, described in `docs/event-model/README.md`, and those named in `docs/handoffs/box-2-pass-3.md` under Context. Some are drafted outside the repo, and none is opened | Erik says whether to open them |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
@@ -61,11 +61,11 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | The same wait around the end of a shift. An end sent right after its start would find no such shift, and a start sent right after an end is refused, since the cab still counts as on shift. An end sent right after a drop-off is refused too, since the cab still has the ride | The handoff for End a shift |
 | What a terminal does when its clock ran ahead, by less than the limit of 5 minutes, and is then put right. The cab ignores its true positions, which are answered 202, until the true time passes the newest one. Measured at 4 minutes | The first program that starts a shift, such as a terminal or a simulator |
 | Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
-| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead | Fleet first runs outside its specs, as with Aspire |
+| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead. A database with shifts from before the office's board needs `projections rebuild` once, or the board leaves those cabs out | Fleet first runs outside its specs, as with Aspire |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
 | Four issues on WolverineFx.Grpc and `.proto` contracts, drafted for JasperFx/wolverine in spike 6's note and not opened | Erik says whether to open them |
-| A check that the spec names on the canvas match the board files. On 2026-12-24 all 187 did, once four texts of chapter 1 on the canvas were put in the board file's words. It was done with a throwaway script, and nothing does it by itself | The next change to the canvas or to a board file |
+| A check that the spec names on the canvas match the board files. On 2026-12-24 all 192 did. It was done with a throwaway script, and nothing does it by itself | The next change to the canvas or to a board file |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
 
@@ -80,7 +80,7 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 | 1, a cab's shift | Install a terminal | Green |
 | 1, a cab's shift | Start a shift | Green |
 | 1, a cab's shift | Enter a zone | Green |
-| 1, a cab's shift | See the cabs on shift | Declared |
+| 1, a cab's shift | See the cabs on shift | Handed off |
 | 1, a cab's shift | End a shift | Declared |
 | 2, a ride | Request a ride, in Dispatch | Declared |
 | 2, a ride | Find a free cab, in Fleet | Declared |

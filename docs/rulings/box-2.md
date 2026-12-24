@@ -31,6 +31,23 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - Enter a zone is box 2's second session, since sessions are counted by result. (Pass 2, 2026-12-24.)
 - Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as pass 1 did. (Pass 2, 2026-12-24.)
 
+## The sixth slice, See the cabs on shift
+
+Ruled on a card on 2026-12-24:
+
+- The office's board uses the same words as the cab's terminal. It says Offer while an offer is open, Waiting after a driver's yes, and On the way once Dispatch has confirmed the ride. (Pass 4, 2026-12-24; the option Claude recommended.)
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- The office reads its board with a get to `/cabs/on-shift`. The answer is the whole list, by zone and then by cab number. (Pass 4, 2026-12-24.)
+- The board gives the ride id from the driver's yes on, and not during an offer. During an offer it gives the time the offer holds until. (Pass 4, 2026-12-24.)
+- Fleet's clock says whether an offer is still open. At the second it holds until, it is over, and the cab is Free. (Pass 4, 2026-12-24.)
+- The board is saved in the same transaction as the cab's events, so it is never behind the cab. (Pass 4, 2026-12-24.)
+- A cab that is released after its shift stays off the board. The card's change came with four specs, and this is a fifth: "Leaves out a cab released after its shift". Chapter 1 has 58 specs with them. (Pass 4, 2026-12-24.)
+- The board does not show which terminal a cab has. An office that wants to know whether an install was recorded sends it again. (Pass 4, 2026-12-24.)
+- See the cabs on shift is box 2's fourth session, since sessions are counted by result. (Pass 4, 2026-12-24.)
+- Pass 4 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 3 did. (Pass 4, 2026-12-24.)
+
 ## Modelling the ride
 
 Ruled on cards on 2026-12-24:

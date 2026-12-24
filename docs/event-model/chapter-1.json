@@ -555,14 +555,17 @@
       "events": [
         {"id": "ShiftStarted", "title": "ShiftStarted", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverId", "type": "UUID", "cardinality": "Single"}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "startedAt", "type": "DateTime", "cardinality": "Single"}]},
         {"id": "ZoneEntered", "title": "ZoneEntered", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "enteredAt", "type": "DateTime", "cardinality": "Single"}]},
+        {"id": "OfferReceived", "title": "OfferReceived", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "offerId", "type": "UUID", "cardinality": "Single"}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "holdsUntil", "type": "DateTime", "cardinality": "Single"}, {"name": "offeredAt", "type": "DateTime", "cardinality": "Single"}]},
+        {"id": "OfferDeclined", "title": "OfferDeclined", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "offerId", "type": "UUID", "cardinality": "Single"}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "declinedAt", "type": "DateTime", "cardinality": "Single"}]},
         {"id": "OfferAccepted", "title": "OfferAccepted", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "offerId", "type": "UUID", "cardinality": "Single"}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "acceptedAt", "type": "DateTime", "cardinality": "Single"}]},
+        {"id": "RideConfirmed", "title": "RideConfirmed", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "address", "type": "String", "cardinality": "Single"}, {"name": "confirmedAt", "type": "DateTime", "cardinality": "Single"}]},
         {"id": "CustomerPickedUp", "title": "CustomerPickedUp", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "pickedUpAt", "type": "DateTime", "cardinality": "Single"}]},
         {"id": "CustomerDroppedOff", "title": "CustomerDroppedOff", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "droppedOffAt", "type": "DateTime", "cardinality": "Single"}]},
         {"id": "CabReleased", "title": "CabReleased", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}, {"name": "reason", "type": "String", "cardinality": "Single"}, {"name": "releasedAt", "type": "DateTime", "cardinality": "Single"}]},
         {"id": "ShiftEnded", "title": "ShiftEnded", "type": "EVENT", "aggregate": "Cab", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "endedAt", "type": "DateTime", "cardinality": "Single"}]}
       ],
       "readmodels": [
-        {"id": "CabOnShift", "title": "CabOnShift", "type": "READMODEL", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "since", "type": "DateTime", "cardinality": "Single"}, {"name": "status", "type": "String", "cardinality": "Single"}, {"name": "rideId", "type": "UUID", "cardinality": "Single"}]}
+        {"id": "CabOnShift", "title": "CabOnShift", "type": "READMODEL", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "shiftId", "type": "UUID", "cardinality": "Single"}, {"name": "driverNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "since", "type": "DateTime", "cardinality": "Single"}, {"name": "status", "type": "String", "cardinality": "Single"}, {"name": "rideId", "type": "UUID", "cardinality": "Single", "optional": true}, {"name": "holdsUntil", "type": "DateTime", "cardinality": "Single", "optional": true}]}
       ],
       "specifications": [
         {
@@ -608,13 +611,88 @@
           "expectEmptyList": true
         },
         {
-          "title": "Shows a cab with a ride",
+          "title": "Leaves out a cab released after its shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T18:00:20Z"}, {"name": "offeredAt", "example": "2027-01-04T17:59:50Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T18:00:00Z"}]},
+            {"title": "CabReleased", "type": "SPEC_EVENT", "linkedId": "CabReleased", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "releasedAt", "example": "2027-01-04T18:00:10Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": []}
+          ],
+          "expectEmptyList": true,
+          "contextNote": "The shift ended while an offer was open, and then the customer cancelled"
+        },
+        {
+          "title": "Shows an open offer",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "since", "example": "2027-01-04T06:00:00Z"}, {"name": "status", "example": "Offer"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]}
+          ],
+          "contextNote": "The clock says 08:00:05. The cab has no ride yet, so there is no ride id"
+        },
+        {
+          "title": "Shows an offer no more once its time is over",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "since", "example": "2027-01-04T06:00:00Z"}, {"name": "status", "example": "Free"}]}
+          ],
+          "contextNote": "The clock says 08:00:31. An offer that nobody answers leaves no event"
+        },
+        {
+          "title": "Shows a cab as free again after a no",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "OfferDeclined", "type": "SPEC_EVENT", "linkedId": "OfferDeclined", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "declinedAt", "example": "2027-01-04T08:00:10Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "since", "example": "2027-01-04T06:00:00Z"}, {"name": "status", "example": "Free"}]}
+          ]
+        },
+        {
+          "title": "Shows a cab as waiting after a yes",
           "given": [
             {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
             {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
             {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]},
             {"title": "OfferAccepted", "type": "SPEC_EVENT", "linkedId": "OfferAccepted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "acceptedAt", "example": "2027-01-04T08:00:10Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "CabOnShift", "type": "SPEC_READMODEL", "linkedId": "CabOnShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "since", "example": "2027-01-04T06:00:00Z"}, {"name": "status", "example": "Waiting"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+          ],
+          "contextNote": "Dispatch has not decided yet, and the cab's own terminal says the same"
+        },
+        {
+          "title": "Shows a cab with a ride",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "DriverOnboarded", "type": "SPEC_EVENT", "linkedId": "DriverOnboarded", "fields": [{"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "onboardedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "OfferAccepted", "type": "SPEC_EVENT", "linkedId": "OfferAccepted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "acceptedAt", "example": "2027-01-04T08:00:10Z"}]},
+            {"title": "RideConfirmed", "type": "SPEC_EVENT", "linkedId": "RideConfirmed", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "address", "example": "1 Quay Street"}, {"name": "confirmedAt", "example": "2027-01-04T08:00:11Z"}]}
           ],
           "when": [],
           "then": [

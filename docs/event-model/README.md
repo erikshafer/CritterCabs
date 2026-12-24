@@ -4,11 +4,11 @@ The model is drawn on a canvas outside the repo, the Claude whiteboard [CritterC
 
 | Chapter | Board file | Slices | Specs |
 |---|---|---|---|
-| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 53 |
+| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 58 |
 | 2, a ride: Dispatch | [`chapter-2-dispatch.json`](chapter-2-dispatch.json) | Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse, Record the pick-up, Record the drop-off, Cancel a ride, See a ride | 60 |
 | 2, a ride: Fleet | [`chapter-2-fleet.json`](chapter-2-fleet.json) | Find a free cab, Put the offer to the cab, See the terminal, Accept an offer, Confirm the ride to the cab, Decline an offer, Pick the customer up, Drop the customer off, Release a cab | 74 |
 
-Chapter 2 has a file for each service, since the import's `--model` is one service's name. Its slices run in one timeline on the canvas. Eight specs of chapter 1 came with chapter 2 on 2026-12-24: four in See the cabs on shift and four in End a shift.
+Chapter 2 has a file for each service, since the import's `--model` is one service's name. Its slices run in one timeline on the canvas. Eight specs of chapter 1 came with chapter 2 on 2026-12-24: four in See the cabs on shift and four in End a shift. Five more came the same day with the handoff of See the cabs on shift, box 2's pass 4.
 
 ## The import
 
@@ -22,6 +22,7 @@ It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42 
 
 - `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
 - Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route. A spec whose message got past the endpoint's check leaves it out on its command on purpose, so that the C# has a message to the cab there and not an HTTP request.
+- A field of a view that can be empty has `"optional": true`. The import then writes its type as one that can be empty, such as `Guid?`, and marks the field `.Optional()` in the model.
 - The events a view reads are listed in the view's own slice. Without them the import says that the view reads none.
 - **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Eleven specs in chapter 1's C# are like this, and each says so in its note. Pass 10 added the outcome to ten of them, and the eleventh was written with it. Another 40 came with chapter 2: 22 in Dispatch's file, 17 in Fleet's and one in End a shift. Box 2's pass 3 added theirs.
 

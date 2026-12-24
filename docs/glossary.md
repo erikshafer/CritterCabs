@@ -96,6 +96,7 @@
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
 - **Offer.** Dispatch asking a cab to take a ride. It holds until a time it states, 30 seconds after it was made, and the cab accepts it, declines it or lets it lapse.
 - **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift, can end a shift, and can cancel a ride or record its drop-off.
+- **Office's board.** The office's list of the cabs on shift, by zone. Each cab on it is Free, has an Offer, is Waiting for Dispatch after its driver's yes, is On the way to its customer, or has the customer On board.
 - **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
@@ -106,6 +107,7 @@
 - **Position.** Where a cab says it is. In v1 it is a zone.
 - **PostgreSQL queues.** Wolverine's queues kept in PostgreSQL tables, in place of a broker. V1 carries its messages on them.
 - **Prerelease.** A version with a label after a hyphen, such as 7.0.0-rc.1, published ahead of its release. A stable version has no label.
+- **Projection.** In Marten, the code that works a view or a snapshot out from events. An inline projection does it in the same transaction that saves the events.
 - **Proto-first.** gRPC contracts written in a `.proto` file, from which the C# is generated. Its opposite is code-first.
 - **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
 - **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled.
