@@ -370,10 +370,10 @@
             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f2"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a2"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:29Z"}, {"name": "offeredAt", "example": "2027-01-04T07:59:59Z"}]}
           ],
           "when": [
-            {"title": "ReceiveOffer", "type": "SPEC_COMMAND", "linkedId": "ReceiveOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "sentAt", "example": "2027-01-04T08:00:00Z"}]}
+            {"title": "ReceiveOffer", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "sentAt", "example": "2027-01-04T08:00:00Z"}]}
           ],
           "then": [],
-          "contextNote": "The clock says 08:00:00. The cab handles it and records nothing, and it is no refusal"
+          "contextNote": "The clock says 08:00:00. The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal"
         },
         {
           "title": "Does nothing the second time",
@@ -647,10 +647,10 @@
             {"title": "CabReleased", "type": "SPEC_EVENT", "linkedId": "CabReleased", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "releasedAt", "example": "2027-01-04T08:00:09Z"}]}
           ],
           "when": [
-            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
+            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
           ],
           "then": [],
-          "contextNote": "The clock says 08:00:10. The cab handles it and records nothing, and it is no refusal"
+          "contextNote": "The clock says 08:00:10. The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal"
         },
         {
           "title": "Does nothing the second time",
@@ -849,10 +849,10 @@
             {"title": "OfferAccepted", "type": "SPEC_EVENT", "linkedId": "OfferAccepted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "acceptedAt", "example": "2027-01-04T08:00:10Z"}]}
           ],
           "when": [
-            {"title": "DeclineOffer", "type": "SPEC_COMMAND", "linkedId": "DeclineOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
+            {"title": "DeclineOffer", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
           ],
           "then": [],
-          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+          "contextNote": "The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal"
         },
         {
           "title": "Does nothing the second time",
@@ -967,10 +967,10 @@
             {"title": "CabReleased", "type": "SPEC_EVENT", "linkedId": "CabReleased", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "releasedAt", "example": "2027-01-04T08:10:00Z"}]}
           ],
           "when": [
-            {"title": "PickUpCustomer", "type": "SPEC_COMMAND", "linkedId": "PickUpCustomer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "sentAt", "example": "2027-01-04T08:10:00Z"}]}
+            {"title": "PickUpCustomer", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "sentAt", "example": "2027-01-04T08:10:00Z"}]}
           ],
           "then": [],
-          "contextNote": "The cab handles it and records nothing, and it is no refusal"
+          "contextNote": "The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal"
         },
         {
           "title": "Does nothing the second time",

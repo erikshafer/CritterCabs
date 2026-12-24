@@ -47,10 +47,9 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | A driver's no that reaches Dispatch after the lapse is ignored. So the cab can be asked again for the ride although its driver said no, and the driver has to say no again | The handoff for Take a cab's no |
 | A cab that can't come stands free after the cancel and is offered the next ride, until the office ends its shift | The handoff for Cancel a ride |
 | The time of a pick-up or a drop-off is not checked. A start or a position more than 5 minutes ahead is refused | The handoff for Pick the customer up |
-| Twelve specs of chapter 2 say the same thing, that an unknown cab or ride is refused. One test for each service would do | The handoff that declares the ride |
 | How the office sees which terminal a cab has, which no view shows. So it can't see either that a cab ignored an install that was answered 202 | The handoff for See the cabs on shift |
 | How a cab's terminal learns the driver's id, which a start has to name. A driver has a number, and only the answer to the office's call holds the id | The first program that starts a shift, such as a terminal or a simulator |
-| An issue on Bobcat's import, which drops the outcome of a spec that expects nothing to be recorded. It is described in `docs/event-model/README.md` and not drafted | Erik says whether to draft it |
+| Issues on Bobcat's import: the lost outcome of a spec that expects nothing, described in `docs/event-model/README.md`, and those named in `docs/handoffs/box-2-pass-3.md` under Context. Some are drafted outside the repo, and none is opened | Erik says whether to open them |
 | Packages not yet pinned, such as WolverineFx.Postgresql, the gRPC tooling and Aspire. WolverineFx.Http is pinned by spike 5's pass | A spike or a project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
@@ -64,7 +63,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
 | Four issues on WolverineFx.Grpc and `.proto` contracts, drafted for JasperFx/wolverine in spike 6's note and not opened | Erik says whether to open them |
-| A check that the spec names on the canvas match the board file. The audit in Fleet's specs compares the model with the code, and nothing compares the canvas with either | The handoff that declares the ride |
+| A check that the spec names on the canvas match the board files. On 2026-12-24 all 187 did, once four texts of chapter 1 on the canvas were put in the board file's words. It was done with a throwaway script, and nothing does it by itself | The next change to the canvas or to a board file |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
 
