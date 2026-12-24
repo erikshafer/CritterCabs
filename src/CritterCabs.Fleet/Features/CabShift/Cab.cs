@@ -21,6 +21,9 @@ public class Cab : EventSourcedActor
 
     public Guid? DriverId { get; set; }
 
+    /// <summary>When the newest position of the open shift was sent. The start gives the first one</summary>
+    public DateTimeOffset NewestPositionAt { get; set; }
+
     /// <summary>The shifts that are over, to tell a late message for one from a message for a shift the cab never had</summary>
     public HashSet<Guid> EndedShifts { get; set; } = [];
 
@@ -32,6 +35,13 @@ public class Cab : EventSourcedActor
         ShiftId is not null || Had(command.ShiftId)
             ? null
             : new ShiftStarted(Id, CabNumber, command.ShiftId, driver.Id, driver.DriverNumber, command.Zone, command.SentAt);
+
+    // Positions can arrive in another order than they were sent, or twice. One that is no newer is ignored. A newer one is
+    // recorded even when the zone is the same, or an older one that comes after it would be taken for a move
+    public ZoneEntered? Handle(EnterZone command) =>
+        ShiftId == command.ShiftId && command.SentAt > NewestPositionAt
+            ? new ZoneEntered(Id, command.ShiftId, command.Zone, command.SentAt)
+            : null;
 
     public TerminalInstalled? Handle(InstallTerminal command) =>
         TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
@@ -47,7 +57,9 @@ public class Cab : EventSourcedActor
 
     public void Apply(TerminalInstalled e) => TerminalId = e.TerminalId;
 
-    public void Apply(ShiftStarted e) => (ShiftId, DriverId) = (e.ShiftId, e.DriverId);
+    public void Apply(ShiftStarted e) => (ShiftId, DriverId, NewestPositionAt) = (e.ShiftId, e.DriverId, e.StartedAt);
+
+    public void Apply(ZoneEntered e) => NewestPositionAt = e.EnteredAt;
 
     public void Apply(ShiftEnded e)
     {
