@@ -5,7 +5,7 @@
 - **Pull requests:** 1 to 34.
 - **Written:** 2026-12-23, in that thread, from the reports, the pull requests and the threads' own times.
 - **Rulings:** `docs/rulings/box-1.md`, under "Box 1's close".
-- **For JasperFx:** eleven Wolverine issues, all closed: [#6759](https://github.com/JasperFx/wolverine/issues/6759) to [#6763](https://github.com/JasperFx/wolverine/issues/6763), [#6811](https://github.com/JasperFx/wolverine/issues/6811), [#6814](https://github.com/JasperFx/wolverine/issues/6814) and [#6898](https://github.com/JasperFx/wolverine/issues/6898) to [#6901](https://github.com/JasperFx/wolverine/issues/6901). Two merged pull requests: [#6813](https://github.com/JasperFx/wolverine/pull/6813) and [#6815](https://github.com/JasperFx/wolverine/pull/6815). 21 drafts are parked.
+- **For JasperFx:** eleven Wolverine issues, all closed: [#6759](https://github.com/JasperFx/wolverine/issues/6759) to [#6763](https://github.com/JasperFx/wolverine/issues/6763), [#6811](https://github.com/JasperFx/wolverine/issues/6811), [#6814](https://github.com/JasperFx/wolverine/issues/6814) and [#6898](https://github.com/JasperFx/wolverine/issues/6898) to [#6901](https://github.com/JasperFx/wolverine/issues/6901). Two merged pull requests: [#6813](https://github.com/JasperFx/wolverine/pull/6813) and [#6815](https://github.com/JasperFx/wolverine/pull/6815). One Bobcat issue, still open: [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991), from spike 3. 21 drafts are parked.
 - **Posts:** none yet.
 
 The deliverable was met in the fifth of seven sessions, and the last two built two more slices. 20 of chapter 1's 44 specs are green.
