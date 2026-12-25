@@ -4,11 +4,11 @@ The model is drawn on a canvas outside the repo, the Claude whiteboard [CritterC
 
 | Chapter | Board file | Slices | Specs |
 |---|---|---|---|
-| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 60 |
+| 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 61 |
 | 2, a ride: Dispatch | [`chapter-2-dispatch.json`](chapter-2-dispatch.json) | Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse, Record the pick-up, Record the drop-off, Cancel a ride, See a ride | 60 |
 | 2, a ride: Fleet | [`chapter-2-fleet.json`](chapter-2-fleet.json) | Find a free cab, Put the offer to the cab, See the terminal, Accept an offer, Confirm the ride to the cab, Decline an offer, Pick the customer up, Drop the customer off, Release a cab | 74 |
 
-Chapter 2 has a file for each service, since the import's `--model` is one service's name. Its slices run in one timeline on the canvas. Eight specs of chapter 1 came with chapter 2 on 2026-12-24: four in See the cabs on shift and four in End a shift. Five more came the same day with the handoff of See the cabs on shift, box 2's pass 4, and two with the handoff of End a shift, its pass 5.
+Chapter 2 has a file for each service, since the import's `--model` is one service's name. Its slices run in one timeline on the canvas. Eight specs of chapter 1 came with chapter 2 on 2026-12-24: four in See the cabs on shift and four in End a shift. Five more came the same day with the handoff of See the cabs on shift, box 2's pass 4, two with the handoff of End a shift, its pass 5, and one in Start a shift with the handoff of its pass 7.
 
 ## The import
 

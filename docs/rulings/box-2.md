@@ -60,6 +60,21 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - End a shift is box 2's fifth session, since sessions are counted by result. (Pass 5, 2026-12-24.)
 - Pass 5 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 4 did. (Pass 5, 2026-12-24.)
 
+## One driver, one cab
+
+Ruled on 2026-12-24:
+
+- Everything still open from the review of the decisions of 2026-12-23 is to be addressed. Erik: "These are all bugs. They are issues. We need to address all of them." (Challenge our decisions so far, 2026-12-24, in the thread.)
+- Correcting a cab's number, and a driver leaving the company, are parked on the cut list. V1 keeps that bug, written down and not fixed. (Challenge our decisions so far, 2026-12-24; the option Claude recommended.)
+
+Proposed in the handoff that fixes a driver on shift in two cabs, and ruled by its freeze:
+
+- No two cabs have one driver on shift, by a unique index on the cab's snapshot, as for the terminal. The endpoint's check stays as it is ruled in `box-1.md`. The index stops only the start that got past it. (Pass 7, 2026-12-24.)
+- A cab that loses a driver to another cab this way ignores the start, after the call was answered 202, as it ignores a second start of its own. The Event Model gets a spec for it, "Ignores a driver who got past the check", and chapter 1 has 61 specs with it. (Pass 7, 2026-12-24.)
+- A database in which a driver is already on shift in two cabs is not repaired by the code. Fleet stops at start, and someone ends one of the two shifts. No such database is known. (Pass 7, 2026-12-24.)
+- The fix is box 2's sixth session, since sessions are counted by result. Pass 6 spends none, as ruled above, so one is left. (Pass 7, 2026-12-24.)
+- Pass 7 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 5 did. (Pass 7, 2026-12-24.)
+
 ## Modelling the ride
 
 Ruled on cards on 2026-12-24:
