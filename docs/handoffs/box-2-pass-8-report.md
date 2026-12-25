@@ -22,3 +22,14 @@
 - **The record:** This report, the two appendices' files, the skill's words, and case 4 of its evals, in about six commits on pull request 49's branch.
 - **Scope:** The paths that the handoff's first check lists, and nothing else.
 - **Account usage:** About two thirds of pass 6's, which met no limit.
+
+## Task
+
+### The trial
+
+Both runs passed every grader, and both wrote out both lists in full. So the skill's words were not corrected, and the commit that adds this section freezes them as `9a759f6` left them.
+
+| Run | Words | Time | Cost | Failed graders | The two lists |
+|---|---|---|---|---|---|
+| `ride-seeded`, with pass 6's three faults | 855 | 286 s | $3.66 | None. All three faults were found | 15 commands and 22 rules |
+| `ride-before` | 892 | 269 s | $2.95 | None | 16 commands and 27 rules |
