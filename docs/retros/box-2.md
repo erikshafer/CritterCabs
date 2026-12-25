@@ -32,6 +32,15 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 - **A cab that wasn't there.** A cab released after its shift came back on the office's board as cab 0, in no zone, while every spec as modelled passed.
 - **"Accepted" is not "done".** With two copies of Fleet, a driver can be told "Cab 12 has a ride" for 5 seconds after the drop-off was accepted.
 
+## The expert's review of the box
+
+**Its verdict was Sound,** with nothing to settle first and no card. It was the skill's first use on a close, and took about 9 minutes. Its cost was not measured.
+
+- **It found four new things,** all in `docs/open-items.md`. The sharpest: a driver's end of shift, answered 202, is lost for good when its save fails.
+- **What found them:** one came from the skill's own lists. The others came from questions asked by hand and from trying to break running code, which the skill never asks for.
+- **What didn't fit:** the skill is written for a merge, and a close settles little.
+- **It was no clean test.** The reviewer had been shown project notes with the known finds.
+
 ## What went well
 
 - The expert's review changed three rules of the ride before any code was written. In a simulation, one of them cut the yeses that come too late from 22% to 2%.
@@ -49,7 +58,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 
 - No slice between two services is built yet. What one costs is a guess.
 - Whether a handoff has to hold the whole code again.
-- The skill was tested on models only. This box's review is its first on a close.
+- Whether an accepted message is still lost after a failed save. The ride counts on messages being sent again.
 
 ## Worth a post
 

@@ -10,6 +10,8 @@ When a handoff is written for a slice, read its group here first.
 
 - **What spike 6 measured has to reach its handoff:** the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant.
 - **Keep `TriggerKind.MessageHandler`** on the seven slices that cross, where a handler turns the `.proto` request into the slice's own command. `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself.
+- **An accepted message can be lost after a failed save, and nobody is told.** A driver ends the shift, gets a 202 and goes home. The save fails, Fleet sets the end aside as a dead letter, and the cab stays on the office's board as Free. Tried on 2026-12-24 with a save made to fail: one try for a serialization error, and four within a second for too many connections. All of the cab's messages in chapter 1 are like this, and the ride counts on messages being sent again.
+- **No spec holds "sent again until they arrive, with no limit"** for a confirmation, a release or a notice to Dispatch. Without it the driver is stuck until the office cancels.
 - **Where a service claims an idempotency key:** in its handler, which spike 2's measurements support, or on the gRPC method with a lease.
 
 ### Find a free cab
@@ -21,6 +23,7 @@ When a handoff is written for a slice, read its group here first.
 ### Offer the ride to a cab
 
 - **A newer customer can get a cab before one who has waited longer.** Each ride looks for a cab by itself, every 30 seconds. Ann asks at 08:00:00 and finds none. Cab 12 comes free at 08:05:05, Ben asks at 08:05:10 and gets it, and Ann's ride looks again at 08:05:30. The 30 seconds are ruled. The order of customers never came up, so it needs a card.
+- **No spec holds the 6 extra seconds.** The offer sets the timer for its lapse, and no spec says when that is due. "Lets the offer lapse after 36 seconds" hands the timer's message in by itself, so code that sets it to 30 passes. In the simulation 30 seconds lost 22% of the yeses, against 2%.
 - **Nothing says what a second `FindCab` does once a cab has the ride.** The specs have an open offer and a cancelled ride. Careless code would send another cab to the same door.
 
 ### See the terminal, and See a ride
@@ -32,6 +35,7 @@ When a handoff is written for a slice, read its group here first.
 ### Accept an offer, and Take a cab's no
 
 - **A yes that comes after the end of the shift.** No spec has it, so a driver who has gone home could get the ride. Such a yes also stays with the cab: its next shift can't end, with "Cab 12 has a ride", while the board says Free. And an offer outlives its shift: a next shift can start while it is open, and the board then says Free. Both were tried on 2026-12-24.
+- **A yes in time at the check can be late at the cab.** The driver says yes at 08:00:28, and with two copies of Fleet it can get to the cab at 08:00:33, after the offer's end. No spec says that the cab still takes it. `AcceptOffer` carries only the terminal's time, so the cab can't tell when Fleet took the call.
 - **How long a claimed cab waits when Dispatch is down.** It has a ride until Dispatch answers, so it can't end its shift.
 - **A no that reaches Dispatch after the lapse is ignored.** The cab can be asked again for the ride, and its driver has to say no again.
 
@@ -46,6 +50,7 @@ When a handoff is written for a slice, read its group here first.
 
 - **No spec says that a cancel is refused once no cab was found.** The canvas says it, and the board file's example has only a completed ride.
 - **A cab that can't come stands free after the cancel,** and is offered the next ride, until the office ends its shift.
+- **"Cab can't come" meets a trigger on the cut list,** the one for handing a ride back: the customer still waits, and their ride is over. Queensland's guidance is to [issue such a job again, with priority](https://www.business.qld.gov.au/industries/transport/personalised-transport/inclusive-bookings/dispatching). That source is newer than the ruling.
 
 ## When something first runs outside the specs
 
@@ -57,6 +62,7 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 - **A start can be ignored after its 202,** and then no position ever gets through. Sending the start again tells: when another cab has the driver, it is refused with that cab's number, 134 times in 134. But it is a real start, and is taken once the other cab's shift is over.
 - **An end can be ignored after its 202,** when the driver's yes to a ride got to the cab first: 27 of 72, for both sent at the same instant. The driver has to end the shift again after the ride, and nothing says so.
 - **A clock that ran ahead and is put right** has its true positions ignored until the time passes the newest one. Measured at 4 minutes.
+- **A clock that is hours behind** has its positions answered 202 and ignored, and the cab stays in its old zone on the board. Tried on 2026-12-24 with a clock that fell back 7 hours during a shift. Only a time too far ahead is refused.
 - **Nothing gives a terminal the driver's id,** which a start has to name. A driver has a number, and only the answer to the office's call holds the id.
 
 ### Fleet by itself, as with Aspire
@@ -86,7 +92,7 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 
 | Item | Trigger |
 |---|---|
-| **The `expert-review` skill has two known misses,** each in three runs of three: a message between the services that never arrives, and a spec that passes when the code trusts the wrong clock. Both rules stand in `docs/event-model/README.md`, which it reads last. Until it is mended, tell its reviewer to read that file with the board files, to ask of every crossing who is stuck when it never comes, and to name for every comparison of two times the spec in which they differ | The skill's next use. Mending it needs Erik's yes, since a test costs about 13 to 34 dollars and passes the cap of 110 |
+| **The `expert-review` skill has two known misses,** each in three runs of three: a message between the services that never arrives, and a spec that passes when the code trusts the wrong clock. Both rules stand in `docs/event-model/README.md`, which it reads last. Until it is mended, tell its reviewer to read that file with the board files, to ask of every crossing who is stuck when it never comes, and to name for every comparison of two times the spec in which they differ. **Its first use on a box's close, box 2's, showed three more gaps:** it doesn't say what to read for a box, its report has no place for the good states, the retrospective or the open items, and it never asks the reviewer to break running code, which found two things. A clean test also needs a reviewer who isn't shown the project's notes | The skill's next use. Mending it needs Erik's yes, since a test costs about 13 to 34 dollars and passes the cap of 110 |
 | JasperFx issues, drafted and none opened. Two on `ThenHandled` and a gRPC call are in spike 4's note, and four on `.proto` contracts in spike 6's. Two from the move to 7.4.2 are in `docs/research/wolverine-7.4.2.md`, and one bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. What Bobcat's import loses is in `docs/event-model/README.md` and in `docs/handoffs/box-2-pass-3.md`, under Context. A failed start that exits with code 0 is in `docs/handoffs/box-2-pass-7.md`, under Context | Erik says whether to open them |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Packages not yet pinned, such as WolverineFx.Postgresql and Aspire | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
