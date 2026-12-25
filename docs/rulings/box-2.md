@@ -146,6 +146,10 @@ Proposed in the handoff that mends the skill, and ruled by its freeze:
 - The rule's three runs stand and are not repeated, since the rule does not use the skill. (Pass 8, 2026-12-24.)
 - Pass 8 spends none of box 2's sessions, as pass 6 spent none. (Pass 8, 2026-12-24.)
 
+Ruled on a card on 2026-12-24, after the second look-over:
+
+- The skill merges with 12 of its 13 criteria met. Its two known misses are asked by hand until a later fix, which needs Erik's yes to pass the 110 dollars. (Review of pull request 49, 2026-12-24; the option Claude recommended.)
+
 ## Declaring the ride
 
 Ruled on a card on 2026-12-24:
@@ -160,3 +164,10 @@ Proposed in the handoff that declares the ride, and ruled by its freeze:
 - Five specs in which a message got past the endpoint's check say so in the board files: four in chapter 2, and one in End a shift. Their act in the C# is then a message to the cab, as in chapter 1's older ones. (Pass 3, 2026-12-24.)
 - Each service's specs have an audit of their own. Fleet's compares both chapters. (Pass 3, 2026-12-24.)
 - Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 and 2 did. (Pass 3, 2026-12-24.)
+
+## Box 2's close
+
+Proposed in the close's pull request, and ruled by its merge:
+
+- The open items move out of `docs/state.md` into `docs/open-items.md`, grouped by the moment they come due, and the state page is one page again. (Box 2's close, 2026-12-24.)
+- The expert review's lines in `AGENTS.md` shrink to when it happens, who does it and where the skill is, as ruled above. The rule itself is the message by which the skill may be run. (Box 2's close, 2026-12-24.)

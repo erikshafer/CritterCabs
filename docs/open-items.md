@@ -1,0 +1,97 @@
+# Open items
+
+*What we know and have not settled, grouped by the moment it comes due. An item leaves when it is settled, and the ruling, the spec or the note that settles it takes its place. What was decided against for now is on `cut-list.md`.*
+
+When a handoff is written for a slice, read its group here first.
+
+## Before the ride's slices
+
+### The first slice that uses gRPC
+
+- **What spike 6 measured has to reach its handoff:** the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant.
+- **Keep `TriggerKind.MessageHandler`** on the seven slices that cross, where a handler turns the `.proto` request into the slice's own command. `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself.
+- **Where a service claims an idempotency key:** in its handler, which spike 2's measurements support, or on the gRPC method with a lease.
+
+### Find a free cab
+
+- **No spec holds "the ride's own zone first".** Code that ignores zones passes all 14 specs, so a customer in Harbour could get a cab from the Airport while one stands free in Harbour. Tried on 2026-12-24 with a stand-in that reads the board file.
+- **No spec tells "left out" from "last".** Code that offers a ride again to the driver who just said no, when no other cab is free, passes all 14 too. Tried the same way.
+- **No spec says that a cab's wait goes by Fleet's clock.** Every example has one time for both clocks, so code that used the terminal's time would pass.
+
+### Offer the ride to a cab
+
+- **A newer customer can get a cab before one who has waited longer.** Each ride looks for a cab by itself, every 30 seconds. Ann asks at 08:00:00 and finds none. Cab 12 comes free at 08:05:05, Ben asks at 08:05:10 and gets it, and Ann's ride looks again at 08:05:30. The 30 seconds are ruled. The order of customers never came up, so it needs a card.
+- **Nothing says what a second `FindCab` does once a cab has the ride.** The specs have an open offer and a cancelled ride. Careless code would send another cab to the same door.
+
+### See the terminal, and See a ride
+
+- **Fields that can be empty.** A cab's terminal has no ride until there is one, and a ride has no cab before it is assigned, but the C# declares those fields as always filled. `"optional": true` in the board file settled it for See the cabs on shift.
+- **The second at which an offer's time is over.** The office's board counts it as over, and no spec has that second as its example. See the terminal and Accept an offer have to agree on it, or the board says Free while the driver can still say yes.
+- **"Cancelled" gives the customer no reason.** The view has no field for it. A customer whose cab broke down reads that the ride was cancelled, and never cancelled it.
+
+### Accept an offer, and Take a cab's no
+
+- **A yes that comes after the end of the shift.** No spec has it, so a driver who has gone home could get the ride. Such a yes also stays with the cab: its next shift can't end, with "Cab 12 has a ride", while the board says Free. And an offer outlives its shift: a next shift can start while it is open, and the board then says Free. Both were tried on 2026-12-24.
+- **How long a claimed cab waits when Dispatch is down.** It has a ride until Dispatch answers, so it can't end its shift.
+- **A no that reaches Dispatch after the lapse is ignored.** The cab can be asked again for the ride, and its driver has to say no again.
+
+### Pick the customer up
+
+- **A release can get to the cab before the pick-up.** The customer cancels, then gets in. The cab refuses the pick-up with "Cab 12 does not have this ride". So it counts as free, and gets offers, with a customer on board. "A pick-up beats a cancel" holds only when the cab records the pick-up first.
+- **The office has no spec for recording a pick-up,** as it has for a drop-off. When a terminal dies before the customer gets in, a drop-off is refused with "The customer is not on board", and what is left is a cancel that isn't true.
+- **A mistaken pick-up can't be undone.** After it a cancel is refused. The way out is a drop-off that never happened, and the customer has to ask again.
+- **The time of a pick-up or a drop-off is not checked.** A start or a position more than 5 minutes ahead is refused.
+
+### Cancel a ride
+
+- **No spec says that a cancel is refused once no cab was found.** The canvas says it, and the board file's example has only a completed ride.
+- **A cab that can't come stands free after the cancel,** and is offered the next ride, until the office ends its shift.
+
+## When something first runs outside the specs
+
+### The first program that starts a shift, such as a terminal or a simulator
+
+An answer of 202 means that the message is saved, not that the cab has acted on it. `docs/event-model/README.md` has the measurements. The program has to know this:
+
+- **It sends again, with a limit.** A position, an end or a next start can be refused until the cab has caught up: up to 0.23 seconds with one copy of Fleet, 5 with two, and 60 after a copy was killed.
+- **A start can be ignored after its 202,** and then no position ever gets through. Sending the start again tells: when another cab has the driver, it is refused with that cab's number, 134 times in 134. But it is a real start, and is taken once the other cab's shift is over.
+- **An end can be ignored after its 202,** when the driver's yes to a ride got to the cab first: 27 of 72, for both sent at the same instant. The driver has to end the shift again after the ride, and nothing says so.
+- **A clock that ran ahead and is put right** has its true positions ignored until the time passes the newest one. Measured at 4 minutes.
+- **Nothing gives a terminal the driver's id,** which a start has to name. A driver has a number, and only the answer to the office's call holds the id.
+
+### Fleet by itself, as with Aspire
+
+- **What it needs.** A connection string named Fleet. In Production, code that `codegen write` has written ahead, or it stops at start. For a database with shifts from before the office's board, `projections rebuild` once, or the board leaves those cabs out.
+- **When it stops.** A database in which a driver is on shift in two cabs stops it at start, and `docs/event-model/README.md` says what to do. Started with `--urls`, it ends with exit code 0 even so, and whatever runs it takes that for a clean end.
+
+### The first run with two nodes of a service
+
+- **Which timings the nodes run on.** Spike 5 supports the short ones for a cab whose handlers make no calls. Most of the waits of up to 5 seconds above have one cause: that is how often a copy looks into its queue. A `PollingInterval` of 250 milliseconds, or `EnableQueueNotifications`, cut one to about half a second in a trial. The code is in `docs/handoffs/box-2-pass-2.md`, under Context.
+
+### An update of a service on a database that is kept
+
+- **An older copy of Fleet takes a newer index away.** Marten drops any index that its own code doesn't declare, and nothing says so. With the older copy started last, 26 of 40 drivers were on shift in two cabs, and the new copy could not start again. So stop every old copy before the first new one starts. `AutoCreate.None` in the old code did not help.
+- **No spec shows an old Fleet with a new Dispatch,** since both compile the same `.proto` project. It comes due when one is first deployed without the other.
+
+## When someone first needs it
+
+| Item | Trigger |
+|---|---|
+| An end sent by a clock that is behind is recorded before its own start, since an end's time is not checked. Nothing reads that time yet | The first thing that counts a driver's hours |
+| No view shows which terminal a cab has. The office can send the install again, and a refusal names the cab that has the terminal. But that is a real install: an older terminal sent again puts the newer one out. So it may only send the newest it knows of | The office first has to look up which terminal a cab has |
+| A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing |
+| A cab's stream never closes, so Wolverine never archives it. It also holds the zones of every driver who had the cab | A rule on how long to keep a driver's positions, or a cab that leaves the company |
+
+## Tools, versions and process
+
+| Item | Trigger |
+|---|---|
+| **The `expert-review` skill has two known misses,** each in three runs of three: a message between the services that never arrives, and a spec that passes when the code trusts the wrong clock. Both rules stand in `docs/event-model/README.md`, which it reads last. Until it is mended, tell its reviewer to read that file with the board files, to ask of every crossing who is stuck when it never comes, and to name for every comparison of two times the spec in which they differ | The skill's next use. Mending it needs Erik's yes, since a test costs about 13 to 34 dollars and passes the cap of 110 |
+| JasperFx issues, drafted and none opened. Two on `ThenHandled` and a gRPC call are in spike 4's note, and four on `.proto` contracts in spike 6's. Two from the move to 7.4.2 are in `docs/research/wolverine-7.4.2.md`, and one bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. What Bobcat's import loses is in `docs/event-model/README.md` and in `docs/handoffs/box-2-pass-3.md`, under Context. A failed start that exits with code 0 is in `docs/handoffs/box-2-pass-7.md`, under Context | Erik says whether to open them |
+| The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
+| Packages not yet pinned, such as WolverineFx.Postgresql and Aspire | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
+| The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
+| PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
+| A check that the spec names on the canvas match the board files. All 195 did on 2026-12-24, by a throwaway script | The next change to the canvas or to a board file |
+| A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |
+| Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import. It was due in box 1, and no report says it | The next pass's report |

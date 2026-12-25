@@ -101,6 +101,7 @@
 - **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift, can end a shift, and can cancel a ride or record its drop-off.
 - **Office's board.** The office's list of the cabs on shift, by zone. Each cab on it is Free, has an Offer, is Waiting for Dispatch after its driver's yes, is On the way to its customer, or has the customer On board.
 - **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
+- **Open item.** Something known and not settled, kept in `docs/open-items.md` under the moment it comes due.
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
 - **Patch.** A change to files that already exist, given in a handoff as the lines that go and the lines that come in, which `git apply` places.
