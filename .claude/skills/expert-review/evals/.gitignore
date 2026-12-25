@@ -1,0 +1,3 @@
+# What a run writes, and the case files that come from git again. See each case.yaml.
+results/
+case-*/files/

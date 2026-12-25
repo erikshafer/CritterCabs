@@ -1,0 +1,71 @@
+diff --git a/docs/event-model/README.md b/docs/event-model/README.md
+index ff07f2d..566857f 100644
+--- a/docs/event-model/README.md
++++ b/docs/event-model/README.md
+@@ -61,7 +61,7 @@ What the modelling settled or found that a spec does not show:
+ None of this is built. It comes from the modelling, the spikes, and a simulation of 20,000 rides whose messages came late, twice and in the wrong order. No ride and no cab got stuck in it. The simulation is a stand-in for the services, not Wolverine.
+ 
+ - **Dispatch decides.** A cab's yes is a claim. Dispatch confirms it, or releases the cab. It answers every yes, also for a ride that is over, or the cab waits for ever. In the simulation, leaving out that release left cabs stuck.
+-- **A crossing** goes by gRPC. A queue stays open for one that gRPC turns out not to suit (`docs/rulings/box-2.md`). The sender saves the message in its own queue, and a handler makes the gRPC call, as spike 2 found. A confirmation, a release and the three notices to Dispatch (the driver's answer, a pick-up and a drop-off) are sent again until they arrive, with no limit, since each frees something. An offer is sent again only until its time is over.
++- **A crossing** goes by gRPC. A queue stays open for one that gRPC turns out not to suit (`docs/rulings/box-2.md`). The sender saves the message in its own queue, and a handler makes the gRPC call, as spike 2 found. A confirmation, a release and the three notices to Dispatch (the driver's answer, a pick-up and a drop-off) are sent again for up to 2 minutes, which is more than twice the longest wait measured after a kill. An offer is sent again only until its time is over.
+ - **Asking for a cab.** The saga doesn't call Fleet itself. It sends a message to an ordinary handler, which asks and brings the answer back.
+ - **The offer id is the key.** A cab can get the same ride offered twice, so the ride id and the cab id don't tell a repeat from a new offer. Dispatch makes an id for each offer, and the offer, its answers, its lapse, the confirmation and the release carry it. Pick-ups and drop-offs go by the ride id, since a ride is assigned once. The cab has to remember its last offer and its last ride, to know a repeat. In the simulation, telling offers apart by the ride alone left rides stuck.
+ - **Who is asked again.** Only a driver's own no rules a cab out for a ride. Dispatch gives Fleet two lists: the cabs whose driver said no, which are left out, and the cabs asked already, which come last. Find a free cab has to read the same saved state as the check of an offer. Otherwise a cab that Fleet has just refused could be found again at once, over and over.
+diff --git a/docs/event-model/chapter-2-dispatch.json b/docs/event-model/chapter-2-dispatch.json
+index 84088e9..551ec48 100644
+--- a/docs/event-model/chapter-2-dispatch.json
++++ b/docs/event-model/chapter-2-dispatch.json
+@@ -853,7 +853,7 @@
+       "title": "See a ride",
+       "chapter": "Cab ride",
+       "sliceType": "STATE_VIEW",
+-      "description": "The customer and the office see how a ride stands.",
++      "description": "The customer and the office see how a ride stands, and from the offer on, which cab it is.",
+       "aggregates": [],
+       "commands": [],
+       "events": [
+@@ -880,14 +880,14 @@
+           ]
+         },
+         {
+-          "title": "Says nothing of an offer",
++          "title": "Shows the cab as soon as the ride is offered",
+           "given": [
+             {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+             {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]}
+           ],
+           "when": [],
+           "then": [
+-            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "Looking for a cab"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
++            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "On the way"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
+           ]
+         },
+         {
+diff --git a/docs/event-model/chapter-2-fleet.json b/docs/event-model/chapter-2-fleet.json
+index 2de8c61..7695bf4 100644
+--- a/docs/event-model/chapter-2-fleet.json
++++ b/docs/event-model/chapter-2-fleet.json
+@@ -576,12 +576,12 @@
+             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+           ],
+           "when": [
+-            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
++            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:31Z"}]}
+           ],
+           "then": [
+             {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}
+           ],
+-          "contextNote": "The clock says 08:00:31. The sent time does not count"
++          "contextNote": "The clock says 08:00:31"
+         },
+         {
+           "title": "Refuses an offer the cab does not have",
+@@ -779,7 +779,7 @@
+             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+           ],
+           "when": [
+-            {"title": "DeclineOffer", "type": "SPEC_COMMAND", "linkedId": "DeclineOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
++            {"title": "DeclineOffer", "type": "SPEC_COMMAND", "linkedId": "DeclineOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:31Z"}]}
+           ],
+           "then": [
+             {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}
