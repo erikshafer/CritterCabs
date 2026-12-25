@@ -28,6 +28,9 @@ builder.Services.AddMarten(marten =>
 
     // Nor do two cabs share a terminal. Any number of cabs can have none
     marten.Schema.For<Cab>().UniqueIndex(cab => cab.TerminalId!);
+
+    // Nor a driver. A cab has one only while it is on shift
+    marten.Schema.For<Cab>().UniqueIndex(cab => cab.DriverId!);
 }).IntegrateWithWolverine();
 
 builder.Host.UseWolverine(opts =>
