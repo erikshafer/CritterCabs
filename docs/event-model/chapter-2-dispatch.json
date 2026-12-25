@@ -35,7 +35,20 @@
             {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
           ],
           "then": [],
-          "contextNote": "The ride handles it and records nothing, and it is no refusal"
+          "contextNote": "The answer is the same as the first time. Nothing is recorded, and it is no refusal"
+        },
+        {
+          "title": "Refuses the same ride from another address",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "7 Quay Street"}]}
+          ],
+          "then": [
+            {"title": "This ride was already asked for, from 1 Quay Street in Harbour", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "The customer corrected the address and sent the same ride id"
         },
         {
           "title": "Refuses a zone Dispatch does not know",
@@ -866,7 +879,7 @@
         {"id": "NoCabFound", "title": "NoCabFound", "type": "EVENT", "aggregate": "Ride", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "gaveUpAt", "type": "DateTime", "cardinality": "Single"}]}
       ],
       "readmodels": [
-        {"id": "RideStatus", "title": "RideStatus", "type": "READMODEL", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "status", "type": "String", "cardinality": "Single"}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "address", "type": "String", "cardinality": "Single"}]}
+        {"id": "RideStatus", "title": "RideStatus", "type": "READMODEL", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "status", "type": "String", "cardinality": "Single"}, {"name": "cabNumber", "type": "Int", "cardinality": "Single", "optional": true}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "address", "type": "String", "cardinality": "Single"}, {"name": "reason", "type": "String", "cardinality": "Single", "optional": true}]}
       ],
       "specifications": [
         {
@@ -937,8 +950,23 @@
           ],
           "when": [],
           "then": [
-            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "Cancelled"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
+            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "Cancelled"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "reason", "example": "Customer cancelled"}]}
           ]
+        },
+        {
+          "title": "Shows a ride that goes on after a cancel",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]},
+            {"title": "RideAssigned", "type": "SPEC_EVENT", "linkedId": "RideAssigned", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "assignedAt", "example": "2027-01-04T08:00:11Z"}]},
+            {"title": "RideCancelled", "type": "SPEC_EVENT", "linkedId": "RideCancelled", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "cancelledAt", "example": "2027-01-04T08:10:01Z"}]},
+            {"title": "RideStarted", "type": "SPEC_EVENT", "linkedId": "RideStarted", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "startedAt", "example": "2027-01-04T08:10:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "On board"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
+          ],
+          "contextNote": "The cancel crossed the pick-up, and the customer is on board. So the reason goes"
         },
         {
           "title": "Shows that no cab was found",

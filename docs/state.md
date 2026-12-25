@@ -47,7 +47,8 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | Chapter | Slices | Stage |
 |---|---|---|
 | 1, a cab's shift | All seven | Green, 61 specs |
-| 2, a ride | All 18: nine in Dispatch, nine in Fleet | Declared, 134 specs pending |
+| 2, a ride | Request a ride and See a ride, in Dispatch | Handed off, 13 specs |
+| 2, a ride | The other 16: seven in Dispatch, nine in Fleet | Declared, 123 specs pending |
 
 ## Pinned list
 
