@@ -91,7 +91,7 @@ Ruled on cards on 2026-12-23, and written into `docs/charter.md`:
 Proposed in the charter's pull request, and ruled by its merge:
 
 - Fares and payment are parked on the cut list until a scenario first needs a price on a ride. (Charter, 2026-12-23.)
-- Two questions the spikes left open wait for a trigger, on the state page: where a service claims an idempotency key, and which of the measured timings the nodes run on. (Charter, 2026-12-23.)
+- Two questions the spikes left open wait for a trigger, in `docs/open-items.md` since box 2's close: where a service claims an idempotency key, and which of the measured timings the nodes run on. (Charter, 2026-12-23.)
 
 ## Where scripts live
 

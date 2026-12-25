@@ -26,10 +26,13 @@ When a handoff is written for a slice, read its group here first.
 - **No spec holds the 6 extra seconds.** The offer sets the timer for its lapse, and no spec says when that is due. "Lets the offer lapse after 36 seconds" hands the timer's message in by itself, so code that sets it to 30 passes. In the simulation 30 seconds lost 22% of the yeses, against 2%.
 - **Nothing says what a second `FindCab` does once a cab has the ride.** The specs have an open offer and a cancelled ride. Careless code would send another cab to the same door.
 
+### Every slice that judges an offer: Find a free cab, Put the offer to the cab, Accept an offer, Decline an offer, and See the terminal
+
+- **The second at which an offer's time is over.** The office's board counts it as over, and no spec has that second as its example. These slices have to agree on it, or the board says Free while the driver can still say yes.
+
 ### See the terminal, and See a ride
 
 - **Fields that can be empty.** A cab's terminal has no ride until there is one, and a ride has no cab before it is assigned, but the C# declares those fields as always filled. `"optional": true` in the board file settled it for See the cabs on shift.
-- **The second at which an offer's time is over.** The office's board counts it as over, and no spec has that second as its example. See the terminal and Accept an offer have to agree on it, or the board says Free while the driver can still say yes.
 - **"Cancelled" gives the customer no reason.** The view has no field for it. A customer whose cab broke down reads that the ride was cancelled, and never cancelled it.
 
 ### Accept an offer, and Take a cab's no
@@ -84,8 +87,8 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 | Item | Trigger |
 |---|---|
 | An end sent by a clock that is behind is recorded before its own start, since an end's time is not checked. Nothing reads that time yet | The first thing that counts a driver's hours |
-| No view shows which terminal a cab has. The office can send the install again, and a refusal names the cab that has the terminal. But that is a real install: an older terminal sent again puts the newer one out. So it may only send the newest it knows of | The office first has to look up which terminal a cab has |
-| A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing |
+| No view shows which terminal a cab has, so the office can't see that a cab ignored an install that was answered 202. It can send the install again, and a refusal names the cab that has the terminal. But that is a real install: an older terminal sent again puts the newer one out, and a start from the newer one is then refused. So it may only send the newest it knows of | The office first has to look up which terminal a cab has |
+| A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | A cab's stream never closes, so Wolverine never archives it. It also holds the zones of every driver who had the cab | A rule on how long to keep a driver's positions, or a cab that leaves the company |
 
 ## Tools, versions and process
@@ -93,7 +96,7 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 | Item | Trigger |
 |---|---|
 | **The `expert-review` skill has two known misses,** each in three runs of three: a message between the services that never arrives, and a spec that passes when the code trusts the wrong clock. Both rules stand in `docs/event-model/README.md`, which it reads last. Until it is mended, tell its reviewer to read that file with the board files, to ask of every crossing who is stuck when it never comes, and to name for every comparison of two times the spec in which they differ. **Its first use on a box's close, box 2's, showed three more gaps:** it doesn't say what to read for a box, its report has no place for the good states, the retrospective or the open items, and it never asks the reviewer to break running code, which found two things. A clean test also needs a reviewer who isn't shown the project's notes | The skill's next use. Mending it needs Erik's yes, since a test costs about 13 to 34 dollars and passes the cap of 110 |
-| JasperFx issues, drafted and none opened. Two on `ThenHandled` and a gRPC call are in spike 4's note, and four on `.proto` contracts in spike 6's. Two from the move to 7.4.2 are in `docs/research/wolverine-7.4.2.md`, and one bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. What Bobcat's import loses is in `docs/event-model/README.md` and in `docs/handoffs/box-2-pass-3.md`, under Context. A failed start that exits with code 0 is in `docs/handoffs/box-2-pass-7.md`, under Context | Erik says whether to open them |
+| JasperFx issues, drafted and none opened. Two on `ThenHandled` and a gRPC call are in spike 4's note, and four on `.proto` contracts in spike 6's. Two from the move to 7.4.2 are in `docs/research/wolverine-7.4.2.md`, and one bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. What Bobcat's import loses is in `docs/event-model/README.md` and in `docs/handoffs/box-2-pass-3.md`, under Context, and its advice to delete another chapter's slices is in that pass's report. Three smaller gaps are in `docs/handoffs/`: a check of a refusal's extra fields (`box-2-pass-1.md`), the docs on an actor's order (`box-2-pass-2.md`) and the wording of a step (`box-2-pass-4-report.md`). A failed start that exits with code 0 is in `docs/handoffs/box-2-pass-7.md`, under Context | Erik says whether to open them |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Packages not yet pinned, such as WolverineFx.Postgresql and Aspire | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
