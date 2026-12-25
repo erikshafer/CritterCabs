@@ -86,6 +86,7 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 ### An update of a service on a database that is kept
 
 - **An older copy of Fleet takes a newer index away.** Marten drops any index that its own code doesn't declare, and nothing says so. With the older copy started last, 26 of 40 drivers were on shift in two cabs, and the new copy could not start again. So stop every old copy before the first new one starts. `AutoCreate.None` in the old code did not help. The likely reason is `AddResourceSetupOnStartup()`: JasperFx's own guidance says that applying the tables on purpose turns `None` into `CreateOrUpdate`.
+- **An older copy of Fleet leaves the newer rows as they were.** One from before Find a free cab ran last on the new database. A cab that ended its shift there could still be found for a ride, and one that started there could not. `projections rebuild` put both right. Tried on 2026-12-25.
 - **No spec shows an old Fleet with a new Dispatch,** since both compile the same `.proto` project. It comes due when one is first deployed without the other.
 
 ## When someone first needs it

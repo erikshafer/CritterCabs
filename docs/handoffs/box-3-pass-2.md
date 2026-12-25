@@ -34,11 +34,11 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
 | E | `src/CritterCabs.Fleet/Features/CabRide/FleetGrpcService.cs` | New. The proto stub, and what it refuses |
 | F | `src/CritterCabs.Fleet/Features/CabRide/OfferTime.cs` | New. When an offer is over, for all of Fleet |
 | G | `src/CritterCabs.Dispatch/Features/CabRide/AskForCab.cs` | New. The end in Dispatch that asks |
-| H | `src/CritterCabs.Dispatch/Program.cs` | Dispatch saves its own messages, and gets its client for Fleet |
+| H | `src/CritterCabs.Dispatch/Program.cs` | Dispatch saves its own messages, gets its client for Fleet, and does not start without Fleet's address |
 | I | `tests/CritterCabs.Fleet.Specs/FreeCabSpecs.cs` | The 19 specs, as steps |
 | J | `tests/CritterCabs.Fleet.Specs/EveryCall.cs` | New. What every gRPC call refuses |
 | K | `tests/CritterCabs.Fleet.Specs/FleetHost.cs` | The shared clock for Marten too, and a client for the calls |
-| L | `tests/CritterCabs.Dispatch.Specs/WithoutFleet.cs` | New. Fleet down, Fleet silent, and the message that is saved |
+| L | `tests/CritterCabs.Dispatch.Specs/WithoutFleet.cs` | New. Fleet down, Fleet silent, Fleet's address missing, and the message that is saved |
 | M | `tests/CritterCabs.EndToEnd.Specs/CritterCabs.EndToEnd.Specs.csproj` | New. The project that runs both services |
 | N | `tests/CritterCabs.EndToEnd.Specs/BothServices.cs` | New. Both services, with a real port between them |
 | O | `tests/CritterCabs.EndToEnd.Specs/AskingFleet.cs` | New. Four end-to-end tests |
@@ -400,11 +400,11 @@ f70e39bf0fd372f3d89acfff2371669d5eeaacae0648ffeb345bddb7343e2b92  src/CritterCab
 47f987b50c839cf233c5657ad0ee47ccf9ec54fcd6240c1882c1e89bacf01ba2  src/CritterCabs.Fleet/Features/CabRide/FleetGrpcService.cs
 9b01f29983a33c97475e96b895327664c845ae6d9c7fe9ef66d09d1b7af6d386  src/CritterCabs.Fleet/Features/CabRide/OfferTime.cs
 025d21936dfc3885a766d3980f3b09c38c3a5677eb49ec3622d0fa6b1dd915b1  src/CritterCabs.Dispatch/Features/CabRide/AskForCab.cs
-dbf1daf157e67b43bbfa8ad00156a646b15c79c6a9623cce308f132e7718944b  src/CritterCabs.Dispatch/Program.cs
+033b5a6c4d1330eb739f865d309e3b1db9a3b1db32e3fcfa33896076156fbae8  src/CritterCabs.Dispatch/Program.cs
 606649b0f70fe340d30d512a5c2730553eb2c4b53bedf9dad1282562e049b360  tests/CritterCabs.Fleet.Specs/FreeCabSpecs.cs
 cdb170149aaf86c9d315f006b6fdd353fd1769be0f527ecb676b467428aff6a7  tests/CritterCabs.Fleet.Specs/EveryCall.cs
 a3b3652d2fa299b8305168bbe9d62df1abd75b0fe5efb6519539e969f2476c89  tests/CritterCabs.Fleet.Specs/FleetHost.cs
-cf5394c5aabe988167317892aecdec2be08d516bc3d2278569c133a52f98db83  tests/CritterCabs.Dispatch.Specs/WithoutFleet.cs
+883a11b3381fa9d8f452703163d88c2364ae4ad74274c5ed61cebe08140ba838  tests/CritterCabs.Dispatch.Specs/WithoutFleet.cs
 42671e14dc69792f2dd339c09c7e6f2235d77904286027a2e961d98c3369adc5  tests/CritterCabs.EndToEnd.Specs/CritterCabs.EndToEnd.Specs.csproj
 7a347780ed9cd4f6f71d8c3516bdf6c634c84f047e11fd32dbad2f71be531901  tests/CritterCabs.EndToEnd.Specs/BothServices.cs
 a372a49663bea509ed3a22daa47dd3cdd17c4d69b0f11ec1959e6b255a010d96  tests/CritterCabs.EndToEnd.Specs/AskingFleet.cs
@@ -429,7 +429,7 @@ git diff -U0 BASE...HEAD -- AGENTS.md README.md docs/event-model/README.md docs/
 ```
 
 4. `dotnet build CritterCabs.slnx --no-incremental` exits 0, and says `0 Warning(s)` and `0 Error(s)`.
-5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 232`, `failed: 0`, `succeeded: 123` and `skipped: 109`. The 123 are the 61 specs of chapter 1, the 32 of the ride's three slices, and 30 tests: the audits of Fleet and Dispatch, `CabNumbers`, the twelve of Fleet's `EveryEndpoint` and the one of Dispatch's, the four of `RideIds`, the three of `EveryCall`, the three of `WithoutFleet` and the four of `AskingFleet`. Run it with `BOBCAT_SPEC_CONSOLE_FILE` set to the full path of a file that does not exist yet, outside the repo (on Windows in the form `C:/...`), and with its own output sent to another file there. The report gives the summary, and the text of all 19 specs under `FreeCab`, from the first file.
+5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 233`, `failed: 0`, `succeeded: 124` and `skipped: 109`. The 124 are the 61 specs of chapter 1, the 32 of the ride's three slices, and 31 tests: the audits of Fleet and Dispatch, `CabNumbers`, the twelve of Fleet's `EveryEndpoint` and the one of Dispatch's, the four of `RideIds`, the three of `EveryCall`, the four of `WithoutFleet` and the four of `AskingFleet`. Run it with `BOBCAT_SPEC_CONSOLE_FILE` set to the full path of a file that does not exist yet, outside the repo (on Windows in the form `C:/...`), and with its own output sent to another file there. The report gives the summary, and the text of all 19 specs under `FreeCab`, from the first file.
 6. All 93 specs ran as steps and came out right. A name that several slices share is there once for each. With `SPECS` that first file, the command below prints exactly these lines:
 
 ```sh
@@ -589,17 +589,20 @@ You are placing the third slice of the ride, for an owner whose yes on this hand
 - **Both services ran as programs of their own** in that trial, each with its own database, with a real port between them. Fleet had one port for HTTP and one for gRPC, since without TLS a port takes gRPC only when it speaks nothing but HTTP/2. The settings are in `docs/open-items.md`, under "A service by itself".
 - **How long a search takes.** Fleet reads every cab that has no ride, and sorts them in memory. From the question in Dispatch to its answer, it took 4 ms with 100 cabs on shift, 11 with 1,000 and 58 with 5,000, as the median of 100 searches. One cab company has hundreds.
 - **The extra registration in Dispatch's `Program.cs`** is spike 6's way round a known bug in WolverineFx.Grpc, which is drafted and not opened. Without it every call carries the correlation id of the first. With it taken out, `Each_call_carries_the_correlation_id_of_its_own_message` fails.
-- **What the specs don't catch.** Thirty-five faults were put into the code one at a time, and the specs and tests caught 29. These they do not catch: a move to another zone counted by the terminal's time, a no that keeps the cab busy until the offer's time is over, a yes that came late counted as a lapse, a release after the shift, `AutoApplyTransactions` left out, and Dispatch starting without Fleet's address. The code handles all six. The first is the same line of code as the spec on Fleet's clock covers for a start of a shift. The fifth shows only once a handler of Dispatch takes a Marten session.
+- **What the specs don't catch.** Thirty-six faults were put into the code one at a time, 35 for the draft and one more in the look-over, and the specs and tests catch 31. These five they do not catch: a move to another zone counted by the terminal's time, a no that keeps the cab busy until the offer's time is over, a yes that came late counted as a lapse, two cabs equal in all else that do not go by the lowest number, and `AutoApplyTransactions` left out. The code handles all five. The first has no spec of its own, since the one on Fleet's clock has only a start of a shift. The last shows only once a handler of Dispatch takes a Marten session.
+- **Dispatch reads Fleet's address when it starts.** The first draft read it with the first call. Without an address Dispatch then started, answered customers, and lost each search as a dead letter: 10 of 10, with the stand-in for the ride. The look-over of this handoff found it.
 - **The 14 modelled specs did not change.** They keep their names, examples and order, and the five new ones stand between them.
 - **The canvas and the board file** were changed with this handoff's pull request, before this pass. The spec names on the canvas match the three board files, all 202.
 - Not in this pass: a change to the ride, any other slice, Aspire, CritterWatch, a page for the customer and sign-in. No pin moves, since Grpc.Tools and WolverineFx.Grpc are pinned since the spikes, and no CI change. Aspire and CritterWatch come in with a pass of their own right after this one, as Erik ruled on a card on 2026-12-25.
 - Checked before the freeze, in a cloud container on 2026-12-24, with SDK 11.0.101, WolverineFx 7.4.2, Marten 10.7.0, Bobcat 1.5.2, Grpc.Tools 2.86.0, critterstack 1.0.0 and PostgreSQL 19.0, on Linux with 4 cores:
-  - The whole suite ran 20 times, two runs side by side, since both shared hosts change and a third project starts both services. That was on the final files. Every run gave 123 passed, 109 skipped and none failed, in 21.3 to 24.9 seconds.
+  - The whole suite ran 20 times, two runs side by side, since both shared hosts change and a third project starts both services. That was on the draft's files. Every run gave 123 passed, 109 skipped and none failed, in 21.3 to 24.9 seconds.
+  - After that, the look-over changed Appendix H and Appendix L, so that Dispatch does not start without Fleet's address. On the changed files the whole suite ran 6 times, on 2026-12-25, two runs side by side: 124 passed, 109 skipped and none failed each time. The other faults were not all put in again.
+  - Two copies of Fleet and two of Dispatch ran on shared databases, on one machine, in the look-over and on the draft's files. While 24 cabs worked over both copies of Fleet, their rows never differed from the office's board, in 311 checks. One Dispatch was killed for good while 100 rides waited for Fleet, and the other gave all 100 a cab within 69 seconds, each once.
   - Wolverine's own description of the Event Model has the slice as it is modelled, and as built. It lists two more that no one modelled, the gRPC call in Fleet and `AskForCab` in Dispatch, since both are handlers.
   - The changed board file was imported again: nine slices and 79 specs, with no line to check.
   - A Fleet database with a cab on shift from before this pass had no row for it. `projections rebuild` made it.
   - This handoff was carried out as written, on Linux, in a clean clone, and every check that can run there came out as written above.
-  - Not tried: this handoff on Windows, and two copies of either service.
+  - Not tried: this handoff on Windows.
 - **Pins stay** on WolverineFx 7.4.2, which every spec and spike was last run on.
 - No new bug found in a JasperFx product. One thing is easy to miss: a clock that the app registers is not the one Marten goes by when it saves an event. Without one line in `FleetHost`, the waits in the specs count from the day the specs run, and they fail.
 - Skills run while drafting: `handoff-lint`, which `AGENTS.md` has the coordinator run on a handoff that names it. The JasperFx AI skills were not run, since they are not in the cloud. What their release 1.20.0 says of this slice was read in a note that a thread on Erik's PC made on 2026-12-24.
@@ -958,9 +961,11 @@ builder.Host.UseWolverine(opts =>
     opts.Policies.AutoApplyTransactions();
 });
 
-// The client that asks Fleet
-builder.Services.AddWolverineGrpcClient<FleetCalls.FleetCallsClient>(client => client.Address = new Uri(
-    builder.Configuration["Services:Fleet"] ?? throw new InvalidOperationException("Dispatch needs Fleet's address, named Services:Fleet")));
+// The client that asks Fleet. The address is read here and not with the first call, or Dispatch would start without one and
+// lose each ride's search to the dead letters
+var fleet = new Uri(builder.Configuration["Services:Fleet"]
+                    ?? throw new InvalidOperationException("Dispatch needs Fleet's address, named Services:Fleet"));
+builder.Services.AddWolverineGrpcClient<FleetCalls.FleetCallsClient>(client => client.Address = fleet);
 
 // WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the first.
 // This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)
@@ -1474,9 +1479,11 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
 ````csharp
 using System.Net;
 using System.Net.Sockets;
+using Alba;
 using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
 using Grpc.Net.Client;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Wolverine;
@@ -1515,6 +1522,12 @@ public class WithoutFleet(DispatchHost dispatch)
 
         await Assert.That(await AskAsync(port.LocalEndpoint).WaitAsync(AskForCabHandler.LongestWait * 2)).IsEqualTo(new FleetAnswered(Ride1, null));
     }
+
+    // It would answer customers, and lose each ride's search to the dead letters
+    [Test]
+    public async Task Dispatch_without_Fleet_s_address_does_not_start() =>
+        await Assert.That(async () => await AlbaHost.For<Program>(builder => builder.UseSetting("ConnectionStrings:Dispatch", "Host=nowhere")))
+            .Throws<InvalidOperationException>().WithMessage("Dispatch needs Fleet's address, named Services:Fleet");
 
     // In memory, it would end with the process
     [Test]
