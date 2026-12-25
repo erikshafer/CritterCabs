@@ -60,6 +60,21 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - End a shift is box 2's fifth session, since sessions are counted by result. (Pass 5, 2026-12-24.)
 - Pass 5 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 4 did. (Pass 5, 2026-12-24.)
 
+## One driver, one cab
+
+Ruled on 2026-12-24:
+
+- Everything still open from the review of the decisions of 2026-12-23 is to be addressed. Erik: "These are all bugs. They are issues. We need to address all of them." (Challenge our decisions so far, 2026-12-24, in the thread.)
+- Correcting a cab's number, and a driver leaving the company, are parked on the cut list. V1 keeps that bug, written down and not fixed. (Challenge our decisions so far, 2026-12-24; the option Claude recommended.)
+
+Proposed in the handoff that fixes a driver on shift in two cabs, and ruled by its freeze:
+
+- No two cabs have one driver on shift, by a unique index on the cab's snapshot, as for the terminal. The endpoint's check stays as it is ruled in `box-1.md`. The index stops only the start that got past it. (Pass 7, 2026-12-24.)
+- A cab that loses a driver to another cab this way ignores the start, after the call was answered 202, as it ignores a second start of its own. The Event Model gets a spec for it, "Ignores a driver who got past the check", and chapter 1 has 61 specs with it. (Pass 7, 2026-12-24.)
+- A database in which a driver is already on shift in two cabs is not repaired by the code. Fleet stops at start, and someone ends one of the two shifts. No such database is known. (Pass 7, 2026-12-24.)
+- The fix is box 2's sixth session, since sessions are counted by result. Pass 6 spends none, as ruled above, so one is left. (Pass 7, 2026-12-24.)
+- Pass 7 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 to 5 did. (Pass 7, 2026-12-24.)
+
 ## Modelling the ride
 
 Ruled on cards on 2026-12-24:
@@ -116,6 +131,20 @@ Proposed in the handoff that builds the skill, and ruled by its freeze:
 - `claude plugin eval` runs the EC on Erik's PC, so no harness is written. (Pass 6, 2026-12-24.)
 - `AGENTS.md` keeps its four lines until Erik has read the scores. After that they shrink to when the review happens, and a pointer to the skill. (Pass 6, 2026-12-24.)
 - The pass spends none of box 2's seven sessions, as `handoff-lint`'s pass spent none of box 1's. (Pass 6, 2026-12-24.)
+
+Ruled on three cards on 2026-12-24, after the look-over of the skill's pull request:
+
+- The skill's two misses are mended first, and then it merges. It met 11 of its 13 criteria. (Review of pull request 49, 2026-12-24. Claude had recommended to merge it as it was.)
+- A spec that wrong code also passes may stand under Settle first or under Can wait. S3 of the EC gains: "The one in the specs may stand under Can wait instead, with its trigger." S2 gains: "A new gap in a mended rule, in a case that its spec does not cover, is no fail either." (Review of pull request 49, 2026-12-24; the option Claude recommended.)
+- The eval runs of passes 6 and 8, with the agent that plants the new faults, may cost 110 dollars at list price in all, and not 100. The two new lists make a run longer, and a stop would come after most of the money is spent. (Pass 8's handoff, 2026-12-24; the option Claude recommended.)
+
+Proposed in the handoff that mends the skill, and ruled by its freeze:
+
+- The mending goes on in pull request 49, on its own branch, so that the first version on `main` is the mended one. Its handoff merges by itself before that, since a handoff is frozen by a merge to `main`. (Pass 8, 2026-12-24.)
+- The two weak questions become two lists that a review writes out before its report: every command sent twice, and the simplest wrong code for every rule about who comes first. The report gives one line to each. (Pass 8, 2026-12-24.)
+- The first three planted faults serve once more, for the trial. After the skill's words are frozen, a new agent plants three others for the last test. (Pass 8, 2026-12-24.)
+- The rule's three runs stand and are not repeated, since the rule does not use the skill. (Pass 8, 2026-12-24.)
+- Pass 8 spends none of box 2's sessions, as pass 6 spent none. (Pass 8, 2026-12-24.)
 
 ## Declaring the ride
 

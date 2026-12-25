@@ -10,3 +10,4 @@
 | Rides hailed in the street, and a driver's breaks. Until then a cab whose driver is away keeps getting offers, and each costs a customer 36 seconds | 2026-12-24 | The office first needs to see them on the board |
 | A list of the rides that wait for a cab, for the office. See a ride shows one ride, to someone who has its id, and nobody in the office is told of a ride that ends with no cab | 2026-12-24 | The office first has to act on a ride that no cab takes |
 | The check of a cab before its shift, limits on a driver's hours, and cashing up | 2026-12-24 | A scenario first needs one of them |
+| Correcting a cab's number, and a driver leaving the company. Until then a cab commissioned under a wrong number keeps it, and a driver who left keeps theirs and can still start a shift | 2026-12-24 | The office first has to correct a number, or a driver first leaves |

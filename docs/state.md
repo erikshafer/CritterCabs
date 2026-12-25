@@ -66,10 +66,13 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | What a terminal does when its clock ran ahead, by less than the limit of 5 minutes, and is then put right. The cab ignores its true positions, which are answered 202, until the true time passes the newest one. Measured at 4 minutes | The first program that starts a shift, such as a terminal or a simulator |
 | Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
 | How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead. A database with shifts from before the office's board needs `projections rebuild` once, or the board leaves those cabs out | Fleet first runs outside its specs, as with Aspire |
+| A cab's stream never closes, so Wolverine's archiving of completed streams never applies to it. It also holds the zones of every driver who had the cab | A rule on how long to keep a driver's positions, or a cab that leaves the company |
+| Both services compile the same `.proto` project, so no spec shows an old Fleet with a new Dispatch | The first time one service is deployed without the other |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Two issues on Bobcat's `ThenHandled` and a gRPC call, drafted for JasperFx/wolverine in spike 4's note and not opened | Erik says whether to open them |
+| An issue on JasperFx, drafted for JasperFx/jasperfx outside the repo and not opened. With `--urls` among its arguments, a service that fails to start still ends with exit code 0. Its cause and its fix are in `docs/handoffs/box-2-pass-7.md`, under Context | Erik says whether to open it |
 | Four issues on WolverineFx.Grpc and `.proto` contracts, drafted for JasperFx/wolverine in spike 6's note and not opened | Erik says whether to open them |
-| A check that the spec names on the canvas match the board files. On 2026-12-24 all 194 did. It was done with a throwaway script, and nothing does it by itself | The next change to the canvas or to a board file |
+| A check that the spec names on the canvas match the board files. On 2026-12-24 all 195 did. It was done with a throwaway script, and nothing does it by itself | The next change to the canvas or to a board file |
 | Scripts for the NuGet check and the state page, as CritterCards has | Done by hand a third time |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import | Pass 2's first message |
 
@@ -107,4 +110,4 @@ The four stages are in `docs/charter.md`. The slices are in chapter order, not t
 
 ## Pinned list
 
-- Turn the expert review into a skill, so that its behaviour is reproducible: how it grades, how it responds, and a contract for the format of its report. Until then the rule in `AGENTS.md` holds. `docs/handoffs/box-2-pass-6.md` builds it, after End a shift. This stays until Erik has read its scores. Comes up again at box 2's close. (Erik, 2026-12-24.)
+- Turn the expert review into a skill, so that its behaviour is reproducible: how it grades, how it responds, and a contract for the format of its report. Until then the rule in `AGENTS.md` holds. Pass 6 built it, and pass 8 mends the two criteria it missed, before pull request 49 merges. This stays until Erik has read its scores. Comes up again at box 2's close. (Erik, 2026-12-24.)
