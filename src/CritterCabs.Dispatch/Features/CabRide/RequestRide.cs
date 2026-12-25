@@ -1,10 +1,10 @@
-// Imported from an event model by `critterstack import-event-model`.
-//
-// A stub has only the fields the model names, typed from what it declares or from its
-// example values, plus an Id where the model names no identity. Add the rest as the
-// behaviour takes shape. Nothing regenerates this file, so your edits are safe.
-
-using System;
+using JasperFx.Events;
+using Marten;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using Wolverine.Attributes;
+using Wolverine.Http;
+using Wolverine.Marten;
 
 namespace CritterCabs.Dispatch.CabRide;
 
@@ -18,3 +18,40 @@ public record RequestRide(Guid RideId, string Zone, string Address);
 /// consumed by RideStatus.
 /// </summary>
 public record RideRequested(Guid RideId, string Zone, string Address, DateTimeOffset RequestedAt);
+
+/// <summary>
+/// Starts the ride's stream itself, so the answer says that the ride is saved, and where to see it. Whoever asks makes the
+/// ride's id. So a request sent again is the same ride, and gets the same answer.
+/// </summary>
+public static class RequestRideEndpoint
+{
+    public static Task<Ride?> LoadAsync(RequestRide command, IQuerySession session, CancellationToken token) =>
+        session.LoadAsync<Ride>(command.RideId, token);
+
+    public static ProblemDetails Validate(RequestRide command, Ride? ride)
+    {
+        // The cab would go to the first address, so another one is refused, and not dropped without a word
+        if (ride is not null)
+            return command == new RequestRide(ride.Id, ride.Zone, ride.Address)
+                ? WolverineContinue.NoProblems
+                : Refused(409, $"This ride was already asked for, from {ride.Address} in {ride.Zone}");
+
+        // An id of all zeros is one that the sender forgot to make. Two customers would share it
+        if (command.RideId == Guid.Empty) return Refused(400, "A ride needs an id");
+
+        if (!Zones.Has(command.Zone)) return Refused(400, $"There is no zone called {command.Zone}");
+
+        return string.IsNullOrWhiteSpace(command.Address) ? Refused(400, "A ride needs an address") : WolverineContinue.NoProblems;
+    }
+
+    // Two at the same instant can both find no ride. Marten then lets only one of them start the stream. The other runs
+    // again from the top, and finds the ride
+    [RetryNow(typeof(ExistingStreamIdCollisionException), 0)]
+    [WolverinePost("/rides")]
+    public static (Created, StartStream<Ride>?) Post(RequestRide command, Ride? ride, TimeProvider time) =>
+        (TypedResults.Created($"/rides/{command.RideId}"), ride is null
+            ? MartenOps.StartStream<Ride>(command.RideId, new RideRequested(command.RideId, command.Zone, command.Address, time.GetUtcNow()))
+            : null);
+
+    private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
+}

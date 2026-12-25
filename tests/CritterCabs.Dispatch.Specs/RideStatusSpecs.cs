@@ -1,79 +1,124 @@
 using Bobcat;
 using Bobcat.TUnit;
 using CritterCabs.Dispatch.CabRide;
+using static CritterCabs.Dispatch.Specs.Known;
 
 namespace CritterCabs.Dispatch.Specs;
 
 // See a ride. The customer and the office see how a ride stands.
-[BobcatFeature("RideStatus"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<DispatchHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("RideStatus"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(RideStatus), Chapter = "Cab ride")]
-public class RideStatusSpecs
+public class RideStatusSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 {
     [Test]
-    public void shows_that_dispatch_is_looking_for_a_cab()
+    public async Task shows_that_dispatch_is_looking_for_a_cab()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // Then RideStatus: ride a1, status Looking for a cab, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "Looking for a cab", null, "Harbour", "1 Quay Street", null));
     }
 
     [Test]
-    public void says_nothing_of_an_offer()
+    public async Task says_nothing_of_an_offer()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // Then RideStatus: ride a1, status Looking for a cab, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0, 5));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "Looking for a cab", null, "Harbour", "1 Quay Street", null));
     }
 
     [Test]
-    public void shows_which_cab_is_on_its_way()
+    public async Task shows_which_cab_is_on_its_way()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And RideAssigned: ride a1, cab 12, Jan 4, 08:00:11
-        // Then RideStatus: ride a1, status On the way, cab 12, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 0, 11));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "On the way", 12, "Harbour", "1 Quay Street", null));
     }
 
     [Test]
-    public void shows_a_ride_under_way()
+    public async Task shows_a_ride_under_way()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And RideAssigned: ride a1, cab 12, Jan 4, 08:00:11
-        // And RideStarted: ride a1, cab 12, Jan 4, 08:10
-        // Then RideStatus: ride a1, status On board, cab 12, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)),
+            new RideStarted(Ride1, Cab12, Jan(4, 8, 10)));
+        GivenTheTimeIs(Jan(4, 8, 10));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "On board", 12, "Harbour", "1 Quay Street", null));
     }
 
     [Test]
-    public void shows_a_completed_ride()
+    public async Task shows_a_completed_ride()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And RideAssigned: ride a1, cab 12, Jan 4, 08:00:11
-        // And RideStarted: ride a1, cab 12, Jan 4, 08:10
-        // And RideCompleted: ride a1, cab 12, Jan 4, 08:25
-        // Then RideStatus: ride a1, status Dropped off, cab 12, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)),
+            new RideStarted(Ride1, Cab12, Jan(4, 8, 10)),
+            new RideCompleted(Ride1, Cab12, Jan(4, 8, 25)));
+        GivenTheTimeIs(Jan(4, 8, 25));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "Dropped off", 12, "Harbour", "1 Quay Street", null));
     }
 
     [Test]
-    public void shows_a_cancelled_ride()
+    public async Task shows_a_cancelled_ride()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideCancelled: ride a1, Customer cancelled, Jan 4, 08:04
-        // Then RideStatus: ride a1, status Cancelled, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 4)));
+        GivenTheTimeIs(Jan(4, 8, 4));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "Cancelled", null, "Harbour", "1 Quay Street", "Customer cancelled"));
     }
 
     [Test]
-    public void shows_that_no_cab_was_found()
+    public async Task shows_a_ride_that_goes_on_after_a_cancel()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And NoCabFound: ride a1, Jan 4, 08:10
-        // Then RideStatus: ride a1, status No cab found, Harbour, 1 Quay Street
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)),
+            new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 10, 1)),
+            new RideStarted(Ride1, Cab12, Jan(4, 8, 10)));
+        GivenTheTimeIs(Jan(4, 8, 10, 2));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "On board", 12, "Harbour", "1 Quay Street", null));
+    }
+
+    [Test]
+    public async Task shows_that_no_cab_was_found()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new NoCabFound(Ride1, Jan(4, 8, 10)));
+        GivenTheTimeIs(Jan(4, 8, 10));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "No cab found", null, "Harbour", "1 Quay Street", null));
     }
 }
