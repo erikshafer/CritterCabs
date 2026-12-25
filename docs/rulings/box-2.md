@@ -117,10 +117,11 @@ Proposed in the handoff that builds the skill, and ruled by its freeze:
 - `AGENTS.md` keeps its four lines until Erik has read the scores. After that they shrink to when the review happens, and a pointer to the skill. (Pass 6, 2026-12-24.)
 - The pass spends none of box 2's seven sessions, as `handoff-lint`'s pass spent none of box 1's. (Pass 6, 2026-12-24.)
 
-Ruled on two cards on 2026-12-24, after the look-over of the skill's pull request:
+Ruled on three cards on 2026-12-24, after the look-over of the skill's pull request:
 
 - The skill's two misses are mended first, and then it merges. It met 11 of its 13 criteria. (Review of pull request 49, 2026-12-24. Claude had recommended to merge it as it was.)
 - A spec that wrong code also passes may stand under Settle first or under Can wait. S3 of the EC gains: "The one in the specs may stand under Can wait instead, with its trigger." S2 gains: "A new gap in a mended rule, in a case that its spec does not cover, is no fail either." (Review of pull request 49, 2026-12-24; the option Claude recommended.)
+- The eval runs of passes 6 and 8 may cost 110 dollars at list price in all, and not 100. The two new lists make a run longer, and a stop would come after most of the money is spent. (Pass 8's handoff, 2026-12-24; the option Claude recommended.)
 
 Proposed in the handoff that mends the skill, and ruled by its freeze:
 
