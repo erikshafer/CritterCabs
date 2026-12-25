@@ -82,7 +82,7 @@ Ruled on cards on 2026-12-24:
 - The offer goes to the free cab that has waited longest in the ride's zone, or in any zone when that one has none. (Modelling the ride, 2026-12-24; the option Claude recommended.)
 - Dispatch alone decides that a cab has the ride. A cab's yes is a claim until Dispatch confirms it. (Modelling the ride, 2026-12-24; the option Claude recommended.)
 - Dispatch finds a free cab by asking Fleet each time, in one gRPC call. It keeps no copy of the cabs. (Modelling the ride, 2026-12-24; the option Claude recommended.)
-- Everything that Dispatch and Fleet send each other goes by gRPC, and each has its own database. This settles the charter's line on PostgreSQL queues, which could be read two ways: the queues are inside each service. (Modelling the ride, 2026-12-24; the option Claude recommended.) Erik added that a queue stays open: "I am very open to using queues in the future if we need to change functionality behavior or find gRPC is not ideal for something." `docs/state.md` holds it as an open item.
+- Everything that Dispatch and Fleet send each other goes by gRPC, and each has its own database. This settles the charter's line on PostgreSQL queues, which could be read two ways: the queues are inside each service. (Modelling the ride, 2026-12-24; the option Claude recommended.) Erik added that a queue stays open: "I am very open to using queues in the future if we need to change functionality behavior or find gRPC is not ideal for something." `docs/open-items.md` holds it.
 - An end of a shift is refused while the cab has a ride, with "Cab 12 has a ride". The driver finishes the ride first, or the office cancels it or records its drop-off. The view of cabs on shift says which cabs are free. (Modelling the ride, 2026-12-24; the option Claude recommended.)
 - One cancel, with a reason, covers a customer who changes their mind, a no-show and a cab that can't come. The customer or the office sends it, until the pick-up. Handing a ride back and a driver's own no-show are on the cut list. (Modelling the ride, 2026-12-24; the option Claude recommended.)
 - Dispatch looks for a cab every 30 seconds for up to 10 minutes. Then the ride ends with no cab found, and the customer is told. (Modelling the ride, 2026-12-24; the option Claude recommended.)
@@ -146,6 +146,10 @@ Proposed in the handoff that mends the skill, and ruled by its freeze:
 - The rule's three runs stand and are not repeated, since the rule does not use the skill. (Pass 8, 2026-12-24.)
 - Pass 8 spends none of box 2's sessions, as pass 6 spent none. (Pass 8, 2026-12-24.)
 
+Ruled on a card on 2026-12-24, after the second look-over:
+
+- The skill merges with 12 of its 13 criteria met. Its two known misses are asked by hand until a later fix, which needs Erik's yes to pass the 110 dollars. (Review of pull request 49, 2026-12-24; the option Claude recommended.)
+
 ## Declaring the ride
 
 Ruled on a card on 2026-12-24:
@@ -160,3 +164,17 @@ Proposed in the handoff that declares the ride, and ruled by its freeze:
 - Five specs in which a message got past the endpoint's check say so in the board files: four in chapter 2, and one in End a shift. Their act in the C# is then a message to the cab, as in chapter 1's older ones. (Pass 3, 2026-12-24.)
 - Each service's specs have an audit of their own. Fleet's compares both chapters. (Pass 3, 2026-12-24.)
 - Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as passes 1 and 2 did. (Pass 3, 2026-12-24.)
+
+## Box 2's close
+
+Ruled on cards on 2026-12-24:
+
+- V1 keeps all 18 of the ride's slices. The two ends of a crossing are built in one session, which plans the ride at 10 sessions, or 12 if the biggest are split, against 14 in boxes 3 and 4 if each has seven. Box 3's close checks it. If no ride has reached its drop-off by then, Cancel a ride is cut first. (Box 2's close, 2026-12-24; the option Claude recommended.)
+- Box 2 closes with six of its seven sessions spent. The seventh is not carried over. (Box 2's close, 2026-12-24; the option Claude recommended.)
+- Box 3 is seven sessions with one goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services. Its order is in `docs/state.md`. If the box runs short, it is cut from the bottom and the box isn't extended. The no, the lapse and the cancel are left for box 4. (Box 2's close, 2026-12-24; it stood in both options.)
+- The expert review's rule in `AGENTS.md` keeps one line more: until the skill is mended, its reviewer also gets the points on it in `docs/open-items.md`. (Review of pull request 53, 2026-12-24; the option Claude recommended.)
+
+Proposed in the close's pull request, and ruled by its merge:
+
+- The open items move out of `docs/state.md` into `docs/open-items.md`, grouped by the moment they come due, and the state page is one page again. (Box 2's close, 2026-12-24.)
+- The expert review's lines in `AGENTS.md` shrink to when it happens, who does it and where the skill is, as ruled above. The rule itself is the message by which the skill may be run. (Box 2's close, 2026-12-24.)

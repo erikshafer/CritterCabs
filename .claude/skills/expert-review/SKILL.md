@@ -19,7 +19,7 @@ Read the work itself before the reasons for it. A reason read first makes a rule
 
 - **First:** the goal and the scope (`docs/charter.md`), the words (`docs/glossary.md`), and the work under review. For a model that is each board file of the chapter, in full, with every spec, and the parts of earlier chapters it touches.
 - **Then** do steps 2 to 6, and write your findings down for yourself.
-- **Only after that,** in step 7, read the reasons: `docs/rulings/`, `docs/cut-list.md`, `docs/retros/`, the open items in `docs/state.md`, and what `docs/event-model/README.md` explains.
+- **Only after that,** in step 7, read the reasons: `docs/rulings/`, `docs/cut-list.md`, `docs/retros/`, `docs/state.md`, `docs/open-items.md` (an older commit has the open items in the state page), and what `docs/event-model/README.md` explains.
 
 ## 2. Walk the trade
 

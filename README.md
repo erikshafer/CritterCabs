@@ -7,7 +7,7 @@
 
 A reference project for the JasperFx Critter Stack, [Wolverine](https://wolverinefx.net) and [Marten](https://martendb.io) on .NET and PostgreSQL: one cab company's dispatch system, modelled with [Event Modeling](https://eventmodeling.org) and built one vertical slice at a time. Its focus is Wolverine's [actors](https://wolverinefx.net/guide/durability/actors) and its [gRPC support](https://wolverinefx.net/guide/grpc/) for calls between services.
 
-- **Where it stands:** box 1, the first timebox, is closed, and [its retrospective](docs/retros/box-1.md) says what it cost. The footing is in, and all six spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Chapter 1, a cab's shift, is [modelled](docs/event-model/README.md) in seven slices and declared in code. All seven are built in Fleet, and their 61 specs pass. Chapter 2, a ride, is modelled in 18 slices across two services, Dispatch and Fleet, and declared in code, with its 134 specs pending. Box 2 has built what it set out to, and closes next. [The state page](docs/state.md) says where it stands today.
+- **Where it stands:** two timeboxes are done, and a retrospective of [the first](docs/retros/box-1.md) and [the second](docs/retros/box-2.md) says what each cost. The footing is in, and all six spikes are measured, each with its findings note. [The charter](docs/charter.md) is ruled. Chapter 1, a cab's shift, is [modelled](docs/event-model/README.md) in seven slices and declared in code. All seven are built in Fleet, and their 61 specs pass. Chapter 2, a ride, is modelled in 18 slices across two services, Dispatch and Fleet, and declared in code, with its 134 specs pending. [The state page](docs/state.md) says where it stands today.
 - **What to expect:** the start of a dispatch system, and the experiments it rests on. The system grows slice by slice, each specified before it is built. So far one service runs, Fleet, reached over HTTP. The other, Dispatch, is only declared, so no ride can be asked for yet. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command.
 - **Built on:** .NET 11, Wolverine 7 with WolverineFx.Actors and WolverineFx.Grpc, Marten 10, [Bobcat](https://github.com/JasperFx/bobcat), [Alba](https://jasperfx.github.io/alba/) 9 and [TUnit](https://github.com/thomhurst/TUnit), against PostgreSQL 19. Every package version is pinned in [`Directory.Packages.props`](Directory.Packages.props).
 
@@ -63,7 +63,8 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | [`src`](src) | The services, one project each: Fleet, which commissions a cab, onboards a driver, installs a cab's terminal, starts a shift, takes a cab's position, lists the cabs on shift and ends a shift over HTTP. It also holds its half of chapter 2's commands, events and views, and its Event Model as C#. And Dispatch, which holds the same for the other half of chapter 2, and does not run yet |
 | [`tests`](tests) | The specs, one project for each service. `dotnet test --solution CritterCabs.slnx` runs them. It needs Docker running, for PostgreSQL |
 | [`.github/workflows`](.github/workflows) | CI: one workflow, which builds the solution and runs the specs on each pull request |
-| [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent, the open items and each slice's stage |
+| [`docs/state.md`](docs/state.md) | Where the project stands: the box, the sessions spent and each slice's stage |
+| [`docs/open-items.md`](docs/open-items.md) | What is known and not settled yet, grouped by the moment it comes due |
 | [`docs/charter.md`](docs/charter.md) | Why the project exists, its scope, its exit and a slice's stages |
 | [`docs/event-model`](docs/event-model/README.md) | The board file of each chapter of the Event Model, and the link to the canvas |
 | [`docs/rulings`](docs/rulings) | Every decision, one entry each, with when it was made, in one file for each box |
@@ -75,7 +76,7 @@ The process is written up as it happens, for a series of posts on [AppendOnly.ne
 | [`docs/tooling-triggers.md`](docs/tooling-triggers.md) | Tools not yet built or adopted, each with its trigger |
 | [`docs/retros`](docs/retros) | One file for each retrospective |
 | [`docs/skills`](docs/skills) | The triage of the repo's own skills: what each is for, and the verdict on it |
-| [`.claude/skills`](.claude/skills) | The repo's own skills, each a `SKILL.md` with the scripts it owns: for now `handoff-lint`, which checks a handoff against the template and a pass's files against its hash list |
+| [`.claude/skills`](.claude/skills) | The repo's own skills, each a `SKILL.md` with the scripts it owns: `handoff-lint`, which checks a handoff against the template and a pass's files against its hash list, and `expert-review`, which reviews a chapter's model or a box as a cab-trade expert and an adversary |
 | [`Directory.Packages.props`](Directory.Packages.props) | Every package version, pinned in one place |
 | [`AGENTS.md`](AGENTS.md) | The rules the project's Claude sessions work by |
 

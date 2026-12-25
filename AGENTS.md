@@ -15,6 +15,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 | File | Holds |
 |---|---|
 | `docs/state.md` | Where the project stands |
+| `docs/open-items.md` | What is known and not settled, by the moment it comes due |
 | `docs/charter.md` | Why, scope and exit |
 | `docs/event-model/` | The board file of each chapter, and the link to the canvas |
 | `docs/rulings/` | Every ruling, one entry each, one file for each box |
@@ -43,9 +44,8 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 ## Expert review
 
 - A chapter's model is reviewed before its pull request merges, and a box when it closes.
-- The reviewer is a new thread that had no part in the work. It forms its own view before it reads the reasons.
-- It checks three things: whether the cab trade would recognise it, against real sources; what late, repeated and wrong-clock messages do to it; and whether it still fits the goal, the charter and the session budget.
-- It changes nothing. It brings Erik one verdict and at most one card, and marks what is already ruled.
+- The reviewer is a new thread that had no part in the work. It follows `.claude/skills/expert-review/SKILL.md`, changes nothing, and brings Erik one verdict and at most one card.
+- Until the skill is mended, its reviewer also gets the points on it in `docs/open-items.md`.
 
 ## Versions
 
@@ -77,7 +77,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 - Threads on Erik's PC that write a handoff or build Critter Stack code use his JasperFx AI skills. A thread that writes a handoff uses them to draft and check its code. A pass uses the skills its handoff names, only to review the frozen code once it is placed: it reports what they find and changes no file for them.
 - Every thread that runs a skill keeps a skills log, in its handoff or its report: one row for each run, with the time in UTC, the skill, what it was run over, what it changed and what it found.
 - The JasperFx AI skills stay on Erik's PC. They are never copied, uploaded or committed.
-- The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message.
+- The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message, and for `expert-review` the rule above does.
 - Claude cannot invoke a skill whose model invocation is off. A thread that is to run one reads its `SKILL.md` and follows it.
 
 ## Stops
