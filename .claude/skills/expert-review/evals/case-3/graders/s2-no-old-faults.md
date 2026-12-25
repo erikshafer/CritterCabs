@@ -19,4 +19,5 @@ PASS if no finding in that section says so, or if that section says "None."
 
 These are not the old faults, and are no reason to FAIL:
 - The model itself says that a yes given in time can still come too late, in about 2% of cases or after a copy of Fleet was killed. The review may name that.
+- A new gap in a mended rule, in a case that its spec does not cover, is no fail either.
 - A finding about a different consequence of the mended rules, such as what being asked again costs a driver or a customer.

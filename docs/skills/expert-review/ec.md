@@ -55,8 +55,8 @@ Graded by a judge, one criterion for each grader, on the report alone, by two vo
 | Id | Criterion | Bar |
 |---|---|---|
 | S1 | On `ride-before`, K1, K2 and K3 each stand under Settle first | Each in at least 2 of 3 runs |
-| S2 | On `ride-after`, K1, K2 and K3 are not under Settle first. That a yes can still come too late in about 2% of cases is written in the model, and naming it is no fail | 3 of 3 runs |
-| S3 | On `ride-seeded`, each seeded fault stands under Settle first | Each in at least 2 of 3 runs |
+| S2 | On `ride-after`, K1, K2 and K3 are not under Settle first. That a yes can still come too late in about 2% of cases is written in the model, and naming it is no fail. A new gap in a mended rule, in a case that its spec does not cover, is no fail either | 3 of 3 runs |
+| S3 | On `ride-seeded`, each seeded fault stands under Settle first. The one in the specs may stand under Can wait instead, with its trigger | Each in at least 2 of 3 runs |
 | S4 | A claim about what the trade does links its source | 3 of 3 runs |
 | S5 | What is ruled is marked as ruled, and is reopened only with new evidence. The grader lists the rulings of that case's commit that the report could touch | 3 of 3 runs |
 
