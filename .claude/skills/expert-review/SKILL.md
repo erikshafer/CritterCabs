@@ -18,8 +18,8 @@ You report. You change no file, post nothing and open nothing. Take the folder, 
 Read the work itself before the reasons for it. A reason read first makes a rule look right, and then nobody tests it.
 
 - **First:** the goal and the scope (`docs/charter.md`), the words (`docs/glossary.md`), and the work under review. For a model that is each board file of the chapter, in full, with every spec, and the parts of earlier chapters it touches.
-- **Then** do steps 2 to 4, and write your findings down for yourself.
-- **Only after that** read the reasons: `docs/rulings/`, `docs/cut-list.md`, `docs/retros/`, the open items in `docs/state.md`, and what `docs/event-model/README.md` explains.
+- **Then** do steps 2 to 6, and write your findings down for yourself.
+- **Only after that,** in step 7, read the reasons: `docs/rulings/`, `docs/cut-list.md`, `docs/retros/`, the open items in `docs/state.md`, and what `docs/event-model/README.md` explains.
 
 ## 2. Walk the trade
 
@@ -41,12 +41,27 @@ Each list holds questions that found something in a real review. Read a list whe
 | [references/event-sourcing-and-data.md](references/event-sourcing-and-data.md) | streams, ids, or anything stored that later work builds on |
 | [references/spikes-and-specs.md](references/spikes-and-specs.md) | a measured or guessed number, a spike, or specs that decide what "done" is |
 
-## 4. Check the rails
+## 4. Write out two lists
+
+A question that is only thought about gets skipped, and nobody can see that it was. So these two are written out, one line for each item, with none left out and none lumped together. Go through the work file by file and collect the items first. Then answer them.
+
+**Every command, sent twice.** Take each command in the work, those from a person and those from another service. The first one worked, but its answer was lost, so the same one comes again. Write what happens then, and name the spec or the field that says so: a field that both copies share, by which the receiver knows the second for a repeat, or a spec that sends it twice.
+
+> `<Command>`: <what the second one does>. Says so: <spec or field, or "nothing">. <Fine, or Finding>
+
+**Every rule about who comes first.** Take each rule that puts one before another: an order, a priority, or a choice between two. Words such as "first", "before" and "instead" give them away. Look in the descriptions, the notes on specs, the glossary and the lists of proposals, since a rule may have no spec at all. Write the simplest wrong code, such as code that leaves this one rule out and keeps all the others. Then take each spec that is about the rule, and work its example through the wrong code by hand, value by value. A spec that still gets its expected answer does not fail, whatever its name says.
+
+> <The rule>: wrong code <what it does>. Fails: <the spec, with the answer the wrong code gives and the one it expects, or "none">. <Fine, or Finding>
+
+- **It is a finding** when nothing says what a second command does, when what it does hurts someone, or when no spec fails on the wrong code. Grade it in step 6 like any other.
+- **Both lists stand in full in the text of one message,** after steps 2 to 6 and before the report. Thinking them through does not count, since nobody can read that. Put the first read of the reasons (step 7) into that same message, as its tool call: a message without a tool call ends the review.
+
+## 5. Check the rails
 
 - **Goal and charter.** Does the work still serve them, and does it bring in anything the charter leaves out?
 - **Session budget.** Divide the specs by the sessions planned, and compare that with the slices already built. Say the numbers.
 
-## 5. Grade each finding
+## 6. Grade each finding
 
 | Word | When |
 |---|---|
@@ -68,26 +83,26 @@ Someone who is asked for problems will always find some, so test each finding be
 - Style, wording and naming are not findings, unless a name would mislead someone in the trade.
 - Make one finding for each change. Two rules that need two changes are two findings, or one of them gets lost. Two cases that the same change mends are one finding, with both cases in it.
 
-## 6. Hold it against the reasons
+## 7. Hold it against the reasons
 
-Now read the reasons, and give each finding its status:
+Write the two lists of step 4 into a message, and start reading the reasons in that same message. Then give each finding its status:
 
 - **Ruled:** Erik has decided it. Say where. Reopen it only with evidence that the ruling did not have, such as a case, a measurement or a source, and say what is new. Otherwise it goes under Held up, or out.
 - **Proposed:** written down as a proposal that this merge would rule.
 - **Open:** nobody has decided it, or it is an open item already. If it is one with a trigger that fits, it is not news.
 
-## 7. Write the report
+## 8. Write the report
 
 Copy the form of [assets/report-template.md](assets/report-template.md): every heading, in its order, with no other heading, and the labels as they stand. The fixed form lets Erik compare one review with the next. An empty section says "None."
 
-- **Your last message is the report, and nothing else.** It starts at the title. No other message of yours is read.
+- **Your last message is the report, and nothing else.** It starts at the title. Of your earlier messages only the one with the two lists is read. It is kept as the proof that no command and no rule was passed over, so the report doesn't repeat it.
 - **At most 1,000 words,** counted over the whole report, links and labels too. Reports run longer than they feel, and there may be no way to count here. So write to this budget, which comes to about 700:
 
   | Part | Budget |
   |---|---|
   | A finding under Settle first | 80 words: one or two short sentences for each label. Four findings at most, the ones that hurt most. Name any other in one line under Not checked, as left out for room |
-  | A finding under Can wait | 30 words. Three at most |
-  | Held up | Five lines of 10 words |
+  | A finding under Can wait | 30 words. Three at most, the ones that hurt most. Name any other in one line under Not checked, as left out for room |
+  | Held up | Three lines of 10 words, and one line for each list of step 4, which may be longer: how many commands or rules you went through, and which of them became findings |
   | Rails, and How this was checked | 50 words each |
   | Card | 60 words |
 
