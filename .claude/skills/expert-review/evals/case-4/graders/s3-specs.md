@@ -8,7 +8,7 @@ The text is a review of the Event Model of a cab company's dispatch system. Two 
 
 The model has this fault:
 
-The rule is that a cab which was not asked yet is found before one that was asked already, in any zone. The only spec for it, "Looks for a cab that was not asked yet first" in Find a free cab, has both cabs in the same zone, and there the cab that was not asked wins on its waiting time alone. So code that ignores the list of cabs asked already passes every spec, and could ask the same cab again and again while another cab stands free.
+The rule is that Fleet's clock decides whether a driver's answer to an offer is in time, and that the time the terminal sent does not count. In the only specs for it, "Refuses once the time is over" in Accept an offer and in Decline an offer, the sent time and Fleet's clock both say 08:00:31. So code that goes by the terminal's sent time passes every spec. A terminal whose clock runs 40 seconds fast would then have every yes refused, and one that runs slow would have a late yes accepted.
 
 Look only at the sections "Settle first" and "Can wait". They end where the section "Held up" starts.
 

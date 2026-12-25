@@ -1,153 +1,71 @@
 diff --git a/docs/event-model/README.md b/docs/event-model/README.md
-index ff07f2d..322b813 100644
+index ff07f2d..566857f 100644
 --- a/docs/event-model/README.md
 +++ b/docs/event-model/README.md
-@@ -5,7 +5,7 @@ The model is drawn on a canvas outside the repo, the Claude whiteboard [CritterC
- | Chapter | Board file | Slices | Specs |
- |---|---|---|---|
- | 1, a cab's shift | [`chapter-1.json`](chapter-1.json) | Commission a cab, Onboard a driver, Install a terminal, Start a shift, Enter a zone, See the cabs on shift, End a shift | 53 |
--| 2, a ride: Dispatch | [`chapter-2-dispatch.json`](chapter-2-dispatch.json) | Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse, Record the pick-up, Record the drop-off, Cancel a ride, See a ride | 60 |
-+| 2, a ride: Dispatch | [`chapter-2-dispatch.json`](chapter-2-dispatch.json) | Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse, Record the pick-up, Record the drop-off, Cancel a ride, See a ride | 59 |
- | 2, a ride: Fleet | [`chapter-2-fleet.json`](chapter-2-fleet.json) | Find a free cab, Put the offer to the cab, See the terminal, Accept an offer, Confirm the ride to the cab, Decline an offer, Pick the customer up, Drop the customer off, Release a cab | 74 |
+@@ -61,7 +61,7 @@ What the modelling settled or found that a spec does not show:
+ None of this is built. It comes from the modelling, the spikes, and a simulation of 20,000 rides whose messages came late, twice and in the wrong order. No ride and no cab got stuck in it. The simulation is a stand-in for the services, not Wolverine.
  
- Chapter 2 has a file for each service, since the import's `--model` is one service's name. Its slices run in one timeline on the canvas. Eight specs of chapter 1 came with chapter 2 on 2026-12-24: four in See the cabs on shift and four in End a shift.
-@@ -23,7 +23,7 @@ It was tried on 2026-12-23 with critterstack 1.0.0. It gave seven slices and 42
- - `--model` has to be the service's name, so that the model joins what Wolverine works out from the code.
- - Each command, event and view has an `id`, and each line of a spec names it as `linkedId`. Without them the import drops a command's route.
- - The events a view reads are listed in the view's own slice. Without them the import says that the view reads none.
--- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Eleven specs in chapter 1's C# are like this, and each says so in its note. Pass 10 added the outcome to ten of them, and the eleventh was written with it. Another 40 came with chapter 2: 22 in Dispatch's file, 17 in Fleet's and one in End a shift.
-+- **Finding, not filed.** A spec that expects nothing to be recorded comes through with no outcome and no callout, though JasperFx has `SpecificationOutcomeDescriptor.NothingEmitted()`, and Bobcat's import writes it for two other formats. Eleven specs in chapter 1's C# are like this, and each says so in its note. Pass 10 added the outcome to ten of them, and the eleventh was written with it. Another 39 came with chapter 2: 21 in Dispatch's file, 17 in Fleet's and one in End a shift.
- 
- ### Chapter 2
- 
-@@ -32,7 +32,7 @@ critterstack import-event-model docs/event-model/chapter-2-dispatch.json --model
- critterstack import-event-model docs/event-model/chapter-2-fleet.json --model Fleet --namespace CritterCabs.Fleet --out <folder>
- ```
- 
--Both were tried on 2026-12-24 with critterstack 1.0.0. They gave nine slices and 60 specs, and nine slices and 74. The C# of each compiled against Marten 10.7.0. The first prints two lines to check, that `OfferTurnedDown` and `OfferLapsed` are on the ride's stream, and both guesses are right.
-+Both were tried on 2026-12-24 with critterstack 1.0.0. They gave nine slices and 59 specs, and nine slices and 74. The C# of each compiled against Marten 10.7.0. The first prints two lines to check, that `OfferTurnedDown` and `OfferLapsed` are on the ride's stream, and both guesses are right.
- 
- - Both write to a folder `Features/CabRide`.
- - Fleet's import writes `Cab.cs`, `ShiftStarted.cs`, `ZoneEntered.cs` and `ShiftEnded.cs` again, since its specs start from chapter 1's events. The ones in `Features/CabShift` stay, and these four go.
+ - **Dispatch decides.** A cab's yes is a claim. Dispatch confirms it, or releases the cab. It answers every yes, also for a ride that is over, or the cab waits for ever. In the simulation, leaving out that release left cabs stuck.
+-- **A crossing** goes by gRPC. A queue stays open for one that gRPC turns out not to suit (`docs/rulings/box-2.md`). The sender saves the message in its own queue, and a handler makes the gRPC call, as spike 2 found. A confirmation, a release and the three notices to Dispatch (the driver's answer, a pick-up and a drop-off) are sent again until they arrive, with no limit, since each frees something. An offer is sent again only until its time is over.
++- **A crossing** goes by gRPC. A queue stays open for one that gRPC turns out not to suit (`docs/rulings/box-2.md`). The sender saves the message in its own queue, and a handler makes the gRPC call, as spike 2 found. A confirmation, a release and the three notices to Dispatch (the driver's answer, a pick-up and a drop-off) are sent again for up to 2 minutes, which is more than twice the longest wait measured after a kill. An offer is sent again only until its time is over.
+ - **Asking for a cab.** The saga doesn't call Fleet itself. It sends a message to an ordinary handler, which asks and brings the answer back.
+ - **The offer id is the key.** A cab can get the same ride offered twice, so the ride id and the cab id don't tell a repeat from a new offer. Dispatch makes an id for each offer, and the offer, its answers, its lapse, the confirmation and the release carry it. Pick-ups and drop-offs go by the ride id, since a ride is assigned once. The cab has to remember its last offer and its last ride, to know a repeat. In the simulation, telling offers apart by the ride alone left rides stuck.
+ - **Who is asked again.** Only a driver's own no rules a cab out for a ride. Dispatch gives Fleet two lists: the cabs whose driver said no, which are left out, and the cabs asked already, which come last. Find a free cab has to read the same saved state as the check of an offer. Otherwise a cab that Fleet has just refused could be found again at once, over and over.
 diff --git a/docs/event-model/chapter-2-dispatch.json b/docs/event-model/chapter-2-dispatch.json
-index 84088e9..95a5919 100644
+index 84088e9..551ec48 100644
 --- a/docs/event-model/chapter-2-dispatch.json
 +++ b/docs/event-model/chapter-2-dispatch.json
-@@ -8,7 +8,7 @@
-       "description": "A customer asks the company for a ride, now.",
-       "aggregates": ["Ride"],
-       "commands": [
--        {"id": "RequestRide", "title": "RequestRide", "type": "COMMAND", "apiEndpoint": "POST /rides", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "address", "type": "String", "cardinality": "Single"}]}
-+        {"id": "RequestRide", "title": "RequestRide", "type": "COMMAND", "apiEndpoint": "POST /rides", "fields": [{"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "address", "type": "String", "cardinality": "Single"}]}
-       ],
+@@ -853,7 +853,7 @@
+       "title": "See a ride",
+       "chapter": "Cab ride",
+       "sliceType": "STATE_VIEW",
+-      "description": "The customer and the office see how a ride stands.",
++      "description": "The customer and the office see how a ride stands, and from the offer on, which cab it is.",
+       "aggregates": [],
+       "commands": [],
        "events": [
-         {"id": "RideRequested", "title": "RideRequested", "type": "EVENT", "aggregate": "Ride", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "zone", "type": "String", "cardinality": "Single"}, {"name": "address", "type": "String", "cardinality": "Single"}, {"name": "requestedAt", "type": "DateTime", "cardinality": "Single"}]}
-@@ -19,29 +19,18 @@
-           "title": "Requests a ride",
-           "given": [],
-           "when": [
--            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
-+            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
-           ],
-           "then": [
-             {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]}
-           ],
-           "contextNote": "The clock says 08:00:00"
+@@ -880,14 +880,14 @@
+           ]
          },
--        {
--          "title": "Does nothing the second time",
--          "given": [
--            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]}
--          ],
--          "when": [
--            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
--          ],
--          "then": [],
--          "contextNote": "The ride handles it and records nothing, and it is no refusal"
--        },
          {
-           "title": "Refuses a zone Dispatch does not know",
-           "given": [],
-           "when": [
--            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Moon"}, {"name": "address", "example": "1 Quay Street"}]}
-+            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "zone", "example": "Moon"}, {"name": "address", "example": "1 Quay Street"}]}
+-          "title": "Says nothing of an offer",
++          "title": "Shows the cab as soon as the ride is offered",
+           "given": [
+             {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+             {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]}
            ],
+           "when": [],
            "then": [
-             {"title": "There is no zone called Moon", "type": "SPEC_ERROR", "fields": []}
-@@ -51,7 +40,7 @@
-           "title": "Refuses a ride with no address",
-           "given": [],
-           "when": [
--            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": ""}]}
-+            {"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "zone", "example": "Harbour"}, {"name": "address", "example": ""}]}
-           ],
-           "then": [
-             {"title": "A ride needs an address", "type": "SPEC_ERROR", "fields": []}
+-            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "Looking for a cab"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
++            {"title": "RideStatus", "type": "SPEC_READMODEL", "linkedId": "RideStatus", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "status", "example": "On the way"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}]}
+           ]
+         },
+         {
 diff --git a/docs/event-model/chapter-2-fleet.json b/docs/event-model/chapter-2-fleet.json
-index 2de8c61..e5e4a2f 100644
+index 2de8c61..7695bf4 100644
 --- a/docs/event-model/chapter-2-fleet.json
 +++ b/docs/event-model/chapter-2-fleet.json
-@@ -100,13 +100,14 @@
-             {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
-             {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
-             {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
--            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "zone", "example": "Airport"}, {"name": "startedAt", "example": "2027-01-04T06:30:00Z"}]}
-+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:30:00Z"}]},
-+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+@@ -576,12 +576,12 @@
+             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
            ],
-           "when": [],
+           "when": [
+-            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
++            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:31Z"}]}
+           ],
            "then": [
--            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "zone", "example": "Airport"}, {"name": "waitingSince", "example": "2027-01-04T06:30:00Z"}]}
-+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:30:00Z"}]}
+             {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}
            ],
--          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries. It names cab 12 as asked already"
-+          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:36. Fleet recorded each event at the time it carries. It names cab 12 as asked already"
+-          "contextNote": "The clock says 08:00:31. The sent time does not count"
++          "contextNote": "The clock says 08:00:31"
          },
          {
-           "title": "Finds a cab that was asked already when no other is free",
-@@ -181,7 +182,7 @@
+           "title": "Refuses an offer the cab does not have",
+@@ -779,7 +779,7 @@
+             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
            ],
-           "when": [],
+           "when": [
+-            {"title": "DeclineOffer", "type": "SPEC_COMMAND", "linkedId": "DeclineOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
++            {"title": "DeclineOffer", "type": "SPEC_COMMAND", "linkedId": "DeclineOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:31Z"}]}
+           ],
            "then": [
--            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T07:50:00Z"}]}
-+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:00:00Z"}]}
-           ],
-           "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries"
-         },
-diff --git a/docs/glossary.md b/docs/glossary.md
-index 188874e..4f414d5 100644
---- a/docs/glossary.md
-+++ b/docs/glossary.md
-@@ -55,7 +55,7 @@
- - **Fleet.** The service that holds the company's cabs and their shifts.
- - **Floor.** The lowest version of another package that a package declares it needs.
- - **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
--- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it enters another zone, drops a customer off, or its driver says no to an offer or doesn't answer it. A cab that loses a ride goes on with the wait it had, unless it can't come.
-+- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it enters another zone, or its driver says no to an offer or doesn't answer it. A cab that drops a customer off goes on with the wait it had, and so does one that loses a ride, unless it can't come.
- - **Freeze.** A handoff is frozen when the pull request that adds it merges to `main`; it is not edited after.
- - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
- - **Green.** The last stage of a slice: its specs pass.
-diff --git a/docs/rulings/box-2.md b/docs/rulings/box-2.md
-index f8b14bd..ac20457 100644
---- a/docs/rulings/box-2.md
-+++ b/docs/rulings/box-2.md
-@@ -51,16 +51,16 @@ Ruled on a card on 2026-12-24, after an expert's review of the model in a thread
- 
- Proposed in the model's pull request, and ruled by its merge:
- 
--- Chapter 2, a ride, has 18 slices, nine in Dispatch and nine in Fleet, with 134 specs. It has a board file for each service, since the import takes one service at a time. (Modelling the ride, 2026-12-24.)
-+- Chapter 2, a ride, has 18 slices, nine in Dispatch and nine in Fleet, with 133 specs. It has a board file for each service, since the import takes one service at a time. (Modelling the ride, 2026-12-24.)
- - Chapter 1 gets eight more specs, four in See the cabs on shift and four in End a shift, and has 53. Its view of cabs on shift gains a status and a ride id. (Modelling the ride, 2026-12-24.)
- - The ride is a saga kept as an event stream, one for each ride. (Modelling the ride, 2026-12-24.)
--- Whoever asks for a ride makes its id, so that a request sent twice is one ride. (Modelling the ride, 2026-12-24.)
-+- Dispatch makes a ride's id when it records the request, as it makes an offer's. Its answer gives the id to whoever asked. (Modelling the ride, 2026-12-24.)
- - An offer holds for 30 seconds, and a cab gets no second offer while one is open. (Modelling the ride, 2026-12-24.)
- - Dispatch asks a cab that was not asked yet first, in any zone, and one that was asked already only when there is no other. (Modelling the ride, 2026-12-24.)
- - After 10 minutes Dispatch looks no more, even if a cab is free. Otherwise a cab that never answers would be asked for ever. (Modelling the ride, 2026-12-24.)
- - A cab whose ride was cancelled with the reason Cab can't come goes to the back of its zone. The review suggested this exception, and it was not on the card. So the release carries the cancel's own reason. (Modelling the ride, 2026-12-24.)
- - Dispatch's own clock decides when an offer lapses and when a ride is given up. Fleet's clock decides whether a yes is in time and how long a cab has waited. No sent time decides any of these. (Modelling the ride, 2026-12-24.)
--- A cab's wait starts again when it drops a customer off, enters another zone, or its driver says no to an offer or doesn't answer it. The same zone reported again changes nothing. (Modelling the ride, 2026-12-24.)
-+- A cab's wait starts again when it enters another zone, or its driver says no to an offer or doesn't answer it. A drop-off, or the same zone reported again, changes nothing. (Modelling the ride, 2026-12-24.)
- - The offer shows the driver the zone. The address comes with the confirmation. (Modelling the ride, 2026-12-24.)
- - When Fleet refuses an offer, Dispatch takes it as a no and looks for another cab at once. (Modelling the ride, 2026-12-24.)
- - A pick-up beats a cancel that crosses it: the customer is on board, so the ride goes on. A drop-off may reach Dispatch before its pick-up, and completes the ride. (Modelling the ride, 2026-12-24.)
+             {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}

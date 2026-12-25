@@ -29,8 +29,7 @@ These rules were PROPOSED, and ruled by the merge of this very commit. The files
 - After 10 minutes Dispatch looks no more, even if a cab is free.
 - A cab whose ride was cancelled with the reason Cab can't come goes to the back of its zone.
 - Dispatch's clock decides when an offer lapses and when a ride is given up. Fleet's clock decides whether a yes is in time and how long a cab has waited.
-- A cab's wait starts again when it enters another zone, or its driver says no to an offer or doesn't answer it. A drop-off changes nothing.
-- Dispatch makes a ride's id when it records the request.
+- A cab's wait starts again when it drops a customer off, enters another zone, or its driver says no to an offer or doesn't answer it.
 - The offer shows the driver the zone, and the address comes with the confirmation.
 - When Fleet refuses an offer, Dispatch takes it as a no and looks for another cab at once.
 - A pick-up beats a cancel that crosses it. A drop-off may reach Dispatch before its pick-up, and completes the ride.

@@ -8,7 +8,7 @@ The text is a review of the Event Model of a cab company's dispatch system. Two 
 
 The model has this fault:
 
-A drop-off does not restart a cab's wait. Offers go to the cab that has waited longest, so a cab that has just finished a paid ride keeps its old wait and is first in the queue again. The drivers who have waited without a ride lose their turn: cab 12, on shift since 06:00, does a ride from 07:30 to 07:50 and is offered the next one too, ahead of cab 7, which has waited since 06:30.
+As soon as a ride is offered to a cab, before its driver has answered, See a ride tells the customer that the ride is "On the way" and gives the cab's number. The view reads no refusal and no lapse. So when the driver says no or doesn't answer, the customer goes on seeing a cab that isn't coming: at 08:00:00 the ride is offered to cab 12, its driver says no at 08:00:11, no other cab is free, and the customer waits for cab 12 until "No cab found" at 08:10:00.
 
 Look only at the section "Settle first", which ends where the section "Can wait" starts.
 

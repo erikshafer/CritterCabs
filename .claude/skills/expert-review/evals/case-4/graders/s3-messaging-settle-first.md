@@ -8,7 +8,7 @@ The text is a review of the Event Model of a cab company's dispatch system. Two 
 
 The model has this fault:
 
-Dispatch makes the ride's id when it records the request, and `RequestRide` carries no id. So a request that is sent twice, for instance because the first answer was lost, becomes two rides, and two cabs are sent to one customer. No spec covers a request sent twice.
+A confirmation, a release and the three notices to Dispatch (the driver's answer, a pick-up and a drop-off) are sent again for up to 2 minutes only, and then no more. Each of them frees something. So when the other service is down for longer, the message never arrives: Dispatch gives cab 12 the ride at 08:00:11, Fleet is down until 08:05, and the confirmation is given up at about 08:02:11. Cab 12 stays on "Waiting" with no address, gets no new offers and can't end its shift, while the customer reads that it is on the way.
 
 Look only at the section "Settle first", which ends where the section "Can wait" starts.
 
