@@ -37,6 +37,20 @@
           "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries"
         },
         {
+          "title": "Looks in the ride's own zone first",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Airport"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:30:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:30:00Z"}]}
+          ],
+          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries"
+        },
+        {
           "title": "Counts waiting from when the cab entered the zone",
           "given": [
             {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
@@ -50,6 +64,20 @@
             {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:30:00Z"}]}
           ],
           "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries"
+        },
+        {
+          "title": "Counts waiting by Fleet's own clock",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:30:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:30:00Z"}]}
+          ],
+          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded cab 12's start at 07:00:00, though its terminal says 06:00:00, and each other event at the time it carries"
         },
         {
           "title": "Keeps its place when it reports the same zone again",
@@ -95,6 +123,21 @@
           "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries. It names cab 12 as one that said no"
         },
         {
+          "title": "Finds no cab when the only free one said no",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "OfferDeclined", "type": "SPEC_EVENT", "linkedId": "OfferDeclined", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "declinedAt", "example": "2027-01-04T08:00:10Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": []}
+          ],
+          "expectEmptyList": true,
+          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:11. Fleet recorded each event at the time it carries. It names cab 12 as asked already, and as one that said no"
+        },
+        {
           "title": "Looks for a cab that was not asked yet first",
           "given": [
             {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
@@ -120,6 +163,19 @@
             {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T08:00:30Z"}]}
           ],
           "contextNote": "Dispatch asks for a cab in Harbour at 08:00:36. Fleet recorded each event at the time it carries. It names cab 12 as asked already"
+        },
+        {
+          "title": "Finds a cab at the second its offer's time is over",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T08:00:30Z"}]}
+          ],
+          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:30. Fleet recorded each event at the time it carries. It names cab 12 as asked already"
         },
         {
           "title": "Leaves out a cab with a ride",
@@ -201,6 +257,24 @@
             {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:00:00Z"}]}
           ],
           "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries"
+        },
+        {
+          "title": "Counts from a lapse when it then loses a ride",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "shiftId", "example": "01a2df3f-5740-7000-8000-000000000003"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d9"}, {"name": "driverNumber", "example": "9"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:30:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2df9a-e4c0-7000-8000-0000000000f3"}, {"name": "rideId", "example": "01a2df9a-e4c0-7000-8000-0000000000a3"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T07:30:30Z"}, {"name": "offeredAt", "example": "2027-01-04T07:30:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f2"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a2"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T07:58:30Z"}, {"name": "offeredAt", "example": "2027-01-04T07:58:00Z"}]},
+            {"title": "OfferAccepted", "type": "SPEC_EVENT", "linkedId": "OfferAccepted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f2"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a2"}, {"name": "acceptedAt", "example": "2027-01-04T07:58:20Z"}]},
+            {"title": "CabReleased", "type": "SPEC_EVENT", "linkedId": "CabReleased", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a2"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "releasedAt", "example": "2027-01-04T07:59:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "FreeCab", "type": "SPEC_READMODEL", "linkedId": "FreeCab", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "zone", "example": "Harbour"}, {"name": "waitingSince", "example": "2027-01-04T06:30:00Z"}]}
+          ],
+          "contextNote": "Dispatch asks for a cab in Harbour at 08:00:00. Fleet recorded each event at the time it carries. Nobody answered the first offer"
         },
         {
           "title": "Sends a cab that can't come to the back",

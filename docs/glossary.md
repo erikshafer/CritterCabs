@@ -29,6 +29,7 @@
 - **Commission.** To make a vehicle one of the company's cabs, with its number. It is done once for each cab, and is not a shift.
 - **Confirm.** Dispatch telling a cab that a ride is its own. Until then the cab's yes is a claim on the ride, and the driver has no address.
 - **Console.** CritterWatch's own app, which receives telemetry from the watched services and shows it on its pages.
+- **Contracts project.** The project that holds what Dispatch and Fleet have to agree on: the `.proto` files, compiled once for both, and the list of zones.
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
@@ -47,6 +48,7 @@
 - **Ejection.** The removal of a node that has stopped reporting, by the other nodes. The messages it had taken in are released, and its slots go to other nodes.
 - **EM Spec JSON.** The format of the board file: slices with typed fields and their specs, as eventmodelers.ai exports them.
 - **Endpoint mode.** How Wolverine treats the messages at one endpoint: inline, with no queue; buffered, in memory; or durable, saved in the database.
+- **End-to-end test.** A test that runs both services, each with a database of its own, and has one call the other over a real port. It checks what crosses, and not what a slice does.
 - **Eval set.** The cases a skill's EC are checked on, such as real handoffs and seeded faults.
 - **Event Model.** The company's screens, commands, events and views, laid out in slices along a timeline and drawn on the canvas.
 - **Event stream.** The ordered events of one thing, such as a cab, kept in Marten. Its state is worked out from them.

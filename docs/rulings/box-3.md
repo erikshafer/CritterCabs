@@ -20,3 +20,21 @@ Proposed in the slices' handoff, and ruled by its freeze:
 - Dispatch has its own copy of the list of zones, until the first call between the services can bring a shared one. (Pass 1, 2026-12-24.)
 - The two slices together are box 3's first session. (Pass 1, 2026-12-24.)
 - Pass 1 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes of boxes 1 and 2 did. (Pass 1, 2026-12-24.)
+
+## Find a free cab
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- Box 3's second session builds Fleet's answer and the end in Dispatch that asks. The ride itself starts to ask with Offer the ride to a cab. (Pass 2, 2026-12-24.)
+- What both services have to agree on is in one project, `CritterCabs.Contracts`: the `.proto` files and the one list of zones. Dispatch and Fleet have no copies of their own any more. (Pass 2, 2026-12-24.)
+- Fleet keeps one row for each cab on shift, saved together with the cab's events. A cab with an offer or a ride has one too, since it can lose them and keep its place. (Pass 2, 2026-12-24.)
+- A cab's wait goes by the time at which Fleet recorded an event. (Pass 2, 2026-12-24.)
+- An offer is over at the very second it holds until, for every slice in Fleet. One method says so. (Pass 2, 2026-12-24.)
+- A driver who let an offer pass stays at the back, also when the cab then loses its next ride. (Pass 2, 2026-12-24.)
+- Find a free cab has five specs more than were modelled: "Looks in the ride's own zone first", "Counts waiting by Fleet's own clock", "Finds no cab when the only free one said no", "Finds a cab at the second its offer's time is over" and "Counts from a lapse when it then loses a ride". Chapter 2 has 141 specs with them. (Pass 2, 2026-12-24.)
+- A search with no zone, or with a cab's id that is no GUID, is refused. A zone that Fleet does not know is not, and gets a cab from another zone. (Pass 2, 2026-12-24.)
+- Dispatch waits 5 seconds for Fleet. No answer, for whatever reason, counts as no cab, and is logged. (Pass 2, 2026-12-24.)
+- The search records nothing, so it carries no idempotency key. (Pass 2, 2026-12-24.)
+- Dispatch saves the messages it sends itself, and saves a handler's work together with the messages it sends, as Fleet does. (Pass 2, 2026-12-24.)
+- What crosses between the services is tested in a project of its own, with both of them running and a real port between them. What a service answers is held by its own specs, in memory. (Pass 2, 2026-12-24.)
+- Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 2, 2026-12-24.)
