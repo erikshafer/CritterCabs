@@ -1,6 +1,6 @@
 # Charter
 
-*Ruled on cards on 2026-12-23. Each ruling is in `docs/rulings/box-1.md`, under "The charter".*
+*Ruled on cards on 2026-12-23. Each ruling is in `docs/rulings/box-1.md`, under "The charter". The line on Aspire and CritterWatch was changed on 2026-12-25, as `docs/rulings/box-3.md` says.*
 
 ## Purpose
 
@@ -21,7 +21,7 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 - The gRPC contracts are `.proto` files, called through typed clients. Wolverine's gRPC message transport is not used, since it is not durable.
 - Each cab is stored as a Marten event stream, on PostgreSQL. One stream covers the cab's whole life.
 - Every message to a cab carries the time its sender sent it. That time puts positions in order, within one shift, and nothing else: the cab remembers its newest position and ignores one that is no newer. An offer that comes too late, or after the shift ended, is an ordinary case and not an error.
-- Aspire and CritterWatch come in with the first slice that uses both services.
+- Aspire and CritterWatch come in with a pass of their own, right after the first slice that uses both services.
 
 ## Exit
 

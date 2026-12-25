@@ -6,7 +6,7 @@
 - **Alba.** The JasperFx library for testing an ASP.NET Core app through its HTTP endpoints.
 - **Appendix.** A section of a handoff that holds one file's full text between two four-backtick lines, placed with the awk line.
 - **Archive.** One of the closed projects: CritterMart, CritterBids or CritterCab. Each is tagged `<name>-closed` and archived on GitHub, read by that tag and never written to.
-- **Aspire.** .NET's tool for starting an app's services and its database together. It comes in with the first slice that uses both services.
+- **Aspire.** .NET's tool for starting an app's services and its database together. It comes in with a pass of its own, right after Find a free cab.
 - **Audit.** The test in the specs project that compares the names of the specs in the code with those in the Event Model, and fails when they differ.
 - **Awk line.** The command in the template, and in every handoff with appendices, that places one appendix as its file.
 - **Base commit.** The commit on `main` that adds a pass's handoff, named by its hash. A pass's checks compare against it, never against a local `main`, which may be behind.
@@ -33,7 +33,7 @@
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
-- **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. Pinned, and it comes in with the first slice that uses both services.
+- **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. Pinned, and it comes in with a pass of its own, right after Find a free cab.
 - **Crossing.** One message from Dispatch to Fleet, or from Fleet to Dispatch.
 - **Customer.** A person who asks the company for a ride.
 - **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.

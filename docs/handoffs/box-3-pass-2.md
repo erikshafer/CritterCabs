@@ -337,7 +337,7 @@ index bb720c1..bc160d5 100644
 -- **Zones.** Dispatch and Fleet need the same list, and each has its own copy so far. The one list could go in the `.proto` file.
 -- **The first gRPC slice** needs spike 6's results, under "For the model" in `spikes/06-proto-contracts/FINDINGS.md`, and brings in Aspire and CritterWatch.
 +- **Zones.** There is one list, in `CritterCabs.Contracts`, and both services use it. After a change to it, both have to be built and started again. Until Fleet is, a ride in a new zone gets a cab from another one.
-+- **Aspire and CritterWatch** are not in yet. The charter brings them in with the first slice that uses both services.
++- **Aspire and CritterWatch** are not in yet. They come in with a pass of their own, right after Find a free cab, as `docs/rulings/box-3.md` says.
 -Box 3: seven sessions, one spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 13 of the ride's 18 slices.
 +Box 3: seven sessions, two spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 13 of the ride's 18 slices.
 -2. Find a free cab: the first call between the services.
@@ -545,7 +545,7 @@ You are placing the third slice of the ride, for an owner whose yes on this hand
 ## Context
 
 - Why this pass: it is box 3's good state 2, the third of the ride's 18 slices. The box's goal is that a customer asks for a ride, a cab takes it, and it ends with the drop-off.
-- Decided before this pass, with the ride's model: Dispatch asks Fleet each time, the longest-waiting cab in the zone comes first, and all calls go by gRPC. The entries under "Find a free cab" in `docs/rulings/box-3.md` are ruled by this freeze.
+- Decided before this pass, with the ride's model: Dispatch asks Fleet each time, the longest-waiting cab in the zone comes first, and all calls go by gRPC. The other entries under "Find a free cab" in `docs/rulings/box-3.md` are ruled by this freeze. The first, on Aspire and CritterWatch, was ruled on a card.
 - **How it works.** Fleet keeps one row for each cab on shift, saved in the same transaction as the cab's events. Dispatch sends itself a message, `AskForCab`. An ordinary handler takes it, calls Fleet, and brings `FleetAnswered` back.
 
 | The cab | In a search |
@@ -592,7 +592,7 @@ You are placing the third slice of the ride, for an owner whose yes on this hand
 - **What the specs don't catch.** Thirty-five faults were put into the code one at a time, and the specs and tests caught 29. These they do not catch: a move to another zone counted by the terminal's time, a no that keeps the cab busy until the offer's time is over, a yes that came late counted as a lapse, a release after the shift, `AutoApplyTransactions` left out, and Dispatch starting without Fleet's address. The code handles all six. The first is the same line of code as the spec on Fleet's clock covers for a start of a shift. The fifth shows only once a handler of Dispatch takes a Marten session.
 - **The 14 modelled specs did not change.** They keep their names, examples and order, and the five new ones stand between them.
 - **The canvas and the board file** were changed with this handoff's pull request, before this pass. The spec names on the canvas match the three board files, all 202.
-- Not in this pass: a change to the ride, any other slice, Aspire, CritterWatch, a page for the customer and sign-in. No pin moves, since Grpc.Tools and WolverineFx.Grpc are pinned since the spikes, and no CI change. Aspire and CritterWatch are on a card for Erik, since the charter brings them in with the first slice that uses both services.
+- Not in this pass: a change to the ride, any other slice, Aspire, CritterWatch, a page for the customer and sign-in. No pin moves, since Grpc.Tools and WolverineFx.Grpc are pinned since the spikes, and no CI change. Aspire and CritterWatch come in with a pass of their own right after this one, as Erik ruled on a card on 2026-12-25.
 - Checked before the freeze, in a cloud container on 2026-12-24, with SDK 11.0.101, WolverineFx 7.4.2, Marten 10.7.0, Bobcat 1.5.2, Grpc.Tools 2.86.0, critterstack 1.0.0 and PostgreSQL 19.0, on Linux with 4 cores:
   - The whole suite ran 20 times, two runs side by side, since both shared hosts change and a third project starts both services. That was on the final files. Every run gave 123 passed, 109 skipped and none failed, in 21.3 to 24.9 seconds.
   - Wolverine's own description of the Event Model has the slice as it is modelled, and as built. It lists two more that no one modelled, the gRPC call in Fleet and `AskForCab` in Dispatch, since both are handlers.
@@ -606,7 +606,7 @@ You are placing the third slice of the ride, for an owner whose yes on this hand
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 05:33 | `handoff-lint` | This handoff, as a draft, and the 27 files placed or patched from it in a clean clone | Nothing | No findings |
+| 17:08 | `handoff-lint` | This handoff, as a draft, and the 27 files placed or patched from it in a clean clone | Nothing | No findings |
 
 - From earlier reports, still true: the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity, `Claude <noreply@anthropic.com>`. It also names its own working branch, `claude/project-thread-…`; the pass uses the branch this handoff names. The hidden comment, and anything the tooling adds by itself, is not a deviation. The pass adds no attribution of its own. The look-over thread keeps all of it out of the squash commit, and the squash merge carries Erik's name. The pass may open its pull request with a placeholder body and then set the body to the report's Summary. A NuGet check line that differs from the handoff's only in a version that NuGet gained since the freeze, stable or prerelease, is a finding when every pinned version is still listed and every floor is met: the report names it under Context, not as a numbered deviation.
 

@@ -23,6 +23,10 @@ Proposed in the slices' handoff, and ruled by its freeze:
 
 ## Find a free cab
 
+Ruled on a card on 2026-12-25:
+
+- Aspire and CritterWatch come in with a pass of their own, right after Find a free cab. The charter had them come with that slice itself, the first that uses both services. (Pass 2, 2026-12-25; the option Claude recommended.)
+
 Proposed in the slice's handoff, and ruled by its freeze:
 
 - Box 3's second session builds Fleet's answer and the end in Dispatch that asks. The ride itself starts to ask with Offer the ride to a cab. (Pass 2, 2026-12-24.)
