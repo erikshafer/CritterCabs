@@ -1,15 +1,15 @@
-// Imported from an event model by `critterstack import-event-model`.
-//
-// A stub has only the fields the model names, typed from what it declares or from its
-// example values, plus an Id where the model names no identity. Add the rest as the
-// behaviour takes shape. Nothing regenerates this file, so your edits are safe.
-
-using System;
+using Wolverine;
 
 namespace CritterCabs.Dispatch.CabRide;
 
 /// <summary>
-/// the stream started by RequestRide.
-/// the aggregate behind FindCab, AssignRide, TurnDownOffer, LapseOffer, RecordPickUp, RecordDropOff, CancelRide.
+/// One ride, from the customer's request to its end. It is a saga whose state is its own stream of events.
 /// </summary>
-public class Ride { public Guid Id { get; set; } }
+public class Ride : EventSourcedSaga
+{
+    public Guid Id { get; set; }
+    public string Zone { get; set; } = "";
+    public string Address { get; set; } = "";
+
+    public void Apply(RideRequested e) => (Id, Zone, Address) = (e.RideId, e.Zone, e.Address);
+}

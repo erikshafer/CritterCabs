@@ -16,6 +16,9 @@ When a handoff is written for a slice, read its group here first.
 
 ### Find a free cab
 
+- **Dispatch needs two settings before its first message handler,** and has neither. Both were tried on 2026-12-24, on a copy of Dispatch with a stand-in for the handler, and its 19 tests pass with both on.
+  - **`UseDurableLocalQueues`, or a ride can be forgotten.** Without it the message that starts the search waits in memory. 100 rides were answered 201, Dispatch was killed right after, and none of them was looked for again. With it all 100 were, about 90 seconds after the restart.
+  - **`AutoApplyTransactions`, which Fleet has.** Without it a handler or an endpoint that takes a Marten session, and doesn't save by itself, records nothing. The endpoint still answers 200, and no error is logged. The ride's own handler saves without it.
 - **No spec holds "the ride's own zone first".** Code that ignores zones passes all 14 specs, so a customer in Harbour could get a cab from the Airport while one stands free in Harbour. Tried on 2026-12-24 with a stand-in that reads the board file.
 - **No spec tells "left out" from "last".** Code that offers a ride again to the driver who just said no, when no other cab is free, passes all 14 too. Tried the same way.
 - **No spec says that a cab's wait goes by Fleet's clock.** Every example has one time for both clocks, so code that used the terminal's time would pass.
@@ -110,4 +113,3 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | A check that the spec names on the canvas match the board files. All 197 did on 2026-12-24, by a throwaway script, after the change for box 3's pass 1 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |
-| Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import. It was due in box 1, and no report says it | The next pass's report |

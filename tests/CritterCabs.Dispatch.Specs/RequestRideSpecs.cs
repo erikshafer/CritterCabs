@@ -1,49 +1,73 @@
 using Bobcat;
 using Bobcat.TUnit;
 using CritterCabs.Dispatch.CabRide;
+using static CritterCabs.Dispatch.Specs.Known;
 
 namespace CritterCabs.Dispatch.Specs;
 
 // Request a ride. A customer asks the company for a ride, now.
-[BobcatFeature("RequestRide"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<DispatchHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("RequestRide"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(RequestRide), Chapter = "Cab ride")]
-public class RequestRideSpecs
+public class RequestRideSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 {
     [Test]
-    public void requests_a_ride()
+    public async Task requests_a_ride()
     {
-        // Given the clock says 08:00:00
-        // When RequestRide: ride a1, Harbour, 1 Quay Street
-        // Then RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        await WhenPosted(new RequestRide(Ride1, "Harbour", "1 Quay Street"));
+
+        ThenResponseIs(201);
+        ThenEventsOn<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
     }
 
     [Test]
-    public void does_nothing_the_second_time()
+    public async Task does_nothing_the_second_time()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // When RequestRide: ride a1, Harbour, 1 Quay Street
-        // Then the ride handles it and records nothing, and it is no refusal
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 20));
+
+        await WhenPosted(new RequestRide(Ride1, "Harbour", "1 Quay Street"));
+
+        ThenResponseIs(201);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_zone_dispatch_does_not_know()
+    public async Task refuses_the_same_ride_from_another_address()
     {
-        // Given nothing
-        // When RequestRide: ride a1, Moon, 1 Quay Street
-        // Then it is refused: "There is no zone called Moon"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 20));
+
+        await WhenPosted(new RequestRide(Ride1, "Harbour", "7 Quay Street"));
+
+        ThenRefusedWith("This ride was already asked for, from 1 Quay Street in Harbour");
+        ThenResponseIs(409);
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_ride_with_no_address()
+    public async Task refuses_a_zone_dispatch_does_not_know()
     {
-        // Given nothing
-        // When RequestRide: ride a1, Harbour, no address
-        // Then it is refused: "A ride needs an address"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        await WhenPosted(new RequestRide(Ride1, "Moon", "1 Quay Street"));
+
+        ThenRefusedWith("There is no zone called Moon");
+        ThenResponseIs(400);
+        ThenNothingCaused();
+    }
+
+    [Test]
+    public async Task refuses_a_ride_with_no_address()
+    {
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        await WhenPosted(new RequestRide(Ride1, "Harbour", ""));
+
+        ThenRefusedWith("A ride needs an address");
+        ThenResponseIs(400);
+        ThenNothingCaused();
     }
 }
