@@ -8,7 +8,7 @@
 - **For JasperFx:** nothing was opened. Seven more drafts are parked, beside box 1's 21.
 - **Posts:** none yet.
 
-**The deliverable was met in five of seven sessions, all in one day.** A sixth fixed a bug that box 1 had shipped. Chapter 1 is finished with 61 specs green, and the ride waits in code with 134 pending.
+**The deliverable was met in five of seven sessions, all in one day.** A sixth fixed a bug that box 1 had shipped. The seventh was not used. Chapter 1 is finished with 61 specs green, and the ride waits in code with 134 pending.
 
 ## What it cost
 
@@ -69,4 +69,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 
 ## Put to Erik
 
-How the ride's 18 slices fit into v1's cap, on a card: keep all and build the two ends of a call in one session, cut the no, the lapse and the cancel now, or build one slice a session and cut four. Claude planned the first at 10 to 12 sessions, against 14 left, and said that it is a guess until the first call between the services is built. Erik picked it.
+Two cards. Erik picked the recommended option on both, and `docs/rulings/box-2.md` has them.
+
+- **The ride against v1's cap:** keep all 18 slices, and build the two ends of a call in one session. Cutting the no, the lapse and the cancel now was the main other choice.
+- **The unused session:** box 2 closes without it. It could have started Dispatch.

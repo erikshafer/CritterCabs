@@ -4,13 +4,23 @@
 
 ## Box
 
-Box 2: seven sessions, six spent. Its deliverable is met: chapter 1, a cab's shift, is finished with every slice's specs green, and the ride is modelled and declared in code. Its close is being ruled. Its retrospective is `docs/retros/box-2.md`.
+Box 3: seven sessions, none spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 13 of the ride's 18 slices.
 
-V1's cap is four boxes in all, and two are left. Box 1 closed on 2026-12-23, with its deliverable met in seven sessions (`docs/retros/box-1.md`).
+V1's cap is four boxes in all, so box 4 is the last. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24, each with its deliverable met, box 2 with one of its seven sessions unused (`docs/retros/`).
 
-## Plan
+## Plan: box 3's good states, cut from the bottom
 
-Box 3 has no goal yet. It comes with box 2's close.
+One session each. The count is a guess until the first call between the services is built.
+
+1. Request a ride, and See a ride: Dispatch runs for the first time.
+2. Find a free cab: the first call between the services.
+3. Offer the ride to a cab, and Put the offer to the cab.
+4. Accept an offer, and Assign the ride.
+5. Confirm the ride to the cab, and See the terminal.
+6. The pick-up, on both sides.
+7. The drop-off, on both sides.
+
+If the box runs short, it is cut from the bottom of this list and not extended. The driver's no, the lapse of an offer and the cancel are left for box 4.
 
 ## Ledger
 
