@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 2: seven sessions, five spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
+Box 2: seven sessions, six spent. Deliverable: chapter 1, a cab's shift, finished with every slice's specs green, and the ride modelled and declared in code.
 
 Box 1 closed on 2026-12-23, with its deliverable and all five of its good states met, in seven sessions. Its retrospective is `docs/retros/box-1.md`. V1's cap is four boxes in all.
 
@@ -16,7 +16,7 @@ Box 1 closed on 2026-12-23, with its deliverable and all five of its good states
 4. See the cabs on shift, green. Met on 2026-12-24: the office sees every cab at work, and which are free.
 5. End a shift, green. Met on 2026-12-24: a driver or the office ends a shift, but not during a ride. All seven slices of chapter 1 are built.
 
-A slice is counted as one session, and so is the ride's model. The two that are left could connect the two services.
+A slice is counted as one session, and so are the ride's model and the fix of one driver in two cabs. The one that is left could begin to connect the two services.
 
 ## Ledger
 
@@ -34,6 +34,7 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | 2 | 3 | 2026-12-24 | The ride modelled in 18 slices, and declared in code with its 134 specs pending |
 | 2 | 4 | 2026-12-24 | The sixth slice, See the cabs on shift, built with its 12 specs green |
 | 2 | 5 | 2026-12-24 | The seventh slice, End a shift, built with its 13 specs green, and chapter 1 finished |
+| 2 | 6 | 2026-12-24 | One driver, one cab: a gap in Start a shift that the review of the decisions had found, closed with one more spec |
 
 ## Open items
 
@@ -59,13 +60,13 @@ A slice is counted as one session, and so is the ride's model. The two that are 
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | Where a service claims an idempotency key: in its handler, which spike 2's measurements support, or on the gRPC method with a lease | The first slice in which one service calls the other |
 | Which timings the nodes run on. Spike 5's measurements support the short ones for a cab whose handlers make no calls. With two copies of Fleet, a shift's first position can be refused for up to 5 seconds after its start was answered, since that is how often a copy looks into its queue. Either of two Wolverine settings cut that to about half a second in a trial: a `PollingInterval` of 250 milliseconds, or `EnableQueueNotifications`. Their code is in `docs/handoffs/box-2-pass-2.md`, under Context | The first run with two nodes of a service |
-| What a terminal does when a position is refused because the cab has not recorded its start yet. It has to send the position again, and it needs a limit. The refusal reads the same as one for a wrong shift, and as one for a start that was answered 202 and then ignored by the cab, where sending again never helps. After a copy of Fleet was killed, the wait was up to 54 seconds | The first program that starts a shift, such as a terminal or a simulator |
+| What a terminal does when a position is refused because the cab has not recorded its start yet. It has to send the position again, and it needs a limit. The refusal reads the same as one for a wrong shift, and as one for a start that was answered 202 and then ignored by the cab, where sending the position again never helps. Sending the start again tells: when another cab has the driver, it is refused with that cab's number, as it was in 134 of 134 tries. But it is a real start. Once the other cab's shift is over, it is taken. After a copy of Fleet was killed, the wait was up to 54 seconds | The first program that starts a shift, such as a terminal or a simulator |
 | What a terminal does around the end of a shift, when Fleet answered 202 and the cab has not recorded it yet. With two copies of Fleet about half the cabs met each of these waits, for up to 5 seconds, and with one copy they took up to 0.23. An end right after its start is refused with "Cab 12 has no such shift". An end right after a drop-off is refused with "Cab 12 has a ride". A next start right after an end is refused, in the same cab and in another. After a copy was killed, a next start was refused for up to 60 seconds. The terminal has to send again, with a limit | The first program that starts a shift, such as a terminal or a simulator |
 | An end that was answered 202 and then ignored. When the driver's yes to a ride gets to the cab first, the cab keeps its shift for the ride, as ruled, and nothing tells the driver that the end did not count. With both sent at the same instant, that was 27 of 72. The office's board still shows the cab. The driver has to end the shift again after the ride | The first program that starts a shift, such as a terminal or a simulator |
 | A yes that comes after the end. A shift can end while an offer is open, and no spec of Accept an offer has a cab whose shift is over. Without a check, a driver who has gone home could get the ride. Two more consequences were tried on 2026-12-24, by putting the events on a cab. A yes recorded after the end stays with the cab: its next shift can't end, with "Cab 12 has a ride", while the office's board says Free and shows no ride. And an offer outlives its shift: when the next shift starts before the offer's time is over, the board says Free, although the offer was the last driver's | The handoff for Accept an offer |
 | What a terminal does when its clock ran ahead, by less than the limit of 5 minutes, and is then put right. The cab ignores its true positions, which are answered 202, until the true time passes the newest one. Measured at 4 minutes | The first program that starts a shift, such as a terminal or a simulator |
 | Two issues found on the move to WolverineFx 7.4.2, drafted for JasperFx/wolverine and not opened. The first bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. See `docs/research/wolverine-7.4.2.md` | Erik says whether to open them |
-| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead. A database with shifts from before the office's board needs `projections rebuild` once, or the board leaves those cabs out | Fleet first runs outside its specs, as with Aspire |
+| How Fleet runs by itself. It needs a connection string named Fleet. In Production it stops at start, since Wolverine looks there for code that `codegen write` has written ahead. A database with shifts from before the office's board needs `projections rebuild` once, or the board leaves those cabs out. One in which a driver is on shift in two cabs stops Fleet at start, and `docs/event-model/README.md` says what to do then. Started with `--urls`, Fleet ends with exit code 0 even so, and whatever runs it takes that for a clean end | Fleet first runs outside its specs, as with Aspire |
 | A cab's stream never closes, so Wolverine's archiving of completed streams never applies to it. It also holds the zones of every driver who had the cab | A rule on how long to keep a driver's positions, or a cab that leaves the company |
 | Both services compile the same `.proto` project, so no spec shows an old Fleet with a new Dispatch | The first time one service is deployed without the other |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
