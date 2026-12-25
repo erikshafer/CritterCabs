@@ -20,6 +20,8 @@ One session each. The count is a guess until the first call between the services
 6. The pick-up, on both sides.
 7. The drop-off, on both sides.
 
+Aspire and CritterWatch come in between the second and the third, with a pass of their own.
+
 If the box runs short, it is cut from the bottom of this list and not extended. The driver's no, the lapse of an offer and the cancel are left for box 4.
 
 ## Ledger
@@ -49,7 +51,8 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 |---|---|---|
 | 1, a cab's shift | All seven | Green, 61 specs |
 | 2, a ride | Request a ride and See a ride, in Dispatch | Green, 13 specs |
-| 2, a ride | The other 16: seven in Dispatch, nine in Fleet | Declared, 123 specs pending |
+| 2, a ride | Find a free cab, in Fleet | Handed off, 19 specs |
+| 2, a ride | The other 15: seven in Dispatch, eight in Fleet | Declared, 109 specs pending |
 
 ## Pinned list
 

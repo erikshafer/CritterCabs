@@ -6,33 +6,27 @@ When a handoff is written for a slice, read its group here first.
 
 ## Before the ride's slices
 
-### The first slice that uses gRPC
+### Put the offer to the cab, the first call that records something
 
-- **What spike 6 measured has to reach its handoff:** the "For the model" list in `spikes/06-proto-contracts/FINDINGS.md`. Above all, one extra registration for each client, or every call arrives under one wrong correlation id and without a tenant.
+- **It needs a service written by hand.** Find a free cab lets Wolverine write the class that takes the call and hands it to the handler. For a message that a cab handles, that class runs it beside the cab's mailbox, as spike 1 measured. So this call has to send the message to the cab and answer at once.
 - **Keep `TriggerKind.MessageHandler`** on the seven slices that cross, where a handler turns the `.proto` request into the slice's own command. `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself.
 - **An accepted message can be lost after a failed save, and nobody is told.** A driver ends the shift, gets a 202 and goes home. The save fails, Fleet sets the end aside as a dead letter, and the cab stays on the office's board as Free. Tried on 2026-12-24 with a save made to fail: one try for a serialization error, and four within a second for too many connections. All of the cab's messages in chapter 1 are like this, and the ride counts on messages being sent again.
 - **No spec holds "sent again until they arrive, with no limit"** for a confirmation, a release or a notice to Dispatch. Without it the driver is stuck until the office cancels.
-- **Where a service claims an idempotency key:** in its handler, which spike 2's measurements support, or on the gRPC method with a lease.
-
-### Find a free cab
-
-- **Dispatch needs two settings before its first message handler,** and has neither. Both were tried on 2026-12-24, on a copy of Dispatch with a stand-in for the handler, and its 19 tests pass with both on.
-  - **`UseDurableLocalQueues`, or a ride can be forgotten.** Without it the message that starts the search waits in memory. 100 rides were answered 201, Dispatch was killed right after, and none of them was looked for again. With it all 100 were, about 90 seconds after the restart.
-  - **`AutoApplyTransactions`, which Fleet has.** Without it a handler or an endpoint that takes a Marten session, and doesn't save by itself, records nothing. The endpoint still answers 200, and no error is logged. The ride's own handler saves without it.
-- **No spec holds "the ride's own zone first".** Code that ignores zones passes all 14 specs, so a customer in Harbour could get a cab from the Airport while one stands free in Harbour. Tried on 2026-12-24 with a stand-in that reads the board file.
-- **No spec tells "left out" from "last".** Code that offers a ride again to the driver who just said no, when no other cab is free, passes all 14 too. Tried the same way.
-- **No spec says that a cab's wait goes by Fleet's clock.** Every example has one time for both clocks, so code that used the terminal's time would pass.
-- **The list of zones is there twice,** once in Dispatch since Request a ride, and once in Fleet. Nothing compares the two. A zone that only Dispatch has would take rides that Fleet can't place. The `.proto` file could hold the one list.
+- **Where a service claims an idempotency key:** in its handler, which spike 2's measurements support, or on the gRPC method with a lease. Find a free cab only reads, so it needs none.
 
 ### Offer the ride to a cab
 
+- **What the ride has to do.** Find a free cab brings the asking end, which nothing uses yet. The ride sends `AskForCab` inside `OutgoingMessages`, since anything else that a saga returns is saved as an event, and it handles `FleetAnswered`. When there is no cab, it sends itself a `FindCab` that is due in 30 seconds. A stand-in that did this was killed twice over, and forgot no ride of 100 (`docs/handoffs/box-3-pass-2.md`, under Context).
+- **An outage looks like no cab.** Dispatch takes no answer from Fleet as "no cab", logs a warning, and the ride looks again. So if Fleet is down for 10 minutes, the customer reads "No cab found", though cabs stood free.
+- **Two rides can find the same cab.** Fleet answers each question by itself and holds nothing back, so two rides that ask at the same instant are told of the same cab. One of the two offers is then refused, and that ride looks again.
+- **Does a driver keep the place in the line after a wasted drive?** The customer of a ride in another zone does not come, or the driver says no to a ride there. As ruled, a cab that enters another zone starts its wait again, for whatever reason it went there. Erik has been asked whether such a driver should keep the old place. If so, the wait is worked out in one place, `FreeCabProjection`.
 - **A newer customer can get a cab before one who has waited longer.** Each ride looks for a cab by itself, every 30 seconds. Ann asks at 08:00:00 and finds none. Cab 12 comes free at 08:05:05, Ben asks at 08:05:10 and gets it, and Ann's ride looks again at 08:05:30. The 30 seconds are ruled. The order of customers never came up, so it needs a card.
 - **No spec holds the 6 extra seconds.** The offer sets the timer for its lapse, and no spec says when that is due. "Lets the offer lapse after 36 seconds" hands the timer's message in by itself, so code that sets it to 30 passes. In the simulation 30 seconds lost 22% of the yeses, against 2%.
 - **Nothing says what a second `FindCab` does once a cab has the ride.** The specs have an open offer and a cancelled ride. Careless code would send another cab to the same door.
 
-### Every slice that judges an offer: Find a free cab, Put the offer to the cab, Accept an offer, Decline an offer, and See the terminal
+### Every slice that judges an offer: Put the offer to the cab, Accept an offer, Decline an offer, and See the terminal
 
-- **The second at which an offer's time is over.** The office's board counts it as over, and no spec has that second as its example. These slices have to agree on it, or the board says Free while the driver can still say yes.
+- **The second at which an offer's time is over.** It is over at that very second. The office's board and Find a free cab both ask `OfferTime.IsOver`. The other four slices have to ask there too, or the board says Free while the driver can still say yes, and each needs a spec with that second as its example.
 
 ### See the terminal
 
@@ -80,7 +74,9 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 
 ### A service by itself, as with Aspire
 
-- **What it needs.** A connection string with the service's name, Fleet or Dispatch. In Production, code that `codegen write` has written ahead, or it stops at start, as both did in a trial. For a Fleet database with shifts from before the office's board, `projections rebuild` once, or the board leaves those cabs out.
+- **What it needs.** A connection string with the service's name, Fleet or Dispatch. Dispatch also needs `Services:Fleet`, the address where Fleet takes gRPC calls, and stops at start without it.
+- **Fleet needs two ports.** Without TLS, a port takes gRPC calls only if it speaks nothing but HTTP/2, and then it takes no ordinary HTTP. Tried with these settings, as environment variables: `Kestrel__Endpoints__Http__Url`, `Kestrel__Endpoints__Grpc__Url`, and `Kestrel__Endpoints__Grpc__Protocols` set to `Http2`. They win over `--urls`.
+- **In Production, and on an older database.** In Production a service needs code that `codegen write` has written ahead, or it stops at start, as both did in a trial. A Fleet database with shifts from before the office's board, or from before Find a free cab, needs `projections rebuild` once. Until then the board leaves those cabs out, or Dispatch is told of none of them. Tried on 2026-12-24.
 - **When Fleet stops.** A database in which a driver is on shift in two cabs stops it at start, and `docs/event-model/README.md` says what to do. Started with `--urls`, it ends with exit code 0 even so, and whatever runs it takes that for a clean end.
 
 ### The first run with two nodes of a service
@@ -89,7 +85,8 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 
 ### An update of a service on a database that is kept
 
-- **An older copy of Fleet takes a newer index away.** Marten drops any index that its own code doesn't declare, and nothing says so. With the older copy started last, 26 of 40 drivers were on shift in two cabs, and the new copy could not start again. So stop every old copy before the first new one starts. `AutoCreate.None` in the old code did not help.
+- **An older copy of Fleet takes a newer index away.** Marten drops any index that its own code doesn't declare, and nothing says so. With the older copy started last, 26 of 40 drivers were on shift in two cabs, and the new copy could not start again. So stop every old copy before the first new one starts. `AutoCreate.None` in the old code did not help. The likely reason is `AddResourceSetupOnStartup()`: JasperFx's own guidance says that applying the tables on purpose turns `None` into `CreateOrUpdate`.
+- **An older copy of Fleet leaves the newer rows as they were.** One from before Find a free cab ran last on the new database. A cab that ended its shift there could still be found for a ride, and one that started there could not. `projections rebuild` put both right. Tried on 2026-12-25.
 - **No spec shows an old Fleet with a new Dispatch,** since both compile the same `.proto` project. It comes due when one is first deployed without the other.
 
 ## When someone first needs it
@@ -111,5 +108,5 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 | Packages not yet pinned, such as WolverineFx.Postgresql and Aspire | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
-| A check that the spec names on the canvas match the board files. All 197 did on 2026-12-24, by a throwaway script, after the change for box 3's pass 1 | The next change to the canvas or to a board file |
+| A check that the spec names on the canvas match the board files. All 202 did on 2026-12-24, by a throwaway script, after the change for box 3's pass 2 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |
