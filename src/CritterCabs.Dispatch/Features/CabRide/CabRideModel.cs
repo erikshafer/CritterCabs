@@ -34,7 +34,7 @@ public class CabRideModel : EventModelDefinition
             })
             .LinksToSpecification("RequestRide/does nothing the second time", new SpecificationBody
             {
-                Note = "The ride handles it and records nothing, and it is no refusal",
+                Note = "The answer is the same as the first time. Nothing is recorded, and it is no refusal",
                 GivenEvents =
                 [
                     new GivenEventDescriptor("RideRequested") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["requestedAt"] = "2027-01-04T08:00:00Z" }, Stream = "Ride" },
@@ -43,6 +43,19 @@ public class CabRideModel : EventModelDefinition
                 Outcomes =
                 [
                     SpecificationOutcomeDescriptor.NothingEmitted(),
+                ],
+            })
+            .LinksToSpecification("RequestRide/refuses the same ride from another address", new SpecificationBody
+            {
+                Note = "The customer corrected the address and sent the same ride id",
+                GivenEvents =
+                [
+                    new GivenEventDescriptor("RideRequested") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["requestedAt"] = "2027-01-04T08:00:00Z" }, Stream = "Ride" },
+                ],
+                Act = SpecificationActDescriptor.HttpRequest("POST", "/rides", "RequestRide", new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "7 Quay Street" }),
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.Refusal("This ride was already asked for, from 1 Quay Street in Harbour"),
                 ],
             })
             .LinksToSpecification("RequestRide/refuses a zone dispatch does not know", new SpecificationBody
@@ -908,7 +921,23 @@ public class CabRideModel : EventModelDefinition
                 ],
                 Outcomes =
                 [
-                    SpecificationOutcomeDescriptor.ReadModel("RideStatus", SpecificationReadModelShape.Partial, SpecificationMatchMode.Subset, new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["status"] = "Cancelled", ["zone"] = "Harbour", ["address"] = "1 Quay Street" }),
+                    SpecificationOutcomeDescriptor.ReadModel("RideStatus", SpecificationReadModelShape.Partial, SpecificationMatchMode.Subset, new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["status"] = "Cancelled", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["reason"] = "Customer cancelled" }),
+                ],
+            })
+            .LinksToSpecification("RideStatus/shows a ride that goes on after a cancel", new SpecificationBody
+            {
+                Note = "The cancel crossed the pick-up, and the customer is on board. So the reason goes",
+                GivenEvents =
+                [
+                    new GivenEventDescriptor("RideRequested") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["requestedAt"] = "2027-01-04T08:00:00Z" }, Stream = "Ride" },
+                    new GivenEventDescriptor("RideOffered") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["offerId"] = "01a2dfb6-5c00-7000-8000-0000000000f1", ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["cabNumber"] = "12", ["holdsUntil"] = "2027-01-04T08:00:30Z" }, Stream = "Ride" },
+                    new GivenEventDescriptor("RideAssigned") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["cabNumber"] = "12", ["assignedAt"] = "2027-01-04T08:00:11Z" }, Stream = "Ride" },
+                    new GivenEventDescriptor("RideCancelled") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["reason"] = "Customer cancelled", ["cancelledAt"] = "2027-01-04T08:10:01Z" }, Stream = "Ride" },
+                    new GivenEventDescriptor("RideStarted") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["startedAt"] = "2027-01-04T08:10:00Z" }, Stream = "Ride" },
+                ],
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.ReadModel("RideStatus", SpecificationReadModelShape.Partial, SpecificationMatchMode.Subset, new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["status"] = "On board", ["cabNumber"] = "12", ["zone"] = "Harbour", ["address"] = "1 Quay Street" }),
                 ],
             })
             .LinksToSpecification("RideStatus/shows that no cab was found", new SpecificationBody
@@ -1021,8 +1050,9 @@ public class CabRideModel : EventModelDefinition
         model.Shape<RideStatus>()
             .Field("RideId").OfType<Guid>().Identity()
             .Field("Status").OfType<string>()
-            .Field("CabNumber").OfType<int>()
+            .Field("CabNumber").OfType<int>().Optional()
             .Field("Zone").OfType<string>()
-            .Field("Address").OfType<string>();
+            .Field("Address").OfType<string>()
+            .Field("Reason").OfType<string>().Optional();
     }
 }
