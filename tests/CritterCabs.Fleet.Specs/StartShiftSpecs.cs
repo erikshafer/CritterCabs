@@ -195,6 +195,25 @@ public class StartShiftSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task ignores_a_driver_who_got_past_the_check()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new TerminalInstalled(Cab12, TerminalE12, Jan(1, 9, 5)));
+        await GivenContext<Driver>(Driver4, new DriverOnboarded(Driver4, 4, Jan(1, 9, 0)));
+        await GivenEventsOn<Cab>(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new TerminalInstalled(Cab7, TerminalE7, Jan(1, 9, 5)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 7, 0));
+
+        await WhenReceived(new StartShift(Cab12, Shift1, Driver4, TerminalE12, "Harbour", Jan(4, 7, 0)));
+
+        ThenHandled<StartShift>();
+        ThenNothingCaused();
+    }
+
+    [Test]
     public async Task does_nothing_the_second_time()
     {
         await GivenEvents<Cab>(Cab12,

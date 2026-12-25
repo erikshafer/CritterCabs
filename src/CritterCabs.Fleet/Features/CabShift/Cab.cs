@@ -56,9 +56,10 @@ public class Cab : EventSourcedActor
     public TerminalInstalled? Handle(InstallTerminal command) =>
         TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
 
-    // Two cabs can both be sent one terminal at the same instant, and both pass the endpoint's check. The unique index on
-    // the terminal, set in Program.cs, then lets only one of them save it. The other ends up here, and ignores its install.
-    // Wolverine calls this for any message to the cab, and the terminal is the only thing of the cab's that can clash
+    // Two cabs can both be sent one terminal at the same instant, and both pass the endpoint's check. So can two starts of
+    // one driver in two cabs. The unique indexes on the terminal and the driver, set in Program.cs, then let only one cab
+    // save its event. The other ends up here, and ignores its message. Wolverine calls this for any message to the cab, and
+    // nothing else of the cab's can clash
     public static void OnCommitFailed(DocumentAlreadyExistsException _)
     {
     }
