@@ -21,7 +21,7 @@ public record CabOnShift(
     public CabOnShift Free() => this with { Status = "Free", RideId = null, HoldsUntil = null };
 
     /// <summary>A cab is free again once its offer's time is over</summary>
-    public CabOnShift At(DateTimeOffset now) => HoldsUntil <= now ? Free() : this;
+    public CabOnShift At(DateTimeOffset now) => OfferTime.IsOver(HoldsUntil, now) ? Free() : this;
 }
 
 /// <summary>
