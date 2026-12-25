@@ -167,6 +167,10 @@ Proposed in the handoff that declares the ride, and ruled by its freeze:
 
 ## Box 2's close
 
+Ruled on a card on 2026-12-24:
+
+- V1 keeps all 18 of the ride's slices. The two ends of a crossing are built in one session, which plans the ride at 10 sessions, or 12 if the biggest are split, against 14 in boxes 3 and 4 if each has seven. Box 3's close checks it. If no ride has reached its drop-off by then, Cancel a ride is cut first. (Box 2's close, 2026-12-24; the option Claude recommended.)
+
 Proposed in the close's pull request, and ruled by its merge:
 
 - The open items move out of `docs/state.md` into `docs/open-items.md`, grouped by the moment they come due, and the state page is one page again. (Box 2's close, 2026-12-24.)

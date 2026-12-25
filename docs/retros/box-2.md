@@ -66,3 +66,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 - The old copy that took the lock off the door.
 - What a reviewer who had no part in the work finds, and what it costs to make one repeatable.
 - The driver who can't go home.
+
+## Put to Erik
+
+How the ride's 18 slices fit into v1's cap, on a card: keep all and build the two ends of a call in one session, cut the no, the lapse and the cancel now, or build one slice a session and cut four. Claude planned the first at 10 to 12 sessions, against 14 left, and said that it is a guess until the first call between the services is built. Erik picked it.
