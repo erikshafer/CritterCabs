@@ -172,6 +172,7 @@ Ruled on cards on 2026-12-24:
 - V1 keeps all 18 of the ride's slices. The two ends of a crossing are built in one session, which plans the ride at 10 sessions, or 12 if the biggest are split, against 14 in boxes 3 and 4 if each has seven. Box 3's close checks it. If no ride has reached its drop-off by then, Cancel a ride is cut first. (Box 2's close, 2026-12-24; the option Claude recommended.)
 - Box 2 closes with six of its seven sessions spent. The seventh is not carried over. (Box 2's close, 2026-12-24; the option Claude recommended.)
 - Box 3 is seven sessions with one goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services. Its order is in `docs/state.md`. If the box runs short, it is cut from the bottom and the box isn't extended. The no, the lapse and the cancel are left for box 4. (Box 2's close, 2026-12-24; it stood in both options.)
+- The expert review's rule in `AGENTS.md` keeps one line more: until the skill is mended, its reviewer also gets the points on it in `docs/open-items.md`. (Review of pull request 53, 2026-12-24; the option Claude recommended.)
 
 Proposed in the close's pull request, and ruled by its merge:
 

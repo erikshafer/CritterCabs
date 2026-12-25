@@ -45,6 +45,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 - A chapter's model is reviewed before its pull request merges, and a box when it closes.
 - The reviewer is a new thread that had no part in the work. It follows `.claude/skills/expert-review/SKILL.md`, changes nothing, and brings Erik one verdict and at most one card.
+- Until the skill is mended, its reviewer also gets the points on it in `docs/open-items.md`.
 
 ## Versions
 
