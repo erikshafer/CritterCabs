@@ -19,6 +19,7 @@ When a handoff is written for a slice, read its group here first.
 - **No spec holds "the ride's own zone first".** Code that ignores zones passes all 14 specs, so a customer in Harbour could get a cab from the Airport while one stands free in Harbour. Tried on 2026-12-24 with a stand-in that reads the board file.
 - **No spec tells "left out" from "last".** Code that offers a ride again to the driver who just said no, when no other cab is free, passes all 14 too. Tried the same way.
 - **No spec says that a cab's wait goes by Fleet's clock.** Every example has one time for both clocks, so code that used the terminal's time would pass.
+- **The list of zones is there twice,** once in Dispatch since Request a ride, and once in Fleet. Nothing compares the two. A zone that only Dispatch has would take rides that Fleet can't place. The `.proto` file could hold the one list.
 
 ### Offer the ride to a cab
 
@@ -30,10 +31,9 @@ When a handoff is written for a slice, read its group here first.
 
 - **The second at which an offer's time is over.** The office's board counts it as over, and no spec has that second as its example. These slices have to agree on it, or the board says Free while the driver can still say yes.
 
-### See the terminal, and See a ride
+### See the terminal
 
-- **Fields that can be empty.** A cab's terminal has no ride until there is one, and a ride has no cab before it is assigned, but the C# declares those fields as always filled. `"optional": true` in the board file settled it for See the cabs on shift.
-- **"Cancelled" gives the customer no reason.** The view has no field for it. A customer whose cab broke down reads that the ride was cancelled, and never cancelled it.
+- **Fields that can be empty.** A cab's terminal has no ride until there is one, but the C# declares those fields as always filled. `"optional": true` in the board file settled it for See the cabs on shift and See a ride.
 
 ### Accept an offer, and Take a cab's no
 
@@ -68,10 +68,17 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 - **A clock that is hours behind** has its positions answered 202 and ignored, and the cab stays in its old zone on the board. Tried on 2026-12-24 with a clock that fell back 7 hours during a shift. Only a time too far ahead is refused.
 - **Nothing gives a terminal the driver's id,** which a start has to name. A driver has a number, and only the answer to the office's call holds the id.
 
-### Fleet by itself, as with Aspire
+### The first program that asks for a ride, such as a page for the customer or a simulator
 
-- **What it needs.** A connection string named Fleet. In Production, code that `codegen write` has written ahead, or it stops at start. For a database with shifts from before the office's board, `projections rebuild` once, or the board leaves those cabs out.
-- **When it stops.** A database in which a driver is on shift in two cabs stops it at start, and `docs/event-model/README.md` says what to do. Started with `--urls`, it ends with exit code 0 even so, and whatever runs it takes that for a clean end.
+- **It makes the ride's id, one for each ride, and keeps it until it has the answer.** The same request sent again is then the same ride. A program that makes a new id for each try asks for two rides, and two cabs come.
+- **A customer can't correct the address.** The same id with another address is refused with 409, and names the first one. A new id is a second ride, and the first can't be cancelled until Cancel a ride is built.
+- **Whoever has the id can read the ride,** and with it the customer's address. Nothing in v1 has a sign-in, and none is on the cut list either.
+- **A ride stays at "Looking for a cab"** until the slices that find and assign one are built.
+
+### A service by itself, as with Aspire
+
+- **What it needs.** A connection string with the service's name, Fleet or Dispatch. In Production, code that `codegen write` has written ahead, or it stops at start, as both did in a trial. For a Fleet database with shifts from before the office's board, `projections rebuild` once, or the board leaves those cabs out.
+- **When Fleet stops.** A database in which a driver is on shift in two cabs stops it at start, and `docs/event-model/README.md` says what to do. Started with `--urls`, it ends with exit code 0 even so, and whatever runs it takes that for a clean end.
 
 ### The first run with two nodes of a service
 
@@ -101,6 +108,6 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 | Packages not yet pinned, such as WolverineFx.Postgresql and Aspire | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
-| A check that the spec names on the canvas match the board files. All 195 did on 2026-12-24, by a throwaway script | The next change to the canvas or to a board file |
+| A check that the spec names on the canvas match the board files. All 197 did on 2026-12-24, by a throwaway script, after the change for box 3's pass 1 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |
 | Confirm that a new thread starts with `AGENTS.md` loaded through `CLAUDE.md`'s import. It was due in box 1, and no report says it | The next pass's report |
