@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../CritterCabs.Contracts/CritterCabs.Contracts.csproj" />
+    <ProjectReference Include="../CritterCabs.ServiceDefaults/CritterCabs.ServiceDefaults.csproj" />
   </ItemGroup>
 
   <ItemGroup>

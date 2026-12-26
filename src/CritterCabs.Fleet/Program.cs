@@ -1,5 +1,6 @@
 using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
+using CritterCabs.ServiceDefaults;
 using JasperFx;
 using JasperFx.Events.Projections;
 using JasperFx.Resources;
@@ -11,6 +12,7 @@ using Wolverine.Marten;
 using Wolverine.Postgresql;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 
 builder.Services.AddMarten(marten =>
 {
@@ -47,6 +49,8 @@ builder.Host.UseWolverine(opts =>
 
     // An endpoint saves the message it sends to a cab before it answers
     opts.Policies.AutoApplyTransactions();
+
+    opts.ReportToCritterWatch(builder.Configuration);
 });
 
 builder.Services.AddWolverineHttp();
@@ -62,6 +66,7 @@ builder.Services.AddResourceSetupOnStartup();
 
 var app = builder.Build();
 app.MapWolverineEndpoints();
+app.MapDefaultEndpoints();
 app.MapWolverineGrpcServices();
 return await app.RunJasperFxCommands(args);
 
