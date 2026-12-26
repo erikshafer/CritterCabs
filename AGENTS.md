@@ -28,8 +28,8 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 | `docs/brief/` | The experience brief: what the archived CritterCab knew and chose |
 | `docs/skills/` | The triage of the repo's own skills |
 | `.claude/skills/` | The repo's own skills, each with the scripts it owns |
-| `src/` | The services, one project each, and one for what they have to agree on |
-| `tests/` | Their specs, one project for each service, and one that runs both together |
+| `src/` | The services, one project each, and four more: what they have to agree on, what lets them be watched, the CritterWatch console, and the AppHost that starts them all |
+| `tests/` | Their specs, one project for each service, and one that runs both together, also as the AppHost starts them |
 | `.github/workflows/` | CI, one workflow |
 | `scripts/` | Scripts that no skill owns, one file each |
 | `spikes/` | Spikes, each with its findings note |
