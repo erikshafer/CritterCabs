@@ -6,7 +6,8 @@
 - **Alba.** The JasperFx library for testing an ASP.NET Core app through its HTTP endpoints.
 - **Appendix.** A section of a handoff that holds one file's full text between two four-backtick lines, placed with the awk line.
 - **Archive.** One of the closed projects: CritterMart, CritterBids or CritterCab. Each is tagged `<name>-closed` and archived on GitHub, read by that tag and never written to.
-- **Aspire.** .NET's tool for starting an app's services and its database together. It comes in with a pass of its own, right after Find a free cab.
+- **AppHost.** Aspire's list of what to start and with which settings, written in C#. `CritterCabs.AppHost` starts the whole company on one PC: PostgreSQL, Fleet, Dispatch and the console.
+- **Aspire.** .NET's tool for starting an app's services and its database together. It comes in with box 3's pass 3.
 - **Audit.** The test in the specs project that compares the names of the specs in the code with those in the Event Model, and fails when they differ.
 - **Awk line.** The command in the template, and in every handoff with appendices, that places one appendix as its file.
 - **Base commit.** The commit on `main` that adds a pass's handoff, named by its hash. A pass's checks compare against it, never against a local `main`, which may be behind.
@@ -33,10 +34,11 @@
 - **Coordinator.** The Claude project conversation that plans the work, starts each pass and looks it over.
 - **Correlation id.** A value that Wolverine carries from one message or call to those it causes, so that they can be told to belong together.
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
-- **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. Pinned, and it comes in with a pass of its own, right after Find a free cab.
+- **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. It comes in with box 3's pass 3.
 - **Crossing.** One message from Dispatch to Fleet, or from Fleet to Dispatch.
 - **Customer.** A person who asks the company for a ride.
 - **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.
+- **Dashboard.** Aspire's web page for what an AppHost started. It shows each part with its address, its logs and its traces.
 - **Dead letter.** A message Wolverine has stopped trying to handle, kept aside in its message storage with the error that stopped it.
 - **Deadline.** The time by which a gRPC call must be answered. When it passes, the caller stops waiting.
 - **Declared.** The second stage of a slice: it is in code, with its specs pending.
@@ -71,7 +73,9 @@
 - **handoff-lint.** The skill, carried over from CritterCards, that checks a handoff against the template, and the files a pass placed against the handoff's hash list. Its tool is `.claude/skills/handoff-lint/scripts/handoff-lint.cs`. It reports, and changes nothing.
 - **Harness.** The script that runs a skill's EC over a set of cases and says which pass. `handoff-lint`'s is in CritterCards.
 - **Hash list.** The Done when check that lists a sha256 for each file a pass places.
+- **Health check.** The address `/health` of a service, which Aspire asks to know that the service has started and still answers.
 - **HTTP endpoint.** An address of a service that takes an HTTP request and answers it. In Wolverine.HTTP it is one method of a class.
+- **HTTP transport.** Wolverine's way to send messages from one app to another as HTTP requests. The services report to CritterWatch with it. It saves nothing, so a message is lost when the other end is down.
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
 - **Implementing thread.** A separate session that works one handoff on its own branch.
 - **Import.** `critterstack import-event-model`, the JasperFx command that turns a board file into C#.
@@ -133,6 +137,7 @@
 - **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
 - **Seeded fault.** A mistake put into a copy of a handoff or a model on purpose, to see whether a check finds it.
+- **Service defaults.** The project that holds what each service does so that it can be watched: its health check, its logs and traces for the dashboard, and its reports to CritterWatch.
 - **Service.** One separately run app of CritterCabs. Services call each other by gRPC. V1 has two, Dispatch and Fleet.
 - **Session.** One sitting of Erik's attention with a stated outcome. An unattended run does not count; reviewing it does. Box 1's are counted by result, on Erik's ruling: its five spikes are one session.
 - **Settle first, Can wait.** The two grades of a finding in an expert review. Its verdict on the work is Sound, Change first or Off the rails. The EC of `expert-review` defines all five.
@@ -156,7 +161,8 @@
 - **Terminal.** The device in a cab that sends its messages. It has an id of its own and is installed in one cab.
 - **Test server.** ASP.NET Core's in-memory stand-in for a web server, which Alba runs an app on. It opens no port.
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
-- **Trace id.** The value that ties together the work one request causes, across services, in OpenTelemetry.
+- **Trace.** The record of all the work that one request causes, across services, with how long each part took. The dashboard shows it. It is OpenTelemetry's, the common standard for this.
+- **Trace id.** The value that ties together the work of one trace.
 - **Tracked session.** Wolverine's testing tool that runs an act and waits until every message it caused has been handled, recording what happened.
 - **Transcript.** The record of all that a run did and said.
 - **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. The rows are in `docs/skills/triage.md`.

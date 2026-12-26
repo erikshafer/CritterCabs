@@ -43,3 +43,21 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - Dispatch saves the messages it sends itself, and saves a handler's work together with the messages it sends, as Fleet does. (Pass 2, 2026-12-24.)
 - What crosses between the services is tested in a project of its own, with both of them running and a real port between them. What a service answers is held by its own specs, in memory. (Pass 2, 2026-12-24.)
 - Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 2, 2026-12-24.)
+
+## Aspire and CritterWatch
+
+That they get a pass of their own was ruled on a card on 2026-12-25, and stands above, under "Find a free cab".
+
+Proposed in the pass's handoff, and ruled by its freeze:
+
+- One command starts the whole company on one PC: PostgreSQL, Fleet, Dispatch and the CritterWatch console. Aspire's AppHost does it, a project of its own, `CritterCabs.AppHost`. (Pass 3, 2026-12-25.)
+- Aspire comes in at 17.0.2, the newest on NuGet. (Pass 3, 2026-12-25.)
+- CritterWatch stays at 2.1.0 and WolverineFx at 7.4.2, since 2.2.0 needs 7.4.3. Moving the two together stays a step of its own. (Pass 3, 2026-12-25.)
+- YamlDotNet is pinned at 18.1.2, though nothing here uses it. The version that Aspire 17.0.2 brings has a known security flaw. (Pass 3, 2026-12-25.)
+- What the AppHost starts keeps nothing: each start has empty databases. Each service has a database of its own there, and so has the console. (Pass 3, 2026-12-25.)
+- The services report to CritterWatch over HTTP, with Wolverine's HTTP transport. Spike 5 used PostgreSQL queues, but its services and its console shared a database, and here each has its own. The calls between Dispatch and Fleet stay gRPC. (Pass 3, 2026-12-25.)
+- A service that is given no address for CritterWatch, or for Aspire's dashboard, runs without it. The specs run that way. (Pass 3, 2026-12-25.)
+- A trace starts only with a request from outside, and not with CritterWatch's reports or Wolverine's own housekeeping. (Pass 3, 2026-12-25.)
+- Three end-to-end tests start the company from the AppHost itself, so that its settings are tested. (Pass 3, 2026-12-25.)
+- The pass spends none of box 3's sessions, as pass 6 spent none of box 2's. (Pass 3, 2026-12-25.)
+- Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 3, 2026-12-25.)
