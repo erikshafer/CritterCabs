@@ -1,7 +1,8 @@
-namespace CritterCabs.Dispatch.CabRide;
+namespace CritterCabs.Contracts;
 
 /// <summary>
-/// The parts of the city. A customer says where the ride starts by naming one, and Fleet has the same list.
+/// The parts of the city. A cab says where it is by naming one, and a customer says where the ride starts. Dispatch and
+/// Fleet have this one list between them.
 /// </summary>
 public static class Zones
 {

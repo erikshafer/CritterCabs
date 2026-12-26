@@ -1,9 +1,11 @@
+using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using JasperFx;
 using JasperFx.Events.Projections;
 using JasperFx.Resources;
 using Marten;
 using Wolverine;
+using Wolverine.Grpc;
 using Wolverine.Http;
 using Wolverine.Marten;
 using Wolverine.Postgresql;
@@ -21,6 +23,9 @@ builder.Services.AddMarten(marten =>
 
     // The office's board is saved together with the cab's events, so it never lags behind the cab
     marten.Projections.Add<CabOnShiftProjection>(ProjectionLifecycle.Inline);
+
+    // So is which of them are free, or Dispatch could find a cab that has just taken an offer
+    marten.Projections.Add<FreeCabProjection>(ProjectionLifecycle.Inline);
 
     // No two cabs share a number, and no two drivers do, even when both are saved at the same instant
     marten.Schema.For<Cab>().UniqueIndex(cab => cab.CabNumber);
@@ -46,6 +51,10 @@ builder.Host.UseWolverine(opts =>
 
 builder.Services.AddWolverineHttp();
 
+// Dispatch calls by gRPC
+builder.Services.AddGrpc();
+builder.Services.AddWolverineGrpc();
+
 // A command that leaves a field out is refused, and not read as an empty id or the year 1
 builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);
 
@@ -53,6 +62,7 @@ builder.Services.AddResourceSetupOnStartup();
 
 var app = builder.Build();
 app.MapWolverineEndpoints();
+app.MapWolverineGrpcServices();
 return await app.RunJasperFxCommands(args);
 
 public partial class Program;

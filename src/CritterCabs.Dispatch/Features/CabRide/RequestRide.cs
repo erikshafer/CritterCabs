@@ -1,3 +1,4 @@
+using CritterCabs.Contracts;
 using JasperFx.Events;
 using Marten;
 using Microsoft.AspNetCore.Http.HttpResults;

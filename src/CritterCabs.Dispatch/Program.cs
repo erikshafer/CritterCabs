@@ -1,9 +1,13 @@
+using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
+using Grpc.Net.ClientFactory;
 using JasperFx;
 using JasperFx.Events.Projections;
 using JasperFx.Resources;
 using Marten;
+using Microsoft.Extensions.Options;
 using Wolverine;
+using Wolverine.Grpc.Client;
 using Wolverine.Http;
 using Wolverine.Marten;
 
@@ -23,7 +27,30 @@ builder.Services.AddMarten(marten =>
     marten.Projections.Add<RideStatusProjection>(ProjectionLifecycle.Inline);
 }).IntegrateWithWolverine();
 
-builder.Host.UseWolverine(opts => opts.ServiceName = "Dispatch"); // The name of its Event Model too
+builder.Host.UseWolverine(opts =>
+{
+    opts.ServiceName = "Dispatch"; // The name of its Event Model too
+
+    // A message that Dispatch sends itself is saved until it is handled. In memory, a ride's search would end with the process
+    opts.Policies.UseDurableLocalQueues();
+
+    // A handler's work and the messages it sends are saved together
+    opts.Policies.AutoApplyTransactions();
+});
+
+// The client that asks Fleet. The address is read here and not with the first call, or Dispatch would start without one and
+// lose each ride's search to the dead letters
+var fleet = new Uri(builder.Configuration["Services:Fleet"]
+                    ?? throw new InvalidOperationException("Dispatch needs Fleet's address, named Services:Fleet"));
+builder.Services.AddWolverineGrpcClient<FleetCalls.FleetCallsClient>(client => client.Address = fleet);
+
+// WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the first.
+// This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)
+var fleetCalls = typeof(FleetCalls.FleetCallsClient).FullName!;
+builder.Services.Configure<GrpcClientFactoryOptions>(fleetCalls, client => client.InterceptorRegistrations.Add(new InterceptorRegistration(
+    InterceptorScope.Client,
+    services => new WolverineGrpcClientPropagationInterceptor(
+        services, services.GetRequiredService<IOptionsMonitor<WolverineGrpcClientOptions>>(), fleetCalls))));
 
 builder.Services.AddWolverineHttp();
 

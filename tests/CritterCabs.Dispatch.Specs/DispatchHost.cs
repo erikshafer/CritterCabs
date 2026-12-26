@@ -23,6 +23,7 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
         await _postgres.StartAsync();
         _host = await AlbaHost.For<Program>(builder => builder
             .UseSetting("ConnectionStrings:Dispatch", _postgres.GetConnectionString())
+            .UseSetting("Services:Fleet", "http://fleet")
             .ConfigureLogging(logging => logging.ClearProviders())
             .ConfigureServices(services =>
             {

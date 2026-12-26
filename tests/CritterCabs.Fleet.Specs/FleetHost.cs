@@ -1,6 +1,11 @@
 using Alba;
 using Bobcat.Runtime;
+using CritterCabs.Contracts;
+using Grpc.Net.Client;
+using Marten;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Testcontainers.PostgreSql;
 using TUnit.Core.Interfaces;
@@ -18,6 +23,9 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
 
     public IAlbaHost Host => _host!;
 
+    /// <summary>Fleet's gRPC calls, as Dispatch makes them, but in memory</summary>
+    public FleetCalls.FleetCallsClient Calls() => new(GrpcChannel.ForAddress("http://fleet", new() { HttpHandler = Host.GetTestServer().CreateHandler() }));
+
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
@@ -28,6 +36,9 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
             {
                 services.RunWolverineInSoloMode(); // One node, which owns every slot from the start
                 services.ShareClock();
+
+                // Marten has a clock of its own for the time at which it records an event
+                services.ConfigureMarten((provider, marten) => marten.Events.TimeProvider = provider.GetRequiredService<TimeProvider>());
             }));
     }
 

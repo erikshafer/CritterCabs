@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Bobcat;
 using Bobcat.Engine;
 using Bobcat.Runtime;
+using CritterCabs.Contracts;
 using Wolverine.Bobcat.Http;
 
 namespace CritterCabs.Fleet.Specs;
@@ -12,6 +13,9 @@ namespace CritterCabs.Fleet.Specs;
 [NotInParallel("Fleet")]
 public abstract class FleetSpec(FleetHost fleet) : WolverineHttpSpec(fleet.Host)
 {
+    /// <summary>Fleet's gRPC calls, as Dispatch makes them, but in memory</summary>
+    protected FleetCalls.FleetCallsClient Calls { get; } = fleet.Calls();
+
     [Before(Test)]
     public Task ForgetTheSpecBefore() => ResetAsync();
 
