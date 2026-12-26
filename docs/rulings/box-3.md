@@ -92,3 +92,31 @@ Proposed in the slices' handoff, and ruled by its freeze:
 - Six specs more than were modelled: "Does nothing once a cab has the ride", "Keeps a cab's place after a no-show in another zone", "Keeps a cab's place after a no to a ride in another zone", "Takes an offer at the second the last one's time is over", "Takes an offer on a new shift whatever the last one left open" and "Ignores an offer at the second its time is over". Chapter 2 has 147 specs with them. (Pass 4, 2026-12-25.)
 - The three slices together are box 3's third session. (Pass 4, 2026-12-25.)
 - Pass 4 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 4, 2026-12-25.)
+
+## Accept an offer, and Assign the ride
+
+Ruled on two cards on 2026-12-25:
+
+- A message in Dispatch that loses to another one for the same ride four times is tried once more, 5 seconds later, and a test holds it. This adds to the ruling of pass 4 on two messages at once. (Pass 5, 2026-12-25; ruled with pull request 61.)
+- Box 3's fourth session builds Dispatch's answer to a driver's yes too, and what Dispatch does with a refusal by Fleet. So it has five slices: Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab and Take a cab's no. (Pass 5, 2026-12-25; the option Claude recommended.)
+
+Proposed in the slices' handoff, and ruled by its freeze:
+
+- Session 5 builds See the terminal by itself, and Decline an offer and the cancel stay in box 4. (Pass 5, 2026-12-26.)
+- A driver's yes is a POST to `/cabs/{cabId}/offers/{offerId}/accept`. It gets a 202, or a 409 when the offer is not open to the cab. (Pass 5, 2026-12-26.)
+- Fleet judges whether a yes is in time once, when the call comes in and by its own clock. A yes that was in time then and gets to the cab later still counts. (Pass 5, 2026-12-26.)
+- The same yes again gets the same 202, and nothing is recorded or sent. (Pass 5, 2026-12-26.)
+- A yes after the end of the shift is refused, since the offer ended with it. (Pass 5, 2026-12-26.)
+- The cab says no by itself to an offer that got past the check, when another one was there first. The ride looks for the next cab at once, and can ask that cab again. (Pass 5, 2026-12-26.)
+- A refusal in Fleet's answer to an offer counts as a no from Fleet too. This replaces the ruling of pass 4 that Dispatch only logs it. (Pass 5, 2026-12-26.)
+- A yes for a ride that was cancelled before any cab had it is answered with the reason of the cancel. Any other late yes hears "Too late". (Pass 5, 2026-12-26.)
+- A yes, a no, a confirmation and a release are each sent every 5 seconds until the other service has answered, with no limit. What the other service refuses goes to the dead letters. (Pass 5, 2026-12-26.)
+- Those four calls are answered once the message is saved, before the ride or the cab has acted. (Pass 5, 2026-12-26.)
+- A ride has one row of looks. Each look names the offer it follows, and an older one is ignored. (Pass 5, 2026-12-26.)
+- A message that Fleet can't handle since PostgreSQL is away is tried again for 8 seconds on the spot, with the cab's next messages behind it, and then every 5 seconds until it works. (Pass 5, 2026-12-26.)
+- Both services look after a minute, and not an hour, for a saved message that nobody handles. (Pass 5, 2026-12-26.)
+- Each service reads the other's address when it starts, and does not start without it. (Pass 5, 2026-12-26.)
+- What a service does to call the other is in ServiceDefaults, once for both. (Pass 5, 2026-12-26.)
+- Five specs more than were modelled: "Takes a yes that gets to the cab after the offer's time", "Refuses a yes at the second the time is over", "Refuses a yes after the end of the shift", "Tells a late cab only that it is too late" and "Ignores a look planned before the last offer". Chapter 2 has 152 specs with them. (Pass 5, 2026-12-26.)
+- The five slices together are box 3's fourth session. (Pass 5, 2026-12-26.)
+- Pass 5 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 5, 2026-12-26.)
