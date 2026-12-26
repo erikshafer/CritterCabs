@@ -29,7 +29,7 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
 | D | `tests/CritterCabs.Dispatch.Specs/FakeFleet.cs` | New. A stand-in for Fleet, for the specs of Dispatch |
 | E | `tests/CritterCabs.Dispatch.Specs/FindCabSpecs.cs` | The 10 specs of Offer the ride to a cab, as steps |
 | F | `tests/CritterCabs.Dispatch.Specs/LapseOfferSpecs.cs` | The 5 specs of Let an offer lapse, as steps |
-| G | `tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs` | New. Two messages at once, and one that comes twice |
+| G | `tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs` | New. Two messages at once, one that comes twice, and one that can't be saved |
 | H | `tests/CritterCabs.Fleet.Specs/ReceiveOfferSpecs.cs` | The 14 specs of Put the offer to the cab, as steps |
 | I | `tests/CritterCabs.EndToEnd.Specs/OfferingARide.cs` | New. Two end-to-end tests: the offer that crosses, and the ids on events |
 
@@ -44,12 +44,12 @@ awk '/^```patch/{o=1;next} o&&/^```/{exit} o{sub(/\r$/,"");print}' docs/handoffs
 | `fleet.proto` | The call `OfferRide`, its request and its answer |
 | `CabRideModel.cs` of Dispatch and of Fleet | The six new specs, as the import wrote them, with what it loses put back, and two notes |
 | `RequestRide.cs` | A request starts the first search, saved together with the ride |
-| `Program.cs` of Dispatch | A second try for two messages at once, the ids on events, and the ride's snapshot left to Wolverine |
+| `Program.cs` of Dispatch | A second try for two messages at once and for a database that is away, the ids on events, and the ride's snapshot left to Wolverine |
 | `FleetGrpcService.cs` | The check of a search moves out, and sits beside its handler |
 | `FreeCab.cs` | The check of a search, and the place in the line that a ride in another zone no longer costs |
 | `Cab.cs` | The cab judges an offer, and remembers its last one |
 | `Program.cs` of Fleet | The ids on events |
-| `DispatchHost.cs` and `DispatchSpec.cs` | A stand-in for Fleet, and a step for the exact second at which a message is due |
+| `DispatchHost.cs` and `DispatchSpec.cs` | A stand-in for Fleet, a save that fails when a test says so, and a step for the exact second at which a message is due |
 | `RequestRideSpecs.cs` | The search that a request starts, and that a repeat of it does not |
 | `WithoutFleet.cs` | Three more tests: an offer that doesn't reach Fleet |
 | `WholeCompany.cs` | One more test: a ride is offered to a cab, with the settings that the AppHost gives |
@@ -161,16 +161,18 @@ index b791ab5..3fb0db8 100644
  
      private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
 diff --git a/src/CritterCabs.Dispatch/Program.cs b/src/CritterCabs.Dispatch/Program.cs
-index efe13e3..2829e3e 100644
+index efe13e3..67faff5 100644
 --- a/src/CritterCabs.Dispatch/Program.cs
 +++ b/src/CritterCabs.Dispatch/Program.cs
-@@ -9,4 +9,5 @@ using Marten;
+@@ -8,5 +8,7 @@ using JasperFx.Resources;
+ using Marten;
  using Microsoft.Extensions.Options;
++using Npgsql;
  using Wolverine;
 +using Wolverine.ErrorHandling;
  using Wolverine.Grpc.Client;
  using Wolverine.Http;
-@@ -22,9 +23,10 @@ builder.Services.AddMarten(marten =>
+@@ -22,9 +24,10 @@ builder.Services.AddMarten(marten =>
      marten.DatabaseSchemaName = "dispatch";
  
 -    // Wolverine registers this by itself once the ride handles a message. Until then the endpoint needs it, to know a ride
@@ -185,13 +187,18 @@ index efe13e3..2829e3e 100644
 +    // ride's events, so it never lags behind the ride
      marten.Projections.Add<RideStatusProjection>(ProjectionLifecycle.Inline);
  }).IntegrateWithWolverine();
-@@ -40,4 +42,9 @@ builder.Host.UseWolverine(opts =>
+@@ -40,4 +43,14 @@ builder.Host.UseWolverine(opts =>
      opts.Policies.AutoApplyTransactions();
  
 +    // Two messages can reach a ride at the same instant, and only one is saved. The other is handled again, with the ride as it
 +    // is then. Without this it would go to the dead letters, and the ride would wait for a cab that nobody looks for
 +    opts.OnException<ConcurrencyException>().RetryWithCooldown(
 +        TimeSpan.FromMilliseconds(50), TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1));
++
++    // A message that fails since the database is away is handled once it is back, however long that takes. In the dead letters,
++    // the timer of an offer or of a search would leave its ride with no next step
++    opts.OnException<NpgsqlException>(e => e.IsTransient).OrInner<NpgsqlException>(e => e.IsTransient)
++        .ScheduleRetryIndefinitely(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5));
 +
      opts.ReportToCritterWatch(builder.Configuration);
  });
@@ -473,46 +480,74 @@ index e029391..ec50da1 100644
      // Wolverine keeps the cab's snapshot itself, since the cab is an actor
      marten.Projections.Snapshot<Driver>(SnapshotLifecycle.Inline);
 diff --git a/tests/CritterCabs.Dispatch.Specs/DispatchHost.cs b/tests/CritterCabs.Dispatch.Specs/DispatchHost.cs
-index 82439de..5659283 100644
+index 82439de..5af16ed 100644
 --- a/tests/CritterCabs.Dispatch.Specs/DispatchHost.cs
 +++ b/tests/CritterCabs.Dispatch.Specs/DispatchHost.cs
-@@ -1,5 +1,7 @@
+@@ -1,5 +1,8 @@
  using Alba;
  using Bobcat.Runtime;
 +using CritterCabs.Contracts;
++using Marten;
  using Microsoft.AspNetCore.Hosting;
 +using Microsoft.Extensions.DependencyInjection;
  using Microsoft.Extensions.Logging;
  using Testcontainers.PostgreSql;
-@@ -19,4 +21,7 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
+@@ -19,4 +22,10 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
      public IAlbaHost Host => _host!;
  
 +    /// <summary>Stands in for Fleet, which has specs of its own</summary>
 +    public FakeFleet Fleet { get; } = new();
 +
++    /// <summary>Lets a save fail, as it does when PostgreSQL stops</summary>
++    public NextSave NextSave { get; } = new();
++
      public async Task InitializeAsync()
      {
-@@ -30,4 +35,5 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
+@@ -30,4 +39,6 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
                  services.RunWolverineInSoloMode();
                  services.ShareClock();
 +                services.AddSingleton<FleetCalls.FleetCallsClient>(Fleet);
++                services.ConfigureMarten(marten => marten.Listeners.Add(NextSave));
              }));
      }
+@@ -39,2 +50,18 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
+     }
+ }
++
++/// <summary>
++/// Lets a save of Marten's fail, as it does when PostgreSQL stops.
++/// </summary>
++public class NextSave : DocumentSessionListenerBase
++{
++    /// <summary>What the next save fails with. None, unless a test says so</summary>
++    public Exception? Fails { get; set; }
++
++    public override Task BeforeSaveChangesAsync(IDocumentSession session, CancellationToken token)
++    {
++        var failure = Fails;
++        Fails = null;
++        return failure is null ? Task.CompletedTask : Task.FromException(failure);
++    }
++}
 diff --git a/tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs b/tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs
-index c14b1dd..ee60992 100644
+index c14b1dd..e0ee9d4 100644
 --- a/tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs
 +++ b/tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs
-@@ -12,6 +12,25 @@ namespace CritterCabs.Dispatch.Specs;
+@@ -12,6 +12,29 @@ namespace CritterCabs.Dispatch.Specs;
  public abstract class DispatchSpec(DispatchHost dispatch) : WolverineHttpSpec(dispatch.Host)
  {
 +    /// <summary>Stands in for Fleet, which has specs of its own</summary>
 +    protected FakeFleet Fleet { get; } = dispatch.Fleet;
++
++    /// <summary>Lets a save fail, as it does when PostgreSQL stops</summary>
++    protected NextSave NextSave { get; } = dispatch.NextSave;
 +
      [Before(Test)]
 -    public Task ForgetTheSpecBefore() => ResetAsync();
 +    public Task ForgetTheSpecBefore()
 +    {
 +        Fleet.Forget();
++        NextSave.Fails = null;
 +        return ResetAsync();
 +    }
 +
@@ -760,7 +795,9 @@ index bc160d5..52f6bdf 100644
 -- **The ride's snapshot.** The endpoint reads it to know a ride that was asked for already. Wolverine registers the snapshot of an event-sourced saga by itself, but only once the saga handles a message. The ride handles none yet, so `Program.cs` registers it. The line does no harm once the ride has a handler, as a trial showed.
 -- **The saga finds a ride that the endpoint started.** In a trial the endpoint also sent a `FindCab`, and a handler for it on the ride recorded `NoCabFound`. It found the ride by the message's `RideId` for every one of 60 rides.
 +- **The ride's snapshot.** The endpoint reads it to know a ride that was asked for already. Wolverine registers the snapshot of an event-sourced saga by itself, once the saga handles a message.
-+- **An offer, as built.** The request saves a first `FindCab` together with the ride, so no ride is forgotten. The ride then asks Fleet, and the answer makes the offer. The event, the message to Fleet and the timer of the lapse are saved together. A handler on the ride returns its messages in `OutgoingMessages`, since Wolverine saves anything else that a saga returns as an event.
++- **An offer, as built.** The request saves a first `FindCab` together with the ride. The ride then asks Fleet, and the answer makes the offer. The event, the message to Fleet and the timer of the lapse are saved together. A handler on the ride returns its messages in `OutgoingMessages`, since Wolverine saves anything else that a saga returns as an event.
++- **A ride always has a next step that is saved.** Each search saves the next one, 30 seconds on, together with the question to Fleet. If the ride has an offer by then, that look finds it open and does nothing, and the lapse goes on with the ride. It can't wait for Fleet's answer: when PostgreSQL stops while the question is out, Wolverine 7.4.2 tries for 0.4 seconds to save the answer, then drops it and counts the question as handled. In a trial 13 to 20 of 60 rides were forgotten that way, and none since.
++- **When PostgreSQL is away,** a message that Dispatch can't handle waits, and is tried every 5 seconds until it works. Without that rule in `Program.cs` it went to the dead letters, and with it the lapse or the next look of a ride.
 +- **What a ride ignores.** It looks for a cab only while `Looking` is true, which each event of the ride sets. So a second search, a second answer of Fleet's and the timer of an old offer all find that the ride has moved on.
 +- **Two messages for one ride at the same instant.** A ride is not an actor, so two copies of a handler can hold it at once. Marten saves one, and Dispatch handles the other again, up to three times. Without the retry in `Program.cs` it went to the dead letters, and the ride would have looked no more.
 +- **The cab's end of an offer, as built.** An ordinary handler takes the call, checks the saved cab, and answers a refusal at once. Otherwise it sends `ReceiveOffer` to the cab, and answers when that message is saved, before the cab has acted. The cab then judges the offer again with the same method, `WhyNot`.
@@ -823,26 +860,26 @@ tests/CritterCabs.Fleet.Specs/ReceiveOfferSpecs.cs
 2. `sha256sum` over the 27 files below prints exactly these hashes. Git Bash's `sha256sum` prints `*` before each file name where the list below shows a second space; that is not a mismatch. Any other difference means the file is not its appendix, or not what the patch makes of it; it is a stop, not a fix by hand.
 
 ```text
-c3e56d2fa003e7018b68724a19b659e4b41ba432d6e5b3824d79c66791bd1a3a  src/CritterCabs.Dispatch/Features/CabRide/Ride.cs
+82b386e4f81cd71ec2f60ca8e07de2563217d2d304050fd27533fb721e08015e  src/CritterCabs.Dispatch/Features/CabRide/Ride.cs
 7a46b600833502228f81c4d58929c5e8a3d1e62abd447de697b9a4144da8196f  src/CritterCabs.Dispatch/Features/CabRide/SendOffer.cs
 29adb758dd9b8b997df76324e57df44cc6a57e903d3c9921fd38ece1af26b464  src/CritterCabs.Fleet/Features/CabRide/ReceiveOffer.cs
 0c0250cecea60c029bb43d453f5a856e1aa83cd1fed7593623119cae24241039  tests/CritterCabs.Dispatch.Specs/FakeFleet.cs
-60a578d89913a62e3a787cb6cdcc6f300b02f04a4fe479182f9a6cf85944c50e  tests/CritterCabs.Dispatch.Specs/FindCabSpecs.cs
+c69fc4e9037b0220c1d1c8efc3ecf8629e380c958358413c2180a26fa671bc9a  tests/CritterCabs.Dispatch.Specs/FindCabSpecs.cs
 2e3ed505ba075a41fa9ad813403719ccb4facd549855a11b9241a368e8b8eb23  tests/CritterCabs.Dispatch.Specs/LapseOfferSpecs.cs
-a71b1e6a9de4eeccb913b86875332d4b9ba0ffc151f1caffeaefd3a4b94543c7  tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
+1c004c0ec7a1d94e24ea110217a9fb75052dcb32e0f5fb50b0ed6f0e30069830  tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
 351840593348340171275004e62c81c382c2687bfba0ae9babb9ebd177b8aaf5  tests/CritterCabs.Fleet.Specs/ReceiveOfferSpecs.cs
 2d22eb447e6a5be850a95fc64dec591c05092eed73b4cb0c9f58c557229d6a7d  tests/CritterCabs.EndToEnd.Specs/OfferingARide.cs
 16fac2a371a4bad0dad7b140cfd74437c607a14a026729353351ba4a1726544c  src/CritterCabs.Contracts/Protos/fleet.proto
 ee7cc667ca3e4ccef06f32f2bfe4b27d2fe826b19960e6822405a169c2e5efcd  src/CritterCabs.Dispatch/Features/CabRide/CabRideModel.cs
 e85bf1051db48ebdc6257620959999dfd98363cf5f7c42ed0b95c5237a81de7e  src/CritterCabs.Dispatch/Features/CabRide/RequestRide.cs
-9a902d56d0c622c006ef6dcf0633e4adfc254cc1f0e41e0244d167989130ab27  src/CritterCabs.Dispatch/Program.cs
+f9fa40332805f92ca2ebe126677aecd17d69ea84e7aae0c6aeff7b9eb44198f4  src/CritterCabs.Dispatch/Program.cs
 d6c13b207d1c1862187bd5dbcf42231e3e965797fef26533fc0a2459749edfae  src/CritterCabs.Fleet/Features/CabRide/CabRideModel.cs
 409edbfe16b004027359ca8af254000bf12f8aac87c4d7f5506439d325458112  src/CritterCabs.Fleet/Features/CabRide/FleetGrpcService.cs
 bb349c803938883307283c0ac00065332f5e3a72a874d6fc0ed4eedddb131e8e  src/CritterCabs.Fleet/Features/CabRide/FreeCab.cs
 9b95fdab9cc153a95120bbbd7d99f982bb3b59283c2ec1f697fba455b5a67a23  src/CritterCabs.Fleet/Features/CabShift/Cab.cs
 9d12a54a3522ee7a7e8eed82ab45b7975028667b19477f0e92fec6835b269ac8  src/CritterCabs.Fleet/Program.cs
-323d35c42a9d063da2fe3bc7e010b18650886ad17bf93b65dcd682b2763620af  tests/CritterCabs.Dispatch.Specs/DispatchHost.cs
-e54e5c2ef4bf3847e65db58eab1a436b8c2f087e93c471cf0e4734f783d836c4  tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs
+ea1f416662c220d3e2df6ce7bafb519114d935a64fd34c081d9ca696ac97ab52  tests/CritterCabs.Dispatch.Specs/DispatchHost.cs
+3e47e7c52b191e9ca18c943670c0227820a2ee13914b34a939fa68843ad87430  tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs
 4e9d1cd781f2fade61be3d7fb0ad2ee9e95dea23560c6033d0b5cd6daf4df083  tests/CritterCabs.Dispatch.Specs/Known.cs
 81c6f7c05822c1a47f26fe44eb994cc0a26a6630dd4dd1d9affe282180f655d1  tests/CritterCabs.Dispatch.Specs/RequestRideSpecs.cs
 ae15c8a185d3ba266ed69349b295a92330dbca7a5f31c501ef4f5b3018f7e52a  tests/CritterCabs.Dispatch.Specs/WithoutFleet.cs
@@ -859,7 +896,7 @@ git diff -U0 BASE...HEAD -- README.md docs/event-model/README.md docs/state.md |
 ```
 
 4. `dotnet build CritterCabs.slnx --no-incremental` exits 0, and says `0 Warning(s)` and `0 Error(s)`.
-5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 255`, `failed: 0`, `succeeded: 171` and `skipped: 84`. The 171 are the 61 specs of chapter 1, the 63 of the ride's six slices, and 47 tests. Thirteen of the tests are new: five in `EveryCall`, three in `WithoutFleet`, two in `TwiceOrAtOnce`, two in `OfferingARide` and one in `WholeCompany`. Run it with `BOBCAT_SPEC_CONSOLE_FILE` set to the full path of a file that does not exist yet, outside the repo (on Windows in the form `C:/...`), and with its own output sent to another file there. The report gives the summary, and the text of all specs under `FindCab`, `LapseOffer` and `ReceiveOffer`, from the first file.
+5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 257`, `failed: 0`, `succeeded: 173` and `skipped: 84`. The 173 are the 61 specs of chapter 1, the 63 of the ride's six slices, and 49 tests. Fifteen of the tests are new: five in `EveryCall`, three in `WithoutFleet`, four in `TwiceOrAtOnce`, two in `OfferingARide` and one in `WholeCompany`. Run it with `BOBCAT_SPEC_CONSOLE_FILE` set to the full path of a file that does not exist yet, outside the repo (on Windows in the form `C:/...`), and with its own output sent to another file there. The report gives the summary, and the text of all specs under `FindCab`, `LapseOffer` and `ReceiveOffer`, from the first file.
 6. All 124 specs ran as steps and came out right. A name that several slices share is there once for each. With `SPECS` that first file, the command below prints exactly these lines:
 
 ```sh
@@ -1006,14 +1043,15 @@ You are placing the first slices in which a ride asks for a cab, for an owner wh
 ## Context
 
 - Why this pass: it is box 3's good state 3. The box's goal is that a customer asks for a ride, a cab takes it, and it ends with the drop-off.
-- Decided before this pass, on cards on 2026-12-25: a driver keeps the place in the line after a ride in another zone that came to nothing, events carry the ids of what caused them, the lapse is built now, and v1 has no order among customers. The other entries under "Offer the ride to a cab, and Put the offer to the cab" in `docs/rulings/box-3.md` are ruled by this freeze.
-- **How it works.** The request saves a first search with the ride. Dispatch asks Fleet for a free cab, as pass 2 built it. The answer makes the offer, and with it the message to Fleet and the timer of the lapse. Fleet checks the offer against the saved cab, answers, and hands it to the cab, which checks again.
+- Decided before this pass, on cards on 2026-12-25: a driver keeps the place in the line after a ride in another zone that came to nothing, events carry the ids of what caused them, the lapse is built now, v1 has no order among customers, and this handoff was mended before its merge so that a database that stops makes Dispatch forget no ride. The other entries under "Offer the ride to a cab, and Put the offer to the cab" in `docs/rulings/box-3.md` are ruled by this freeze.
+- **How it works.** The request saves a first search with the ride. Dispatch asks Fleet for a free cab, as pass 2 built it, and saves the next search together with the question. The answer makes the offer, and with it the message to Fleet and the timer of the lapse. Fleet checks the offer against the saved cab, answers, and hands it to the cab, which checks again.
 
 | What happens to the ride | What Dispatch does |
 |---|---|
 | It is asked for | Looks for a cab at once |
 | Fleet finds a cab | Offers it the ride for 30 seconds, and sets the lapse for 36 |
-| Fleet finds none, or doesn't answer | Looks again in 30 seconds |
+| Fleet finds none, or doesn't answer | Looks again 30 seconds after the last look |
+| PostgreSQL is away | Tries the message again every 5 seconds, until it is back |
 | The offer doesn't reach Fleet | Sends it again every 2 seconds, until its time is over |
 | Fleet refuses the offer | Writes it to the log, and waits for the lapse |
 | Nobody answers | Lets the offer lapse, and looks again at once |
@@ -1037,38 +1075,42 @@ You are placing the first slices in which a ride asks for a cab, for an owner wh
 
 - **What is worth Erik's look.**
   - **Every ride still ends without a cab.** The cab gets the offer, but nothing lets the driver answer. So each offer lapses, and after 10 minutes the customer reads "No cab found". Accept an offer and Assign the ride are the next session.
-  - **When more rides wait than cabs are free, most offers are wasted.** With 30 cabs and a ride every 0.7 seconds, 46 of the first 47 offers got to a cab. After that 21 of 120 did, and each of the others cost its ride 36 seconds. Rides whose time has come look at the same instant, find the same cab, and Fleet refuses all but one. Dispatch only logs that refusal, since Take a cab's no is for box 4. Its smaller half, a no from Fleet, is worth building with the next session. It is in `docs/open-items.md`.
+  - **When more rides wait than cabs are free, most offers are wasted.** With 30 cabs and a ride every 0.7 seconds, 44 of the first 46 offers got to a cab. After that 18 of 119 did, and each of the others cost its ride 36 seconds. Rides whose time has come look at the same instant, find the same cab, and Fleet refuses all but one. Dispatch only logs that refusal, since Take a cab's no is for box 4. Its smaller half, a no from Fleet, is worth building with the next session. It is in `docs/open-items.md`.
   - **30 and 36 seconds are 5 longer at most.** Wolverine looks every 5 seconds for messages that are due.
   - **Dispatch's `Program.cs` loses a line.** Wolverine registers the ride's snapshot itself, now that the ride handles messages.
+  - **A no can leave a ride with two rows of looks,** once a driver can say no. The ride then asks Fleet more often than every 30 seconds while no cab is free, and can still have only one offer. It is in `docs/open-items.md`, for the slices that bring a no.
   - **Six specs more than were modelled.** Two hold the ruling on the place in the line. Two hold the very second at which an offer is over, and one an offer that outlived its shift. The last holds that a ride with a cab looks for no other.
 - **Not chosen:**
   - **Calling Fleet from the ride itself.** The ride would be held for as long as Fleet is silent.
   - **Fleet's answer once the cab has recorded the offer.** The call would wait for the cab, up to 5 seconds with two copies of Fleet and 54 after a kill. The lapse covers an offer that the cab then ignores.
   - **Marking the cab as taken when Fleet finds it.** Then a search would record something, and a Dispatch that stops in between would keep a cab from everyone.
   - **The ride as an actor.** A retry does what is needed for two messages at once, and the ride stays the saga that the charter asks for.
+  - **Setting the next look only when Fleet found no cab.** This handoff's first text did. When PostgreSQL stops while the question to Fleet is out, Wolverine drops the answer and the ride has no next step. `[Transactional]` on the handler and a retry didn't mend it.
 - **Tried with both services as programs of their own,** each with its own database, 30 cabs and 60 rides:
 
-| What was done | Rides with exactly one next step at the end | Dead letters | Offers made, and received by a cab |
+| What was done | Rides with a next step at the end | Dead letters | Offers made, and received by a cab |
 |---|---|---|---|
-| 60 rides asked for within two seconds | 60 | 0 | 120, 26 |
-| A ride every 0.7 seconds | 60 | 0 | 167, 67 |
-| Dispatch killed after 36 rides were saved, and started again | 60 | 0 | 161, 14 |
-| Fleet down before the first ride, started, killed 20 seconds later and started again | 60 | 0 | 180, 13 |
-| Two copies of each service | 60 | 0 | 122, 17 |
+| 60 rides asked for within two seconds | 60 | 0 | 120, 19 |
+| A ride every 0.7 seconds | 60 | 0 | 165, 62 |
+| Dispatch killed after 39 rides were saved, and started again | 60 | 0 | 163, 19 |
+| Fleet down before the first ride, started, killed 20 seconds later and started again | 60 | 0 | 201, 12 |
+| Two copies of each service | 60 | 0 | 121, 10 |
 
-- **In all of them** no offer was recorded twice, for another cab, or while an earlier one was open. Without a kill, a ride got its first offer after 0.01 to 0.06 seconds, as the median, and after 35 at most, when it found no cab at first.
+- **Tried with PostgreSQL killed as well,** and started again 3 or 10 seconds later: five times with 20 cabs and 60 rides, twice while the rides came in and three times at the first lapse. All 300 rides had a next step at the end. As this handoff first stood, 13 of 60 had none after the first kind of kill, and 23 after the second. Four offers went to the dead letters, three in Dispatch and one in Fleet. Each lapsed, and its ride looked on.
+- **In all of them** no offer was recorded twice, for another cab, or while an earlier one was open. Without a kill, a ride got its first offer after 0.02 to 0.05 seconds, as the median, and after 35 at most, when it found no cab at first.
 - **The ids on events.** The correlation id is the same from the customer's request to the cab's event in the other service. A test holds it, over a real port.
-- **What the specs and tests don't catch.** Forty-six faults were put into the code one at a time, and the specs and tests catch 42. Four of those got past the first draft of the specs, which was then sharpened. These four are not caught, and the code handles all of them: a search that comes after "No cab found" and records it a second time, an offer that waits longer than 5 seconds for a silent Fleet, a no that leaves the cab's offer open, and a mark in a cab's row that stays too long and then changes nothing. The third is for Decline an offer to hold, and is in `docs/open-items.md`.
+- **What the specs and tests don't catch.** Fifty-two faults were put into the code one at a time, and the specs and tests catch 47. Four of those got past the first draft of the specs, which was then sharpened. These five are not caught, and the code handles all of them: a search that comes after "No cab found" and records it a second time, an offer that waits longer than 5 seconds for a silent Fleet, a no that leaves the cab's offer open, a mark in a cab's row that stays too long and then changes nothing, and a message that is given up after two tries while PostgreSQL is away. The third is for Decline an offer to hold, and is in `docs/open-items.md`.
 - **The canvas and the board files** were changed with this handoff's pull request, before this pass. The spec names on the canvas match the three board files, all 208.
 - Not in this pass: a driver's yes or no, a no from Fleet, the cancel, a view for the terminal, an order among customers, and any move of a pin. No CI change.
 - Checked before the freeze, in a cloud container on 2026-12-25, with SDK 11.0.101, WolverineFx 7.4.2, Marten 10.7.0, Bobcat 1.5.2, critterstack 1.0.0 and PostgreSQL 19.0, on Linux with 4 cores:
-  - The whole suite ran 20 times on these files, two runs side by side, since the host of Dispatch's specs changes. Every run gave 171 passed, 84 skipped and none failed, in 51.7 to 67.1 seconds.
+  - The whole suite ran 20 times on these files, two runs side by side, since the host of Dispatch's specs changes. Every run gave 173 passed, 84 skipped and none failed, in 50.4 to 80.9 seconds.
   - Wolverine's own description of the Event Model has the slices as they are modelled, and as built. It lists more that no one modelled, since each is a handler: the two gRPC calls in Fleet, and `AskForCab`, `FleetAnswered` and `SendOffer` in Dispatch.
   - The changed board files were imported again: nine slices each, with 63 specs and 84.
   - This handoff was carried out as written, on Linux, in a clean clone, and every check that can run there came out as written above.
   - Not tried: this handoff on Windows.
 - **Pins stay** on WolverineFx 7.4.2, which every spec and spike was last run on.
-- **Four gaps in Wolverine 7.4.2,** none opened with JasperFx. The first three are drafted for the pile that waits for Erik:
+- **Five gaps in Wolverine 7.4.2,** none opened with JasperFx. The first four are drafted for the pile that waits for Erik:
+  - A message that an ordinary handler returns is dropped when PostgreSQL is away for more than 0.4 seconds, and the message it handled counts as handled. A ride's next look no longer hangs on that.
   - Two `Validate` methods in one proto-first gRPC class don't compile, though its docs say that each is for its own request. Here they sit beside the handlers.
   - A tracked call is stamped with the machine's clock, and what it causes is ignored when the spec's clock is ahead. "Nothing caused" then passes whatever happened.
   - `ThenMessageScheduled` with a delay passes for 30 seconds in place of 36.
@@ -1077,7 +1119,7 @@ You are placing the first slices in which a ride asks for a cab, for an owner wh
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 04:11, on 2026-12-26 | `handoff-lint` | This handoff, as a draft, and the 27 files placed or patched from it in a clean clone | Nothing | No findings |
+| 04:56, on 2026-12-26 | `handoff-lint` | This handoff, as a draft, and the 27 files placed or patched from it in a clean clone | Nothing | No findings |
 
 - From earlier reports, still true: the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity, `Claude <noreply@anthropic.com>`. It also names its own working branch, `claude/project-thread-…`; the pass uses the branch this handoff names. The hidden comment, and anything the tooling adds by itself, is not a deviation. The pass adds no attribution of its own. The look-over thread keeps all of it out of the squash commit, and the squash merge carries Erik's name. The pass may open its pull request with a placeholder body and then set the body to the report's Summary.
 
@@ -1115,7 +1157,7 @@ public class Ride : EventSourcedSaga
     /// <summary>How much longer Dispatch waits, for a yes that was given in time and is still on its way</summary>
     public static readonly TimeSpan LateYes = TimeSpan.FromSeconds(6);
 
-    /// <summary>When Dispatch looks again after it found no cab</summary>
+    /// <summary>When Dispatch looks again, if the ride has no offer by then</summary>
     public static readonly TimeSpan NextLook = TimeSpan.FromSeconds(30);
 
     /// <summary>How long after the request Dispatch looks no more</summary>
@@ -1143,9 +1185,12 @@ public class Ride : EventSourcedSaga
         if (!Looking) return (null, []);
 
         var now = time.GetUtcNow();
-        return now - RequestedAt >= LongestSearch
-            ? (new NoCabFound(Id, now), [])
-            : (null, [new AskForCab(Id, Zone, [.. SaidNo], [.. AskedAlready])]);
+        if (now - RequestedAt >= LongestSearch) return (new NoCabFound(Id, now), []);
+
+        // The next look is saved together with the question. The answer can get lost, and nobody else would look then
+        var next = new OutgoingMessages { new AskForCab(Id, Zone, [.. SaidNo], [.. AskedAlready]) };
+        next.Schedule(new FindCab(Id), now + NextLook);
+        return (null, next);
     }
 
     public (RideOffered?, OutgoingMessages) Handle(FleetAnswered answer, TimeProvider time)
@@ -1154,11 +1199,7 @@ public class Ride : EventSourcedSaga
         if (!Looking) return (null, next);
 
         var now = time.GetUtcNow();
-        if (answer.Cab is not { } cab)
-        {
-            next.Schedule(new FindCab(Id), now + NextLook);
-            return (null, next);
-        }
+        if (answer.Cab is not { } cab) return (null, next);
 
         var offer = new RideOffered(Id, Guid.CreateVersion7(), cab.CabId, cab.CabNumber, now + OfferHolds);
         next.Add(new SendOffer(Id, offer.OfferId, offer.CabId, Zone, offer.HoldsUntil));
@@ -1553,6 +1594,7 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         var offer = await NewOfferIdAsync();
         ThenMessageSent(new SendOffer(Ride1, offer, cab, "Harbour", until));
         ThenDue(new LapseOffer(Ride1, offer), until.AddSeconds(6));
+        ThenDue(new FindCab(Ride1), until); // It finds the offer open. Without one it is what goes on with the ride
         ThenFleetGets(new RideOffer
         {
             OfferId = offer.ToString(), RideId = Ride1.ToString(), CabId = cab.ToString(), Zone = "Harbour",
@@ -1681,13 +1723,17 @@ public class LapseOfferSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 
 ````csharp
 using CritterCabs.Dispatch.CabRide;
+using Marten.Exceptions;
+using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
+using Wolverine.Runtime;
 using static CritterCabs.Dispatch.Specs.Known;
 
 namespace CritterCabs.Dispatch.Specs;
 
 /// <summary>
-/// What a ride does with two messages at the same instant, and with one message twice. No slice says so, so these are tests and
-/// not specs of the Event Model.
+/// What a ride does with two messages at the same instant, with one message twice, and with one that can't be saved. No slice
+/// says so, so these are tests and not specs of the Event Model.
 /// </summary>
 [ClassDataSource<DispatchHost>(Shared = SharedType.PerTestSession)]
 public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
@@ -1722,6 +1768,32 @@ public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
 
         ThenHandled<FleetAnswered>();
         ThenNothingCaused();
+    }
+
+    // In the dead letters, the timer would leave its ride with an open offer for ever
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task A_lapse_waits_for_a_database_that_is_away(bool marten)
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0, 36));
+        var away = new NpgsqlException("Exception while reading from stream", new EndOfStreamException());
+        NextSave.Fails = marten ? new MartenCommandException(new NpgsqlCommand(), away) : away;
+
+        // Not with a step: that would wait until the message is handled
+        var runtime = AlbaHost.Services.GetRequiredService<IWolverineRuntime>();
+        await new MessageBus(runtime).PublishAsync(new LapseOffer(Ride1, Offer1));
+
+        await Assert.That(async () => await CountAsync()).Eventually(count => count.IsEqualTo((1, 0)), TimeSpan.FromSeconds(5));
+
+        async Task<(int Waiting, int Dead)> CountAsync()
+        {
+            var counts = await runtime.Storage.Admin.FetchCountsAsync();
+            return (counts.Scheduled, counts.DeadLetter);
+        }
     }
 }
 ````
