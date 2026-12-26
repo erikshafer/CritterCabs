@@ -1,5 +1,6 @@
 using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
+using CritterCabs.ServiceDefaults;
 using Grpc.Net.ClientFactory;
 using JasperFx;
 using JasperFx.Events.Projections;
@@ -12,6 +13,7 @@ using Wolverine.Http;
 using Wolverine.Marten;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 
 builder.Services.AddMarten(marten =>
 {
@@ -36,6 +38,8 @@ builder.Host.UseWolverine(opts =>
 
     // A handler's work and the messages it sends are saved together
     opts.Policies.AutoApplyTransactions();
+
+    opts.ReportToCritterWatch(builder.Configuration);
 });
 
 // The client that asks Fleet. The address is read here and not with the first call, or Dispatch would start without one and
@@ -61,6 +65,7 @@ builder.Services.AddResourceSetupOnStartup();
 
 var app = builder.Build();
 app.MapWolverineEndpoints();
+app.MapDefaultEndpoints();
 return await app.RunJasperFxCommands(args);
 
 public partial class Program;

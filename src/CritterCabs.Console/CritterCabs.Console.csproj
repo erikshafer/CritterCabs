@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CritterWatch" />
+    <!-- Not used here. Without them, what CritterWatch brings with it would be older than the services' -->
+    <PackageReference Include="Marten.PgVector" />
+    <PackageReference Include="WolverineFx.Actors" />
+    <PackageReference Include="WolverineFx.AI" />
+    <PackageReference Include="WolverineFx.Http" />
+    <PackageReference Include="WolverineFx.Http.Marten" />
+    <PackageReference Include="WolverineFx.SignalR" />
+  </ItemGroup>
+
+</Project>

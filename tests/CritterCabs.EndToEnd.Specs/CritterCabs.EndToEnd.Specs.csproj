@@ -9,11 +9,13 @@
 
   <ItemGroup>
     <PackageReference Include="Alba" />
+    <PackageReference Include="Aspire.Hosting.Testing" />
     <PackageReference Include="Testcontainers.PostgreSql" />
     <PackageReference Include="TUnit" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../../src/CritterCabs.AppHost/CritterCabs.AppHost.csproj" />
     <ProjectReference Include="../../src/CritterCabs.Dispatch/CritterCabs.Dispatch.csproj" />
     <ProjectReference Include="../../src/CritterCabs.Fleet/CritterCabs.Fleet.csproj" />
   </ItemGroup>

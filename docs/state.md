@@ -20,7 +20,7 @@ One session each. The count is a guess until the first call between the services
 6. The pick-up, on both sides.
 7. The drop-off, on both sides.
 
-Aspire and CritterWatch come in between the second and the third, with a pass of their own. It is handed off, in `docs/handoffs/box-3-pass-3.md`, and spends none of the seven sessions.
+Aspire and CritterWatch came in between the second and the third, on 2026-12-25, with a pass of their own that spent none of the seven sessions. One command starts the whole company.
 
 If the box runs short, it is cut from the bottom of this list and not extended. The driver's no, the lapse of an offer and the cancel are left for box 4.
 

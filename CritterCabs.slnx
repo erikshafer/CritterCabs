@@ -1,8 +1,11 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/CritterCabs.AppHost/CritterCabs.AppHost.csproj" />
+    <Project Path="src/CritterCabs.Console/CritterCabs.Console.csproj" />
     <Project Path="src/CritterCabs.Contracts/CritterCabs.Contracts.csproj" />
     <Project Path="src/CritterCabs.Dispatch/CritterCabs.Dispatch.csproj" />
     <Project Path="src/CritterCabs.Fleet/CritterCabs.Fleet.csproj" />
+    <Project Path="src/CritterCabs.ServiceDefaults/CritterCabs.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CritterCabs.Dispatch.Specs/CritterCabs.Dispatch.Specs.csproj" />
