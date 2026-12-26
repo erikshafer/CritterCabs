@@ -104,7 +104,7 @@ Proposed in the model's pull request, and ruled by its merge:
 - After 10 minutes Dispatch looks no more, even if a cab is free. Otherwise a cab that never answers would be asked for ever. (Modelling the ride, 2026-12-24.)
 - A cab whose ride was cancelled with the reason Cab can't come goes to the back of its zone. The review suggested this exception, and it was not on the card. So the release carries the cancel's own reason. (Modelling the ride, 2026-12-24.)
 - Dispatch's own clock decides when an offer lapses and when a ride is given up. Fleet's clock decides whether a yes is in time and how long a cab has waited. No sent time decides any of these. (Modelling the ride, 2026-12-24.)
-- A cab's wait starts again when it drops a customer off, enters another zone, or its driver says no to an offer or doesn't answer it. The same zone reported again changes nothing. (Modelling the ride, 2026-12-24.)
+- A cab's wait starts again when it drops a customer off, enters another zone, or its driver says no to an offer or doesn't answer it. The same zone reported again changes nothing. (Modelling the ride, 2026-12-24. Box 3 replaced a part of it: a ride in another zone, `docs/rulings/box-3.md`.)
 - The offer shows the driver the zone. The address comes with the confirmation. (Modelling the ride, 2026-12-24.)
 - When Fleet refuses an offer, Dispatch takes it as a no and looks for another cab at once. (Modelling the ride, 2026-12-24.)
 - A pick-up beats a cancel that crosses it: the customer is on board, so the ride goes on. A drop-off may reach Dispatch before its pick-up, and completes the ride. (Modelling the ride, 2026-12-24.)
