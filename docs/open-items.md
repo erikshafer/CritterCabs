@@ -88,7 +88,7 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 
 - **Anyone who reaches a service's port can send it messages.** Wolverine's HTTP transport, with which CritterWatch reaches the services, has two addresses, `/_wolverine/batch/…` and `/_wolverine/invoke`, and neither asks who calls. They are there only when a service has an address for CritterWatch. The console asks nobody to sign in either.
 - **CritterWatch needs a licence key for its actions** outside Development, such as sending a dead letter again. Looking is free. A service needs code written ahead there.
-- **A report is lost while the console is down,** since the HTTP transport saves nothing. The services go on without it, and the console knows them again within half a minute of its own start. Tried on 2026-12-25.
+- **A report is lost while the console is down,** since the HTTP transport saves nothing. The services go on without it, and the console knows them again within half a minute of its own start. But the AppHost starts a service only once the console runs, so one that is started meanwhile waits. Tried on 2026-12-25.
 
 ### The first data that is kept
 
@@ -125,6 +125,7 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 | The PostgreSQL image, `postgres:19.0`, in the specs and in the AppHost | Its next release; moving it is a ruled step |
 | CritterWatch 2.2.0, which needs WolverineFx 7.4.3. The two move together | Erik says when. It was put off on 2026-12-24 |
 | The pin and the reference on YamlDotNet, which are there only since Aspire 17.0.2 brings a version with a security flaw | An Aspire release that brings YamlDotNet 18.1.2 or later: take both out |
+| Aspire sends usage data to Microsoft unless two settings turn it off, and the README names them. The AppHost could turn off the dashboard's by itself, with one line in its `launchSettings.json`. The command line's it can't, since the first build runs that | Erik says whether it should |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | A check that the spec names on the canvas match the board files. All 202 did on 2026-12-24, by a throwaway script, after the change for box 3's pass 2 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |

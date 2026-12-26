@@ -218,20 +218,20 @@ index af9fe92..7b1ebbf 100644
 +
 +- **It is ready in about 10 seconds,** after a first build that downloads several hundred MB for Aspire. A cab can start a shift about 13 seconds after that.
 +- **Nothing is kept.** Each start has empty databases.
-+- **Aspire's own command line is not needed.** If you use it, it sends usage data to Microsoft, unless `ASPIRE_CLI_TELEMETRY_OPTOUT=true` is set.
++- **Aspire sends usage data to Microsoft.** Its command line does, which the first build runs once, and its dashboard does at each start. To turn both off, set `ASPIRE_CLI_TELEMETRY_OPTOUT=true` and `ASPIRE_DASHBOARD_TELEMETRY_OPTOUT=true` before the first build.
 +
 -| [`src`](src) | The services, one project each: Fleet, which commissions a cab, onboards a driver, installs a cab's terminal, starts a shift, takes a cab's position, lists the cabs on shift and ends a shift over HTTP, and finds a free cab for Dispatch over gRPC. It also holds its half of chapter 2's commands, events and views, and its Event Model as C#. And Dispatch, which takes a customer's request for a ride and shows how the ride stands, over HTTP, and holds the same for the other half of chapter 2. A third project, Contracts, holds the `.proto` file and the list of zones that both use |
 -| [`tests`](tests) | The specs, one project for each service, and a third that runs both services with a real port between them. `dotnet test --solution CritterCabs.slnx` runs them. It needs Docker running, for PostgreSQL |
 +| [`src`](src) | The services, one project each: Fleet, which commissions a cab, onboards a driver, installs a cab's terminal, starts a shift, takes a cab's position, lists the cabs on shift and ends a shift over HTTP, and finds a free cab for Dispatch over gRPC. It also holds its half of chapter 2's commands, events and views, and its Event Model as C#. And Dispatch, which takes a customer's request for a ride and shows how the ride stands, over HTTP, and holds the same for the other half of chapter 2. A third project, Contracts, holds the `.proto` file and the list of zones that both use. ServiceDefaults holds what lets a service be watched, Console is CritterWatch, and AppHost starts them all |
 +| [`tests`](tests) | The specs, one project for each service, and a third that runs both services with a real port between them, and starts the whole company from the AppHost. `dotnet test --solution CritterCabs.slnx` runs them. It needs Docker running, for PostgreSQL |
 -- **Aspire and CritterWatch** are not in yet. They come in with a pass of their own, right after Find a free cab, as `docs/rulings/box-3.md` says.
-+- **Aspire and CritterWatch.** `dotnet run --project src/CritterCabs.AppHost` starts both services, each with a database of its own, and the CritterWatch console. CritterWatch shows both chapters of the Event Model from the running code. With the console stopped, both services go on taking work.
++- **Aspire and CritterWatch.** `dotnet run --project src/CritterCabs.AppHost` starts both services, each with a database of its own, and the CritterWatch console. CritterWatch shows both chapters of the Event Model from the running code. With the console stopped, both services go on taking work. A service that the AppHost starts meanwhile waits until the console is back.
 +- **After a start of Fleet** it takes about 13 seconds until a cab takes its first message, though Fleet answers calls after 4. Wolverine first hands out the cabs' slots. CritterWatch does not change that. `docs/open-items.md` says what it means for a program that starts a shift.
 -Aspire and CritterWatch come in between the second and the third, with a pass of their own. It is handed off, in `docs/handoffs/box-3-pass-3.md`, and spends none of the seven sessions.
 +Aspire and CritterWatch came in between the second and the third, on DATE, with a pass of their own that spent none of the seven sessions. One command starts the whole company.
 ```
 
-**Done when.** Checks that are commands go into the report's Verified, each as the command and its full output, except check 6's. The rest are for the look-over to judge. Run every `dotnet` command with `DOTNET_NOLOGO=1` and `DOTNET_CLI_TELEMETRY_OPTOUT=1` set, so its output holds no first-run banner. Where a check names an exit code, show it as `$ echo $?` and its output, run in the same shell straight after the command. Where a check compares against `BASE`, `BASE` is the hash of the base commit, the commit on `main` that adds this handoff, never a local `main`, which may be behind; the report names the hash. Where a check gives the lines a command must print, compare them with `diff --strip-trailing-cr`, so Windows line endings are not a difference.
+**Done when.** Checks that are commands go into the report's Verified, each as the command and its full output, except check 6's. The rest are for the look-over to judge. Run every `dotnet` command with `DOTNET_NOLOGO=1` and `DOTNET_CLI_TELEMETRY_OPTOUT=1` set, so its output holds no first-run banner, and with `ASPIRE_CLI_TELEMETRY_OPTOUT=true` and `ASPIRE_DASHBOARD_TELEMETRY_OPTOUT=true` set, so Aspire sends no usage data. Where a check names an exit code, show it as `$ echo $?` and its output, run in the same shell straight after the command. Where a check compares against `BASE`, `BASE` is the hash of the base commit, the commit on `main` that adds this handoff, never a local `main`, which may be behind; the report names the hash. Where a check gives the lines a command must print, compare them with `diff --strip-trailing-cr`, so Windows line endings are not a difference.
 
 1. `git diff --name-only --no-renames BASE...HEAD` prints exactly these 20 paths, and nothing else:
 
@@ -297,7 +297,7 @@ sed 's/\x1b\[[0-9;]*m//g' SPECS | tr -d '\r' | grep -cE ' OK *$'
 
 ```sh
 LOG=FILE
-export ASPIRE_CLI_TELEMETRY_OPTOUT=true
+export ASPIRE_CLI_TELEMETRY_OPTOUT=true ASPIRE_DASHBOARD_TELEMETRY_OPTOUT=true
 aspire() { dotnet dnx --yes aspire.cli@17.0.2 -- "$@" --apphost src/CritterCabs.AppHost/CritterCabs.AppHost.csproj --non-interactive --nologo; }
 dotnet run --project src/CritterCabs.AppHost > "$LOG" 2>&1 &
 for i in $(seq 180); do grep -q 'Distributed application started' "$LOG" && break; sleep 1; done
@@ -341,18 +341,20 @@ You are placing the command that starts the whole company, for an owner whose ye
   - **Aspire 13.6,** which `CritterWatch.Aspire` 2.1.0 is built on. That package worked with 17.0.2 in the trial, all but `AddCritterWatch<TProject>`, which this pass doesn't use.
   - **CritterWatch 2.2.0,** out since 2026-12-24. It needs WolverineFx 7.4.3, and that move was put off.
   - **A database that is kept.** It would bring every item on old databases with it, for a program with nothing to keep yet.
-  - **Aspire's own command line, `aspire run`,** which `dotnet run` calls by default. It asks to trust a certificate for HTTPS that nothing here uses, and sends usage data. One line in the AppHost's project turns that off.
+  - **Aspire's own command line, `aspire run`,** which `dotnet run` calls by default. It asks to trust a certificate for HTTPS that nothing here uses. One line in the AppHost's project keeps `dotnet run` from calling it. The first build still runs it once, to unpack the dashboard. On Linux that asked for nothing.
 - **Tried by hand, with everything started from the AppHost:**
 
 | What was done | What happened |
 |---|---|
 | CritterWatch stopped, then a cab put on shift and a ride asked for | Both went through. Neither service logged a new error or warning in the first seconds |
 | CritterWatch started again | It had both services back within 30 seconds |
+| CritterWatch stopped, then Fleet stopped and started again | Fleet waited, and started once CritterWatch was back. The AppHost starts the services after the console |
 | Fleet stopped, a ride asked for, Fleet started again | Dispatch took the ride with a 201. The office's board still had its cab |
 | A question by gRPC from Dispatch to Fleet, sent by an endpoint made for the trial | One trace, from the request in Dispatch through the call to Fleet's handler |
 
 - **A cab's first message waits about 13 seconds after a start of Fleet.** Wolverine first hands out the cabs' slots. It was so before this pass, and CritterWatch makes no difference: 12 starts, with it and without, took 12.5 to 13.3 seconds. A person who starts the company and at once starts a shift will see "There is no such terminal" until then. It is in `docs/open-items.md`.
 - **Without the line on traces,** about 150 of 180 were CritterWatch's reports and Wolverine's own housekeeping. So a trace starts only with a request from outside.
+- **Aspire sends usage data to Microsoft by default,** as its docs say: the command line, which the first build runs, and since 17.0 the dashboard too, however it is started. The look-over of this handoff saw both connect, and neither with the two settings that the README names. The AppHost doesn't turn it off itself. That is in `docs/open-items.md`.
 - **YamlDotNet** is pinned and referenced, though nothing here uses it. Aspire 17.0.2 brings 18.1.0, which has a known security flaw rated high (GHSA-r5w3-c3gf-w53h), and the build warns of it. With 18.1.2 it doesn't.
 - **What the tests don't catch.** Twenty faults were put in one at a time, and the tests catch 14. These six they do not:
   - Dispatch gets Fleet's HTTP port in place of the gRPC one. No ride asks Fleet yet, so nothing shows it. It is in `docs/open-items.md`, for Offer the ride to a cab.
@@ -374,6 +376,7 @@ You are placing the command that starts the whole company, for an owner whose ye
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 02:32 | `handoff-lint` | This handoff, as a draft, and the 15 files placed or patched from it in a clean clone | Nothing | No findings |
+| 02:57, on 2026-12-26 | `handoff-lint` | The same, after the look-over's changes to the text | Nothing | No findings |
 
 - From earlier reports, still true: the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity, `Claude <noreply@anthropic.com>`. It also names its own working branch, `claude/project-thread-…`; the pass uses the branch this handoff names. The hidden comment, and anything the tooling adds by itself, is not a deviation. The pass adds no attribution of its own. The look-over thread keeps all of it out of the squash commit, and the squash merge carries Erik's name. The pass may open its pull request with a placeholder body and then set the body to the report's Summary. A NuGet check line that differs from the handoff's only in a version that NuGet gained since the freeze, stable or prerelease, is a finding when every pinned version is still listed and every floor is met: the report names it under Context, not as a numbered deviation.
 
