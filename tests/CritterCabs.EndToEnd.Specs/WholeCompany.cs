@@ -5,6 +5,7 @@ using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
 using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
+using CritterCabs.Fleet.CabShift;
 using Grpc.Net.Client;
 using TUnit.Core.Interfaces;
 
@@ -38,6 +39,38 @@ public class WholeCompany(Company company)
         await Assert.That(await office.GetStringAsync("/cabs/on-shift")).IsEqualTo("[]");
         await Assert.That((await new FleetCalls.FleetCallsClient(channel).FindFreeCabAsync(new CabWanted { Zone = "Harbour" })).Cab).IsNull();
     }
+
+    /// <summary>
+    /// The office puts a cab on shift, and Dispatch finds it for a ride, so Dispatch has Fleet's right address. The last of the
+    /// tests here, since the others count on a company with no cab
+    /// </summary>
+    [Test]
+    [DependsOn(nameof(Dispatch_takes_a_ride))]
+    [DependsOn(nameof(Fleet_answers_over_both_its_ports))]
+    public async Task A_ride_is_offered_to_a_cab()
+    {
+        using var fleet = company.App.CreateHttpClient("fleet", "http");
+        using var dispatch = company.App.CreateHttpClient("dispatch", "http");
+        var now = DateTimeOffset.UtcNow;
+        var terminal = Guid.CreateVersion7();
+        var cab = await IdOf(fleet.PostAsJsonAsync("/cabs", new CommissionCab(12, now)));
+        var driver = await IdOf(fleet.PostAsJsonAsync("/drivers", new OnboardDriver(4, now)));
+        (await fleet.PutAsJsonAsync($"/cabs/{cab}/terminal", new InstallTerminal(cab, terminal, now))).EnsureSuccessStatusCode();
+
+        // A cab takes its first message some 13 seconds after a start of Fleet. Until then it has no terminal to start a shift with
+        var shift = new StartShift(cab, Guid.CreateVersion7(), driver, terminal, "Harbour", now);
+        await Assert.That(async () => (await fleet.PostAsJsonAsync($"/cabs/{cab}/shifts", shift)).StatusCode)
+            .Eventually(status => status.IsEqualTo(HttpStatusCode.Accepted), TimeSpan.FromSeconds(30));
+        await Assert.That(async () => (await fleet.GetFromJsonAsync<CabOnShift[]>("/cabs/on-shift"))!.Length)
+            .Eventually(cabs => cabs.IsEqualTo(1), TimeSpan.FromSeconds(10));
+
+        await dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"));
+
+        await Assert.That(async () => (await fleet.GetFromJsonAsync<CabOnShift[]>("/cabs/on-shift"))!.Single().Status)
+            .Eventually(status => status.IsEqualTo("Offer"), TimeSpan.FromSeconds(10));
+    }
+
+    private static async Task<Guid> IdOf(Task<HttpResponseMessage> created) => await (await created).Content.ReadFromJsonAsync<Guid>();
 
     /// <summary>
     /// The console asks each service about the messages it has given up on. It has to have heard from the service to ask, and the

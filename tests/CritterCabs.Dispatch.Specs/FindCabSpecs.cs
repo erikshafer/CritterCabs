@@ -1,120 +1,228 @@
 using Bobcat;
+using Bobcat.Engine;
 using Bobcat.TUnit;
+using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
+using Google.Protobuf.WellKnownTypes;
+using Marten;
+using Microsoft.Extensions.DependencyInjection;
+using static CritterCabs.Dispatch.Specs.Known;
 
 namespace CritterCabs.Dispatch.Specs;
 
 // Offer the ride to a cab. Dispatch asks Fleet for a free cab and offers it the ride for 30 seconds. With no cab free
 // it looks again in 30 seconds. After 10 minutes it looks no more.
-[BobcatFeature("FindCab"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<DispatchHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("FindCab"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(FindCab), Chapter = "Cab ride")]
-public class FindCabSpecs
+public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 {
     [Test]
-    public void offers_the_ride_to_the_cab_fleet_finds()
+    public async Task offers_the_ride_to_the_cab_fleet_finds()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And the clock says 08:00:00
-        // When FindCab: ride a1
-        // And Fleet finds cab 12
-        // Then RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+        GivenFleetFinds(Cab12, 12);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 0, 30));
     }
 
     [Test]
-    public void offers_it_to_the_next_cab_after_a_no()
+    public async Task offers_it_to_the_next_cab_after_a_no()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And OfferTurnedDown: ride a1, offer f1, cab 12, by Driver, Jan 4, 08:00:11
-        // And the clock says 08:00:11
-        // When FindCab: ride a1
-        // And Dispatch names cab 12 as one that said no, and Fleet finds cab 7
-        // Then RideOffered: ride a1, offer f7, cab 7, holds until Jan 4, 08:00:41
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new OfferTurnedDown(Ride1, Offer1, Cab12, "Driver", Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 0, 11));
+        GivenFleetFinds(Cab7, 7);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenDispatchNames(saidNo: [Cab12], askedAlready: [Cab12]);
+        await ThenTheRideIsOffered(Cab7, 7, until: Jan(4, 8, 0, 41));
     }
 
     [Test]
-    public void offers_it_to_the_next_cab_after_a_lapse()
+    public async Task offers_it_to_the_next_cab_after_a_lapse()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And OfferLapsed: ride a1, offer f1, cab 12, Jan 4, 08:00:36
-        // And the clock says 08:00:36
-        // When FindCab: ride a1
-        // And Dispatch names cab 12 as asked already, and Fleet finds cab 7
-        // Then RideOffered: ride a1, offer f7, cab 7, holds until Jan 4, 08:01:06
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new OfferLapsed(Ride1, Offer1, Cab12, Jan(4, 8, 0, 36)));
+        GivenTheTimeIs(Jan(4, 8, 0, 36));
+        GivenFleetFinds(Cab7, 7);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenDispatchNames(saidNo: [], askedAlready: [Cab12]);
+        await ThenTheRideIsOffered(Cab7, 7, until: Jan(4, 8, 1, 6));
     }
 
     [Test]
-    public void offers_it_to_the_same_cab_again_when_no_other_is_free()
+    public async Task offers_it_to_the_same_cab_again_when_no_other_is_free()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And OfferLapsed: ride a1, offer f1, cab 12, Jan 4, 08:00:36
-        // And the clock says 08:00:36
-        // When FindCab: ride a1
-        // And Dispatch names cab 12 as asked already, and Fleet finds cab 12
-        // Then RideOffered: ride a1, offer f4, cab 12, holds until Jan 4, 08:01:06
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new OfferLapsed(Ride1, Offer1, Cab12, Jan(4, 8, 0, 36)));
+        GivenTheTimeIs(Jan(4, 8, 0, 36));
+        GivenFleetFinds(Cab12, 12);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenDispatchNames(saidNo: [], askedAlready: [Cab12]);
+        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 1, 6));
     }
 
     [Test]
-    public void can_ask_a_cab_again_after_fleet_refused()
+    public async Task can_ask_a_cab_again_after_fleet_refused()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // And OfferTurnedDown: ride a1, offer f1, cab 12, by Fleet, Jan 4, 08:00:11
-        // And the clock says 08:00:41
-        // When FindCab: ride a1
-        // And Dispatch names cab 12 as asked already, and not as one that said no
-        // And Fleet finds cab 12
-        // Then RideOffered: ride a1, offer f4, cab 12, holds until Jan 4, 08:01:11
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new OfferTurnedDown(Ride1, Offer1, Cab12, "Fleet", Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 0, 41));
+        GivenFleetFinds(Cab12, 12);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenDispatchNames(saidNo: [], askedAlready: [Cab12]);
+        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 1, 11));
+    }
+
+    // Fleet that does not answer has no cab free either. WithoutFleet holds that
+    [Test]
+    public async Task looks_again_when_no_cab_is_free()
+    {
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenNothingCaused();
+        ThenDue(new FindCab(Ride1), Jan(4, 8, 0, 30));
     }
 
     [Test]
-    public void looks_again_when_no_cab_is_free()
+    public async Task gives_up_after_10_minutes()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And the clock says 08:00:00
-        // When FindCab: ride a1
-        // And Fleet finds no cab
-        // Then nothing is recorded, and FindCab is due again at 08:00:30
-        // And the same goes when Fleet does not answer
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 10));
+        GivenFleetFinds(Cab12, 12);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenEventsOn<Ride>(Ride1, new NoCabFound(Ride1, Jan(4, 8, 10)));
+        ThenDispatchAsks(0);
     }
 
     [Test]
-    public void gives_up_after_10_minutes()
+    public async Task does_nothing_while_an_offer_is_open()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And the clock says 08:10:00
-        // When FindCab: ride a1
-        // Then NoCabFound: ride a1, Jan 4, 08:10
-        // And Dispatch does not ask Fleet any more, so a cab that is free makes no difference
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+        GivenFleetFinds(Cab7, 7);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenHandled<FindCab>();
+        ThenNothingCaused();
+        ThenDispatchAsks(0);
     }
 
     [Test]
-    public void does_nothing_while_an_offer_is_open()
+    public async Task does_nothing_once_a_cab_has_the_ride()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideOffered: ride a1, offer f1, cab 12, holds until Jan 4, 08:00:30
-        // When FindCab: ride a1
-        // Then the ride handles it and records nothing, and it is no refusal
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 0, 41));
+        GivenFleetFinds(Cab7, 7);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenHandled<FindCab>();
+        ThenNothingCaused();
+        ThenDispatchAsks(0);
     }
 
     [Test]
-    public void stops_looking_when_the_ride_is_cancelled()
+    public async Task stops_looking_when_the_ride_is_cancelled()
     {
-        // Given RideRequested: ride a1, Harbour, 1 Quay Street, Jan 4, 08:00
-        // And RideCancelled: ride a1, Customer cancelled, Jan 4, 08:00:20
-        // When FindCab: ride a1
-        // Then the ride handles it and records nothing, and it is no refusal
-        // And Dispatch looks no more
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 0, 20)));
+        GivenTheTimeIs(Jan(4, 8, 0, 30));
+        GivenFleetFinds(Cab12, 12);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenHandled<FindCab>();
+        ThenNothingCaused();
+        ThenDispatchAsks(0);
     }
+
+    [StepText("Fleet finds cab {number}")]
+    private void GivenFleetFinds(Guid cab, int number)
+    {
+        using var step = ScenarioRecorder.Step("Given", $"Fleet finds cab {number}");
+        Fleet.FreeCab = new FoundCab { CabId = cab.ToString(), CabNumber = number, Zone = "Harbour", WaitingSince = Jan(4, 6, 0).ToTimestamp() };
+    }
+
+    [StepText("Dispatch asks Fleet {times} times")]
+    private void ThenDispatchAsks(int times)
+    {
+        using var step = ScenarioRecorder.Step("Then", $"Dispatch asks Fleet {times} times");
+        Check("times", times, Fleet.Searches.Count);
+    }
+
+    [StepText("Dispatch names the cabs that said no, and the ones it asked already")]
+    private void ThenDispatchNames(Guid[] saidNo, Guid[] askedAlready)
+    {
+        using var step = ScenarioRecorder.Step("Then", "Dispatch names the cabs that said no, and the ones it asked already");
+        Check("said no", string.Join(", ", saidNo), string.Join(", ", Fleet.Searches.Single().SaidNo));
+        Check("asked already", string.Join(", ", askedAlready), string.Join(", ", Fleet.Searches.Single().AskedAlready));
+    }
+
+    // Dispatch makes the offer's id. So the spec takes it from the event, and looks for it in the offer and in its timer
+    private async Task ThenTheRideIsOffered(Guid cab, int number, DateTimeOffset until)
+    {
+        ThenEventsOn<Ride>(Ride1, Expect.Value(new RideOffered(Ride1, Guid.Empty, cab, number, until)).Ignoring(offered => offered.OfferId));
+
+        var offer = await NewOfferIdAsync();
+        ThenMessageSent(new SendOffer(Ride1, offer, cab, "Harbour", until));
+        ThenDue(new LapseOffer(Ride1, offer), until.AddSeconds(6));
+        ThenDue(new FindCab(Ride1), until); // It finds the offer open. Without one it is what goes on with the ride
+        ThenFleetGets(new RideOffer
+        {
+            OfferId = offer.ToString(), RideId = Ride1.ToString(), CabId = cab.ToString(), Zone = "Harbour",
+            HoldsUntil = until.ToTimestamp(), SentAt = until.AddSeconds(-30).ToTimestamp()
+        });
+    }
+
+    [StepText("Fleet gets the offer")]
+    private void ThenFleetGets(RideOffer offer)
+    {
+        using var step = ScenarioRecorder.Step("Then", "Fleet gets the offer");
+        Check("offer", offer, Fleet.Offers.Count == 1 ? Fleet.Offers[0] : null);
+    }
+
+    private async Task<Guid> NewOfferIdAsync()
+    {
+        await using var session = AlbaHost.Services.GetRequiredService<IDocumentStore>().QuerySession();
+        var id = (await session.Events.FetchStreamAsync(Ride1)).Select(e => e.Data).OfType<RideOffered>().Last().OfferId;
+
+        using var step = ScenarioRecorder.Step("Then", "the offer has an id of its own");
+        Check("new id", true, id != Guid.Empty && id != Offer1 && id != Ride1);
+        return id;
+    }
+
+    private static void Check<T>(string name, T expected, T? actual) => ScenarioRecorder.RecordCell(
+        new CellResult(name, Equals(expected, actual) ? ResultStatus.success : ResultStatus.failed) { Expected = $"{expected}", Actual = $"{actual}" });
 }

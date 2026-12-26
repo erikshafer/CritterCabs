@@ -1,25 +1,16 @@
 using CritterCabs.Contracts;
-using Grpc.Core;
 using Wolverine.Grpc;
 
 namespace CritterCabs.Fleet.CabRide;
 
 /// <summary>
 /// Fleet's side of fleet.proto. Wolverine writes the class that takes the calls, and hands each one to the handler of its
-/// request. A <c>Validate</c> runs before that, and refuses what no handler could read.
+/// request.
 /// </summary>
+/// <remarks>
+/// What no handler could read is refused by a <c>Validate</c> beside the handler, with an <see cref="ArgumentException" />, which
+/// Wolverine answers as InvalidArgument. WolverineFx.Grpc 7.4.2 runs a <c>Validate</c> in this class before every call, whatever
+/// request it is for, so with two calls there can be none here.
+/// </remarks>
 [WolverineGrpcService]
-public abstract class FleetGrpcService : FleetCalls.FleetCallsBase
-{
-    // A zone that this Fleet doesn't know is no fault. No cab is in it, so one comes from another zone
-    public static Status? Validate(CabWanted wanted)
-    {
-        if (wanted.Zone.Length == 0) return Refused("The ride's zone is missing");
-
-        return wanted.SaidNo.Concat(wanted.AskedAlready).FirstOrDefault(id => !Guid.TryParse(id, out _)) is { } wrong
-            ? Refused($"\"{wrong}\" is not a cab's id")
-            : null;
-    }
-
-    private static Status? Refused(string reason) => new Status(StatusCode.InvalidArgument, reason);
-}
+public abstract class FleetGrpcService : FleetCalls.FleetCallsBase;

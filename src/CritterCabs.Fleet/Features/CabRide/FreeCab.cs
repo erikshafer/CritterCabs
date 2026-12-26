@@ -18,13 +18,16 @@ namespace CritterCabs.Fleet.CabRide;
 /// </remarks>
 public record FreeCab(
     [property: Identity] Guid CabId, int CabNumber, string Zone, DateTimeOffset WaitingSince,
-    bool HasRide = false, DateTimeOffset? HoldsUntil = null)
+    bool HasRide = false, DateTimeOffset? HoldsUntil = null, bool OfferIsElsewhere = false)
 {
     /// <summary>A driver who lets an offer pass goes to the back of the line, from the time the offer was over</summary>
     public FreeCab At(DateTimeOffset now) => OfferTime.IsOver(HoldsUntil, now) ? Back(HoldsUntil!.Value) : this;
 
     /// <summary>Free, and at the back of the line</summary>
-    public FreeCab Back(DateTimeOffset now) => this with { WaitingSince = now, HasRide = false, HoldsUntil = null };
+    public FreeCab Back(DateTimeOffset now) => InItsPlace() with { WaitingSince = now };
+
+    /// <summary>Free, with the wait it had before the offer</summary>
+    public FreeCab InItsPlace() => this with { HasRide = false, HoldsUntil = null, OfferIsElsewhere = false };
 }
 
 /// <summary>
@@ -49,15 +52,20 @@ public class FreeCabProjection : SingleStreamProjection<FreeCab, Guid>
             // A cab can be released after its shift, when the shift ended while an offer was open
             _ when cab is null => null,
 
-            // The same zone reported again is no move
-            ZoneEntered x when x.Zone != cab.Zone => cab with { Zone = x.Zone, WaitingSince = now },
+            // The same zone reported again is no move. A cab that drives for a ride does not lose its wait by it, or it would be
+            // last in line when the customer doesn't come
+            ZoneEntered x when x.Zone != cab.Zone =>
+                cab with { Zone = x.Zone, WaitingSince = cab.HasRide || cab.HoldsUntil is not null ? cab.WaitingSince : now },
 
-            OfferReceived x => cab with { HoldsUntil = x.HoldsUntil },
+            OfferReceived x => cab with { HoldsUntil = x.HoldsUntil, OfferIsElsewhere = x.Zone != cab.Zone },
             OfferAccepted => cab with { HasRide = true, HoldsUntil = null },
+
+            // A driver may say no to a ride in another zone and keep the place in the line of this one
+            OfferDeclined when cab.OfferIsElsewhere => cab.InItsPlace(),
             OfferDeclined or CustomerDroppedOff or CabReleased { Reason: "Cab can't come" } => cab.Back(now),
 
             // It lost the ride through no fault of its own
-            CabReleased => cab with { HasRide = false, HoldsUntil = null },
+            CabReleased => cab.InItsPlace(),
             _ => cab
         };
     }
@@ -69,6 +77,15 @@ public class FreeCabProjection : SingleStreamProjection<FreeCab, Guid>
 /// </summary>
 public static class CabWantedHandler
 {
+    // A zone that this Fleet doesn't know is no fault. No cab is in it, so one comes from another zone
+    public static void Validate(CabWanted wanted)
+    {
+        if (wanted.Zone.Length == 0) throw new ArgumentException("The ride's zone is missing");
+
+        if (wanted.SaidNo.Concat(wanted.AskedAlready).FirstOrDefault(id => !Guid.TryParse(id, out _)) is { } wrong)
+            throw new ArgumentException($"\"{wrong}\" is not a cab's id");
+    }
+
     public static async Task<CabAnswer> Handle(CabWanted wanted, IQuerySession session, TimeProvider time, CancellationToken token)
     {
         var saidNo = wanted.SaidNo.Select(Guid.Parse).ToHashSet();

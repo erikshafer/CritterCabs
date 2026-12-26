@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 3: seven sessions, two spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 14 of the ride's 18 slices.
+Box 3: seven sessions, three spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 14 of the ride's 18 slices.
 
 V1's cap is four boxes in all, so box 4 is the last. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24, each with its deliverable met, box 2 with one of its seven sessions unused (`docs/retros/`).
 
@@ -14,7 +14,7 @@ One session each. The count is a guess until the first call between the services
 
 1. Request a ride, and See a ride: Dispatch runs for the first time. Met on 2026-12-24.
 2. Find a free cab: the first call between the services. Met on 2026-12-25.
-3. Offer the ride to a cab, Put the offer to the cab, and Let an offer lapse.
+3. Offer the ride to a cab, Put the offer to the cab, and Let an offer lapse. Met on 2026-12-25.
 4. Accept an offer, and Assign the ride.
 5. Confirm the ride to the cab, and See the terminal.
 6. The pick-up, on both sides.
@@ -43,6 +43,7 @@ If the box runs short, it is cut from the bottom of this list and not extended. 
 | 2 | 6 | 2026-12-24 | One driver, one cab: a gap in Start a shift that the review of the decisions had found, closed with one more spec |
 | 3 | 1 | 2026-12-24 | The first two slices of the ride, Request a ride and See a ride, built in Dispatch with their 13 specs green: good state 1 |
 | 3 | 2 | 2026-12-25 | The third slice of the ride, Find a free cab, built in Fleet with its 19 specs green, and the first call between the services: good state 2 |
+| 3 | 3 | 2026-12-25 | Three more slices of the ride, Offer the ride to a cab, Put the offer to the cab and Let an offer lapse, built with their 29 specs green, and two more in Find a free cab: good state 3 |
 
 ## Slice stages
 
@@ -52,8 +53,8 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 |---|---|---|
 | 1, a cab's shift | All seven | Green, 61 specs |
 | 2, a ride | Request a ride and See a ride, in Dispatch | Green, 13 specs |
-| 2, a ride | Find a free cab, in Fleet | Green, 19 specs, and two more handed off |
-| 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Handed off, 29 specs |
+| 2, a ride | Find a free cab, in Fleet | Green, 21 specs |
+| 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 29 specs |
 | 2, a ride | The other 12: five in Dispatch, seven in Fleet | Declared, 84 specs pending |
 
 ## Pinned list

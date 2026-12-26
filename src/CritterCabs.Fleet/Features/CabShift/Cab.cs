@@ -25,6 +25,12 @@ public class Cab : EventSourcedActor
     /// <summary>The ride the cab has, from its driver's yes until the drop-off or a release</summary>
     public Guid? RideId { get; set; }
 
+    /// <summary>The newest offer the cab has had. It stays after its answer, to know the offer when it comes again</summary>
+    public Guid? OfferId { get; set; }
+
+    /// <summary>Until when that offer holds, as long as nobody has answered it</summary>
+    public DateTimeOffset? OfferHoldsUntil { get; set; }
+
     /// <summary>When the newest position of the open shift was sent. The start gives the first one</summary>
     public DateTimeOffset NewestPositionAt { get; set; }
 
@@ -53,6 +59,28 @@ public class Cab : EventSourcedActor
             ? new ShiftEnded(Id, command.ShiftId, command.SentAt)
             : null;
 
+    // Two offers can both pass the check while the first waits for the cab. So the cab looks again, and ignores the second
+    public OfferReceived? Handle(ReceiveOffer command, TimeProvider time)
+    {
+        var now = time.GetUtcNow();
+        return Ignores(command, now) || WhyNot(command, now) is not null
+            ? null
+            : new OfferReceived(Id, command.OfferId, command.RideId, command.Zone, command.HoldsUntil, now);
+    }
+
+    /// <summary>
+    /// Why the cab can't take an offer now. An offer that it has had, or whose time is over, is no refusal. So the repeat of an
+    /// offer that the driver said yes to does not come back as "Cab 12 has a ride"
+    /// </summary>
+    public string? WhyNot(ReceiveOffer offer, DateTimeOffset now) =>
+        Ignores(offer, now) ? null
+        : ShiftId is null ? $"Cab {CabNumber} is not on shift"
+        : RideId is not null ? $"Cab {CabNumber} has a ride"
+        : OfferHoldsUntil is not null && !OfferTime.IsOver(OfferHoldsUntil, now) ? $"Cab {CabNumber} has another offer"
+        : null;
+
+    private bool Ignores(ReceiveOffer offer, DateTimeOffset now) => OfferId == offer.OfferId || OfferTime.IsOver(offer.HoldsUntil, now);
+
     public TerminalInstalled? Handle(InstallTerminal command) =>
         TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
 
@@ -72,15 +100,19 @@ public class Cab : EventSourcedActor
 
     public void Apply(ZoneEntered e) => NewestPositionAt = e.EnteredAt;
 
-    public void Apply(OfferAccepted e) => RideId = e.RideId;
+    public void Apply(OfferReceived e) => (OfferId, OfferHoldsUntil) = (e.OfferId, e.HoldsUntil);
 
-    public void Apply(CabReleased _) => RideId = null;
+    public void Apply(OfferAccepted e) => (RideId, OfferHoldsUntil) = (e.RideId, null);
+
+    public void Apply(OfferDeclined _) => OfferHoldsUntil = null;
+
+    public void Apply(CabReleased _) => (RideId, OfferHoldsUntil) = (null, null);
 
     public void Apply(CustomerDroppedOff _) => RideId = null;
 
     public void Apply(ShiftEnded e)
     {
         EndedShifts.Add(e.ShiftId);
-        (ShiftId, DriverId) = (null, null);
+        (ShiftId, DriverId, OfferHoldsUntil) = (null, null, null); // An offer ends with its shift
     }
 }

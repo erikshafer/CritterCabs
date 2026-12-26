@@ -44,6 +44,27 @@ public class WithoutFleet(DispatchHost dispatch)
         await Assert.That(await AskAsync(port.LocalEndpoint).WaitAsync(AskForCabHandler.LongestWait * 2)).IsEqualTo(new FleetAnswered(Ride1, null));
     }
 
+    // It is worth sending only until its time is over. Then the ride lets it lapse
+    [Test]
+    [Arguments(29, true)]
+    [Arguments(30, false)]
+    [Arguments(31, false)]
+    public async Task An_offer_that_does_not_reach_Fleet_is_sent_again_until_its_time_is_over(int second, bool again)
+    {
+        var offer = new SendOffer(Ride1, Offer1, Cab12, "Harbour", Jan(4, 8, 0, 30));
+        using var channel = GrpcChannel.ForAddress("http://127.0.0.1:1"); // Nobody listens there
+
+        var next = await SendOfferHandler.Handle(offer, new FleetCalls.FleetCallsClient(channel), new StoppedAt(Jan(4, 8, 0, second)), NullLogger.Instance, CancellationToken.None);
+
+        await Assert.That(next.Select(message => message is DeliveryMessage<SendOffer> later ? (later.Message, later.Options.ScheduledTime) : default))
+            .IsEquivalentTo(again ? [(offer, Jan(4, 8, 0, second + 2))] : Array.Empty<(SendOffer, DateTimeOffset?)>());
+    }
+
+    private class StoppedAt(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
+    }
+
     // It would answer customers, and lose each ride's search to the dead letters
     [Test]
     public async Task Dispatch_without_Fleet_s_address_does_not_start() =>

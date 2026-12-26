@@ -21,8 +21,8 @@ public record RequestRide(Guid RideId, string Zone, string Address);
 public record RideRequested(Guid RideId, string Zone, string Address, DateTimeOffset RequestedAt);
 
 /// <summary>
-/// Starts the ride's stream itself, so the answer says that the ride is saved, and where to see it. Whoever asks makes the
-/// ride's id. So a request sent again is the same ride, and gets the same answer.
+/// Starts the ride's stream itself, so the answer says that the ride is saved, and where to see it. The search for a cab is
+/// saved with it. Whoever asks makes the ride's id. So a request sent again is the same ride, and gets the same answer.
 /// </summary>
 public static class RequestRideEndpoint
 {
@@ -49,10 +49,14 @@ public static class RequestRideEndpoint
     // again from the top, and finds the ride
     [RetryNow(typeof(ExistingStreamIdCollisionException), 0)]
     [WolverinePost("/rides")]
-    public static (Created, StartStream<Ride>?) Post(RequestRide command, Ride? ride, TimeProvider time) =>
-        (TypedResults.Created($"/rides/{command.RideId}"), ride is null
-            ? MartenOps.StartStream<Ride>(command.RideId, new RideRequested(command.RideId, command.Zone, command.Address, time.GetUtcNow()))
-            : null);
+    public static (Created, StartStream<Ride>?, FindCab?) Post(RequestRide command, Ride? ride, TimeProvider time)
+    {
+        var created = TypedResults.Created($"/rides/{command.RideId}");
+        if (ride is not null) return (created, null, null);
+
+        var requested = new RideRequested(command.RideId, command.Zone, command.Address, time.GetUtcNow());
+        return (created, MartenOps.StartStream<Ride>(command.RideId, requested), new FindCab(command.RideId));
+    }
 
     private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
 }
