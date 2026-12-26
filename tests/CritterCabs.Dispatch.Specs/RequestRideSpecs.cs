@@ -20,6 +20,7 @@ public class RequestRideSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 
         ThenResponseIs(201);
         ThenEventsOn<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        ThenMessageSent(new FindCab(Ride1));
     }
 
     [Test]
@@ -32,6 +33,7 @@ public class RequestRideSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 
         ThenResponseIs(201);
         ThenNothingCaused();
+        ThenNoMessageSent<FindCab>();
     }
 
     [Test]

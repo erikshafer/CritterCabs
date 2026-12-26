@@ -1,6 +1,9 @@
 using Alba;
 using Bobcat.Runtime;
+using CritterCabs.Contracts;
+using Marten;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Testcontainers.PostgreSql;
 using TUnit.Core.Interfaces;
@@ -18,6 +21,12 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
 
     public IAlbaHost Host => _host!;
 
+    /// <summary>Stands in for Fleet, which has specs of its own</summary>
+    public FakeFleet Fleet { get; } = new();
+
+    /// <summary>Lets a save fail, as it does when PostgreSQL stops</summary>
+    public NextSave NextSave { get; } = new();
+
     public async Task InitializeAsync()
     {
         await _postgres.StartAsync();
@@ -29,6 +38,8 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
             {
                 services.RunWolverineInSoloMode();
                 services.ShareClock();
+                services.AddSingleton<FleetCalls.FleetCallsClient>(Fleet);
+                services.ConfigureMarten(marten => marten.Listeners.Add(NextSave));
             }));
     }
 
@@ -36,5 +47,21 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
     {
         if (_host is not null) await _host.DisposeAsync();
         await _postgres.DisposeAsync();
+    }
+}
+
+/// <summary>
+/// Lets a save of Marten's fail, as it does when PostgreSQL stops.
+/// </summary>
+public class NextSave : DocumentSessionListenerBase
+{
+    /// <summary>What the next save fails with. None, unless a test says so</summary>
+    public Exception? Fails { get; set; }
+
+    public override Task BeforeSaveChangesAsync(IDocumentSession session, CancellationToken token)
+    {
+        var failure = Fails;
+        Fails = null;
+        return failure is null ? Task.CompletedTask : Task.FromException(failure);
     }
 }

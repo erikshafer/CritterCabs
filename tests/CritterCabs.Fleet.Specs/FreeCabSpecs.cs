@@ -318,6 +318,45 @@ public class FreeCabSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task keeps_a_cab_s_place_after_a_no_show_in_another_zone()
+    {
+        await GivenCab(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Airport", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 7, 30, 30), Jan(4, 7, 30)),
+            new OfferAccepted(Cab12, Offer2, Ride2, Jan(4, 7, 30, 10)),
+            new ZoneEntered(Cab12, Shift1, "Harbour", Jan(4, 7, 40)),
+            new CabReleased(Cab12, Ride2, "No-show", Jan(4, 7, 50)));
+        await GivenCab(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var cab = await WhenDispatchAsks("Harbour");
+
+        ThenMatches(cab, new FreeCab(Cab12, 12, "Harbour", Jan(4, 6, 0)));
+    }
+
+    [Test]
+    public async Task keeps_a_cab_s_place_after_a_no_to_a_ride_in_another_zone()
+    {
+        await GivenCab(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Airport", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 7, 58, 30), Jan(4, 7, 58)),
+            new ZoneEntered(Cab12, Shift1, "Harbour", Jan(4, 7, 58, 10)),
+            new OfferDeclined(Cab12, Offer2, Ride2, Jan(4, 7, 58, 20)));
+        await GivenCab(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var cab = await WhenDispatchAsks("Harbour");
+
+        ThenMatches(cab, new FreeCab(Cab12, 12, "Harbour", Jan(4, 6, 0)));
+    }
+
+    [Test]
     public async Task finds_no_cab()
     {
         await GivenCab(Cab12,

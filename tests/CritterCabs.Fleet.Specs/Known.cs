@@ -20,6 +20,7 @@ public static class Known
     public static readonly Guid Offer1 = Guid.Parse("01a2dfb6-5c00-7000-8000-0000000000f1");
     public static readonly Guid Offer2 = Guid.Parse("01a2dfb6-5c00-7000-8000-0000000000f2");
     public static readonly Guid Offer3 = Guid.Parse("01a2df9a-e4c0-7000-8000-0000000000f3");
+    public static readonly Guid Offer4 = Guid.Parse("01a2dfb6-e8a0-7000-8000-0000000000f4");
     public static readonly Guid TerminalE12 = Guid.Parse("01a2d07a-3680-7000-8000-000000000e12");
     public static readonly Guid TerminalE13 = Guid.Parse("01a2d07a-3680-7000-8000-000000000e13");
     public static readonly Guid TerminalE7 = Guid.Parse("01a2d07a-3680-7000-8000-0000000000e7");

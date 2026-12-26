@@ -10,6 +10,9 @@ option csharp_namespace = "CritterCabs.Contracts";
 service FleetCalls {
   // The free cab that comes first for one ride. It only reads, so it can be asked again at any time
   rpc FindFreeCab (CabWanted) returns (CabAnswer);
+
+  // Offers one ride to one cab. The same offer sent again is still one offer, so it can be repeated until it is answered
+  rpc OfferRide (RideOffer) returns (OfferAnswer);
 }
 
 message CabWanted {
@@ -33,4 +36,23 @@ message FoundCab {
   int32 cab_number = 2;
   string zone = 3;
   google.protobuf.Timestamp waiting_since = 4;
+}
+
+message RideOffer {
+  // Made by Dispatch, a new one for each offer. It tells a repeat from a second offer of the same ride
+  string offer_id = 1;
+  string ride_id = 2;
+  string cab_id = 3;
+
+  // Where the ride starts. The address comes only once the cab has the ride
+  string zone = 4;
+
+  // The offer is over at this very second
+  google.protobuf.Timestamp holds_until = 5;
+  google.protobuf.Timestamp sent_at = 6;
+}
+
+message OfferAnswer {
+  // Why Fleet did not pass the offer on, such as "Cab 12 has a ride". Not set when it is on its way to the cab
+  optional string refusal = 1;
 }

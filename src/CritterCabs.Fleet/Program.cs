@@ -20,6 +20,10 @@ builder.Services.AddMarten(marten =>
                       ?? throw new InvalidOperationException("Fleet needs a PostgreSQL connection string named Fleet"));
     marten.DatabaseSchemaName = "fleet";
 
+    // CritterWatch links a message to the events it caused by these two, and a request to all of its events, in both services
+    marten.Events.MetadataConfig.CorrelationIdEnabled = true;
+    marten.Events.MetadataConfig.CausationIdEnabled = true;
+
     // Wolverine keeps the cab's snapshot itself, since the cab is an actor
     marten.Projections.Snapshot<Driver>(SnapshotLifecycle.Inline);
 
