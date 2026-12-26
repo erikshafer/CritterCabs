@@ -20,6 +20,7 @@
 - **Card.** One decision put to Erik: one question, two to four options, the recommended one first.
 - **Cascade.** A message that a handler returns, which Wolverine sends once the handler's own work is saved.
 - **Case.** One prompt with its files and graders, on which a skill is tested.
+- **Causation id.** The id of the message that caused another message or an event. With the correlation id, it tells how one request led to all that followed.
 - **Channel.** What a gRPC client keeps to reach one service: its address, its connection and its settings. Many calls share one.
 - **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
 - **CI.** Continuous integration: the GitHub Actions workflow that builds the solution and runs the specs on each pull request.
@@ -61,7 +62,7 @@
 - **Fleet.** The service that holds the company's cabs and their shifts.
 - **Floor.** The lowest version of another package that a package declares it needs.
 - **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
-- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it enters another zone, drops a customer off, or its driver says no to an offer or doesn't answer it. A cab that loses a ride goes on with the wait it had, unless it can't come.
+- **Free.** Said of a cab on shift that has no ride and no open offer. Its wait starts at the start of its shift, and again when it moves to another zone by itself, drops a customer off, doesn't answer an offer, or its driver says no to a ride in the zone the cab is in. A cab that loses a ride goes on with the wait it had, unless it can't come. So does one whose driver says no to a ride in another zone. The drive to another zone for a ride does not start the wait again.
 - **Freeze.** A handoff is frozen when the pull request that adds it merges to `main`; it is not edited after.
 - **Good state.** A point where the work can stop and still be worth having. A box names its good states before the work starts.
 - **Grader.** One pass or fail check on what a run of a case produced. A pattern, a count of tool calls or a judge decides it.

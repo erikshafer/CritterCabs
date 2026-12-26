@@ -61,3 +61,34 @@ Proposed in the pass's handoff, and ruled by its freeze:
 - Three end-to-end tests start the company from the AppHost itself, so that its settings are tested. (Pass 3, 2026-12-25.)
 - The pass spends none of box 3's sessions, as pass 6 spent none of box 2's. (Pass 3, 2026-12-25.)
 - Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 3, 2026-12-25.)
+
+## Offer the ride to a cab, and Put the offer to the cab
+
+Ruled on five cards on 2026-12-25:
+
+- A driver who goes to another zone for a ride keeps the old place in the line, both when the customer doesn't come and when the driver says no to a ride there. So the drive there no longer starts the wait again, and neither does the no. This replaces a part of box 2's ruling on when a cab's wait starts again. (Pass 4, 2026-12-25; the option Claude recommended.)
+- Marten saves a correlation id and a causation id with each event, in both services, and a test holds it. (Pass 4, 2026-12-25; ruled with pull request 59.)
+- The lapse of an offer is built with the offer, and not in box 4. Without it, a ride whose offer gets no answer would look for ever. (Pass 4, 2026-12-25; the option Claude recommended.)
+- V1 has no order among the customers who wait for a cab. It is on the cut list. (Pass 4, 2026-12-25; the option Claude recommended.)
+- The handoff is mended before its merge, so that no ride is forgotten when PostgreSQL stops. The look-over had found that some were. (Pass 4, 2026-12-25; the option Claude recommended.)
+
+Proposed in the slices' handoff, and ruled by its freeze:
+
+- Only those two cases keep the place. A no to a ride in the cab's own zone, an offer that nobody answers, a drop-off and a cab that can't come still send it to the back. (Pass 4, 2026-12-25.)
+- After a no-show the cab keeps its old wait in the zone it is then in. If it drives back, that is its own move, and the wait starts again. (Pass 4, 2026-12-25.)
+- A no is to a ride in another zone when the cab was in another zone than the ride at the time the offer reached it. (Pass 4, 2026-12-25.)
+- A request for a ride starts the search at once, and saves it together with the ride. A repeat of the request starts none. (Pass 4, 2026-12-25.)
+- A ride looks for a cab only while it needs one. A second search does nothing while an offer is open, once a cab has the ride, after a cancel and after "No cab found". (Pass 4, 2026-12-25.)
+- A ride looks again 30 seconds after each search, unless it has an offer by then. That next search is saved together with the question to Fleet, and not with the answer, which can get lost. (Pass 4, 2026-12-25.)
+- An offer lapses 36 seconds after it was made, and the time is tested to the second. (Pass 4, 2026-12-25.)
+- An offer that doesn't reach Fleet is sent again every 2 seconds until its time is over. (Pass 4, 2026-12-25.)
+- Fleet answers an offer in the same call: a refusal with its reason, or nothing, which says that the offer is saved and on its way to the cab. The cab then looks for itself. (Pass 4, 2026-12-25.)
+- The offer's id is the key. The cab knows its last offer by it, so a repeat changes nothing and is no refusal. No idempotency key goes with the call. (Pass 4, 2026-12-25.)
+- An offer ends with the cab's shift. A cab on a new shift can take one at once. (Pass 4, 2026-12-25.)
+- Until Take a cab's no is built, Dispatch only logs a refusal by Fleet. The ride looks again when the offer lapses. (Pass 4, 2026-12-25.)
+- Two messages for one ride at the same instant are both handled, one after the other. Dispatch tries the one that lost again, three times. (Pass 4, 2026-12-25.)
+- A message that Dispatch can't handle since PostgreSQL is away is handled once it is back, however long that takes. (Pass 4, 2026-12-25.)
+- A call that can't be read is refused by a check beside its handler, and not in the class for `fleet.proto`. (Pass 4, 2026-12-25.)
+- Six specs more than were modelled: "Does nothing once a cab has the ride", "Keeps a cab's place after a no-show in another zone", "Keeps a cab's place after a no to a ride in another zone", "Takes an offer at the second the last one's time is over", "Takes an offer on a new shift whatever the last one left open" and "Ignores an offer at the second its time is over". Chapter 2 has 147 specs with them. (Pass 4, 2026-12-25.)
+- The three slices together are box 3's third session. (Pass 4, 2026-12-25.)
+- Pass 4 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 4, 2026-12-25.)
