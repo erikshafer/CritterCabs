@@ -24,6 +24,8 @@ When a handoff is written for a slice, read its group here first.
 - **No spec holds the 6 extra seconds.** The offer sets the timer for its lapse, and no spec says when that is due. "Lets the offer lapse after 36 seconds" hands the timer's message in by itself, so code that sets it to 30 passes. In the simulation 30 seconds lost 22% of the yeses, against 2%.
 - **Nothing says what a second `FindCab` does once a cab has the ride.** The specs have an open offer and a cancelled ride. Careless code would send another cab to the same door.
 
+- **No test shows that the AppHost gives Dispatch the right port of Fleet.** With the HTTP port in place of the gRPC one, all tests of box 3's pass 3 pass, since no ride asks Fleet yet, and each search would then read as "no cab". Once a ride asks, `WholeCompany` needs a test in which a ride finds a cab.
+
 ### Every slice that judges an offer: Put the offer to the cab, Accept an offer, Decline an offer, and See the terminal
 
 - **The second at which an offer's time is over.** It is over at that very second. The office's board and Find a free cab both ask `OfferTime.IsOver`. The other four slices have to ask there too, or the board says Free while the driver can still say yes, and each needs a spec with that second as its example.
@@ -59,6 +61,7 @@ When a handoff is written for a slice, read its group here first.
 An answer of 202 means that the message is saved, not that the cab has acted on it. `docs/event-model/README.md` has the measurements. The program has to know this:
 
 - **It sends again, with a limit.** A position, an end or a next start can be refused until the cab has caught up: up to 0.23 seconds with one copy of Fleet, 5 with two, and 60 after a copy was killed.
+- **For about 13 seconds after Fleet starts, no cab takes a message.** Fleet answers calls after about 4 seconds, but Wolverine first has to hand out the cabs' slots. An install gets its 202 and waits, and a start is refused with "There is no such terminal" until the cab has the install. Measured on 2026-12-25, 12 starts on one copy: 12.5 to 13.3 seconds, with CritterWatch and without.
 - **A start can be ignored after its 202,** and then no position ever gets through. Sending the start again tells: when another cab has the driver, it is refused with that cab's number, 134 times in 134. But it is a real start, and is taken once the other cab's shift is over.
 - **An end can be ignored after its 202,** when the driver's yes to a ride got to the cab first: 27 of 72, for both sent at the same instant. The driver has to end the shift again after the ride, and nothing says so.
 - **A clock that ran ahead and is put right** has its true positions ignored until the time passes the newest one. Measured at 4 minutes.
@@ -72,12 +75,25 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 - **Whoever has the id can read the ride,** and with it the customer's address. Nothing in v1 has a sign-in, and none is on the cut list either.
 - **A ride stays at "Looking for a cab"** until the slices that find and assign one are built.
 
-### A service by itself, as with Aspire
+### A service by itself, without the AppHost
+
+The AppHost of box 3's pass 3 gives the settings below itself.
 
 - **What it needs.** A connection string with the service's name, Fleet or Dispatch. Dispatch also needs `Services:Fleet`, the address where Fleet takes gRPC calls, and stops at start without it.
 - **Fleet needs two ports.** Without TLS, a port takes gRPC calls only if it speaks nothing but HTTP/2, and then it takes no ordinary HTTP. Tried with these settings, as environment variables: `Kestrel__Endpoints__Http__Url`, `Kestrel__Endpoints__Grpc__Url`, and `Kestrel__Endpoints__Grpc__Protocols` set to `Http2`. They win over `--urls`.
 - **In Production, and on an older database.** In Production a service needs code that `codegen write` has written ahead, or it stops at start, as both did in a trial. A Fleet database with shifts from before the office's board, or from before Find a free cab, needs `projections rebuild` once. Until then the board leaves those cabs out, or Dispatch is told of none of them. Tried on 2026-12-24.
 - **When Fleet stops.** A database in which a driver is on shift in two cabs stops it at start, and `docs/event-model/README.md` says what to do. Started with `--urls`, it ends with exit code 0 even so, and whatever runs it takes that for a clean end.
+
+### A service on anything but one's own PC
+
+- **Anyone who reaches a service's port can send it messages.** Wolverine's HTTP transport, with which CritterWatch reaches the services, has two addresses, `/_wolverine/batch/…` and `/_wolverine/invoke`, and neither asks who calls. They are there only when a service has an address for CritterWatch. The console asks nobody to sign in either.
+- **CritterWatch needs a licence key for its actions** outside Development, such as sending a dead letter again. Looking is free. A service needs code written ahead there.
+- **A report is lost while the console is down,** since the HTTP transport saves nothing. The services go on without it, and the console knows them again within half a minute of its own start. But the AppHost starts a service only once the console runs, so one that is started meanwhile waits. Tried on 2026-12-25.
+
+### The first data that is kept
+
+- **Nothing the AppHost starts is kept.** Its PostgreSQL has no volume, so each start has empty databases. A volume brings the items under "An update of a service on a database that is kept".
+- **An event does not say which request caused it.** Marten can save a correlation id and a causation id with each event, and that is off. Events saved before it is turned on never get them.
 
 ### The first run with two nodes of a service
 
@@ -105,8 +121,11 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 | **The `expert-review` skill has two known misses,** each in three runs of three: a message between the services that never arrives, and a spec that passes when the code trusts the wrong clock. Both rules stand in `docs/event-model/README.md`, which it reads last. Until it is mended, tell its reviewer to read that file with the board files, to ask of every crossing who is stuck when it never comes, and to name for every comparison of two times the spec in which they differ. **Its first use on a box's close, box 2's, showed three more gaps:** it doesn't say what to read for a box, its report has no place for the good states, the retrospective or the open items, and it never asks the reviewer to break running code, which found two things. A clean test also needs a reviewer who isn't shown the project's notes | The skill's next use. Mending it needs Erik's yes, since a test costs about 13 to 34 dollars and passes the cap of 110 |
 | JasperFx issues, drafted and none opened. Two on `ThenHandled` and a gRPC call are in spike 4's note, and four on `.proto` contracts in spike 6's. Two from the move to 7.4.2 are in `docs/research/wolverine-7.4.2.md`, and one bears on the cab: its own check of a message belongs in its handler, not in an instance `Validate`. What Bobcat's import loses is in `docs/event-model/README.md` and in `docs/handoffs/box-2-pass-3.md`, under Context, and its advice to delete another chapter's slices is in that pass's report. Three smaller gaps are in `docs/handoffs/`: a check of a refusal's extra fields (`box-2-pass-1.md`), the docs on an actor's order (`box-2-pass-2.md`) and the wording of a step (`box-2-pass-4-report.md`). A failed start that exits with code 0 is in `docs/handoffs/box-2-pass-7.md`, under Context | Erik says whether to open them |
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
-| Packages not yet pinned, such as WolverineFx.Postgresql and Aspire | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
-| The PostgreSQL image, `postgres:19.0` | Its next release; moving it is a ruled step |
+| Packages not yet pinned, such as WolverineFx.Postgresql | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
+| The PostgreSQL image, `postgres:19.0`, in the specs and in the AppHost | Its next release; moving it is a ruled step |
+| CritterWatch 2.2.0, which needs WolverineFx 7.4.3. The two move together | Erik says when. It was put off on 2026-12-24 |
+| The pin and the reference on YamlDotNet, which are there only since Aspire 17.0.2 brings a version with a security flaw | An Aspire release that brings YamlDotNet 18.1.2 or later: take both out |
+| Aspire sends usage data to Microsoft unless two settings turn it off, and the README names them. The AppHost could turn off the dashboard's by itself, with one line in its `launchSettings.json`. The command line's it can't, since the first build runs that | Erik says whether it should |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
 | A check that the spec names on the canvas match the board files. All 202 did on 2026-12-24, by a throwaway script, after the change for box 3's pass 2 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |
