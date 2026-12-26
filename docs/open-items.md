@@ -6,29 +6,25 @@ When a handoff is written for a slice, read its group here first.
 
 ## Before the ride's slices
 
-### The next calls between the services, from Accept an offer on
+### The next calls between the services, from the pick-up on
 
-- **Keep `TriggerKind.MessageHandler`** on the six slices that still have to cross, where a handler turns the `.proto` request into the slice's own command. `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself.
-- **An accepted message can be lost after a failed save, and nobody is told.** A driver ends the shift, gets a 202 and goes home. The save fails, Fleet sets the end aside as a dead letter, and the cab stays on the office's board as Free. Tried on 2026-12-24 with a save made to fail: one try for a serialization error, and four within a second for too many connections. All of the cab's messages in chapter 1 are like this. Fleet still works that way. Dispatch's messages wait for PostgreSQL since box 3's pass 4. An offer that Fleet loses does no harm, since the ride lets it lapse and looks again. For a yes, a confirmation or a release, nothing does that.
-- **No spec holds "sent again until they arrive, with no limit"** for a confirmation, a release or a notice to Dispatch. Without it the driver is stuck until the office cancels. An offer has a test for it, `An_offer_that_does_not_reach_Fleet_is_sent_again_until_its_time_is_over`, and stops at its last second, which these may not.
+- **Keep `TriggerKind.MessageHandler`** on the slices that still have to cross, where a handler turns the `.proto` request into the slice's own command. `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself.
+- **The two notices that are left, a pick-up and a drop-off,** have to be sent until they arrive too, or the customer never reads that the ride began or ended. `SendUntilItArrives` in `Calls.cs` does it. Each needs a line in the test that holds it, `What_a_cab_says_is_sent_until_Dispatch_has_answered`.
+- **An accepted message can still be lost after a failed save, and nobody is told.** A driver ends the shift, gets a 202 and goes home. The save fails, Fleet sets the end aside as a dead letter, and the cab stays on the office's board as Free. Tried on 2026-12-24 with a save made to fail with a serialization error. Since box 3's pass 5 a message waits when PostgreSQL is away or has too many connections, in both services. Any other failure still ends so.
 
-### Every slice that judges an offer: Accept an offer, Decline an offer, and See the terminal
+### Every slice that judges an offer: Decline an offer, and See the terminal
 
-- **The second at which an offer's time is over.** It is over at that very second. The office's board, Find a free cab and Put the offer to the cab all ask `OfferTime.IsOver`. The other three slices have to ask there too, or the board says Free while the driver can still say yes, and each needs a spec with that second as its example.
+- **The second at which an offer's time is over.** It is over at that very second. The office's board, Find a free cab, Put the offer to the cab and Accept an offer all ask `OfferTime.IsOver`. The other two slices have to ask there too, or the board says Free while the driver can still say yes, and each needs a spec with that second as its example.
 - **A no frees the cab at once,** for an offer of another ride in the same 30 seconds. The cab's code does that already, but no spec holds it, since nothing can say no yet. Decline an offer needs one.
 
 ### See the terminal
 
 - **Fields that can be empty.** A cab's terminal has no ride until there is one, but the C# declares those fields as always filled. `"optional": true` in the board file settled it for See the cabs on shift and See a ride.
+- **Nothing shows a driver the offer before this slice.** Accept an offer needs the offer's id, and only the database has it. The end-to-end test of the whole company, `A_ride_gets_a_cab`, reads it there. Once the terminal shows it, the test can ask Fleet.
 
-### Accept an offer, and Take a cab's no
+### Decline an offer
 
-- **A yes that comes after the end of the shift.** No spec has it, so a driver who has gone home could get the ride. Such a yes also stays with the cab: its next shift can't end, with "Cab 12 has a ride", while the board says Free. Tried on 2026-12-24. The cab itself takes an offer as over once its shift ends, and its next shift takes a new one. So the check of a yes has to ask for the shift too.
-- **A yes in time at the check can be late at the cab.** The driver says yes at 08:00:28, and with two copies of Fleet it can get to the cab at 08:00:33, after the offer's end. No spec says that the cab still takes it. `AcceptOffer` carries only the terminal's time, so the cab can't tell when Fleet took the call.
-- **How long a claimed cab waits when Dispatch is down.** It has a ride until Dispatch answers, so it can't end its shift.
-- **A refusal by Fleet waits for the lapse.** When Fleet refuses an offer, with "Cab 12 has another offer" for one, Dispatch only writes it to its log. The ride looks again after 36 seconds, when the offer lapses. Take a cab's no makes that a no from Fleet, at once.
-- **Rides that look at the same instant find the same cab,** and all but one are refused. Fleet answers each search by itself and holds nothing back. Wolverine looks every 5 seconds for messages that are due, so all rides whose time came in between do look at the same instant. In a trial on 2026-12-25 with 30 cabs and a ride every 0.7 seconds, 44 of the first 46 offers got to a cab. Once more rides waited than cabs were free, 18 of 119 did, and each of the others cost its ride 36 seconds. A no from Fleet at once should mend most of that, so it is worth building with Accept an offer. `ScheduledJobPollingTime`, shorter than 5 seconds, would make the groups smaller. That was not tried.
-- **A no can leave a ride with two rows of looks.** Each search saves the next one, 30 seconds on. After a no the ride looks at once, and that search saves a next one too, while the first is still due. If no cab is free, the ride then asks Fleet twice in 30 seconds and not once, until it has an offer or its 10 minutes are over. It can still have only one offer. A lapse comes after the next look and so doesn't do it, but a no from Fleet at once will, for each cab that Fleet refuses. A `FindCab` that names the offer it follows could be ignored once it is old. That was not tried.
+- **`CabNo` doesn't say who said no.** Until a driver can, every no that crosses is Fleet's, and `CabNoHandler` in Dispatch writes "Fleet". Decline an offer has to add a field for it to `dispatch.proto`, or the cab is asked again for the same ride.
 - **A no that reaches Dispatch after the lapse is ignored.** The cab can be asked again for the ride, and its driver has to say no again.
 
 ### Pick the customer up
@@ -54,6 +50,7 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 - **For about 13 seconds after Fleet starts, no cab takes a message.** Fleet answers calls after about 4 seconds, but Wolverine first has to hand out the cabs' slots. An install gets its 202 and waits, and a start is refused with "There is no such terminal" until the cab has the install. Measured on 2026-12-25, 12 starts on one copy: 12.5 to 13.3 seconds, with CritterWatch and without.
 - **A start can be ignored after its 202,** and then no position ever gets through. Sending the start again tells: when another cab has the driver, it is refused with that cab's number, 134 times in 134. But it is a real start, and is taken once the other cab's shift is over.
 - **An end can be ignored after its 202,** when the driver's yes to a ride got to the cab first: 27 of 72, for both sent at the same instant. The driver has to end the shift again after the ride, and nothing says so.
+- **A driver who said yes waits for Dispatch.** The address comes with Dispatch's confirmation, 0.02 seconds after the yes in a trial. While Dispatch is down the driver waits until it is back, can't end the shift, and is told nothing.
 - **A clock that ran ahead and is put right** has its true positions ignored until the time passes the newest one. Measured at 4 minutes.
 - **A clock that is hours behind** has its positions answered 202 and ignored, and the cab stays in its old zone on the board. Tried on 2026-12-24 with a clock that fell back 7 hours during a shift. Only a time too far ahead is refused.
 - **Nothing gives a terminal the driver's id,** which a start has to name. A driver has a number, and only the answer to the office's call holds the id.
@@ -63,15 +60,17 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 - **It makes the ride's id, one for each ride, and keeps it until it has the answer.** The same request sent again is then the same ride. A program that makes a new id for each try asks for two rides, and two cabs come.
 - **A customer can't correct the address.** The same id with another address is refused with 409, and names the first one. A new id is a second ride, and the first can't be cancelled until Cancel a ride is built.
 - **Whoever has the id can read the ride,** and with it the customer's address. Nothing in v1 has a sign-in, and none is on the cut list either.
-- **Every ride ends at "No cab found"** until Accept an offer and Assign the ride are built. A cab gets the offer, but its driver can't say yes, so each offer lapses, and after 10 minutes the ride gives up.
+- **A ride that has a cab stops at "On the way"** until the pick-up, the drop-off and the cancel are built. Its cab can't take another ride or end its shift.
+- **A cab that comes free can stand for half a minute while customers wait.** When there are more rides than cabs, a ride looks every 30 seconds, and a free cab waits until one does. In a trial on 2026-12-25 with 90 rides and 30 cabs that came one by one, the 30 cabs had their rides after 64 seconds. For a single cab it was 23 seconds, as the median, and up to 47. Nothing tells the rides that a cab came free. `NextLook`, shorter than 30 seconds, would shorten it.
+- **Many rides that look at the same instant ask the same cab first.** One gets it, and each of the others gets a no and looks on. With 30 rides and 30 free cabs at one instant, that was about 200 noes until all 30 had a cab. It costs calls. Fleet could hand out several cabs at once, or mark one as asked. Neither was tried.
 - **An outage looks like no cab.** Dispatch takes no answer from Fleet as "no cab", logs a warning, and the ride looks again. So if Fleet is down for 10 minutes, the customer reads "No cab found", though cabs stood free.
 
 ### A service by itself, without the AppHost
 
 The AppHost of box 3's pass 3 gives the settings below itself.
 
-- **What it needs.** A connection string with the service's name, Fleet or Dispatch. Dispatch also needs `Services:Fleet`, the address where Fleet takes gRPC calls, and stops at start without it.
-- **Fleet needs two ports.** Without TLS, a port takes gRPC calls only if it speaks nothing but HTTP/2, and then it takes no ordinary HTTP. Tried with these settings, as environment variables: `Kestrel__Endpoints__Http__Url`, `Kestrel__Endpoints__Grpc__Url`, and `Kestrel__Endpoints__Grpc__Protocols` set to `Http2`. They win over `--urls`.
+- **What it needs.** A connection string with the service's name, Fleet or Dispatch. Each also needs the address where the other takes gRPC calls, `Services:Fleet` for Dispatch and `Services:Dispatch` for Fleet, and stops at start without it. Neither has to run for the other to start.
+- **Each needs two ports.** Without TLS, a port takes gRPC calls only if it speaks nothing but HTTP/2, and then it takes no ordinary HTTP. Tried with these settings, as environment variables: `Kestrel__Endpoints__Http__Url`, `Kestrel__Endpoints__Grpc__Url`, and `Kestrel__Endpoints__Grpc__Protocols` set to `Http2`. They win over `--urls`.
 - **In Production, and on an older database.** In Production a service needs code that `codegen write` has written ahead, or it stops at start, as both did in a trial. A Fleet database with shifts from before the office's board, or from before Find a free cab, needs `projections rebuild` once. Until then the board leaves those cabs out, or Dispatch is told of none of them. Tried on 2026-12-24.
 - **When Fleet stops.** A database in which a driver is on shift in two cabs stops it at start, and `docs/event-model/README.md` says what to do. Started with `--urls`, it ends with exit code 0 even so, and whatever runs it takes that for a clean end.
 
@@ -94,7 +93,7 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 - **An older copy of Fleet takes a newer index away.** Marten drops any index that its own code doesn't declare, and nothing says so. With the older copy started last, 26 of 40 drivers were on shift in two cabs, and the new copy could not start again. So stop every old copy before the first new one starts. `AutoCreate.None` in the old code did not help. The likely reason is `AddResourceSetupOnStartup()`: JasperFx's own guidance says that applying the tables on purpose turns `None` into `CreateOrUpdate`.
 - **An older copy of Fleet leaves the newer rows as they were.** One from before Find a free cab ran last on the new database. A cab that ended its shift there could still be found for a ride, and one that started there could not. `projections rebuild` put both right. Tried on 2026-12-25.
 - **The ids on events change a function in the database.** Marten's docs say that an older copy that still saves events can fail once a newer one has turned them on. Not tried. Events saved before have no ids, and never get them.
-- **A ride from before Offer the ride to a cab is never offered to a cab.** Nothing in it was saved that starts the search. The customer has to ask again.
+- **A ride from before Offer the ride to a cab is never offered to a cab.** Nothing in it was saved that starts the search. The customer has to ask again. A ride whose offer is open during the update to Accept an offer looks no more once it lapses, and a yes to that offer fails. The older snapshots of the ride and the cab don't hold what the new code asks for. That comes from reading the code, and was not tried.
 - **No spec shows an old Fleet with a new Dispatch,** since both compile the same `.proto` project. It comes due when one is first deployed without the other.
 
 ## When someone first needs it
@@ -121,5 +120,5 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 | `WolverineFx.ServiceDefaults`, a package that could replace part of `Defaults.cs`: OpenTelemetry, the health checks and Marten's meters. It has neither the rule on which requests start a trace nor the reports to CritterWatch | Erik says whether to pin it |
 | The first build on a Windows PC that doesn't have the `aspire` command. Erik's had it, at 13.3.5, and the build took the dashboard from there. Without it the build downloads it, which was tried on Linux only | Someone first builds on such a PC |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
-| A check that the spec names on the canvas match the board files. All 208 did on 2026-12-25, by a throwaway script, after the change for box 3's pass 4 | The next change to the canvas or to a board file |
+| A check that the spec names on the canvas match the board files. All 213 did on 2026-12-26, by a throwaway script, after the change for box 3's pass 5 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |
