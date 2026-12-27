@@ -50,3 +50,10 @@ Proposed in the handoff, and ruled by its freeze:
 - No spec, board file or canvas changes. Two tests are new. (Pass 3, 2026-12-27.)
 - Two copies of Fleet is box 4's third session, by itself. (Pass 3, 2026-12-27.)
 - Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 3, 2026-12-27.)
+
+## Box 4's close
+
+Ruled on two cards on 2026-12-27:
+
+- After v1 comes its write-up: the first posts come out of the four retrospectives, with no new code meanwhile. A simulator that runs the company by itself is wanted later, and is on the pinned list in `docs/state.md`. (Box 4's close, 2026-12-27; the option Claude recommended, and the pin is Erik's own.)
+- When two commands can write the same event stream and no actor holds it, the handoff gives a spec or a test of the two at the same instant. It holds for handoffs written from now on, and stands in `docs/handoffs/template.md`. It is CritterCards' rule of thumb, fitted to this repo. (Box 4's close, 2026-12-27; the option Claude recommended.)

@@ -4,21 +4,15 @@
 
 ## Box
 
-Box 4: three sessions, all spent, and v1's last box. What is left of it is its close. **Its goal: v1 is finished, and a cab goes on with its ride when the copy of Fleet that holds it dies.**
+**V1 is finished, and no box is open.** Box 4, its last, closed on 2026-12-27 with its deliverable met and all three sessions spent: a driver can say no, a ride can be cancelled, and a cab goes on with its ride when the copy of Fleet that holds it dies.
 
-Box 3 closed on 2026-12-27 with its deliverable met and all seven sessions spent: a ride runs from the request to the drop-off, across both services. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24 (`docs/retros/`).
+Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each has its retrospective in `docs/retros/`.
 
 **V1 meets its exit, within its cap of four boxes.** All 25 slices of the two chapters are built, all their specs are green, and a shift and a ride run from start to end across both services.
 
-## Plan: box 4's good states, cut from the bottom
+## What comes next
 
-One session each. The counts are guesses.
-
-1. Decline an offer: a driver says no, and the ride goes to the next cab. Met on 2026-12-27.
-2. Cancel a ride: the customer or the office cancels, until the pick-up. All 18 slices are then green, and v1 meets its exit. Met on 2026-12-27.
-3. Two copies of Fleet: one command starts them, and a test kills one while its cab has a ride. Met on 2026-12-27.
-
-Each reads its group in `docs/open-items.md` first. If the box runs short, it is cut from the bottom of this list and not extended.
+V1 is written up first: the first posts come out of the four retrospectives, and no code is planned meanwhile. Drafts stay out of this repo. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
 ## Ledger
 
@@ -67,4 +61,4 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 
 ## Pinned list
 
-Nothing is pinned.
+- Build a simulator: customers and drivers that run the company by themselves, so that one command shows rides, noes and a killed copy. It has to cope with the waits under "When something first runs outside the specs" in `docs/open-items.md`. Comes up again once the first posts are out, or when a talk needs a live demo, whichever is first. (Erik asked for the pin on 2026-12-27. When it comes up again is Claude's proposal.)

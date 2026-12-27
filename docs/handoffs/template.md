@@ -1,6 +1,6 @@
 # Handoff template
 
-*The form every handoff in `docs/handoffs/` follows, carried from CritterCards on 2026-12-18 and fitted to this repo after pass 1. A pass is numbered within its box. Copy everything below the line into `docs/handoffs/box-N-pass-M.md` and replace each `<…>`. Keep the headings, their order and the fixed sentences as they are. A heading a pass does not need keeps its place and says "None." A handoff for a spike gives its question and what must be measured, and no code, as `spikes/README.md` says. A handoff that changes a host or store setup the specs share runs the full suite about 20 times before it is frozen. The rulings a handoff writes are dated by the date in US Central, as the ledger is.*
+*The form every handoff in `docs/handoffs/` follows, carried from CritterCards on 2026-12-18 and fitted to this repo after pass 1. A pass is numbered within its box. Copy everything below the line into `docs/handoffs/box-N-pass-M.md` and replace each `<…>`. Keep the headings, their order and the fixed sentences as they are. A heading a pass does not need keeps its place and says "None." A handoff for a spike gives its question and what must be measured, and no code, as `spikes/README.md` says. A handoff that changes a host or store setup the specs share runs the full suite about 20 times before it is frozen. When two commands can write the same event stream and no actor holds it, the handoff gives a spec or a test of the two at the same instant. The rulings a handoff writes are dated by the date in US Central, as the ledger is.*
 
 ---
 
