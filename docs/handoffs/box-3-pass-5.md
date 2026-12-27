@@ -1,10 +1,10 @@
 # Box 3 · pass 5 — Accept an offer
 
-*Drafted 2026-12-26 in a cloud thread, after pass 4's merge, and frozen when it merges to `main` on Erik's yes. Not edited after that; a revised handoff is a new file. Branch: `box-3/pass-5-accept-an-offer`. Base: `main` at the commit that adds this file. What `AGENTS.md` and `docs/rulings/` say stands; this handoff names only how its pass differs.*
+*Drafted 2026-12-26 in a cloud thread, after pass 4's merge, mended the same day after a look-over, and frozen when it merges to `main` on Erik's yes. Not edited after that; a revised handoff is a new file. Branch: `box-3/pass-5-accept-an-offer`. Base: `main` at the commit that adds this file. What `AGENTS.md` and `docs/rulings/` say stands; this handoff names only how its pass differs.*
 
 ## Task
 
-Build five slices of the ride, so that their 38 specs pass: Accept an offer, Confirm the ride to the cab and Release a cab in Fleet, and Assign the ride and Take a cab's no in Dispatch. After this pass a driver can say yes to an offer. Dispatch then gives the cab the ride and the customer's address, or releases the cab when the yes came too late. A cab that can't take an offer says so at once, and the ride looks on. Offer the ride to a cab gets one spec more. Fleet's messages wait when PostgreSQL is away, as Dispatch's do, and a message in Dispatch that loses four times is tried once more.
+Build five slices of the ride, so that their 38 specs pass: Accept an offer, Confirm the ride to the cab and Release a cab in Fleet, and Assign the ride and Take a cab's no in Dispatch. After this pass a driver can say yes to an offer. Dispatch then gives the cab the ride and the customer's address, or releases the cab when the yes came too late. A cab that can't take an offer says so at once, and the ride looks on. Offer the ride to a cab gets one spec more. Fleet's messages wait when PostgreSQL is away, as Dispatch's do. In both services one that Wolverine stopped after a minute is tried again too, and a message in Dispatch that loses four times is tried again every 5 seconds.
 
 The other 50 specs of chapter 2 stay pending. This pass is mechanical: every word is given, and every command and check was run on these exact files before the freeze.
 
@@ -30,7 +30,7 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
 | E | `tests/CritterCabs.Dispatch.Specs/AssignRideSpecs.cs` | The 9 specs of Assign the ride, as steps |
 | F | `tests/CritterCabs.Dispatch.Specs/TurnDownOfferSpecs.cs` | The 6 specs of Take a cab's no, as steps |
 | G | `tests/CritterCabs.Fleet.Specs/FakeDispatch.cs` | New. A stand-in for Dispatch, for the specs of Fleet |
-| H | `tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs` | New. A yes when Dispatch doesn't answer, when PostgreSQL is away, and when Fleet stops |
+| H | `tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs` | New. A yes when Dispatch doesn't answer, when it can't be saved, and when Fleet stops |
 | I | `tests/CritterCabs.Fleet.Specs/NextRide.cs` | New. A cab that keeps nothing of its last ride |
 | J | `tests/CritterCabs.Fleet.Specs/AcceptOfferSpecs.cs` | The 11 specs of Accept an offer, as steps |
 | K | `tests/CritterCabs.Fleet.Specs/ConfirmRideSpecs.cs` | The 4 specs of Confirm the ride to the cab, as steps |
@@ -50,14 +50,14 @@ awk '/^```patch/{o=1;next} o&&/^```/{exit} o{sub(/\r$/,"");print}' docs/handoffs
 | `Ride.cs` | The ride answers a yes and a no, and ignores a look that follows an older offer |
 | `AssignRide.cs`, `TurnDownOffer.cs` | The ends in Dispatch that take a cab's yes and no. The first also tells the cab |
 | `FindCab.cs`, `AskForCab.cs`, `SendOffer.cs` | The offer that a look follows, the shared wait, and a refusal in Fleet's answer that counts as a no |
-| `Program.cs` of Dispatch | A fourth try for two messages at once, saved messages that nobody handles, and its own gRPC calls |
+| `Program.cs` of Dispatch | Later tries for two messages at once and for a message that was stopped, saved messages that nobody handles, and its own gRPC calls |
 | `AcceptOffer.cs`, `ConfirmRide.cs`, `ReleaseCab.cs`, `ReceiveOffer.cs` | The endpoint for a yes, the ends in Fleet that take Dispatch's word, and the calls that bring a yes and a no to Dispatch |
 | `Cab.cs` | The cab takes a yes, a confirmation and a release, and says no itself |
-| `Program.cs` of Fleet | Saved messages, a database that is away, and the calls to Dispatch |
+| `Program.cs` of Fleet | Saved messages, a database that is away, a message that was stopped, and the calls to Dispatch |
 | `CritterCabs.ServiceDefaults.csproj` | `WolverineFx.Grpc`, which is pinned already, for `Calls.cs` |
 | `DispatchHost.cs`, `DispatchSpec.cs`, `FakeFleet.cs`, `FleetHost.cs`, `FleetSpec.cs` | The stand-in for the other service, a save that loses or fails when a test says so, and steps for what the other service hears |
 | `FindCabSpecs.cs`, `LapseOfferSpecs.cs`, `ReceiveOfferSpecs.cs` | The new spec, the offer that a look follows, and the no of the cab |
-| `TwiceOrAtOnce.cs`, `WithoutFleet.cs` | New tests: a yes that loses four times, a refusal that is a no, and what is sent until it arrives |
+| `TwiceOrAtOnce.cs`, `WithoutFleet.cs` | New tests: a yes that loses four times, or once after PostgreSQL was away, a message that was stopped, a refusal that is a no, and what is sent until it arrives |
 | `EveryCall.cs` and `EveryEndpoint.cs` of Fleet | New tests: calls and a yes that can't be read |
 | `BothServices.cs`, `OfferingARide.cs`, `WholeCompany.cs` | Fleet reaches Dispatch too, and a yes is followed to the confirmed cab, also with the settings that the AppHost gives |
 
@@ -511,7 +511,7 @@ index 256477c..c1bec98 100644
 +    }
 +}
 diff --git a/src/CritterCabs.Dispatch/Program.cs b/src/CritterCabs.Dispatch/Program.cs
-index 67faff5..1a44f3c 100644
+index 67faff5..dcbea6c 100644
 --- a/src/CritterCabs.Dispatch/Program.cs
 +++ b/src/CritterCabs.Dispatch/Program.cs
 @@ -2,14 +2,12 @@ using CritterCabs.Contracts;
@@ -530,7 +530,7 @@ index 67faff5..1a44f3c 100644
 +using Wolverine.Grpc;
  using Wolverine.Http;
  using Wolverine.Marten;
-@@ -40,11 +38,17 @@ builder.Host.UseWolverine(opts =>
+@@ -40,15 +38,23 @@ builder.Host.UseWolverine(opts =>
      opts.Policies.UseDurableLocalQueues();
  
 +    // PostgreSQL can stop between saving a message and saying so. Nobody handles that message then, until it is this old. The
@@ -543,14 +543,21 @@ index 67faff5..1a44f3c 100644
      // Two messages can reach a ride at the same instant, and only one is saved. The other is handled again, with the ride as it
 -    // is then. Without this it would go to the dead letters, and the ride would wait for a cab that nobody looks for
 +    // is then. Without this it would go to the dead letters, and the ride would wait for a cab that nobody looks for. In a crowd
-+    // it can lose each of the first four tries, so it has a fifth, 5 seconds later
++    // it can lose each of the first four tries, so it is tried again every 5 seconds. A try that failed for another reason counts too
      opts.OnException<ConcurrencyException>().RetryWithCooldown(
 -        TimeSpan.FromMilliseconds(50), TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1));
 +        TimeSpan.FromMilliseconds(50), TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1))
-+        .Then.ScheduleRetry(TimeSpan.FromSeconds(5));
++        .Then.ScheduleRetryIndefinitely(TimeSpan.FromSeconds(5));
  
      // A message that fails since the database is away is handled once it is back, however long that takes. In the dead letters,
-@@ -56,20 +60,11 @@ builder.Host.UseWolverine(opts =>
+-    // the timer of an offer or of a search would leave its ride with no next step
++    // the timer of an offer or of a search would leave its ride with no next step. So is one that Wolverine stopped after a minute,
++    // as it does with a message that the PC slept through
+     opts.OnException<NpgsqlException>(e => e.IsTransient).OrInner<NpgsqlException>(e => e.IsTransient)
++        .Or<OperationCanceledException>()
+         .ScheduleRetryIndefinitely(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5));
+ 
+@@ -56,20 +62,11 @@ builder.Host.UseWolverine(opts =>
  });
  
 -// The client that asks Fleet. The address is read here and not with the first call, or Dispatch would start without one and
@@ -576,7 +583,7 @@ index 67faff5..1a44f3c 100644
 +
  // A command that leaves a field out is refused, and not read as an empty id
  builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);
-@@ -80,4 +75,5 @@ var app = builder.Build();
+@@ -80,4 +77,5 @@ var app = builder.Build();
  app.MapWolverineEndpoints();
  app.MapDefaultEndpoints();
 +app.MapWolverineGrpcServices();
@@ -952,7 +959,7 @@ index 8f32a8d..0f03f59 100644
 +    private void EndRide() => (RideId, OfferHoldsUntil, Confirmed, OnBoard) = (null, null, false, false);
  }
 diff --git a/src/CritterCabs.Fleet/Program.cs b/src/CritterCabs.Fleet/Program.cs
-index ec50da1..a592d08 100644
+index ec50da1..1948a11 100644
 --- a/src/CritterCabs.Fleet/Program.cs
 +++ b/src/CritterCabs.Fleet/Program.cs
 @@ -1,2 +1,3 @@
@@ -967,7 +974,7 @@ index ec50da1..a592d08 100644
 +using Wolverine.ErrorHandling;
  using Wolverine.Grpc;
  using Wolverine.Http;
-@@ -55,4 +58,17 @@ builder.Host.UseWolverine(opts =>
+@@ -55,4 +58,19 @@ builder.Host.UseWolverine(opts =>
      opts.Policies.AutoApplyTransactions();
  
 +    // And what a cab has for Dispatch is saved until Dispatch has answered. In memory, it would end with the process
@@ -978,14 +985,16 @@ index ec50da1..a592d08 100644
 +    opts.Durability.InboxStaleTime = TimeSpan.FromMinutes(1);
 +
 +    // A message that fails since the database is away is handled once it is back. For the first 8 seconds it stays with its cab,
-+    // and the cab's next messages wait behind it. After that they can pass it
++    // and the cab's next messages wait behind it. After that they can pass it. Wolverine stops a message after a minute, also one
++    // that the PC slept through, and that one is handled again too
 +    opts.OnException<NpgsqlException>(e => e.IsTransient).OrInner<NpgsqlException>(e => e.IsTransient)
++        .Or<OperationCanceledException>()
 +        .RetryWithCooldown(TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(400), TimeSpan.FromMilliseconds(1500), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(3))
 +        .Then.ScheduleRetryIndefinitely(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5));
 +
      opts.ReportToCritterWatch(builder.Configuration);
  });
-@@ -60,7 +76,8 @@ builder.Host.UseWolverine(opts =>
+@@ -60,7 +78,8 @@ builder.Host.UseWolverine(opts =>
  builder.Services.AddWolverineHttp();
  
 -// Dispatch calls by gRPC
@@ -1309,14 +1318,14 @@ index 705e704..d26054c 100644
      }
  
 diff --git a/tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs b/tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
-index fabc4db..36bf443 100644
+index fabc4db..bc582ab 100644
 --- a/tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
 +++ b/tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
 @@ -32,4 +32,23 @@ public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
      }
  
-+    // It can lose to another message, be tried again and lose to the next. After four in a row it is tried once more, 5 seconds
-+    // later. In the dead letters, a yes would leave its cab claimed
++    // It can lose to another message, be tried again and lose to the next. After four in a row it is tried again every
++    // 5 seconds. In the dead letters, a yes would leave its cab claimed
 +    [Test]
 +    public async Task A_yes_that_loses_four_times_is_taken_later()
 +    {
@@ -1336,28 +1345,77 @@ index fabc4db..36bf443 100644
 +
      // Or a second cab would come to the same door
      [Test]
-@@ -60,15 +79,18 @@ public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
-         NextSave.Fails = marten ? new MartenCommandException(new NpgsqlCommand(), away) : away;
+@@ -47,9 +66,11 @@ public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
+     }
+ 
+-    // In the dead letters, the timer would leave its ride with an open offer for ever
++    // In the dead letters, the timer would leave its ride with an open offer for ever. A message is stopped after a minute, also
++    // one that the PC slept through
+     [Test]
+-    [Arguments(false)]
+-    [Arguments(true)]
+-    public async Task A_lapse_waits_for_a_database_that_is_away(bool marten)
++    [Arguments("PostgreSQL is away")]
++    [Arguments("PostgreSQL is away, says Marten")]
++    [Arguments("It took a minute")]
++    public async Task A_lapse_waits_for_as_long_as_it_can_t_be_saved(string why)
+     {
+         await GivenEvents<Ride>(Ride1,
+@@ -58,17 +79,52 @@ public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
+         GivenTheTimeIs(Jan(4, 8, 0, 36));
+         var away = new NpgsqlException("Exception while reading from stream", new EndOfStreamException());
+-        NextSave.Fails = marten ? new MartenCommandException(new NpgsqlCommand(), away) : away;
++        NextSave.Fails = why switch
++        {
++            "It took a minute" => new OperationCanceledException(),
++            "PostgreSQL is away, says Marten" => new MartenCommandException(new NpgsqlCommand(), away),
++            _ => away
++        };
  
 -        // Not with a step: that would wait until the message is handled
 -        var runtime = AlbaHost.Services.GetRequiredService<IWolverineRuntime>();
 -        await new MessageBus(runtime).PublishAsync(new LapseOffer(Ride1, Offer1));
 +        await PublishAsync(new LapseOffer(Ride1, Offer1));
-+
+ 
+-        await Assert.That(async () => await CountAsync()).Eventually(count => count.IsEqualTo((1, 0)), TimeSpan.FromSeconds(5));
 +        await Assert.That(CountAsync).Eventually(count => count.IsEqualTo((1, 0)), TimeSpan.FromSeconds(5));
++    }
+ 
+-        async Task<(int Waiting, int Dead)> CountAsync()
++    // Each try counts, also one that failed since the database was away. In the dead letters, a yes would leave its cab claimed
++    [Test]
++    public async Task A_yes_that_waited_for_the_database_can_still_lose_and_is_taken_later()
++    {
++        await GivenEvents<Ride>(Ride1,
++            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
++            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
++        var now = Jan(4, 8, 0, 11);
++        GivenTheTimeIs(now);
++        NextSave.Fails = new NpgsqlException("away", new EndOfStreamException());
++        await PublishAsync(new AssignRide(Ride1, Offer1, Cab12));
++
++        for (var outage = 1; outage <= 5; outage++)
+         {
+-            var counts = await runtime.Storage.Admin.FetchCountsAsync();
+-            return (counts.Scheduled, counts.DeadLetter);
++            await Assert.That(CountAsync).Eventually(count => count.IsEqualTo((1, 0)), TimeSpan.FromSeconds(10));
++            if (outage < 5) NextSave.Fails = new NpgsqlException("away", new EndOfStreamException());
++            else NextSave.Losses = 1;
++            GivenTheTimeIs(now = now.AddSeconds(6));
++            await Assert.That(() => NextSave is { Fails: null, Losses: 0 }).Eventually(tried => tried.IsTrue(), TimeSpan.FromSeconds(20));
+         }
++
++        await Assert.That(CountAsync).Eventually(count => count.IsEqualTo((1, 0)), TimeSpan.FromSeconds(10));
++        GivenTheTimeIs(now.AddSeconds(6));
++        await Assert.That(() => Fleet.Confirmations.Count).Eventually(confirmations => confirmations.IsEqualTo(1), TimeSpan.FromSeconds(20));
++        await Assert.That(CountAsync).Eventually(count => count.IsEqualTo((0, 0)), TimeSpan.FromSeconds(5));
 +    }
 +
 +    private IWolverineRuntime Runtime => AlbaHost.Services.GetRequiredService<IWolverineRuntime>();
- 
--        await Assert.That(async () => await CountAsync()).Eventually(count => count.IsEqualTo((1, 0)), TimeSpan.FromSeconds(5));
++
 +    // Not with a step: that would wait until the message is handled
 +    private Task PublishAsync(object message) => new MessageBus(Runtime).PublishAsync(message).AsTask();
- 
--        async Task<(int Waiting, int Dead)> CountAsync()
--        {
--            var counts = await runtime.Storage.Admin.FetchCountsAsync();
--            return (counts.Scheduled, counts.DeadLetter);
--        }
++
 +    private async Task<(int Waiting, int Dead)> CountAsync()
 +    {
 +        var counts = await Runtime.Storage.Admin.FetchCountsAsync();
@@ -1897,10 +1955,10 @@ index dd00426..256f817 100644
 +Eleven slices are built: Request a ride, Offer the ride to a cab, Assign the ride, Take a cab's no, Let an offer lapse and See a ride in Dispatch, and Find a free cab, Put the offer to the cab, Accept an offer, Confirm the ride to the cab and Release a cab in Fleet. The other 7 are not, and what stands here about them comes from the modelling, the spikes, and a simulation of 20,000 rides whose messages came late, twice and in the wrong order. No ride and no cab got stuck in it. The simulation is a stand-in for the services, not Wolverine.
 -- **When PostgreSQL is away,** a message that Dispatch can't handle waits, and is tried every 5 seconds until it works. Without that rule in `Program.cs` it went to the dead letters, and with it the lapse or the next look of a ride.
 +- **One row of looks.** A ride looks again at once when Fleet or a driver says no, or the offer lapses, and that look saves a next one too. So a `FindCab` names the offer it follows, in `After`, and the ride ignores one that follows an older offer. Without that, 25 rides ended a trial with 157 looks still planned, and with it with one.
-+- **When PostgreSQL is away,** a message that Dispatch can't handle waits, and is tried every 5 seconds until it works. Without that rule in `Program.cs` it went to the dead letters, and with it the lapse or the next look of a ride. Fleet has the rule too, but tries for the first 8 seconds on the spot, so that the cab's next messages wait behind the first. If a yes had to wait for a later try, an end of the shift could pass it, and the yes would be ignored. After 8 seconds that can still happen. The offer then lapses, and the ride goes to another cab.
++- **When PostgreSQL is away,** a message that Dispatch can't handle waits, and is tried every 5 seconds until it works. Without that rule in `Program.cs` it went to the dead letters, and with it the lapse or the next look of a ride. Fleet has the rule too, but tries for the first 8 seconds on the spot, so that the cab's next messages wait behind the first. If a yes had to wait for a later try, an end of the shift could pass it, and the yes would be ignored. After 8 seconds that can still happen. The offer then lapses, and the ride goes to another cab. Wolverine also stops a message that has run for a minute, as one has when the PC slept or a copy of the service stood still in the middle of it. Both services try that one again in the same way.
 +- **When PostgreSQL stops in the middle of a save,** it can have saved a handler's work, and the message that goes on from it, without being able to say so. Nobody handles that message then. Wolverine finds it once it is as old as `InboxStaleTime`, which is an hour unless it is set, and here a minute. In a trial one ride of 30 was stuck that way, and none since.
 -- **Two messages for one ride at the same instant.** A ride is not an actor, so two copies of a handler can hold it at once. Marten saves one, and Dispatch handles the other again, up to three times. Without the retry in `Program.cs` it went to the dead letters, and the ride would have looked no more.
-+- **Two messages for one ride at the same instant.** A ride is not an actor, so two copies of a handler can hold it at once. Marten saves one, and Dispatch handles the other again, up to three times within 1.3 seconds and a fourth time 5 seconds later. Without the retry in `Program.cs` it went to the dead letters, and the ride would have looked no more.
++- **Two messages for one ride at the same instant.** A ride is not an actor, so two copies of a handler can hold it at once. Marten saves one, and Dispatch handles the other again, up to three times within 1.3 seconds, and then every 5 seconds until it works. A fixed number would not do, since Wolverine counts the tries that failed for another reason too. Without the retry in `Program.cs` it went to the dead letters, and the ride would have looked no more.
 +- **A no from the cab itself.** Offers of the same instant all pass the check in the call, since none of them is recorded yet. So the cab says no to all but the first, in a call of its own to Dispatch, `TakeNo`, and each of those rides looks for the next cab at once. Without that call each waited 36 seconds for the lapse. In a trial with 25 rides and 25 cabs that came one by one, 13 rides then had a cab after 107 seconds, and with it all 25 after 72.
 +- **A yes, as built.** The endpoint judges it by Fleet's clock, answers 202 or refuses with 409, and sends `AcceptOffer` to the cab. The cab takes it as long as the offer is still open there, also when its time has passed on the way. It records `OfferAccepted` and sends `SendYes` in the same save. An ordinary handler brings that to Dispatch, where the ride gives itself to the cab or sends a release. Between the yes and the confirmation lay 0.02 seconds, as the median.
 +- **What is sent until it arrives.** A yes, a no, a confirmation and a release go every 5 seconds until the other service has answered, since someone waits for each. `SendUntilItArrives` in `Calls.cs` does that. Only what the other service refuses, an unknown ride or an id that can't be read, goes to the dead letters.
@@ -1908,7 +1966,7 @@ index dd00426..256f817 100644
 -- **When a timer goes off.** Wolverine looks every 5 seconds for messages that are due. So the next look comes 30 to 35 seconds after "no cab", and a lapse 36 to 41 after the offer. All rides whose time came in between look at the same instant, and find the same cab. `docs/open-items.md` has the numbers, under Take a cab's no.
 +- **When a timer goes off.** Wolverine looks every 5 seconds for messages that are due. So the next look comes 30 to 35 seconds after "no cab", and a lapse 36 to 41 after the offer. All rides whose time came in between look at the same instant, and find the same cab. The cab says no to all but the first, and they look on.
 -- **A further call between the services** follows this one. Its messages go in `fleet.proto`, or in a file for Dispatch beside it. The client's extra registration in `Program.cs` is needed for each client, or every call carries the correlation id of the first. A class made from a `.proto` file never goes on a queue, since it would lose its lists. The rest is in `spikes/06-proto-contracts/FINDINGS.md`, under "For the model".
-+- **A further call between the services** follows this one. Its messages go in `fleet.proto`, or in a file for Dispatch beside it. `AddCallsTo` in `Calls.cs` registers the client. It has one registration more than Wolverine's docs show, or every call would carry the correlation id of the first. A class made from a `.proto` file never goes on a queue, since it would lose its lists. The rest is in `spikes/06-proto-contracts/FINDINGS.md`, under "For the model".
++- **A further call between the services** follows this one. Its messages go in `fleet.proto`, or in a file for Dispatch beside it. `AddCallsTo` in `Calls.cs` registers the client. It has one registration more than Wolverine's docs show, or every call would carry the correlation id of the first. It also gives the client an `HttpClientHandler`. With the handler that it takes by itself, two first calls at the same instant can leave a service with a client that never connects until the service starts again (grpc/grpc-dotnet issue 2777). A class made from a `.proto` file never goes on a queue, since it would lose its lists. The rest is in `spikes/06-proto-contracts/FINDINGS.md`, under "For the model".
 -Box 3: seven sessions, three spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
 +Box 3: seven sessions, four spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
 -4. Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab, and Take a cab's no.
@@ -1982,13 +2040,13 @@ tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs
 
 ```text
 cd7ff4ba2b1f82a5c5001c849f8e3bdb17c7e8ba236754c9f9d61800530adf01  src/CritterCabs.Contracts/Protos/dispatch.proto
-f5ccc58f358a40c2bb57b7ece1ea3c74d92a901e8f00d4bc4073f448ec851686  src/CritterCabs.ServiceDefaults/Calls.cs
+f8b0d643de35dec78345f25ca96314fa453fa31f7f6e77f55842d34f0bb8e80e  src/CritterCabs.ServiceDefaults/Calls.cs
 2f1ba01b2657c679b4b8d222bc4a523ad6be82b241b6f2673a79a840c9c61069  src/CritterCabs.Dispatch/Features/CabRide/DispatchGrpcService.cs
 323755fda8c083f1f0d7413902b704a64acca166066e7c2c4e88e6e79322331f  tests/CritterCabs.Dispatch.Specs/EveryCall.cs
 b983bef538f896a57720289a0d5227465cf576dd3773d132487122b85ef80646  tests/CritterCabs.Dispatch.Specs/AssignRideSpecs.cs
 e00bf7078662c57e228da45036fd64b0cb067493cbc2231b6c1c81501bf8d9c6  tests/CritterCabs.Dispatch.Specs/TurnDownOfferSpecs.cs
 856574bd2bbca642555abcaa153cb2aa47d81fbc0f621a29bcb2d5f101de9a85  tests/CritterCabs.Fleet.Specs/FakeDispatch.cs
-950d21c10338f8b1ce92cc4e12789891d31209876daf189d4fce1ac8f2ef54de  tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs
+fdbc5808ba293639f5b6fa28ec00551985680cd2abd03bae2d999bef3304c725  tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs
 e5e108d5a04f973fa837cde1bb4727a4f5ec76e6c64008c2421c47eb190cf38d  tests/CritterCabs.Fleet.Specs/NextRide.cs
 35c3bf69a20328ac942e712c54ae2012a13f4eba8f38ab45d70be3c9031a9ed2  tests/CritterCabs.Fleet.Specs/AcceptOfferSpecs.cs
 37b6d8a9620ba4cabaf33389af233de73dc63fa6fdaed89327756eab54c76c46  tests/CritterCabs.Fleet.Specs/ConfirmRideSpecs.cs
@@ -2002,21 +2060,21 @@ f9f85bf9221dd4183478caf1547e51bea92a8d49a7599b967296fedefc545367  src/CritterCab
 94cbc32c8721cbb7c27ef8de46586280a8c1913b8e8dfa3f5f7d079208e4a4f7  src/CritterCabs.Dispatch/Features/CabRide/Ride.cs
 2657cf3b013de35654d923bc3972dfc53e5f7ed11b40bb81170359100cd4047c  src/CritterCabs.Dispatch/Features/CabRide/SendOffer.cs
 dc184650b4f335c87c1fc628a11917ba58916e506012339fc273ab2ef9788b41  src/CritterCabs.Dispatch/Features/CabRide/TurnDownOffer.cs
-f858f4d45bf23efe42a24fb4ceb76dfae5b96727a2ead246d639daeb1a3a2d10  src/CritterCabs.Dispatch/Program.cs
+baeb9c5e88b438afb6b6a0d16b79c24aba4345d668d153812e704b4f60d22f07  src/CritterCabs.Dispatch/Program.cs
 bd4bde44472a9829104efeb650c0ab03846d1f0e4d8b2b27905b3963d7b28623  src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
 86fc4c2903cb7cb40260aadcaabbbd08f7470f60087ea4264f3a49f57edf91e3  src/CritterCabs.Fleet/Features/CabRide/CabRideModel.cs
 b556fcb21e011c094e1649d130c92f038a8a2bad2cac1e971024d1ec6220bc21  src/CritterCabs.Fleet/Features/CabRide/ConfirmRide.cs
 01aef894d9c3ea646f359579b2fbd0c016fa49f1712ddc6312d3c26e6bec1168  src/CritterCabs.Fleet/Features/CabRide/ReceiveOffer.cs
 73a01af3982e7544e1fc69f1572b227a95797a9dab461abb5eb16096258c9b63  src/CritterCabs.Fleet/Features/CabRide/ReleaseCab.cs
 5512523b447ebaeddc58f410c77d7f28686c5f8332b8fec08643258dff909d7c  src/CritterCabs.Fleet/Features/CabShift/Cab.cs
-5c52802566c8a7c0ce0bf55d6488d2f5b214b4cb68249e82726e78b8787c4eeb  src/CritterCabs.Fleet/Program.cs
+ec30b93d35cfbf68b6b44df3e4b4dc20c1b89c96630cf8ce61a23cd0a28722a0  src/CritterCabs.Fleet/Program.cs
 aeaecbce9c4ab0c0277b08a62cc28474901b3abd9c6a4f375928a4c5c289da9d  src/CritterCabs.ServiceDefaults/CritterCabs.ServiceDefaults.csproj
 cfa33b8dfdae9c028b26e4b71506779694e2e6708b6cc1d66ae6d66866d10b21  tests/CritterCabs.Dispatch.Specs/DispatchHost.cs
 52ccaaee3a79c13eeb8788f74e1ab45a7b12c1f5f8f9c8bd3fc442191fd2da41  tests/CritterCabs.Dispatch.Specs/DispatchSpec.cs
 21458e1767f57634e190bc36817fda021c7c83083068acab7358f3f9a98d766f  tests/CritterCabs.Dispatch.Specs/FakeFleet.cs
 84a565ec40fa038601917d7dbaf6394925f1fa29ed59030060e9dd43c4b1e270  tests/CritterCabs.Dispatch.Specs/FindCabSpecs.cs
 865b5ab82b130fe07de869c83b6978cf3050456638465d8b3bfb90fadcdbdc65  tests/CritterCabs.Dispatch.Specs/LapseOfferSpecs.cs
-873db11971ddcec527353d374224a9df00ac8a9b8da49386f48dec027b68f527  tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
+3a48558717c2f8a5214e1a8f0e60ac617aa0586d7f372a1aff8b22c8ef196576  tests/CritterCabs.Dispatch.Specs/TwiceOrAtOnce.cs
 40a28b8236ec0afcdde57f19d37f7938fac0d69e63ec8707ace51165fa7bb158  tests/CritterCabs.Dispatch.Specs/WithoutFleet.cs
 5d14d4426221a7792263eb766a55d452979536b8f5e3e3f833baa45e71832f77  tests/CritterCabs.EndToEnd.Specs/BothServices.cs
 7c0a33a27362b127338ecdbc8136a2f74c12ac5456141ecba98565054b0ea864  tests/CritterCabs.EndToEnd.Specs/OfferingARide.cs
@@ -2035,7 +2093,7 @@ git diff -U0 BASE...HEAD -- README.md docs/event-model/README.md docs/state.md |
 ```
 
 4. `dotnet build CritterCabs.slnx --no-incremental` exits 0, and says `0 Warning(s)` and `0 Error(s)`.
-5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 292`, `failed: 0`, `succeeded: 242` and `skipped: 50`. The 242 are the 61 specs of chapter 1, the 102 of the ride's eleven slices, and 79 tests. Thirty of the tests are new: ten in `EveryCall` and three in `EveryEndpoint` of Fleet, seven in `WithoutDispatch`, one in `NextRide`, three in `EveryCall` and three in `WithoutFleet` of Dispatch, one in `TwiceOrAtOnce`, and two in `OfferingARide`. `A_ride_is_offered_to_a_cab` in `WholeCompany` goes on to the yes, and is now `A_ride_gets_a_cab`. Run it with `BOBCAT_SPEC_CONSOLE_FILE` set to the full path of a file that does not exist yet, outside the repo (on Windows in the form `C:/...`), and with its own output sent to another file there. The report gives the summary, and the text of all specs under `AcceptOffer`, `ConfirmRide`, `ReleaseCab`, `AssignRide` and `TurnDownOffer`, from the first file.
+5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 295`, `failed: 0`, `succeeded: 245` and `skipped: 50`. The 245 are the 61 specs of chapter 1, the 102 of the ride's eleven slices, and 82 tests. Thirty-three of the tests are new: ten in `EveryCall` and three in `EveryEndpoint` of Fleet, eight in `WithoutDispatch`, one in `NextRide`, three in `EveryCall` and three in `WithoutFleet` of Dispatch, three in `TwiceOrAtOnce`, and two in `OfferingARide`. `A_ride_is_offered_to_a_cab` in `WholeCompany` goes on to the yes, and is now `A_ride_gets_a_cab`. `A_lapse_waits_for_a_database_that_is_away` is now `A_lapse_waits_for_as_long_as_it_can_t_be_saved`. Run it with `BOBCAT_SPEC_CONSOLE_FILE` set to the full path of a file that does not exist yet, outside the repo (on Windows in the form `C:/...`), and with its own output sent to another file there. The report gives the summary, and the text of all specs under `AcceptOffer`, `ConfirmRide`, `ReleaseCab`, `AssignRide` and `TurnDownOffer`, from the first file.
 6. All 163 specs ran as steps and came out right. A name that several slices share is there once for each. With `SPECS` that first file, the command below prints exactly these lines:
 
 ```sh
@@ -2221,7 +2279,7 @@ You are placing the slices in which a driver says yes and gets the ride, for an 
 ## Context
 
 - Why this pass: it is box 3's good state 4. The box's goal is that a customer asks for a ride, a cab takes it, and it ends with the drop-off.
-- Decided before this pass, on cards on 2026-12-25: this session has these five slices, and a message in Dispatch that loses to others four times is tried once more, 5 seconds later. The other entries under "Accept an offer, and Assign the ride" in `docs/rulings/box-3.md` are ruled by this freeze.
+- Decided before this pass, on cards on 2026-12-25: this session has these five slices, and a message in Dispatch that loses to others four times is tried again later. On a card on 2026-12-26, after the look-over: that later try comes every 5 seconds until it works, and not once, and this handoff was mended before its merge. The other entries under "Accept an offer, and Assign the ride" in `docs/rulings/box-3.md` are ruled by this freeze.
 - **How it works.** The driver's yes is a call to Fleet, which judges the time and hands it to the cab. The cab records it and has a claim on the ride. An ordinary handler brings the yes to Dispatch, where the ride decides. Dispatch's word goes back the same way.
 
 | The driver's yes | Fleet's answer, and what the cab does |
@@ -2250,7 +2308,12 @@ You are placing the slices in which a driver says yes and gets the ride, for an 
 | The other service | Sent again every 5 seconds until it has answered |
 | The service that sends it | Sent when it is back, since it is saved |
 | PostgreSQL | Tried for 8 seconds on the spot in Fleet, and then every 5 seconds until it is back |
+| Nothing, but the PC sleeps or a service stands still for over a minute | Wolverine stops it, and it is tried again in the same way |
 
+- **Mended after the look-over.** It found three rare ways to lose a yes or a confirmation for good, so that a cab stayed claimed or its driver never got the address:
+  - **A client that never connects.** When a service makes its first two gRPC calls at the same instant, its client can be left in a state in which every call fails until the service starts again. That is [grpc/grpc-dotnet#2777](https://github.com/grpc/grpc-dotnet/issues/2777), still open, and not Wolverine's. It came up once, by chance: all 96 searches of a Dispatch failed. In 41 starts aimed at it, it did not come up again, so nothing here shows that the mend ends it. The mend rests on reading the code: `AddCallsTo` now gives the client an `HttpClientHandler`, for which `Grpc.Net.Client` makes nothing that two calls could share.
+  - **A message that takes more than a minute.** Wolverine stops it, and nothing tried it again. One of two copies of Fleet was frozen for 85 seconds, and a yes and a confirmation went to the dead letters. A second freeze lost nothing. Both services now try such a message again, as they do when PostgreSQL is away.
+  - **A yes that loses after PostgreSQL was away.** Wolverine counts the tries of all its rules together, so the one later try could be used up before the first clash. It was shown with the spec host only. The later try now comes every 5 seconds until it works.
 - **What is worth Erik's look.**
   - **A cab that has a ride keeps it.** The pick-up, the drop-off and the cancel come later. Until then its driver can't end the shift, and the ride stays at "On the way".
   - **Nothing shows a driver the offer yet.** See the terminal is the next session. The end-to-end test takes the offer's id from the database.
@@ -2264,8 +2327,9 @@ You are placing the slices in which a driver says yes and gets the ride, for an 
   - **Judging the time again at the cab.** A yes that was in time could still be lost on the way between two copies of Fleet.
   - **Only the check in the call, and no no from the cab.** Offers of the same instant all pass that check. With 25 rides and 25 cabs that came one by one, 13 rides had a cab after 107 seconds.
   - **Letting every look go on.** Each no would add a row of looks. The 25 rides then had their cabs after 42 seconds and not 72, but 157 looks were left over at the end. With 90 rides and 30 cabs it was no quicker, and 5 of Dispatch's messages clashed.
+  - **Making the client when the service starts,** before any call. That keeps two first calls apart too, but the specs that run both services set the other one's address only later, and 8 of them failed.
   - **Dispatch's rule for PostgreSQL in Fleet.** It puts a failed message aside at once, so an end of the shift could pass a yes after a failure of a tenth of a second.
-- **Tried with both services as programs of their own,** each with its own database, and drivers who say yes to 85 of 100 offers after up to 6 seconds:
+- **Tried with both services as programs of their own, before the mend,** each with its own database, and drivers who say yes to 85 of 100 offers after up to 6 seconds:
 
 | What was done | Rides with a cab |
 |---|---|
@@ -2279,23 +2343,36 @@ You are placing the slices in which a driver says yes and gets the ride, for an 
 | PostgreSQL is killed, and started again 8 seconds later, twice | 30, after 49 seconds, and 30, after 48 |
 
 - **In all of them** every cab that said yes was confirmed or released, no ride had two cabs, no cab had a ride that Dispatch gave to another, and nothing went to the dead letters. Without a kill, the cab was confirmed 0.02 seconds after its driver's yes, as the median.
+- **Tried again after the mend,** with 24 rides and 24 cabs:
+
+| What was done | Rides with a cab |
+|---|---|
+| One of two copies of Fleet stands still for 85 seconds | 23 when the trial ended. The last was still looking |
+| One of two copies of each service stands still for 85 seconds | 24 |
+| Both services and PostgreSQL stand still for 66 seconds, as when the PC sleeps | 24, after 138 seconds |
+| PostgreSQL is killed, and started again 8 seconds later, twice | 24, after 67 seconds |
+| Both services are killed, and started again | 24, after 100 seconds |
+
+- **In these too** every cab that said yes was confirmed or released, and no ride had two cabs. One message went to the dead letters, an offer that was on its way when the PC slept. Its time was over by then, and the ride went to another cab.
 - **The cab's side was reviewed** on Erik's PC on 2026-12-26 with the skill `wolverine-handlers-actors`, over pass 4's code and what was planned here. Its three findings are in this handoff: Fleet tries on the spot before it puts a message aside, the cab returns its messages in `OutgoingMessages`, and the cab keeps the ride's id of its offer.
-- **What the specs and tests don't catch.** A hundred and eleven faults were put into the code one at a time, and the specs and tests catch 106. Two of those got past the first draft: a cab whose next ride was never confirmed, and a ride that looked on once it had a cab. These five are not caught, and the code handles all of them: a search that comes after "No cab found" and records it a second time, an offer that waits longer than 5 seconds for a silent Fleet, a yes that waits as long for a silent Dispatch, a mark in a cab's row that stays too long and then changes nothing, and a message in Dispatch that is given up after two tries while PostgreSQL is away.
+- **What the specs and tests don't catch.** A hundred and fifteen faults were put into the code one at a time, and the specs and tests catch 110. Two of those got past the first draft: a cab whose next ride was never confirmed, and a ride that looked on once it had a cab. The 22 in files that the mend changed were tried on the mended files, and the others only before it. These five are not caught. The code handles the first four: a search that comes after "No cab found" and records it a second time, an offer that waits longer than 5 seconds for a silent Fleet, a yes that waits as long for a silent Dispatch, and a mark in a cab's row that stays too long and then changes nothing. The fifth is a client without the `HttpClientHandler`, since what it prevents comes up too rarely for a test.
 - **The canvas and the board files** were changed with this handoff's pull request, before this pass. The spec names on the canvas match the three board files, all 213.
 - Not in this pass: a driver's no, the cancel, the pick-up and the drop-off, a view for the terminal, and any move of a pin. No CI change.
 - Checked before the freeze, in a cloud container on 2026-12-26, with SDK 11.0.101, WolverineFx 7.4.2, Marten 10.7.0, Bobcat 1.5.2, critterstack 1.0.0 and PostgreSQL 19.0, on Linux with 4 cores:
-  - The whole suite ran 20 times on these files, two runs side by side, since the hosts of the specs change. Every run gave 242 passed, 50 skipped and none failed, in 47.9 to 60.6 seconds.
+  - On the mended files the whole suite ran 8 times, two runs side by side, since the hosts of the specs change. Every run gave 245 passed, 50 skipped and none failed, in 70 to 87 seconds. Before the mend it ran 20 times, also without a failure.
   - The changed board files were imported again: nine slices each, with 65 specs and 87.
+  - The import was not run again after the mend, which leaves the board files as they were.
   - This handoff was carried out as written, on Linux, in a clean clone, and every check that can run there came out as written above.
   - Not tried: this handoff on Windows.
 - **Pins stay** on WolverineFx 7.4.2, which every spec and spike was last run on.
-- **No new bug or gap in a JasperFx product** came up. The hour before a saved message is looked for is a documented setting.
+- **One new gap in a JasperFx product** came up in the look-over. An actor tries a message again once when it clashes with another one for the same actor, by a rule that Wolverine gives it. That rule wins over the one in `Program.cs`, so a second clash in a row is a dead letter, whatever the service asks for. As far as the code shows, a cab can clash like that only while two copies of Fleet hold it. It was seen in Fleet's spec host, with a save made to clash, and has no repro of its own yet. The draft is with the others that wait for Erik's word. The hour before a saved message is looked for is a documented setting, and no gap.
 - Skills run while drafting: `handoff-lint`, which `AGENTS.md` has the coordinator run on a handoff that names it. The JasperFx AI skills were not run in the cloud, since they are not there. The review above ran on Erik's PC.
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 05:19, on 2026-12-26 | `wolverine-handlers-actors` | The cab's side of pass 4, and the plan for a yes, on Erik's PC | Nothing | The three points above |
 | 06:26, on 2026-12-26 | `handoff-lint` | This handoff, as a draft, and the 45 files placed or patched from it in a clean clone | Nothing | No findings |
+| 03:05, on 2026-12-27 | `handoff-lint` | The same, after the mend | Nothing | No findings |
 
 - From earlier reports, still true: the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity, `Claude <noreply@anthropic.com>`. It also names its own working branch, `claude/project-thread-…`; the pass uses the branch this handoff names. The hidden comment, and anything the tooling adds by itself, is not a deviation. The pass adds no attribution of its own. The look-over thread keeps all of it out of the squash commit, and the squash merge carries Erik's name. The pass may open its pull request with a placeholder body and then set the body to the report's Summary.
 
@@ -2380,7 +2457,12 @@ public static class Calls
     {
         var address = new Uri(builder.Configuration[$"Services:{service}"]
                               ?? throw new InvalidOperationException($"{service}'s address is missing. It is the setting Services:{service}"));
-        builder.Services.AddWolverineGrpcClient<TClient>(client => client.Address = address);
+
+        // With the handler that Grpc.Net.Client takes by itself, two first calls at the same instant can leave this service with a
+        // client that never connects, until it starts again (grpc/grpc-dotnet issue 2777). An HttpClientHandler has nothing that the
+        // two could share
+        builder.Services.AddWolverineGrpcClient<TClient>(client => client.Address = address)
+            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler());
 
         // WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the
         // first. This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)
@@ -2878,11 +2960,14 @@ public class WithoutDispatch(FleetHost fleet) : FleetSpec(fleet)
         await Assert.That(LastEventsAsync).Eventually(events => events.IsEqualTo("OfferAccepted, ZoneEntered"), 20.Seconds());
     }
 
+    // A message is stopped after a minute, also one that the PC slept through
     [Test]
-    public async Task A_yes_waits_for_a_database_that_is_away_for_longer()
+    [Arguments("PostgreSQL is away")]
+    [Arguments("It took a minute")]
+    public async Task A_yes_waits_for_as_long_as_it_can_t_be_saved(string why)
     {
         await GivenAnOfferAsync();
-        (NextSave.Fails, NextSave.More) = (Away, 5);
+        (NextSave.Fails, NextSave.More) = (why == "It took a minute" ? new OperationCanceledException() : Away, 5);
 
         await PublishAsync(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
 

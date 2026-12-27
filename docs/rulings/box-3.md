@@ -100,6 +100,13 @@ Ruled on two cards on 2026-12-25:
 - A message in Dispatch that loses to another one for the same ride four times is tried once more, 5 seconds later, and a test holds it. This adds to the ruling of pass 4 on two messages at once. (Pass 5, 2026-12-25; ruled with pull request 61.)
 - Box 3's fourth session builds Dispatch's answer to a driver's yes too, and what Dispatch does with a refusal by Fleet. So it has five slices: Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab and Take a cab's no. (Pass 5, 2026-12-25; the option Claude recommended.)
 
+Ruled on a card on 2026-12-26, after the look-over of the slices' handoff:
+
+- That later try comes every 5 seconds until it works, and not once. Wolverine counts the tries that failed for another reason too, so after a time without PostgreSQL there could be none left. This replaces "once more" in the first ruling above. (Pass 5, 2026-12-26; the option Claude recommended.)
+- A message that Wolverine stopped after a minute is tried again in both services, as one is when PostgreSQL is away. (Pass 5, 2026-12-26; the option Claude recommended.)
+- Each service's client for the other gets a handler with which two first calls at the same instant can't leave it unable to connect. (Pass 5, 2026-12-26; the option Claude recommended.)
+- The handoff is mended with these three before its merge, and looked over once more. (Pass 5, 2026-12-26; the option Claude recommended.)
+
 Proposed in the slices' handoff, and ruled by its freeze:
 
 - Session 5 builds See the terminal by itself, and Decline an offer and the cancel stay in box 4. (Pass 5, 2026-12-26.)
