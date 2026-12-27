@@ -4,17 +4,17 @@
 
 ## Box
 
-Box 4: three sessions, and v1's last box. **Its goal: v1 is finished, and a cab goes on with its ride when the copy of Fleet that holds it dies.**
+Box 4: three sessions, one spent, and v1's last box. **Its goal: v1 is finished, and a cab goes on with its ride when the copy of Fleet that holds it dies.**
 
 Box 3 closed on 2026-12-27 with its deliverable met and all seven sessions spent: a ride runs from the request to the drop-off, across both services. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24 (`docs/retros/`).
 
-**V1 fits its cap of four boxes.** Two of the ride's 18 slices are left, with 17 specs, and box 3 built about 22 a session. V1's exit asks for every slice's specs green, so the second session below meets it.
+**V1 fits its cap of four boxes.** One of the ride's 18 slices is left, with 9 specs. V1's exit asks for every slice's specs green, so the second session below meets it.
 
 ## Plan: box 4's good states, cut from the bottom
 
 One session each. The counts are guesses.
 
-1. Decline an offer: a driver says no, and the ride goes to the next cab.
+1. Decline an offer: a driver says no, and the ride goes to the next cab. Met on 2026-12-27.
 2. Cancel a ride: the customer or the office cancels, until the pick-up. All 18 slices are then green, and v1 meets its exit.
 3. Two copies of Fleet: one command starts them, and a test kills one while its cab has a ride.
 
@@ -44,6 +44,7 @@ Each reads its group in `docs/open-items.md` first. If the box runs short, it is
 | 3 | 5 | 2026-12-26 | One more slice of the ride, See the terminal, built with its 13 specs green: good state 5 |
 | 3 | 6 | 2026-12-27 | Two more slices of the ride, Pick the customer up and Record the pick-up, built with their 17 specs green, and three more in See the terminal: good state 6 |
 | 3 | 7 | 2026-12-27 | The last two slices of box 3, Drop the customer off and Record the drop-off, built with their 15 specs green, and one more each in Pick the customer up and See a ride. A ride runs from the request to the drop-off: good state 7 |
+| 4 | 1 | 2026-12-27 | One more slice of the ride, Decline an offer, built with its 11 specs green, and ten more in six other slices, one of them in chapter 1: good state 1 |
 
 ## Slice stages
 
@@ -51,15 +52,15 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 
 | Chapter | Slices | Stage |
 |---|---|---|
-| 1, a cab's shift | All seven | Green, 61 specs |
+| 1, a cab's shift | All seven | Green, 62 specs |
 | 2, a ride | Request a ride and See a ride, in Dispatch | Green, 14 specs |
-| 2, a ride | Find a free cab, in Fleet | Green, 21 specs |
-| 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 30 specs |
+| 2, a ride | Find a free cab, in Fleet | Green, 25 specs |
+| 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 33 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
 | 2, a ride | See the terminal, in Fleet | Green, 16 specs |
-| 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 18 specs |
-| 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Green, 15 specs |
-| 2, a ride | Decline an offer, in Fleet | Handed off, 11 specs, and ten more in six other slices |
+| 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 19 specs |
+| 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Green, 16 specs |
+| 2, a ride | Decline an offer, in Fleet | Green, 11 specs |
 | 2, a ride | The last one, Cancel a ride, in Dispatch | Declared, 9 specs pending |
 
 ## Pinned list
