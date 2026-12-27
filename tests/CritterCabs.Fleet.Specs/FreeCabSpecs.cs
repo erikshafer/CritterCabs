@@ -81,6 +81,24 @@ public class FreeCabSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task counts_waiting_by_fleet_s_own_clock_after_a_move()
+    {
+        // Cab 12's terminal says that it came to Harbour first. Fleet recorded that half an hour after cab 7's start
+        await GivenCab(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Station", Jan(4, 6, 0)));
+        await GivenRecorded(Cab12, Jan(4, 7, 0), new ZoneEntered(Cab12, Shift1, "Harbour", Jan(4, 6, 10)));
+        await GivenCab(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var cab = await WhenDispatchAsks("Harbour");
+
+        ThenMatches(cab, new FreeCab(Cab7, 7, "Harbour", Jan(4, 6, 30)));
+    }
+
+    [Test]
     public async Task keeps_its_place_when_it_reports_the_same_zone_again()
     {
         await GivenCab(Cab12,
@@ -260,6 +278,28 @@ public class FreeCabSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task counts_waiting_by_fleet_s_own_clock_after_a_drop_off()
+    {
+        // Cab 12's terminal says that it was free before cab 7 was there. Fleet recorded the drop-off at 7:50
+        await GivenCab(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer3, Ride3, "Harbour", Jan(4, 7, 30, 30), Jan(4, 7, 30)),
+            new OfferAccepted(Cab12, Offer3, Ride3, Jan(4, 7, 30, 10)),
+            new RideConfirmed(Cab12, Ride3, "1 Quay Street", Jan(4, 7, 30, 11)),
+            new CustomerPickedUp(Cab12, Ride3, Jan(4, 7, 35)));
+        await GivenRecorded(Cab12, Jan(4, 7, 50), new CustomerDroppedOff(Cab12, Ride3, Jan(4, 6, 20)));
+        await GivenCab(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var cab = await WhenDispatchAsks("Harbour");
+
+        ThenMatches(cab, new FreeCab(Cab7, 7, "Harbour", Jan(4, 6, 30)));
+    }
+
+    [Test]
     public async Task keeps_a_cab_s_place_when_it_loses_a_ride()
     {
         await GivenCab(Cab12,
@@ -268,6 +308,25 @@ public class FreeCabSpecs(FleetHost fleet) : FleetSpec(fleet)
             new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 7, 58, 30), Jan(4, 7, 58)),
             new OfferAccepted(Cab12, Offer2, Ride2, Jan(4, 7, 58, 20)),
             new CabReleased(Cab12, Ride2, "Customer cancelled", Jan(4, 7, 59)));
+        await GivenCab(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var cab = await WhenDispatchAsks("Harbour");
+
+        ThenMatches(cab, new FreeCab(Cab12, 12, "Harbour", Jan(4, 6, 0)));
+    }
+
+    [Test]
+    public async Task keeps_a_cab_s_place_after_a_yes_that_got_to_the_cab_late()
+    {
+        await GivenCab(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 7, 58, 30), Jan(4, 7, 58)),
+            new OfferAccepted(Cab12, Offer2, Ride2, Jan(4, 7, 58, 33)),
+            new CabReleased(Cab12, Ride2, "Too late", Jan(4, 7, 58, 37)));
         await GivenCab(Cab7,
             new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
             new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
@@ -346,6 +405,25 @@ public class FreeCabSpecs(FleetHost fleet) : FleetSpec(fleet)
             new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 7, 58, 30), Jan(4, 7, 58)),
             new ZoneEntered(Cab12, Shift1, "Harbour", Jan(4, 7, 58, 10)),
             new OfferDeclined(Cab12, Offer2, Ride2, Jan(4, 7, 58, 20)));
+        await GivenCab(Cab7,
+            new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
+            new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        var cab = await WhenDispatchAsks("Harbour");
+
+        ThenMatches(cab, new FreeCab(Cab12, 12, "Harbour", Jan(4, 6, 0)));
+    }
+
+    [Test]
+    public async Task keeps_a_cab_s_place_after_a_no_to_a_ride_in_another_zone_also_when_it_got_to_the_cab_late()
+    {
+        await GivenCab(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Airport", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 7, 58, 30), Jan(4, 7, 58)),
+            new ZoneEntered(Cab12, Shift1, "Harbour", Jan(4, 7, 58, 10)),
+            new OfferDeclined(Cab12, Offer2, Ride2, Jan(4, 7, 58, 33)));
         await GivenCab(Cab7,
             new CabCommissioned(Cab7, 7, Jan(1, 9, 0)),
             new ShiftStarted(Cab7, 7, Shift3, Driver9, 9, "Harbour", Jan(4, 6, 30)));

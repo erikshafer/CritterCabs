@@ -41,6 +41,7 @@ public class EveryEndpoint(FleetHost fleet)
     public static IEnumerable<(string, string, object)> AnswersToOffer1(Guid cab, Guid address) =>
     [
         ("POST", $"/cabs/{cab}/offers/{address}/accept", new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10))),
+        ("POST", $"/cabs/{cab}/offers/{address}/decline", new DeclineOffer(Cab12, Offer1, Jan(4, 8, 0, 10))),
     ];
 
     public static IEnumerable<(string, string, object)> CommandsToRide1(Guid cab, Guid address) =>

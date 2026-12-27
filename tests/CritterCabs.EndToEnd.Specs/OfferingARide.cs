@@ -15,7 +15,8 @@ namespace CritterCabs.EndToEnd.Specs;
 
 /// <summary>
 /// A customer's request in Dispatch ends as an offer in a cab of Fleet, the driver's yes goes back, and Dispatch's answer to it
-/// comes. So do the pick-up and the drop-off. What each side does with these is held by the specs of the slices. Here it is what crosses.
+/// comes. So do the pick-up and the drop-off. A no sends the ride to the next cab. What each side does with these is held by the
+/// specs of the slices. Here it is what crosses.
 /// </summary>
 [ClassDataSource<BothServices>(Shared = SharedType.PerTestSession)]
 [NotInParallel]
@@ -93,6 +94,26 @@ public class OfferingARide(BothServices services)
 
         var released = (CabReleased)await NextInFleetAsync();
         await Assert.That(released).IsEqualTo(new CabReleased(_cab, _ride, "Too late", released.ReleasedAt));
+    }
+
+    [Test]
+    public async Task A_no_sends_the_ride_to_the_next_cab()
+    {
+        var next = Guid.CreateVersion7();
+        await using var session = Fleet.LightweightSession();
+        session.Events.StartStream<Cab>(next,
+            new CabCommissioned(next, 7, DateTimeOffset.UtcNow),
+            new ShiftStarted(next, 7, Guid.CreateVersion7(), Guid.CreateVersion7(), 9, "Harbour", DateTimeOffset.UtcNow));
+        await session.SaveChangesAsync();
+        var offer = ((OfferReceived)_fleet.Last().Data).OfferId;
+        using var terminal = services.Terminal();
+
+        (await terminal.PostAsJsonAsync($"/cabs/{_cab}/offers/{offer}/decline", new DeclineOffer(_cab, offer, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
+
+        await Assert.That(async () => (await EventsAsync(Fleet, next)).Last().Data is OfferReceived received ? received.RideId : Guid.Empty)
+            .Eventually(ride => ride.IsEqualTo(_ride), TimeSpan.FromSeconds(20));
+        var turnedDown = (await EventsAsync(Dispatch, _ride)).Select(e => e.Data).OfType<OfferTurnedDown>().Single();
+        await Assert.That(turnedDown).IsEqualTo(new OfferTurnedDown(_ride, offer, _cab, "Driver", turnedDown.TurnedDownAt));
     }
 
     [Test]

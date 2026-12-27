@@ -21,7 +21,7 @@ public class TurnDownOfferSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
             new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
         GivenTheTimeIs(Jan(4, 8, 0, 11));
 
-        await WhenReceived(new TurnDownOffer(Ride1, Offer1, Cab12, "Driver"));
+        await WhenReceived(new CabNo { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}", DriverSaidNo = true });
 
         ThenEventsOn<Ride>(Ride1, new OfferTurnedDown(Ride1, Offer1, Cab12, "Driver", Jan(4, 8, 0, 11)));
         ThenMessageSent(new FindCab(Ride1, Offer1));

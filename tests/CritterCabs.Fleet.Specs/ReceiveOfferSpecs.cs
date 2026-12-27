@@ -59,6 +59,21 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task takes_the_next_offer_right_after_a_no()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 8, 0, 20), Jan(4, 7, 59, 50)),
+            new OfferDeclined(Cab12, Offer2, Ride2, Jan(4, 7, 59, 59)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        await WhenOffered(new ReceiveOffer(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+
+        ThenEventsOn<Cab>(Cab12, new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+    }
+
+    [Test]
     public async Task puts_a_second_offer_of_the_same_ride_to_the_cab()
     {
         await GivenEvents<Cab>(Cab12,

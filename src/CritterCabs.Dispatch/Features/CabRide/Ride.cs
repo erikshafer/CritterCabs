@@ -77,7 +77,9 @@ public class Ride : EventSourcedSaga
         if (!Looking) return (null, next);
 
         var now = time.GetUtcNow();
-        if (answer.Cab is not { } cab) return (null, next);
+
+        // An answer that was held up can name a cab whose driver has said no since. The look that came after that no has an answer of its own
+        if (answer.Cab is not { } cab || SaidNo.Contains(cab.CabId)) return (null, next);
 
         var offer = new RideOffered(Id, Guid.CreateVersion7(), cab.CabId, cab.CabNumber, now + OfferHolds);
         next.Add(new SendOffer(Id, offer.OfferId, offer.CabId, Zone, offer.HoldsUntil));
