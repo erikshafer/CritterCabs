@@ -135,6 +135,7 @@
 - **Ruled step.** A step taken only on a ruling, such as moving a pin.
 - **Ruling.** Erik's decision, recorded as one entry under `docs/rulings/`.
 - **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
+- **Screen.** What a cab's terminal shows its driver: what the cab is asked to do now, or why its ride is gone. In v1 it is an address to read, `/cabs/{cabId}/screen`, and no page.
 - **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
 - **Seeded fault.** A mistake put into a copy of a handoff or a model on purpose, to see whether a check finds it.
