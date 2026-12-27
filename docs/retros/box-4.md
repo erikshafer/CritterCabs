@@ -58,7 +58,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 ## Watch next
 
 - What v1 knows and has not settled is in `docs/open-items.md`. Most of it comes due when a program first uses the services, when they first run on more than one PC, or when data is first kept.
-- Nothing in the repo drives the company. Whoever starts it sends each request by hand.
+- Nothing in the repo drives the company. Whoever starts it sends each request by hand, until there is a simulator.
 - The mended test has not run on Windows yet.
 
 ## Worth a post
@@ -70,4 +70,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 
 ## Put to Erik
 
-Two cards at the close: what comes after v1, and whether CritterCards' rule of thumb becomes a rule here.
+Two cards at the close, and `docs/rulings/box-4.md` has both. Erik picked the option that Claude had recommended on each.
+
+- **What comes after v1:** write it up first. The other choices were a simulator that runs the company by itself, tidying up on the next Wolverine, and a new phase such as fares. Erik also asked to pin the simulator, for when it makes sense.
+- **CritterCards' rule of thumb:** two commands that can write one event stream get a spec or a test of the two at the same instant, in handoffs from now on. Leaving it out was the other choice. The rule would not have caught this repo's worst race, one driver in two cabs, since those were two streams.

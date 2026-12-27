@@ -12,7 +12,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each ha
 
 ## What comes next
 
-Erik rules what comes after v1. Until then nothing is planned. Whatever it is, its first handoff reads its group in `docs/open-items.md` first.
+V1 is written up first: the first posts come out of the four retrospectives, and no code is planned meanwhile. Drafts stay out of this repo. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
 ## Ledger
 
@@ -61,4 +61,4 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 
 ## Pinned list
 
-Nothing is pinned.
+- Build a simulator: customers and drivers that run the company by themselves, so that one command shows rides, noes and a killed copy. It has to cope with the waits under "When something first runs outside the specs" in `docs/open-items.md`. Comes up again once the first posts are out, or when a talk needs a live demo, whichever is first. (Erik asked for the pin on 2026-12-27. When it comes up again is Claude's proposal.)
