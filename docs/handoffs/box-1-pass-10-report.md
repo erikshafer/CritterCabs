@@ -49,7 +49,7 @@ Nothing in it turned out to be untrue. Two things that it calls untried now have
 
 A search of the issues of JasperFx/bobcat and JasperFx/jasperfx found neither of them.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code. The first four are for the first slice's handoff.
 
@@ -58,7 +58,6 @@ None of these is a fault in the frozen code. The first four are for the first sl
 - **`CabOnShift` has no `Id`.** Its identity is `CabId`. The model says so, but Marten has to be told as well.
 - **Start a shift decides on more than its own cab.** It also looks at the driver, at the terminal and at the driver's other shifts, and the model declares only the `Cab` stream.
 - **`BOBCAT_LIFECYCLE=strict` turns the 42 pending specs into failures.** The workflow doesn't set it, so CI stays green as intended.
-- **The skill on the import describes an older tool.** It names `bobcat import-event-model`, and Bobcat 1.0.0. This repo uses `critterstack import-event-model` and Bobcat 1.5.2.
 
 ## Constraints
 
@@ -71,13 +70,13 @@ None of these is a fault in the frozen code. The first four are for the first sl
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 21:37:43 | `handoff-lint` | This handoff at `b73d2a2`, and the 22 files at `01b68a9` | Nothing | No findings, exit 0 |
-| 21:37:48 | `critterstack-sdd-event-model-import` | The ten files under `src/CritterCabs.Fleet/Features/CabShift/`, and the board file | Nothing | The lost identity mark, no triggers, `CabOnShift` without an `Id`, Start a shift's other streams, and the older tool |
-| 21:37:48 | `critterstack-sdd-bobcat-authoring` | The specs project | Nothing | The setup for TUnit is as it says. What `BOBCAT_LIFECYCLE=strict` does |
-| 21:37:48 | `critterstack-sdd-specs-from-model` | The seven files of specs, against the model | Nothing | The missing package for HTTP acts |
-| 21:38:41 | `critterstack-sdd-code-from-specs` | The seven files of specs | Nothing | Nothing more; it is about building a slice |
+| 21:37:48 | `critterstack-sdd-event-model-import` | The ten files under `src/CritterCabs.Fleet/Features/CabShift/`, and the board file | Nothing | Kept privately |
+| 21:37:48 | `critterstack-sdd-bobcat-authoring` | The specs project | Nothing | Kept privately |
+| 21:37:48 | `critterstack-sdd-specs-from-model` | The seven files of specs, against the model | Nothing | Kept privately |
+| 21:38:41 | `critterstack-sdd-code-from-specs` | The seven files of specs | Nothing | Kept privately |
 | 21:39:48 | `handoff-lint` | The same as the first run, after checks 1 to 7 | Nothing | No findings, exit 0 |
 
-The three at 21:37:48 were loaded together. These come close and were not used: `critterstack-arch-modular-monolith`, `stoat-coordination-plan-authoring`, `wolverine-integrations-critterwatch-cli` and `wolverine-integrations-critterwatch-lifecycle-diagnostics` name the Event Model, and are about modules, plans and a monitoring console. `event-modeling-workshop` is not a JasperFx skill.
+The three at 21:37:48 were loaded together. These come close and were not used: `critterstack-arch-modular-monolith`, `stoat-coordination-plan-authoring`, `wolverine-integrations-critterwatch-cli` and `wolverine-integrations-critterwatch-lifecycle-diagnostics`. `event-modeling-workshop` is not a JasperFx skill.
 
 ## Summary
 

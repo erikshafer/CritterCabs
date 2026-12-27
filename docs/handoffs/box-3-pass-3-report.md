@@ -43,24 +43,21 @@ Nothing in the handoff turned out to be untrue. **The handoff on Windows, and As
 - **So one path is still not tried on Windows:** a PC with no `aspire` on it, where the first build downloads Aspire's command line, 180 MB, within 120 seconds. That build was not slow here: 14 seconds, packages included. An update of the installed `aspire` would bring the dashboard in line with the AppHost.
 - The table of "Tried by hand", the 20 faults, the 12 starts of Fleet and the 20 runs of the suite were not repeated. The handoff's numbers for them are from its own trials. What CritterWatch's and Aspire's pages show was not looked at in a browser. That both services and the console hear each other is held by the third new test, which passed.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file. All come from reading, but for the versions, which `dotnet list package` showed.
 
-- **CritterWatch can't link a message to the events it saved.** `wolverine-integrations-critterwatch-setup` says that Marten 10 keeps no correlation and causation ids on events unless told to, and that CritterWatch's conversation view and its filters on them stay empty without. Neither service turns them on. It is two lines in each `Program.cs`, and costs a little on each append. The slices that cross between the services come next, so this is the one worth a decision. It is not in `docs/open-items.md`.
-- **Wolverine has a package for most of `Defaults.cs`.** `wolverine-integrations-aspire` names `WolverineFx.ServiceDefaults`, which is on NuGet at 7.4.2. It registers the logs, traces and measurements of the whole stack, and health checks that ask whether Wolverine runs and listens. It would not replace the rule on which traces start, nor the reports to CritterWatch. The handoff doesn't mention it, also not under "Not chosen".
+- **CritterWatch can't link a message to the events it saved.** Neither service saves correlation and causation ids on events, so CritterWatch's conversation view and its filters on them stay empty. It is two lines in each `Program.cs`, and costs a little on each append. The slices that cross between the services come next, so this is the one worth a decision. It is not in `docs/open-items.md`.
+- **Wolverine has a package for most of `Defaults.cs`.** `WolverineFx.ServiceDefaults` is on NuGet at 7.4.2. It registers the logs, traces and measurements of the whole stack, and health checks that ask whether Wolverine runs and listens. It would not replace the rule on which traces start, nor the reports to CritterWatch. The handoff doesn't mention it, also not under "Not chosen".
 - **`/health` says only that the service answers.** No check is registered, so it doesn't ask Wolverine or the database. The package above has such checks. Whether they would cover the 13 seconds until a cab takes a message was not tried.
-- **Marten's own measurements don't reach the dashboard.** `wolverine-observability-opentelemetry-setup` lists a meter and a source named `Marten`. `Defaults.cs` registers `Wolverine*`, which covers CritterWatch's meter too, but not Marten's.
-- **The versions line up.** `wolverine-integrations-critterwatch-setup` warns that a console with mixed versions of Wolverine crashes at start. Every project here resolves WolverineFx 7.4.2, JasperFx 3.38.1 and, where it is used, Marten 10.7.0. The skill also asks for the very version that CritterWatch was built on, which is 7.2.0 for 2.1.0. That is stricter than it needs to be: the console runs on 7.4.2.
-- **The way the services report is the skill's own.** Both addresses name the batch route, the routes are mapped on both sides, and there is one console. The skill confirms the cost that the handoff names: reports sent while the console is down are lost.
-- **The tests give the company 2 minutes to start.** `wolverine-testing-with-aspire` advises 5, for a first run that has to pull the image of PostgreSQL. It was on this PC already, and CI passed in 1 minute 27 seconds in all.
-- **Staying on Aspire 13.6,** which two of the skills advise, is known.
+- **Marten's own measurements don't reach the dashboard.** `Defaults.cs` registers `Wolverine*`, which covers CritterWatch's meter too, but not Marten's.
+- **The versions line up.** Every project here resolves WolverineFx 7.4.2, JasperFx 3.38.1 and, where it is used, Marten 10.7.0. The console runs on 7.4.2.
+- **The services report over the batch route.** Both addresses name it, the routes are mapped on both sides, and there is one console. Reports sent while the console is down are lost, as the handoff says.
+- **The tests give the company 2 minutes to start.** The image of PostgreSQL was on this PC already, and CI passed in 1 minute 27 seconds in all.
 
 ### On JasperFx products
 
 - **No new bug or gap was found in the products,** so there is no new draft. The known one, `AddCritterWatch<TProject>` on Aspire 17, is with the others that wait.
-- **A gap in the skills:** `wolverine-integrations-aspire` and `wolverine-testing-with-aspire` know Aspire 17 only as "not built against yet". They have nothing on `Aspire.Hosting.Dotnet` and `AddDotnetProject`, which this AppHost uses.
-- **`critterwatch-install` on Erik's PC is out of date.** It is a playbook for CritterWatch 0.9, written in June, and it says that it comes before JasperFx's own skill on the subject. It knows only RabbitMQ. A thread that follows it would go wrong with 2.1.0.
 
 ## Constraints
 
@@ -73,13 +70,13 @@ None of these is a fault in the frozen code, and none changed a file. All come f
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 03:00:53 | `handoff-lint` | This handoff at `746e162`, and the 15 files at `34910f1` | Nothing | No findings, exit 0 |
-| 03:02:47 | `wolverine-integrations-aspire` | `AppHost/Program.cs`, its project and launch settings, `Defaults.cs` | Nothing | Wolverine has a package for most of `Defaults.cs`. `/health` asks only whether the service answers |
-| 03:02:47 | `wolverine-testing-with-aspire` | `WholeCompany.cs` | Nothing | It advises 5 minutes for a first start, not 2 |
-| 03:02:47 | `wolverine-observability-opentelemetry-setup` | `Defaults.cs` | Nothing | Marten's meter and source are not registered |
-| 03:02:47 | `critterwatch-install` | `Console/Program.cs`, `Defaults.cs` | Nothing | Written for CritterWatch 0.9, so nothing of it applies |
-| 03:02:56 | `wolverine-integrations-critterwatch-setup`, its parts on versions, the monitored side, HTTP and Aspire | `Console/Program.cs` and its project, `Defaults.cs`, `AppHost/Program.cs`, both services' `Program.cs` | Nothing | Events carry no correlation or causation ids. The versions and the HTTP addresses are right |
+| 03:02:47 | `wolverine-integrations-aspire` | `AppHost/Program.cs`, its project and launch settings, `Defaults.cs` | Nothing | Kept privately |
+| 03:02:47 | `wolverine-testing-with-aspire` | `WholeCompany.cs` | Nothing | Kept privately |
+| 03:02:47 | `wolverine-observability-opentelemetry-setup` | `Defaults.cs` | Nothing | Kept privately |
+| 03:02:47 | `critterwatch-install` | `Console/Program.cs`, `Defaults.cs` | Nothing | Kept privately |
+| 03:02:56 | `wolverine-integrations-critterwatch-setup` | `Console/Program.cs` and its project, `Defaults.cs`, `AppHost/Program.cs`, both services' `Program.cs` | Nothing | Kept privately |
 
-The times are those of the commands that read the skills. No skill has Wolverine's HTTP transport as its subject; `wolverine-integrations-critterwatch-setup` covers it for CritterWatch. These come close and were not used: the other thirteen skills named `wolverine-integrations-critterwatch-…` and `critterstack-projection-troubleshooting`, which are on working with a console that runs, not on setting one up; `wolverine-observability-metrics-and-auditing`, `wolverine-observability-grafana-dashboard-templates` and `wolverine-observability-command-line-diagnostics`, on Prometheus, Grafana and the command line; `wolverine-messaging-recurring-schedules`, `critterstack-troubleshooting-multi-tenancy`, `wolverine-troubleshooting-http` and `wolverine-troubleshooting-transports`, which only touch on these subjects; and `fisher-setup-and-decision-guide` and `polecat-setup-and-decision-guide`, on other stores.
+The times are those of the commands that read the skills. These come close and were not used: the other thirteen skills named `wolverine-integrations-critterwatch-…`, `critterstack-projection-troubleshooting`, `wolverine-observability-metrics-and-auditing`, `wolverine-observability-grafana-dashboard-templates`, `wolverine-observability-command-line-diagnostics`, `wolverine-messaging-recurring-schedules`, `critterstack-troubleshooting-multi-tenancy`, `wolverine-troubleshooting-http`, `wolverine-troubleshooting-transports`, `fisher-setup-and-decision-guide` and `polecat-setup-and-decision-guide`.
 
 ## Summary
 

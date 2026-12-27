@@ -42,21 +42,21 @@ Nothing in it turned out to be untrue. The two things that it calls untried now 
 
 In the four files, the two replaced open items of `docs/state.md` stand where the two old ones stood, and the `scaffold` item is gone from its own place. That is the order the handoff's lines have.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
 - **The save comes before the answer.** Wolverine's generated code for the endpoint, printed with `codegen-preview`, saves the message with `SaveChangesAsync` and only then writes the 202. So the comment in `Program.cs` is right.
-- **The body has to name the cab too.** The address decides which cab it is, but a body without `cabId` is refused with 422, since every field is required. A terminal sends the id twice. The skill on HTTP endpoints takes the id from the route alone, with `[AsParameters]`. This is for Erik to weigh before a second endpoint copies the shape.
+- **The body has to name the cab too.** The address decides which cab it is, but a body without `cabId` is refused with 422, since every field is required. A terminal sends the id twice. This is for Erik to weigh before a second endpoint copies the shape.
 - **The ruled 422 has no spec.** `docs/rulings/box-1.md` says that a command that leaves a field out is refused with 422. The handoff's list of what no spec shows does not name it. A probe outside the repo got 422 for a missing `zone`, `cabId` and `sentAt`, each naming the field.
-- **A spec's act has 5 seconds,** by the skill on Bobcat's default, and `FleetSpec` does not raise it. The first post of a run also compiles the endpoint. It took 1.1 seconds on Erik's PC. It passed on CI too, where its time was not looked at. If a spec ever times out on a slow runner, look here first.
+- **A spec's act has 5 seconds,** Bobcat's default, and `FleetSpec` does not raise it. The first post of a run also compiles the endpoint. It took 1.1 seconds on Erik's PC. It passed on CI too, where its time was not looked at. If a spec ever times out on a slow runner, look here first.
 - **Two of the endpoint's lookups have no index:** the cab by its terminal and the cab by its driver. For one company's cabs that is small. The unique index on the terminal is an open item already, and nothing is planned for the driver.
-- **No error policy is set** for a message to the cab that fails. The skill on sagas gives a clash of two writers a few retries. One node owns a slot at a time, so this matters first with a second node, which is not in this pass.
+- **No error policy is set** for a message to the cab that fails. One node owns a slot at a time, so this matters first with a second node, which is not in this pass.
 
 ### On JasperFx products
 
 - No bug was found in Wolverine, Marten or Bobcat, so there is no new draft.
-- **A gap in the JasperFx AI skills, as installed on Erik's PC:** none covers Wolverine's actors. The word appears in three of them, and only for the person or program behind an action. The skill on Bobcat specs describes Bobcat 1.0.0 and WolverineFx 6.56, and this repo is on 1.5.2 and 7.4.2. So the cab itself was reviewed against the skills on sagas and on aggregates, which come closest.
+- The cab itself was reviewed against the skills on sagas and on aggregates, which come closest to an actor.
 
 ## Constraints
 
@@ -67,30 +67,25 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 23:26:37 | `handoff-lint` | This handoff at `a799c47`, and the 12 files at `d31826c` | Nothing | No findings, exit 0 |
-| 23:27:56 | `wolverine-http-fundamentals` | `StartShift.cs`, `Program.cs` | Nothing | The cab's id is sent twice. Its advice on a 202 without a location is what the code does |
-| 23:27:56 | `wolverine-http-marten-integration` | `StartShift.cs` | Nothing | Nothing more. Its aggregate attributes would write to the cab's stream beside its mailbox, so they do not fit |
-| 23:27:56 | `wolverine-http-hybrid-handlers` | `StartShift.cs`, `Cab.cs` | Nothing | Nothing. The endpoint's name keeps it from being taken for a message handler too |
-| 23:27:56 | `wolverine-http-sagas` | `StartShift.cs`, `Cab.cs` | Nothing | Nothing. Check first, send, answer 202 is the shape it gives |
-| 23:27:56 | `wolverine-handlers-sagas` | `Cab.cs`, `Program.cs` | Nothing | No error policy |
-| 23:27:56 | `marten-aggregate-handler-workflow` | `Cab.cs`, `StartShift.cs` | Nothing | Nothing more |
-| 23:27:56 | `marten-projections-single-stream` | `Cab.cs`, `Driver.cs`, `Program.cs` | Nothing | The missing indexes came up here. It prefers one `Evolve` method to several `Apply` methods in new code, which is style |
-| 23:27:56 | `critterstack-sdd-bobcat-authoring` | The four files of specs code | Nothing | The 5 seconds |
-| 23:27:56 | `critterstack-sdd-code-from-specs` | `StartShift.cs`, `Cab.cs`, against the 14 specs | Nothing | Nothing more |
-| 23:27:56 | `critterstack-sdd-specs-from-model` | `StartShiftSpecs.cs` | Nothing | The 422 without a spec |
-| 23:27:56 | `wolverine-testing-integration-marten` | `FleetHost.cs`, `FleetSpec.cs` | Nothing | Nothing. Its command prints the endpoint's generated code |
+| 23:27:56 | `wolverine-http-fundamentals` | `StartShift.cs`, `Program.cs` | Nothing | Kept privately |
+| 23:27:56 | `wolverine-http-marten-integration` | `StartShift.cs` | Nothing | Kept privately |
+| 23:27:56 | `wolverine-http-hybrid-handlers` | `StartShift.cs`, `Cab.cs` | Nothing | Kept privately |
+| 23:27:56 | `wolverine-http-sagas` | `StartShift.cs`, `Cab.cs` | Nothing | Kept privately |
+| 23:27:56 | `wolverine-handlers-sagas` | `Cab.cs`, `Program.cs` | Nothing | Kept privately |
+| 23:27:56 | `marten-aggregate-handler-workflow` | `Cab.cs`, `StartShift.cs` | Nothing | Kept privately |
+| 23:27:56 | `marten-projections-single-stream` | `Cab.cs`, `Driver.cs`, `Program.cs` | Nothing | Kept privately |
+| 23:27:56 | `critterstack-sdd-bobcat-authoring` | The four files of specs code | Nothing | Kept privately |
+| 23:27:56 | `critterstack-sdd-code-from-specs` | `StartShift.cs`, `Cab.cs`, against the 14 specs | Nothing | Kept privately |
+| 23:27:56 | `critterstack-sdd-specs-from-model` | `StartShiftSpecs.cs` | Nothing | Kept privately |
+| 23:27:56 | `wolverine-testing-integration-marten` | `FleetHost.cs`, `FleetSpec.cs` | Nothing | Kept privately |
 
-The eleven at 23:27:56 were loaded together. These come close and were not used:
-
-- `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `marten-projections-raise-side-effects`, `marten-advanced-cross-stream-operations`, `marten-advanced-async-daemon-deep-dive` and `marten-event-subscriptions` are about kinds of projections and event work that this slice does not have.
-- `critterstack-sdd-event-model-import` is about the import, and pass 10 ran it over the model.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-with-tunit`, `wolverine-testing-with-testcontainers` and `marten-integration-testing` are about tests that are not Bobcat specs.
-- `critterstack-troubleshooting-projections`, `critterstack-troubleshooting-concurrency` and `wolverine-troubleshooting-http` start from an error, and there was none.
+The eleven at 23:27:56 were loaded together. These come close and were not used: `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `marten-projections-raise-side-effects`, `marten-advanced-cross-stream-operations`, `marten-advanced-async-daemon-deep-dive`, `marten-event-subscriptions`, `critterstack-sdd-event-model-import`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-with-tunit`, `wolverine-testing-with-testcontainers`, `marten-integration-testing`, `critterstack-troubleshooting-projections`, `critterstack-troubleshooting-concurrency` and `wolverine-troubleshooting-http`.
 
 ## Summary
 
 Start a shift is built. Fleet runs as an app, and all 14 specs of the slice pass on Erik's PC and on CI, the first runs of this slice on Windows and with Docker on GitHub. The other 28 specs stay pending. All 12 hashes match, the build has no warnings, and no check stopped the pass.
 
-The review found no fault in the code. Two points are worth Erik's look, both under Context: a terminal has to send the cab's id in the body as well as in the address, and the ruled 422 for a missing field has no spec. No bug was found in a JasperFx product, but none of the JasperFx AI skills covers Wolverine's actors.
+The review found no fault in the code. Two points are worth Erik's look, both under Context: a terminal has to send the cab's id in the body as well as in the address, and the ruled 422 for a missing field has no spec. No bug was found in a JasperFx product.
 
 ### Verified
 

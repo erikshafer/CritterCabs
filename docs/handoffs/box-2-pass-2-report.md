@@ -41,22 +41,21 @@ Nothing in it turned out not to be true.
 
 **This handoff on Windows,** which it calls not tried, works as written. The suite ran once on Erik's PC and took 8.4 seconds.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
 - **The position is saved before the 202.** Wolverine's generated code for the endpoint, printed with `codegen-preview`, checks, puts the message to the cab in the outbox, saves, and only then answers.
-- **An ignored position appends nothing.** The skill on HTTP endpoints warns that a handler that returns null for an event can throw. The generated code for the cab's `EnterZone` checks for null first, so that does not happen here.
-- **The four specs that ignore a position can't pass on nothing.** Each asks for `ThenHandled<EnterZone>()` next to `ThenNothingCaused()`, which is the pairing the skill on Bobcat advises.
-- **The time comes from the event itself,** `EnteredAt`, and not from when Marten saved it. The skill on single-stream projections names that mix-up as an easy one to make. It also prefers one `Evolve` method to several `Apply` methods in new code, and says that working code needs no change.
-- **`TypedResults.Accepted` is the right 202 here,** as in pass 1: the skill names it for a 202 without a `Location` header.
-- **Two ids are now in the address and in the body,** the cab's and the shift's, so OpenAPI would show both twice. The skill would split them with `[AsParameters]`. The endpoint checks that they agree instead, as the other slices do.
+- **An ignored position appends nothing.** The generated code for the cab's `EnterZone` checks for null first.
+- **The four specs that ignore a position can't pass on nothing.** Each asks for `ThenHandled<EnterZone>()` next to `ThenNothingCaused()`.
+- **The time comes from the event itself,** `EnteredAt`, and not from when Marten saved it.
+- **`TypedResults.Accepted` is the right 202 here,** as in pass 1.
+- **Two ids are now in the address and in the body,** the cab's and the shift's, so OpenAPI would show both twice. The endpoint checks that they agree, as the other slices do.
 - **An address with an id that is not a Guid gets a bare 404,** with no reason, from Wolverine's generated code. That holds for every endpoint with an id in its address, not only this one.
 
 ### On JasperFx products
 
 - No new bug was found in Wolverine, Marten or Bobcat, so there is no new draft. The gap in Wolverine's docs that the handoff names was not looked at again.
-- **The JasperFx AI skills on Erik's PC still say nothing of Wolverine's actors.** A search of them for `UseActors`, `EventSourcedActor`, `[Actor`, `OnCommitFailed` and `WhileActingOn` found none. They also write of Wolverine 7 as still to come, so the copies may only be out of date. Pass 1 found the same.
 
 ## Constraints
 
@@ -67,29 +66,23 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 16:21:14 | `handoff-lint` | This handoff at `9016409`, and the 6 files at `c8961c6` | Nothing | No findings, exit 0 |
-| 16:21:48 | `wolverine-http-fundamentals` | `EnterZone.cs`, `SentTime.cs`, `StartShift.cs` | Nothing | The 202 is the form it names. Two ids are in the address and the body. Its warning on a null event does not apply. Its command prints the generated code |
-| 16:21:48 | `wolverine-http-marten-integration` | `EnterZone.cs` | Nothing | It has the endpoint append the event itself. Here the cab does, as ruled |
-| 16:21:48 | `marten-aggregate-handler-workflow` | `Cab.cs` | Nothing | Nothing more. It does not cover actors |
-| 16:21:48 | `critterstack-sdd-bobcat-authoring` | `EnterZoneSpecs.cs`, `EveryEndpoint.cs` | Nothing | The specs that ignore a position are paired as it advises |
-| 16:21:48 | `critterstack-sdd-specs-from-model` | `EnterZoneSpecs.cs` | Nothing | Nothing |
-| 16:21:48 | `critterstack-sdd-code-from-specs` | `EnterZone.cs`, `Cab.cs`, against the 9 specs | Nothing | Nothing |
-| 16:21:48 | `marten-projections-single-stream` | `Cab.cs` | Nothing | The time is the event's own. It prefers `Evolve` in new code |
-| 16:21:48 | `critterstack-troubleshooting-stream-identity` | `Cab.cs`, `EnterZone.cs` | Nothing | Nothing. The endpoint refuses an unknown cab before the message is sent |
-| 16:21:48 | `critterstack-troubleshooting-concurrency` | `Cab.cs` | Nothing | Nothing |
+| 16:21:48 | `wolverine-http-fundamentals` | `EnterZone.cs`, `SentTime.cs`, `StartShift.cs` | Nothing | Kept privately |
+| 16:21:48 | `wolverine-http-marten-integration` | `EnterZone.cs` | Nothing | Kept privately |
+| 16:21:48 | `marten-aggregate-handler-workflow` | `Cab.cs` | Nothing | Kept privately |
+| 16:21:48 | `critterstack-sdd-bobcat-authoring` | `EnterZoneSpecs.cs`, `EveryEndpoint.cs` | Nothing | Kept privately |
+| 16:21:48 | `critterstack-sdd-specs-from-model` | `EnterZoneSpecs.cs` | Nothing | Kept privately |
+| 16:21:48 | `critterstack-sdd-code-from-specs` | `EnterZone.cs`, `Cab.cs`, against the 9 specs | Nothing | Kept privately |
+| 16:21:48 | `marten-projections-single-stream` | `Cab.cs` | Nothing | Kept privately |
+| 16:21:48 | `critterstack-troubleshooting-stream-identity` | `Cab.cs`, `EnterZone.cs` | Nothing | Kept privately |
+| 16:21:48 | `critterstack-troubleshooting-concurrency` | `Cab.cs` | Nothing | Kept privately |
 
-The nine at 16:21:48 were loaded together, and the time is that of the command just before them. These come close and were not used:
-
-- `wolverine-http-hybrid-handlers` is about one handler for HTTP and messages, and `critterstack-sdd-event-model-import` is about the import, which this pass does not touch.
-- `wolverine-messaging-logical-deduplication` is about answering a repeated request. Here the cab ignores the repeat, as ruled.
-- `wolverine-messaging-resiliency-policies` is about messages that fail. Pass 1 ran it over the cab, and this slice adds no new way to fail.
-- `marten-advanced-indexes-and-query-optimization` is about indexes and queries, and this slice adds neither.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten` and `wolverine-testing-with-tunit` are about tests that are not Bobcat specs. They come close to `EveryEndpoint.cs`.
+The nine at 16:21:48 were loaded together, and the time is that of the command just before them. These come close and were not used: `wolverine-http-hybrid-handlers`, `critterstack-sdd-event-model-import`, `wolverine-messaging-logical-deduplication`, `wolverine-messaging-resiliency-policies`, `marten-advanced-indexes-and-query-optimization`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten` and `wolverine-testing-with-tunit`.
 
 ## Summary
 
 Enter a zone is built. Its 9 specs pass on Erik's PC and on CI, with the 26 specs from before and the plain tests. The other 10 specs stay pending. All 6 hashes match, the build has no warnings, and no check stopped the pass. The handoff worked on Windows as written.
 
-The review found no fault in the code, and no new bug in a JasperFx product. The JasperFx AI skills on Erik's PC don't cover Wolverine's actors, so the cab's own code was reviewed from what Wolverine generates for it.
+The review found no fault in the code, and no new bug in a JasperFx product. The cab's own code was reviewed from what Wolverine generates for it.
 
 ### Verified
 

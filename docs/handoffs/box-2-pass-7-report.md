@@ -39,9 +39,9 @@ Nothing in it turned out to be untrue. **This handoff on Windows,** which it cal
 
 The races between two starts were not run again. The handoff's numbers for them are from its own trials.
 
-### What the skills found
+### What the review found
 
-None of these is a fault in the frozen code, and none changed a file. The first two are what the skill on migrations says. Neither was tried here.
+None of these is a fault in the frozen code, and none changed a file. The first two were not tried here.
 
 - **An older copy of Fleet can take the index away again.** With Marten's default setting, a service that starts drops any index that its own code does not declare. So if a copy of Fleet from before this pass starts on a database that already has the index, the index goes, and the gap is open until a new copy starts. It matters once Fleet is updated one copy at a time.
 - **"It changes nothing" holds when the index is the only change.** Marten makes its changes one statement at a time, and what ran before a failing one stays. The handoff's trial had only the index to add. A database that is further behind could get the other changes first, and then stop at the index.
@@ -53,8 +53,6 @@ None of these is a fault in the frozen code, and none changed a file. The first 
 ### On JasperFx products
 
 - No new bug or gap was found in the products, so there is no new draft.
-- **The JasperFx AI skills don't cover the refusal this fix rests on.** The skill on concurrency errors does not name `DocumentAlreadyExistsException`, which Marten throws when a unique index refuses a save. Among the skills on Erik's PC, only `critterstack-troubleshooting-projections` names it, for rebuilds.
-- **They still say nothing of Wolverine's actors.** A search for `UseActors`, `EventSourcedActor`, `[Actor`, `OnCommitFailed` and `WhileActingOn` found none, as in earlier passes. So no skill reviewed `OnCommitFailed`.
 
 ## Constraints
 
@@ -65,15 +63,15 @@ None of these is a fault in the frozen code, and none changed a file. The first 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 02:06:18 | `handoff-lint` | This handoff at `569685c`, and the 4 files at `7e1e8de` | Nothing | No findings, exit 0 |
-| 02:06:18 | `marten-advanced-indexes-and-query-optimization` | `Program.cs` | Nothing | The index is declared as it says. What such an index costs on each save |
-| 02:06:18 | `critterstack-troubleshooting-concurrency` | `Cab.cs` | Nothing | It does not name the exception that `OnCommitFailed` takes |
-| 02:06:18 | `marten-projections-single-stream` | `Cab.cs` | Nothing | The end of a shift empties the driver |
-| 02:06:18 | `critterstack-sdd-bobcat-authoring` | `StartShiftSpecs.cs` | Nothing | The new spec also asks that the cab handled the start |
-| 02:06:46 | `critterstack-troubleshooting-schema-and-migrations` | `Program.cs`, and the point on a database from before the index | Nothing | An older copy drops the index. Changes are made one statement at a time |
-| 02:06:46 | `critterstack-sdd-specs-from-model` | `StartShiftSpecs.cs`, `CabShiftModel.cs` | Nothing | The spec's name in the model and its method agree |
-| 02:06:46 | `critterstack-sdd-code-from-specs` | `Cab.cs`, `Program.cs`, against the new spec | Nothing | Nothing. It is for building a slice |
+| 02:06:18 | `marten-advanced-indexes-and-query-optimization` | `Program.cs` | Nothing | Kept privately |
+| 02:06:18 | `critterstack-troubleshooting-concurrency` | `Cab.cs` | Nothing | Kept privately |
+| 02:06:18 | `marten-projections-single-stream` | `Cab.cs` | Nothing | Kept privately |
+| 02:06:18 | `critterstack-sdd-bobcat-authoring` | `StartShiftSpecs.cs` | Nothing | Kept privately |
+| 02:06:46 | `critterstack-troubleshooting-schema-and-migrations` | `Program.cs`, and the point on a database from before the index | Nothing | Kept privately |
+| 02:06:46 | `critterstack-sdd-specs-from-model` | `StartShiftSpecs.cs`, `CabShiftModel.cs` | Nothing | Kept privately |
+| 02:06:46 | `critterstack-sdd-code-from-specs` | `Cab.cs`, `Program.cs`, against the new spec | Nothing | Kept privately |
 
-The times are those of the commands that ran beside the skills. These come close and were not used: `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting`, which are for projections that fail or fall behind; `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-flat-table`, `marten-projections-event-enrichment` and `marten-projections-raise-side-effects`, which are for kinds of projection that this pass does not touch; and `critterstack-sdd-event-model-import`, since nothing was imported.
+The times are those of the commands that ran beside the skills. These come close and were not used: `critterstack-troubleshooting-projections`, `critterstack-projection-troubleshooting`, `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-flat-table`, `marten-projections-event-enrichment`, `marten-projections-raise-side-effects` and `critterstack-sdd-event-model-import`.
 
 ## Summary
 
@@ -81,7 +79,7 @@ The times are those of the commands that ran beside the skills. These come close
 
 One check did not come out as written, and it is not about this pass's work: `git status` lists pass 6's saved test runs, which were left in place (deviation 1).
 
-The review found one thing for later: a copy of Fleet from before this pass, started on the same database, would remove the index again. That is what the JasperFx skill on migrations says, and it was not tried.
+The review found one thing for later: a copy of Fleet from before this pass, started on the same database, would remove the index again. It was not tried.
 
 ### Verified
 

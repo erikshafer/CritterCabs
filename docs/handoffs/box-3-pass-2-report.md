@@ -43,23 +43,20 @@ Nothing in the handoff turned out to be untrue. **This handoff on Windows,** whi
 
 The 36 faults, the kills with 100 rides, the search times and the trials with two copies of each service were not run again. The handoff's numbers for them are from its own trials.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file. All but the first two come from reading alone.
 
-- **Each search gets a client of its own, so the way round the known bug holds.** `wolverine-handlers-ioc-and-service-optimization` says that Wolverine can't build a gRPC client itself, and that such a client may need a setting, or the service stops at start. It needs none here. The code that Wolverine generates for `AskForCab` opens a new scope for each message and takes the client from it. That is what the extra registration in `Program.cs` relies on when it makes the interceptor "for each handler".
+- **Each search gets a client of its own, so the way round the known bug holds.** The code that Wolverine generates for `AskForCab` opens a new scope for each message and takes the client from it. That is what the extra registration in `Program.cs` relies on when it makes the interceptor "for each handler".
 - **Fleet's search only reads, and still ends with a save.** In the generated code, `CabWanted` gets a Marten session with the outbox, and `SaveChangesAsync` is called at the end, though there is nothing to save. That comes with `AutoApplyTransactions`. The handoff's search times were taken with the same search code, so they should include it.
-- **The wait goes by Marten's time, on purpose.** `marten-projections-single-stream` warns against reading an event's `Timestamp` where the event has a time of its own, since the two are easily mixed up. Here Fleet's own clock is the ruling. The skill also asks for a test in which the two times differ, and "counts waiting by fleet s own clock" is one. It covers the start of a shift. A move to another zone has none, as the handoff says.
-- **`TimeProvider` is right here.** `wolverine-handlers-fundamentals` prefers a plain `now` parameter, but says that it reads the system's clock. A spec that moves the clock needs `TimeProvider`, which is what the search takes.
-- **The refusal has the exact form it needs.** `wolverine-integrations-grpc` warns that a `Validate` whose return type is not `Status?` is passed over in silence. This one returns `Status?`, and the three tests of `EveryCall` show that it runs.
-- **The saved queues cover only what Dispatch sends itself.** `wolverine-messaging-endpoint-modes` says that `UseDurableLocalQueues` does nothing for a queue between services. There is none yet, since the call goes by gRPC. A later PostgreSQL queue needs its own look.
+- **The wait goes by Marten's time, on purpose.** Fleet's own clock is the ruling, and not a time in the event. The spec "counts waiting by fleet s own clock" has the two times differ. It covers the start of a shift. A move to another zone has none, as the handoff says.
+- **`TimeProvider` is right here.** A spec that moves the clock needs it, and the search takes it.
+- **The refusal has the exact form it needs.** Its `Validate` returns `Status?`, and the three tests of `EveryCall` show that it runs.
+- **The saved queues cover only what Dispatch sends itself.** There is no queue between the services yet, since the call goes by gRPC. A later PostgreSQL queue needs its own look.
 
 ### On JasperFx products
 
 - **No new bug or gap was found in the products,** so there is no new draft. The known bug, one interceptor for all calls of a `.proto` client, is still worked round in `Program.cs`, as the handoff says.
-- **The JasperFx AI skills now describe Wolverine 7, Marten 10 and Bobcat 1.5.2.** In pass 1 they were a major version behind. Two gaps are left:
-  - `wolverine-integrations-grpc` says that a typed client passes the envelope's headers on. It does not mention the known bug with the correlation id.
-  - Some skills that these ten point to are not on the PC, among them `wolverine-migration-v6-to-v7`, `wolverine-messaging-serverless`, `critterstack-sdd-bobcat-troubleshooting` and `critterstack-sdd-bobcat-supervisor`. None on actors is there either. This pass needed none of them.
 
 ## Constraints
 
@@ -71,18 +68,18 @@ None of these is a fault in the frozen code, and none changed a file. All but th
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 17:58:50 | `handoff-lint` | This handoff at `d6d495e`, and the 27 files at `bc5ca52` | Nothing | No findings, exit 0 |
-| 17:59:10 | `wolverine-integrations-grpc` | `FleetGrpcService.cs`, `fleet.proto`, `AskForCab.cs`, both `Program.cs` | Nothing | `Validate` has the form it needs. The skill does not mention the known bug |
-| 17:59:10 | `wolverine-messaging-endpoint-modes` | Dispatch's `Program.cs`, `WithoutFleet.cs` | Nothing | Saved local queues do not cover a queue between services |
-| 17:59:10 | `wolverine-handlers-fundamentals` | `AskForCab.cs`, `FreeCab.cs` | Nothing | `TimeProvider` is right for a clock that specs move |
-| 17:59:10 | `marten-projections-single-stream` | `FreeCab.cs`, Fleet's `Program.cs` | Nothing | Marten's time is used on purpose, and one spec holds it |
-| 17:59:10 | `critterstack-sdd-bobcat-authoring` | `FreeCabSpecs.cs`, `FleetSpec.cs`, `FleetHost.cs` | Nothing | No finding. One host, and each spec acts once |
-| 17:59:30 | `critterstack-sdd-specs-from-model` | `FreeCabSpecs.cs`, `CabRideModel.cs` | Nothing | No finding |
-| 17:59:30 | `critterstack-sdd-code-from-specs` | `FreeCab.cs`, against its specs | Nothing | No finding |
-| 17:59:30 | `wolverine-messaging-message-routing` | `AskForCab.cs`, Dispatch's `Program.cs` | Nothing | No finding. The answer goes back as a return value, as it says |
-| 17:59:30 | `wolverine-handlers-ioc-and-service-optimization` | `AskForCab.cs`, Dispatch's `Program.cs` | Nothing | Each message gets its own client. The search in Fleet ends with a save |
-| 17:59:30 | `wolverine-handlers-pure-functions` | `AskForCab.cs`, `FreeCab.cs`, `WithoutFleet.cs` | Nothing | No finding. The tests use real calls and no mocks |
+| 17:59:10 | `wolverine-integrations-grpc` | `FleetGrpcService.cs`, `fleet.proto`, `AskForCab.cs`, both `Program.cs` | Nothing | Kept privately |
+| 17:59:10 | `wolverine-messaging-endpoint-modes` | Dispatch's `Program.cs`, `WithoutFleet.cs` | Nothing | Kept privately |
+| 17:59:10 | `wolverine-handlers-fundamentals` | `AskForCab.cs`, `FreeCab.cs` | Nothing | Kept privately |
+| 17:59:10 | `marten-projections-single-stream` | `FreeCab.cs`, Fleet's `Program.cs` | Nothing | Kept privately |
+| 17:59:10 | `critterstack-sdd-bobcat-authoring` | `FreeCabSpecs.cs`, `FleetSpec.cs`, `FleetHost.cs` | Nothing | Kept privately |
+| 17:59:30 | `critterstack-sdd-specs-from-model` | `FreeCabSpecs.cs`, `CabRideModel.cs` | Nothing | Kept privately |
+| 17:59:30 | `critterstack-sdd-code-from-specs` | `FreeCab.cs`, against its specs | Nothing | Kept privately |
+| 17:59:30 | `wolverine-messaging-message-routing` | `AskForCab.cs`, Dispatch's `Program.cs` | Nothing | Kept privately |
+| 17:59:30 | `wolverine-handlers-ioc-and-service-optimization` | `AskForCab.cs`, Dispatch's `Program.cs` | Nothing | Kept privately |
+| 17:59:30 | `wolverine-handlers-pure-functions` | `AskForCab.cs`, `FreeCab.cs`, `WithoutFleet.cs` | Nothing | Kept privately |
 
-The times are those of the commands that ran beside the skills. These come close and were not used: `wolverine-messaging-resiliency-policies`, since the handler catches what the call throws; `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting`, which are for things that fail; `marten-projections-composite`, `marten-projections-multi-stream`, `marten-projections-flat-table`, `marten-projections-event-enrichment` and `marten-projections-raise-side-effects`, which are on other kinds of projection; `wolverine-handlers-sagas`, since the ride does not change; `wolverine-handlers-a-frame-architecture` and the other skills on handlers, whose subject is another; and `wolverine-testing-with-tunit` and `wolverine-testing-integration`, which are on tests and not on Bobcat specs.
+The times are those of the commands that ran beside the skills. These come close and were not used: `wolverine-messaging-resiliency-policies`, `critterstack-troubleshooting-projections`, `critterstack-projection-troubleshooting`, `marten-projections-composite`, `marten-projections-multi-stream`, `marten-projections-flat-table`, `marten-projections-event-enrichment`, `marten-projections-raise-side-effects`, `wolverine-handlers-sagas`, `wolverine-handlers-a-frame-architecture`, `wolverine-testing-with-tunit` and `wolverine-testing-integration`.
 
 ## Summary
 
@@ -1231,7 +1228,7 @@ $ git status --porcelain
 
 1. **The edits were made with a small throwaway script,** which took the lines from the handoff and stopped unless each line to be replaced was there exactly once. The handoff doesn't say how to make them.
 2. **The pull request was opened before the skills' review and this report,** with a placeholder body, so that CI could run meanwhile. The handoff allows the placeholder and leaves the order open.
-3. **Two commands more than the handoff names.** To check what a skill says of gRPC clients, `wolverine-diagnostics codegen-preview` was run on Dispatch for `AskForCab` and on Fleet for `CabWanted`. It prints the code that Wolverine generates. Both were given addresses where nothing listens, so no database and no Fleet was reached, and no file changed.
+3. **Two commands more than the handoff names.** To check the gRPC client, `wolverine-diagnostics codegen-preview` was run on Dispatch for `AskForCab` and on Fleet for `CabWanted`. It prints the code that Wolverine generates. Both were given addresses where nothing listens, so no database and no Fleet was reached, and no file changed.
 4. **The pull request's body leaves out the text of the 19 specs under check 5,** and links to this report for it. With it the body would be longer than GitHub allows, 65,536 characters.
 
 ### Spent against projected

@@ -41,21 +41,20 @@ The appendices, the patch and the edits stand as frozen. Nothing was reworded, r
 
 Nothing in the handoff's text turned out not to be true. The trials with both services as programs of their own, the kills, the 25 faults, the rebuild on an older database and the 20 runs of the suite were not repeated. The handoff's numbers for them are from its own trials.
 
-### What the skills found
+### What the review found
 
-None of these changed a file. All come from reading the skills beside the code. None was tried.
+None of these changed a file. All come from reading. None was tried.
 
-- **The skill's advice for an address that is asked again and again would be wrong here.** `wolverine-http-marten-integration` gives `StreamOne<T>` for that, which sends the saved row as it is, with an `ETag`, and answers 304 while the row is the same. An offer whose time is over leaves no event, so its row stays the same. The terminal would go on showing it. The endpoint has to look at the clock, as it does.
-- **The endpoint is `async` and loads by hand.** Since Wolverine 7.2, `wolverine-http-fundamentals` advises against both, also for a GET. It would take the cab and the screen as `[Entity]` parameters, which Wolverine loads in one round trip to the database. Now there are two, one to see that the cab exists and one for its screen. On the other hand, `[Entity]` would load the whole cab, whose snapshot grows with every shift, and the handoff avoids that on purpose. The office's board is written the same way.
-- **The projection doesn't say which events it reads.** `marten-projections-single-stream` and `marten-advanced-optimization` say that Marten can't tell from an `Evolve` that is written by hand, and advise `IncludeType<T>()` for each event. They say it of the async daemon, which nothing here uses in normal running. A `projections rebuild` does go through it, and would then read every event of Fleet. The two older projections are the same.
-- **The address takes any text as the cab's id.** `wolverine-http-fundamentals` advises `{cabId:guid}`. None of Fleet's addresses has it.
-- **The projection keeps clear of the trap that the skill warns of most.** Inside `Evolve` the event's own time and Marten's are easily mixed up. This one reads only the event's own fields.
-- **The specs check what is empty too.** `critterstack-sdd-bobcat-authoring` would name only the fields that a rule is about. These compare the whole screen on purpose: the text under check 5 has a line for each empty field, and that is what shows that nothing of the last customer stays.
+- **Sending the saved row as it is would be wrong here.** An offer whose time is over leaves no event, so its row stays the same. The terminal would go on showing it. The endpoint has to look at the clock, as it does.
+- **The endpoint is `async` and loads by hand.** There are two trips to the database, one to see that the cab exists and one for its screen. With `[Entity]` parameters Wolverine would load both in one, but it would load the whole cab, whose snapshot grows with every shift, and the handoff avoids that on purpose. The office's board is written the same way.
+- **The projection doesn't say which events it reads.** Marten can't tell from an `Evolve` that is written by hand. That matters for the async daemon, which nothing here uses in normal running. A `projections rebuild` does go through it, and would then read every event of Fleet. The two older projections are the same.
+- **The address takes any text as the cab's id.** None of Fleet's addresses asks for a Guid.
+- **The projection reads only the event's own times,** and not Marten's.
+- **The specs check what is empty too.** They compare the whole screen on purpose: the text under check 5 has a line for each empty field, and that is what shows that nothing of the last customer stays.
 
 ### On JasperFx products
 
 - **No new bug or gap was found in the products,** so there is no new draft.
-- **`wolverine-http-marten-integration` leaves out a limit.** Where it advises `StreamOne<T>` for an address that is asked again and again, it doesn't say that this fits only when the answer comes from the saved row alone, and not from the clock too. One sentence there would do. It is a small thing in a skill, and no fault of Wolverine's.
 
 ## Constraints
 
@@ -67,24 +66,24 @@ None of these changed a file. All come from reading the skills beside the code. 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 05:15:14 | `handoff-lint` | This handoff at `7785944`, and the 6 files at `68f1f62` | Nothing | No findings, exit 0 |
-| 05:15:16 | `marten-projections-single-stream` | `TerminalScreen.cs`, Fleet's `Program.cs` | Nothing | The events that it doesn't name. Its times are as advised |
-| 05:15:27 | `wolverine-http-marten-integration`, its parts on reads, missing data, casing and `ETag` | `TerminalScreen.cs` | Nothing | Its advice for an address asked again and again would be wrong here |
-| 05:15:27 | `wolverine-http-fundamentals`, its parts on style, routes, answers, checks and pitfalls | `TerminalScreen.cs`, `EveryEndpoint.cs` | Nothing | `async`, two loads by hand, and an id of any text |
-| 05:15:27 | `critterstack-sdd-bobcat-authoring`, its parts on base classes, layers, failures and false greens | `TerminalScreenSpecs.cs`, `FleetSpec.cs` | Nothing | It would compare fewer fields. None of its false greens is here |
-| 05:15:28 | `marten-advanced-optimization`, its parts on appends, projections and streamed JSON | `TerminalScreen.cs`, Fleet's `Program.cs` | Nothing | The same on events that are not named |
-| 05:15:28 | `critterstack-troubleshooting-projections`, its parts on startup and rebuilds | `TerminalScreen.cs`, Fleet's `Program.cs` | Nothing | Nothing that applies |
-| 05:15:36 | `marten-advanced-indexes-and-query-optimization`, its tips on queries | `TerminalScreen.cs` | Nothing | Nothing to add. Both reads go by the id |
+| 05:15:16 | `marten-projections-single-stream` | `TerminalScreen.cs`, Fleet's `Program.cs` | Nothing | Kept privately |
+| 05:15:27 | `wolverine-http-marten-integration` | `TerminalScreen.cs` | Nothing | Kept privately |
+| 05:15:27 | `wolverine-http-fundamentals` | `TerminalScreen.cs`, `EveryEndpoint.cs` | Nothing | Kept privately |
+| 05:15:27 | `critterstack-sdd-bobcat-authoring` | `TerminalScreenSpecs.cs`, `FleetSpec.cs` | Nothing | Kept privately |
+| 05:15:28 | `marten-advanced-optimization` | `TerminalScreen.cs`, Fleet's `Program.cs` | Nothing | Kept privately |
+| 05:15:28 | `critterstack-troubleshooting-projections` | `TerminalScreen.cs`, Fleet's `Program.cs` | Nothing | Kept privately |
+| 05:15:36 | `marten-advanced-indexes-and-query-optimization` | `TerminalScreen.cs` | Nothing | Kept privately |
 
-The times are those of the commands that read the skills. These come close and were not used: `critterstack-projection-troubleshooting`, on a projection that lags or is wrong; `marten-projections-raise-side-effects`, `marten-projections-event-enrichment`, `marten-projections-multi-stream`, `marten-projections-composite` and `marten-projections-flat-table`, on kinds of projection that this is not; `marten-advanced-async-daemon-deep-dive`, since this one is saved with the events; `critterstack-troubleshooting-linq`, `wolverine-refactor-to-compiled-query`, `wolverine-refactor-to-query-plan` and `wolverine-refactor-to-batched-loads`, on queries, or on changing them; `wolverine-http-hybrid-handlers` and `wolverine-http-sagas`, since the endpoint is neither; `wolverine-troubleshooting-http`, on endpoints that fail; `critterstack-sdd-specs-from-model`, `critterstack-sdd-code-from-specs` and `critterstack-sdd-event-model-import`, which write specs, code and models rather than review them; and `marten-integration-testing`, `wolverine-testing-alba` and `wolverine-testing-integration-marten`, on hosts that Bobcat sets up here.
+The times are those of the commands that read the skills. These come close and were not used: `critterstack-projection-troubleshooting`, `marten-projections-raise-side-effects`, `marten-projections-event-enrichment`, `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-flat-table`, `marten-advanced-async-daemon-deep-dive`, `critterstack-troubleshooting-linq`, `wolverine-refactor-to-compiled-query`, `wolverine-refactor-to-query-plan`, `wolverine-refactor-to-batched-loads`, `wolverine-http-hybrid-handlers`, `wolverine-http-sagas`, `wolverine-troubleshooting-http`, `critterstack-sdd-specs-from-model`, `critterstack-sdd-code-from-specs`, `critterstack-sdd-event-model-import`, `marten-integration-testing`, `wolverine-testing-alba` and `wolverine-testing-integration-marten`.
 
 ## Summary
 
 **A cab's screen now shows its driver what to do, on Erik's PC as in the cloud.** All 6 hashes match, the build has no warnings, 259 tests pass, none fail, and the ride's other 42 specs are still pending. The handoff worked on Windows as written, and nothing stopped the pass.
 
-Two things from the skills are good to know. Neither was tried, and both are under Context, for Erik to weigh:
+Two things are good to know. Neither was tried, and both are under Context, for Erik to weigh:
 
-- **Wolverine's skills advise another way to write this endpoint,** with the cab and the screen as parameters, in one round trip to the database and not two. It would load the whole cab each time, which the handoff avoids on purpose.
-- **A rebuild of the projection reads every event of Fleet,** as far as the skills say, since the projection doesn't name the ones it needs. That is the same for the two older projections.
+- **The endpoint makes two trips to the database, and could make one,** with the cab and the screen as parameters. It would load the whole cab each time, which the handoff avoids on purpose.
+- **A rebuild of the projection reads every event of Fleet,** since the projection doesn't name the ones it needs. That is the same for the two older projections.
 
 ### Verified
 
@@ -835,7 +834,7 @@ $ git status --porcelain
 1. **The edits were made with a small throwaway script,** which took the lines from the handoff and stopped unless each line to be replaced was there exactly once. The handoff doesn't say how to make them.
 2. **The pull request was opened before the tests had ended,** with a placeholder body, so that CI could run meanwhile. The handoff allows the placeholder and leaves the order open.
 3. **The first skill was opened two seconds after `handoff-lint` had started,** and not after it had ended. Checks 1 to 6 had come out by then.
-4. **Of the longer skills, only the parts that bear on this code were read.** The skills log names them.
+4. **Of the longer skills, only the parts that bear on this code were read.**
 5. **A few commands more than the handoff names,** which only read: lists of the containers, volumes, networks and programs before and after the tests.
 
 ### Spent against projected

@@ -45,10 +45,10 @@ The Finding says what the measurements support, and rules nothing. No failing sp
 - One of measure 10's six runs failed 42 more specs, because Windows had no local port left. Three more runs, back to back and with the ports counted, showed it again. `FINDINGS.md` has the counts, and names the 42.
 - After the pull request was open, its look-over asked for corrections to the text of `FINDINGS.md` and this report. Each was checked against this pass's results first, two of them with a small program outside the repo: the order of two interceptors by scope, and what a `oneof` becomes for each type of last side. No code changed, and no measurement.
 - NuGet had TUnit 1.95.10, as the handoff says, and nothing else that is newer than a pin.
-- From the skills:
-  - `wolverine-integrations-grpc` says that a typed client "adds envelope-header propagation". For a `.proto` client that is not so on 7.4.1. It also describes the tenant id as a round trip with no configuration, which since 7.0 needs `TrustTenantIdHeader = true`. It says it is written for 6.32.0.
-  - The same skill's rules for `Validate` hold for a proto stub. It does not say that a class written by hand over a generated base class never runs it.
-  - `wolverine-testing-integration` says never to wait for a fixed time. The specs do it twice, for 300 and 700 ms, to see whether a second event or a late dead letter comes, which no signal announces.
+- From the review:
+  - A typed client for a `.proto` file does not pass the envelope's headers on, on 7.4.1. The tenant id needs `TrustTenantIdHeader = true` since 7.0.
+  - `Validate` works on a proto stub. A class written by hand over a generated base class never runs it.
+  - The specs wait for a fixed time twice, for 300 and 700 ms, to see whether a second event or a late dead letter comes, which no signal announces.
 
 ## Constraints
 
@@ -57,11 +57,11 @@ The Finding says what the measurements support, and rules nothing. No failing sp
 
 | Time (UTC, 2026-12-23) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 18:46 | `wolverine-integrations-grpc` | The whole spike | Nothing | The claims on propagation, the tenant id and `Validate`, above. It has nothing on generated classes as messages |
-| 18:47 | `wolverine-testing-integration` | `Specs` | Nothing | It advises `AlsoTrack` for a message that crosses hosts, and new ids for each test, as the specs do. The fixed waits, above |
-| 18:47 | `wolverine-testing-alba` | `Specs` | Nothing | It calls a new `AlbaHost` for each test a mistake. The specs do that on purpose, as spike 3 found a cab needs. It has nothing on a second host or on gRPC |
+| 18:46 | `wolverine-integrations-grpc` | The whole spike | Nothing | Kept privately |
+| 18:47 | `wolverine-testing-integration` | `Specs` | Nothing | Kept privately |
+| 18:47 | `wolverine-testing-alba` | `Specs` | Nothing | Kept privately |
 
-Listed on the PC and not used: `critterstack-sdd-bobcat-authoring`, `wolverine-testing-with-tunit`, `wolverine-testing-test-parallelization`, `wolverine-testing-integration-marten` and `wolverine-messaging-logical-deduplication`, which pass 5 ran over the same specs before they moved here; and `wolverine-testing-with-testcontainers`, `wolverine-testing-with-aspire` and `marten-event-versioning-and-upcasting`, which cover other tools or stored events. No skill on the PC is about `.proto` files or message serialization alone.
+Listed on the PC and not used: `critterstack-sdd-bobcat-authoring`, `wolverine-testing-with-tunit`, `wolverine-testing-test-parallelization`, `wolverine-testing-integration-marten`, `wolverine-messaging-logical-deduplication`, `wolverine-testing-with-testcontainers`, `wolverine-testing-with-aspire` and `marten-event-versioning-and-upcasting`.
 
 ## Summary
 

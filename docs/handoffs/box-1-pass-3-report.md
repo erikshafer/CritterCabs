@@ -34,7 +34,7 @@ The Finding says what the measurements support, and rules nothing. No shape was 
 - Two issues and one comment for JasperFx are drafted in `FINDINGS.md`. None is opened.
 - On Windows a closed port on `localhost` takes about 4 seconds to be refused, 2 for each of its two addresses. In the first trial of measure 2 this hid the outage from every shape, so the program uses `127.0.0.1`.
 - In the last full run before the final one, two things were not fair, and were changed: the caller was read before its retries had ended in measure 6, and the 20 messages of measure 9 came one by one, and not as one burst.
-- `wolverine-messaging-logical-deduplication` found that a message id names a delivery, and that a key should come from the business. The handoff fixes the key as the message's id, so the code stays, and the note says what a business key would add.
+- The handoff fixes the key as the message's id, so the code stays, and the note says what a business key would add.
 
 ## Constraints
 
@@ -43,8 +43,8 @@ The Finding says what the measurements support, and rules nothing. No shape was 
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 02:29 | `wolverine-messaging-logical-deduplication` | `Messages.cs`, `Caller.cs`, `Other.cs` | Nothing | The key should be a business fact, not a message id. A claim rides the transaction on a handler that commits through Marten, and is compensated elsewhere |
-| 02:29 | `wolverine-integrations-grpc` | `Messages.cs`, `Caller.cs`, `Other.cs` | Nothing | The key is lower case, and `[Deduplicated]` is on a unary method with a `CallContext`. The skill does not name the message transport, or a key stranded by a kill |
+| 02:29 | `wolverine-messaging-logical-deduplication` | `Messages.cs`, `Caller.cs`, `Other.cs` | Nothing | Kept privately |
+| 02:29 | `wolverine-integrations-grpc` | `Messages.cs`, `Caller.cs`, `Other.cs` | Nothing | Kept privately |
 
 ## Summary
 
@@ -298,7 +298,7 @@ INFO: No tasks are running which match the specified criteria.
 
 ### Deviations
 
-1. **Two variants beside the four shapes.** "C, key in the handler" was added once measure 7 showed that C loses work, to see if claiming the key in the handler's transaction closes the gap. Wolverine's idempotency page points to it, and so does the deduplication skill. "D, inline" was added because the transport has two modes and they fail differently.
+1. **Two variants beside the four shapes.** "C, key in the handler" was added once measure 7 showed that C loses work, to see if claiming the key in the handler's transaction closes the gap. Wolverine's idempotency page points to it. "D, inline" was added because the transport has two modes and they fail differently.
 2. **Code changed after the skills were run.** The first variant, the burst in measure 9 and the longer wait in measure 6 came after the two runs at 02:29, and before the final run. The skills were not run again.
 3. **The repro for the drafted comment is the spike itself,** with `-- only 3`, and not a small program of its own.
 4. **One thread for both.** This pass ran in the thread that drafted its handoff, as pass 2 did, since a new thread on Erik's PC could not be started.

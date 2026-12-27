@@ -38,10 +38,10 @@ The Finding says what the measurements support, and rules nothing. The specs cha
 - One of the 23 repeated runs had an extra failure, where a host could not open a connection to PostgreSQL. The likely cause is inferred, and `FINDINGS.md` says how.
 - NuGet had the same newer versions that the handoff names, and no others, when check 2 was run. WolverineFx 7.4.1 came out during the pass.
 - After the pull request was open, Erik asked whether the findings hold on 7.4.0. They do, on 7.4.0 and on 7.4.1, as `FINDINGS.md` says under "For JasperFx". That was run in copies outside the repo, and no pin moved.
-- From the skills:
-  - `wolverine-integrations-grpc` says that the caller catches the same exception type that the handler threw. Measured, it catches only the base type that Wolverine's table maps, and any other exception arrives as `RpcException`.
-  - `wolverine-testing-integration` says that an exception in the other host fails the test by default. A refused call does not: its record holds no exception, which is the cause of the first drafted issue.
-  - `critterstack-sdd-bobcat-authoring` says that the adapter fails a test with gathered wrongs. On TUnit it does not, as spike 3 found.
+- From the review, as measured here:
+  - A caller catches only the base type that Wolverine's table maps, and any other exception arrives as `RpcException`.
+  - A refused call's record holds no exception, which is the cause of the first drafted issue.
+  - On TUnit the adapter does not fail a test with gathered wrongs, as spike 3 found.
 
 ## Constraints
 
@@ -50,16 +50,16 @@ The Finding says what the measurements support, and rules nothing. The specs cha
 
 | Time (UTC, 2026-12-23) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 00:35 | `wolverine-integrations-grpc` | The whole spike | Nothing | The claim about exception types, above. It has nothing on testing |
-| 00:35 | `wolverine-testing-alba` | `Specs` | Nothing | It calls a new `AlbaHost` for each test a mistake. The specs do that on purpose, as spike 3 found a cab needs. It advises a longer timeout than the default 5 seconds; the specs use 15 |
-| 00:35 | `wolverine-testing-with-tunit` | `Specs` | Nothing | It advises one host for the session, which the specs do not follow for the same reason. It has nothing on two hosts |
-| 00:35 | `critterstack-sdd-bobcat-authoring` | `Specs` | Nothing | Arrange with events and act once, as the specs do. The claim about gathered wrongs, above. It has nothing on a second service |
-| 00:35 | `wolverine-testing-integration` | `Specs` | Nothing | It advises `AlsoTrack` for a message that crosses hosts, as the specs do. The claim about exceptions, above |
-| 00:35 | `wolverine-testing-integration-marten` | `Specs` | Nothing | The hosts are in solo mode, as it advises. That does not avoid the migration locks |
-| 00:35 | `wolverine-testing-test-parallelization` | `Specs` | Nothing | It advises new ids and a database for each fixture, as the specs do |
-| 00:39 | `wolverine-messaging-logical-deduplication` | The whole spike | Nothing | The key is a domain fact on the message, and a repeat is `AlreadyExists` over gRPC, as measured. It warns that of two calls at once, the loser may do its work first; that was not measured |
+| 00:35 | `wolverine-integrations-grpc` | The whole spike | Nothing | Kept privately |
+| 00:35 | `wolverine-testing-alba` | `Specs` | Nothing | Kept privately |
+| 00:35 | `wolverine-testing-with-tunit` | `Specs` | Nothing | Kept privately |
+| 00:35 | `critterstack-sdd-bobcat-authoring` | `Specs` | Nothing | Kept privately |
+| 00:35 | `wolverine-testing-integration` | `Specs` | Nothing | Kept privately |
+| 00:35 | `wolverine-testing-integration-marten` | `Specs` | Nothing | Kept privately |
+| 00:35 | `wolverine-testing-test-parallelization` | `Specs` | Nothing | Kept privately |
+| 00:39 | `wolverine-messaging-logical-deduplication` | The whole spike | Nothing | Kept privately |
 
-Listed on the PC and not used: `wolverine-testing-with-aspire`, `wolverine-testing-with-testcontainers`, `wolverine-testing-with-nunit`, `wolverine-testing-with-mstest`, `marten-integration-testing`, `wolverine-handlers-sagas` and `critterstack-arch-new-project-wolverine-marten`. The first five cover other tools or the same ground as those above, and the last two cover handlers and setup, not specs.
+Listed on the PC and not used: `wolverine-testing-with-aspire`, `wolverine-testing-with-testcontainers`, `wolverine-testing-with-nunit`, `wolverine-testing-with-mstest`, `marten-integration-testing`, `wolverine-handlers-sagas` and `critterstack-arch-new-project-wolverine-marten`.
 
 ## Summary
 

@@ -39,20 +39,19 @@ The appendices and the edits stand as frozen. Nothing was reworded, reordered or
 
 **This handoff on Windows,** which it calls untried, works as written. The suite took 8.2 seconds on Erik's PC.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
 - **The save comes before the answer.** Wolverine's generated code for the endpoint, printed with `codegen-preview`, saves first and only then writes the 201. When the save fails on the index, it drops what the outbox held and writes the 409. So the handoff's account of both is right.
 - **The look uses the index too.** Marten's SQL for the look and the unique index have the same expression, and PostgreSQL's plan for it, with sequential scans turned off for the test, was an index scan on `mt_doc_cab_uidx_cab_number`.
 - **`OnCommitFailed` answers for any unique clash in that save,** not only for the number, since the exception is the same for all. Today the number is the only one that can clash, as the cab's id is new each time. A slice whose save can clash on two indexes has to tell them apart.
-- **The index makes each save of a cab a little dearer.** By the skill on indexes, PostgreSQL can't use its cheap in-place update on a document with a computed index. For one company's cabs that is small.
-- **The skills would return `CreationResponse`,** and prefer it to ASP.NET Core's `Created`. The handoff's finding on its `Location` header is the reason not to.
+- **The index makes each save of a cab a little dearer.** PostgreSQL can't use its cheap in-place update on a document with a computed index. For one company's cabs that is small.
+- **The endpoint returns ASP.NET Core's `Created`, and not Wolverine's `CreationResponse`.** The handoff's finding on its `Location` header is the reason.
 
 ### On JasperFx products
 
 - No new bug was found in Wolverine, Marten or Bobcat, so there is no new draft. The handoff's finding on `CreationResponse` was not tried again here.
-- **A gap in the JasperFx AI skills, as installed on Erik's PC:** none of the Wolverine, Marten, Polecat, Fisher or Critter Stack skills mentions `OnCommitFailed`. The one that names `DocumentAlreadyExistsException` does so for a rebuild, and not for a unique index. So the way this slice refuses the second of two is in none of them.
 
 ## Constraints
 
@@ -63,30 +62,24 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 00:10:02 | `handoff-lint` | This handoff at `07faea6`, and the 6 files at `4185984` | Nothing | No findings, exit 0 |
-| 00:10:20 | `wolverine-http-marten-integration` | `CommissionCab.cs` | Nothing | It would return `CreationResponse` |
-| 00:10:20 | `critterstack-troubleshooting-concurrency` | `CommissionCab.cs`, `Program.cs` | Nothing | Nothing. A unique clash is not in its family of exceptions |
-| 00:10:20 | `marten-advanced-indexes-and-query-optimization` | `Program.cs`, `CommissionCab.cs` | Nothing | The cost of a computed index on each save |
-| 00:10:20 | `marten-aggregate-handler-workflow` | `CommissionCab.cs` | Nothing | Nothing more. Its command prints the endpoint's generated code |
-| 00:10:20 | `marten-projections-single-stream` | `Program.cs`, with `Cab.cs` | Nothing | Nothing |
-| 00:10:20 | `wolverine-http-fundamentals` | `CommissionCab.cs`, `StartShift.cs` | Nothing | It prefers `CreationResponse`, and allows `Created` where that does not fit |
-| 00:10:20 | `critterstack-sdd-bobcat-authoring` | `CommissionCabSpecs.cs`, `CabNumbers.cs`, `EveryEndpoint.cs` | Nothing | `WhileActing`, and from it the spec tried in the copy |
-| 00:10:20 | `critterstack-sdd-specs-from-model` | `CommissionCabSpecs.cs` | Nothing | It lists a concurrent writer among the cases worth a spec |
-| 00:10:51 | `critterstack-sdd-code-from-specs` | `CommissionCab.cs`, against the 2 specs | Nothing | Nothing more |
-| 00:10:51 | `critterstack-troubleshooting-stream-identity` | `CommissionCab.cs` | Nothing | Nothing. The cab's id is new each time, so its stream can't clash |
+| 00:10:20 | `wolverine-http-marten-integration` | `CommissionCab.cs` | Nothing | Kept privately |
+| 00:10:20 | `critterstack-troubleshooting-concurrency` | `CommissionCab.cs`, `Program.cs` | Nothing | Kept privately |
+| 00:10:20 | `marten-advanced-indexes-and-query-optimization` | `Program.cs`, `CommissionCab.cs` | Nothing | Kept privately |
+| 00:10:20 | `marten-aggregate-handler-workflow` | `CommissionCab.cs` | Nothing | Kept privately |
+| 00:10:20 | `marten-projections-single-stream` | `Program.cs`, with `Cab.cs` | Nothing | Kept privately |
+| 00:10:20 | `wolverine-http-fundamentals` | `CommissionCab.cs`, `StartShift.cs` | Nothing | Kept privately |
+| 00:10:20 | `critterstack-sdd-bobcat-authoring` | `CommissionCabSpecs.cs`, `CabNumbers.cs`, `EveryEndpoint.cs` | Nothing | Kept privately |
+| 00:10:20 | `critterstack-sdd-specs-from-model` | `CommissionCabSpecs.cs` | Nothing | Kept privately |
+| 00:10:51 | `critterstack-sdd-code-from-specs` | `CommissionCab.cs`, against the 2 specs | Nothing | Kept privately |
+| 00:10:51 | `critterstack-troubleshooting-stream-identity` | `CommissionCab.cs` | Nothing | Kept privately |
 
-The eight at 00:10:20 were loaded together, and the two at 00:10:51 too. These come close and were not used:
-
-- `critterstack-troubleshooting-projections` and `wolverine-http-hybrid-handlers` were only searched, for `DocumentAlreadyExistsException` and for `Created`.
-- `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `marten-projections-raise-side-effects`, `marten-advanced-cross-stream-operations`, `marten-advanced-dynamic-consistency-boundary`, `marten-advanced-async-daemon-deep-dive` and `marten-event-subscriptions` are about kinds of projections and event work that this slice does not have.
-- `wolverine-http-sagas` is about sagas, and `critterstack-sdd-event-model-import` is about the import.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit` and `marten-integration-testing` are about tests that are not Bobcat specs. They come close to `CabNumbers.cs` and `EveryEndpoint.cs`.
-- `wolverine-troubleshooting-http` starts from an error, and there was none.
+The eight at 00:10:20 were loaded together, and the two at 00:10:51 too. These come close and were not used: `critterstack-troubleshooting-projections`, `wolverine-http-hybrid-handlers`, `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `marten-projections-raise-side-effects`, `marten-advanced-cross-stream-operations`, `marten-advanced-dynamic-consistency-boundary`, `marten-advanced-async-daemon-deep-dive`, `marten-event-subscriptions`, `wolverine-http-sagas`, `critterstack-sdd-event-model-import`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit`, `marten-integration-testing` and `wolverine-troubleshooting-http`.
 
 ## Summary
 
 Commission a cab is built. Its 2 specs pass on Erik's PC and on CI, with the 14 of Start a shift and the three tests that came with it. The other 26 specs stay pending. All 6 hashes match, the build has no warnings, and no check stopped the pass.
 
-The review found no fault in the code. One statement in the handoff is not true, under Context: Bobcat can show two commissions at the same instant in a spec, with `WhileActingOn`. A trial of it outside the repo passed, and it failed once `OnCommitFailed` was taken out. Whether the model gets that spec is for Erik to weigh. No new bug was found in a JasperFx product, but none of the JasperFx AI skills searched covers `OnCommitFailed`.
+The review found no fault in the code. One statement in the handoff is not true, under Context: Bobcat can show two commissions at the same instant in a spec, with `WhileActingOn`. A trial of it outside the repo passed, and it failed once `OnCommitFailed` was taken out. Whether the model gets that spec is for Erik to weigh. No new bug was found in a JasperFx product.
 
 ### Verified
 

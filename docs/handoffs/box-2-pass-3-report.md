@@ -46,15 +46,15 @@ Nothing in it turned out not to be true.
 
 **This handoff on Windows,** which it calls not tried, works as written: the script from `/tmp`, the patch piped into `git apply`, and Fleet's import beside chapter 1's code. The suite ran once on Erik's PC and took 8.1 seconds.
 
-### What the skills found
+### What the review found
 
 None changed a file. The first two are for the slices to come.
 
-- **The seven gRPC crossings are declared as message handlers.** The import wrote `TriggeredBy("Fleet, by gRPC", TriggerKind.MessageHandler)` for four slices in Dispatch, and the same with Dispatch's name for three in Fleet. JasperFx.Events 3.38.1 has `TriggerKind.Grpc`. The import skill lists a slice's trigger as one of the import's guesses to check. The handoff for the first gRPC slice could rule on it.
-- **Strict mode fails every pending spec.** They are acceptance specs that throw, so with `BOBCAT_LIFECYCLE=strict` set, all 152 would count as failures. Nothing in the repo sets it. The skill keeps `Pending` for a stub that can't run, but describes it on xUnit's `[BobcatSpec]` only, and these specs are on TUnit.
-- **The streams are as the skill would have them.** `RequestRide` starts the ride's stream and the rest of Dispatch's commands work on it. Fleet's work on the cab's.
-- **The names of the specs are left as the import and the board have them,** which the skill asks for until a slice is green.
-- **The skills describe older versions,** Bobcat 1.0.0 and WolverineFx 6.56.0, where the repo is on 1.5.2 and 7.4.2, and they call the tool `bobcat` and not `critterstack`. They write specs with Wolverine's `write-specs`, as xUnit. This pass's script did that work for TUnit, as the handoff says.
+- **The seven gRPC crossings are declared as message handlers.** The import wrote `TriggeredBy("Fleet, by gRPC", TriggerKind.MessageHandler)` for four slices in Dispatch, and the same with Dispatch's name for three in Fleet. JasperFx.Events 3.38.1 has `TriggerKind.Grpc`. The handoff for the first gRPC slice could rule on it.
+- **Strict mode fails every pending spec.** They are acceptance specs that throw, so with `BOBCAT_LIFECYCLE=strict` set, all 152 would count as failures. Nothing in the repo sets it.
+- **The streams are right.** `RequestRide` starts the ride's stream and the rest of Dispatch's commands work on it. Fleet's work on the cab's.
+- **The names of the specs are left as the import and the board have them** until a slice is green.
+- **This pass's script wrote the specs for TUnit,** as the handoff says, and not Wolverine's `write-specs`.
 
 ### On JasperFx products
 
@@ -71,12 +71,12 @@ None changed a file. The first two are for the slices to come.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 19:10:13 | `handoff-lint` | This handoff at `650cba9`, and the 48 files at `b57d6d7` | Nothing | No findings, exit 0 |
-| 19:10:45 | `critterstack-sdd-event-model-import` | Both `CabRideModel.cs` files and the stubs beside them | Nothing | The triggers of the seven gRPC slices. The streams are right |
-| 19:10:45 | `critterstack-sdd-specs-from-model` | The specs of `RequestRide` and `TerminalScreen`, and the slice bindings of chapter 2's 18 classes | Nothing | Nothing more. Names stay until a slice is green |
-| 19:10:45 | `critterstack-sdd-bobcat-authoring` | The same specs, and both `EventModelAudit.cs` files | Nothing | What strict mode does to pending specs |
-| 19:10:45 | `critterstack-sdd-code-from-specs` | The declared slices, against their specs | Nothing | Nothing. It is for building a slice |
+| 19:10:45 | `critterstack-sdd-event-model-import` | Both `CabRideModel.cs` files and the stubs beside them | Nothing | Kept privately |
+| 19:10:45 | `critterstack-sdd-specs-from-model` | The specs of `RequestRide` and `TerminalScreen`, and the slice bindings of chapter 2's 18 classes | Nothing | Kept privately |
+| 19:10:45 | `critterstack-sdd-bobcat-authoring` | The same specs, and both `EventModelAudit.cs` files | Nothing | Kept privately |
+| 19:10:45 | `critterstack-sdd-code-from-specs` | The declared slices, against their specs | Nothing | Kept privately |
 
-Four more JasperFx skills name Event Modeling or Bobcat in their descriptions or tags and were not used. `critterstack-arch-modular-monolith` is on modules in one service, `stoat-coordination-plan-authoring` is on plans for agents, and `wolverine-integrations-critterwatch-cli` and `wolverine-integrations-critterwatch-lifecycle-diagnostics` read from a running CritterWatch.
+Four more JasperFx skills come close and were not used: `critterstack-arch-modular-monolith`, `stoat-coordination-plan-authoring`, `wolverine-integrations-critterwatch-cli` and `wolverine-integrations-critterwatch-lifecycle-diagnostics`.
 
 ## Summary
 

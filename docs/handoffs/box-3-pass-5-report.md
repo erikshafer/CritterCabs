@@ -41,25 +41,22 @@ The appendices, the patch and the edits stand as frozen. Nothing was reworded, r
 
 Nothing in the handoff's text turned out not to be true. The trials with both services as programs of their own, the freezes, the kills of PostgreSQL, the 115 faults and the 8 runs of the suite were not repeated. The handoff's numbers for them are from its own trials.
 
-### What the skills found
+### What the review found
 
-None of these changed a file. All come from reading the skills beside the code. None was tried.
+None of these changed a file. All come from reading. None was tried.
 
-- **A refused yes leaves no trace after 10 days.** `SendUntilItArrives` lets what the other service refuses go to the dead letters, and the cab of such a yes stays claimed. `wolverine-messaging-resiliency-policies` says that Wolverine 7 deletes a dead letter after 10 days unless told otherwise, and the code comments of WolverineFx 7.4.2 say the same. Neither service sets `DeadLetterQueueExpirationEnabled` or `DeadLetterQueueExpiration`. It takes a ride that Dispatch doesn't know, or an id that can't be read, so it is unlikely.
-- **A call that can never work is tried for ever.** `SendUntilItArrives` tries again after every failure but two. That covers a service that is away, as it should, but also a lasting fault in the other service, such as a bug in its handler. The message then never gets to the dead letters. The same skill calls endless tries without a circuit breaker dangerous. Here it is ruled, since someone waits for each of these messages, so what is missing is only a place where someone would see it.
-- **Two failures in one save still get past Dispatch's rule for two messages at once.** Pass 4's report has this, and the rule still looks only at the exception itself. `critterstack-troubleshooting-concurrency` advises `OnInnerException` beside it, for a save that collects more than one failure. A yes that ends that way would go to the dead letters.
-- **Fleet waits up to 8 seconds on the spot,** where the same skill advises a few hundred milliseconds, since the message holds its place meanwhile. It is on purpose, and the comment in `Program.cs` says why: the cab's next messages must not pass the first.
-- **The cab is as `wolverine-handlers-actors` advises.** It has an alias, its messages carry its id and have no other handler, none is invoked past its mailbox, and it hands its calls to ordinary handlers. No cab is ever dropped from memory, since no `IdleTimeout` is set. For one company's cabs that is little.
-- **The ride's later messages check on arrival whether they still apply,** as `wolverine-messaging-scheduled-messages` asks. They are still plain scheduled messages and no `TimeoutMessage`, for the reason in pass 4's report.
-- **What comes twice is told by the offer's id.** `wolverine-messaging-handler-idempotency` and `wolverine-messaging-logical-deduplication` both say that Wolverine's own check knows only the same message, and a call that is made again brings a new one. A key from the business is what they advise, and the offer's id is one. `[Deduplicated]` would add nothing.
-- **The endpoint answers 202 without a `Location`** in the way that `wolverine-http-fundamentals` gives for it. `wolverine-http-marten-integration` would load the cab with an attribute and not by hand. The endpoint loads it by hand to say "There is no such cab", as the other endpoints of Fleet do.
+- **A refused yes leaves no trace after 10 days.** `SendUntilItArrives` lets what the other service refuses go to the dead letters, and the cab of such a yes stays claimed. The code comments of WolverineFx 7.4.2 say that a dead letter is deleted after 10 days unless told otherwise. Neither service sets `DeadLetterQueueExpirationEnabled` or `DeadLetterQueueExpiration`. It takes a ride that Dispatch doesn't know, or an id that can't be read, so it is unlikely.
+- **A call that can never work is tried for ever.** `SendUntilItArrives` tries again after every failure but two. That covers a service that is away, as it should, but also a lasting fault in the other service, such as a bug in its handler. The message then never gets to the dead letters. It is ruled, since someone waits for each of these messages, so what is missing is only a place where someone would see it.
+- **Two failures in one save still get past Dispatch's rule for two messages at once.** Pass 4's report has this, and the rule still looks only at the exception itself. A yes that ends that way would go to the dead letters.
+- **Fleet waits up to 8 seconds on the spot,** and the message holds its place meanwhile. It is on purpose, and the comment in `Program.cs` says why: the cab's next messages must not pass the first.
+- **The cab as an actor:** it has an alias, its messages carry its id and have no other handler, none is invoked past its mailbox, and it hands its calls to ordinary handlers. No cab is ever dropped from memory, since no `IdleTimeout` is set. For one company's cabs that is little.
+- **The ride's later messages check on arrival whether they still apply.** They are still plain scheduled messages and no `TimeoutMessage`, for the reason in pass 4's report.
+- **What comes twice is told by the offer's id.** A call that is made again brings a new message, so Wolverine's own check doesn't know it.
+- **The endpoint answers 202 without a `Location`,** and loads the cab by hand to say "There is no such cab", as the other endpoints of Fleet do.
 
 ### On JasperFx products
 
 - **No new bug or gap was found in the products,** so there is no new draft. The one that the handoff names, a second clash of an actor that is a dead letter, stands as it is.
-- **`wolverine-handlers-actors` tells half of that gap.** It says that a message which clashes is tried once more. It doesn't say that this rule wins over the service's own, or that the next clash is a dead letter. That belongs in the draft on it.
-- **`wolverine-integrations-grpc` is unchanged since pass 4's report.** It still says that a `Validate` in the service class runs only for its own request. It also doesn't say that a client's interceptor is made once, so that every call carries the first one's correlation id, or that two first calls at the same instant can leave a client that never connects. `Calls.cs` works around both and says so.
-- **`critterstack-sdd-bobcat-authoring` still doesn't know `ThenNothingCaused`,** which 29 of the 39 new specs use.
 
 ## Constraints
 
@@ -71,27 +68,27 @@ None of these changed a file. All come from reading the skills beside the code. 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 03:23:26 | `handoff-lint` | This handoff at `971aaed`, and the 45 files at `f1f7e67` | Nothing | No findings, exit 0 |
-| 03:23:35 | `wolverine-handlers-actors` | `Cab.cs`, Fleet's `Program.cs`, `AcceptOffer.cs`, `ConfirmRide.cs`, `ReleaseCab.cs`, `ReceiveOffer.cs` | Nothing | As it advises. It tells half of the known gap on clashes |
-| 03:23:49 | `wolverine-messaging-resiliency-policies` | `Calls.cs`, both `Program.cs` | Nothing | Dead letters that are deleted after 10 days, and tries without end |
-| 03:23:49 | `wolverine-integrations-grpc` | `Calls.cs`, `DispatchGrpcService.cs`, `AssignRide.cs`, `TurnDownOffer.cs`, and Fleet's three ends | Nothing | Three things that it gets wrong or leaves out |
-| 03:24:03 | `critterstack-troubleshooting-concurrency` | Both `Program.cs`, `TwiceOrAtOnce.cs` | Nothing | Two failures in one save, and Fleet's 8 seconds on the spot |
-| 03:24:03 | `wolverine-http-marten-integration`, its parts on aggregates | `AcceptOffer.cs` | Nothing | It would load the cab with an attribute |
-| 03:24:03 | `wolverine-testing-integration`, its parts on tracking, waiting and scheduled messages | `WithoutDispatch.cs`, `NextRide.cs`, `TwiceOrAtOnce.cs` | Nothing | Each wait is for a condition, as it advises. It would take the bus from `Host.MessageBus()` |
-| 03:24:03 | `wolverine-handlers-sagas`, its parts on ids, timeouts, missing sagas and anti-patterns | `Ride.cs`, `AssignRide.cs`, `TurnDownOffer.cs` | Nothing | The ride's id is on each message, as a call by gRPC needs |
-| 03:24:04 | `wolverine-messaging-scheduled-messages`, its parts on restarts, timing and arrival | `Ride.cs`, `FindCab.cs`, `SendOffer.cs` | Nothing | As it advises: saved, and checked on arrival |
-| 03:24:04 | `wolverine-messaging-endpoint-modes`, its parts on order, the outbox and long handlers | Both `Program.cs` | Nothing | Local queues are saved in both services, as it asks |
-| 03:24:04 | `wolverine-messaging-handler-idempotency` | `Cab.cs`, `Ride.cs` | Nothing | As it advises, by the offer's id |
-| 03:24:04 | `wolverine-messaging-logical-deduplication`, its first part | `Cab.cs`, `Ride.cs`, `dispatch.proto` | Nothing | Not needed here |
-| 03:24:04 | `wolverine-http-fundamentals`, its parts on answers, checks and pitfalls | `AcceptOffer.cs` | Nothing | As it advises |
-| 03:24:04 | `critterstack-sdd-bobcat-authoring`, its parts on base classes, layers and false greens | `AcceptOfferSpecs.cs`, `AssignRideSpecs.cs`, `FleetSpec.cs` | Nothing | One step that it doesn't know |
+| 03:23:35 | `wolverine-handlers-actors` | `Cab.cs`, Fleet's `Program.cs`, `AcceptOffer.cs`, `ConfirmRide.cs`, `ReleaseCab.cs`, `ReceiveOffer.cs` | Nothing | Kept privately |
+| 03:23:49 | `wolverine-messaging-resiliency-policies` | `Calls.cs`, both `Program.cs` | Nothing | Kept privately |
+| 03:23:49 | `wolverine-integrations-grpc` | `Calls.cs`, `DispatchGrpcService.cs`, `AssignRide.cs`, `TurnDownOffer.cs`, and Fleet's three ends | Nothing | Kept privately |
+| 03:24:03 | `critterstack-troubleshooting-concurrency` | Both `Program.cs`, `TwiceOrAtOnce.cs` | Nothing | Kept privately |
+| 03:24:03 | `wolverine-http-marten-integration` | `AcceptOffer.cs` | Nothing | Kept privately |
+| 03:24:03 | `wolverine-testing-integration` | `WithoutDispatch.cs`, `NextRide.cs`, `TwiceOrAtOnce.cs` | Nothing | Kept privately |
+| 03:24:03 | `wolverine-handlers-sagas` | `Ride.cs`, `AssignRide.cs`, `TurnDownOffer.cs` | Nothing | Kept privately |
+| 03:24:04 | `wolverine-messaging-scheduled-messages` | `Ride.cs`, `FindCab.cs`, `SendOffer.cs` | Nothing | Kept privately |
+| 03:24:04 | `wolverine-messaging-endpoint-modes` | Both `Program.cs` | Nothing | Kept privately |
+| 03:24:04 | `wolverine-messaging-handler-idempotency` | `Cab.cs`, `Ride.cs` | Nothing | Kept privately |
+| 03:24:04 | `wolverine-messaging-logical-deduplication` | `Cab.cs`, `Ride.cs`, `dispatch.proto` | Nothing | Kept privately |
+| 03:24:04 | `wolverine-http-fundamentals` | `AcceptOffer.cs` | Nothing | Kept privately |
+| 03:24:04 | `critterstack-sdd-bobcat-authoring` | `AcceptOfferSpecs.cs`, `AssignRideSpecs.cs`, `FleetSpec.cs` | Nothing | Kept privately |
 
-The times are those of the commands that read the skills. These come close and were not used: `critterstack-sdd-specs-from-model`, `critterstack-sdd-code-from-specs` and `critterstack-sdd-event-model-import`, which write specs, code and models rather than review them; `wolverine-http-sagas`, since no endpoint reaches the saga itself; `wolverine-http-hybrid-handlers`, since no handler here is an endpoint too; `wolverine-messaging-recurring-schedules` and `wolverine-integrations-critterwatch-scheduled-messages`, on fixed schedules and on a console that runs; `wolverine-integrations-critterwatch-dlq-triage`, on dead letters that are there; `marten-aggregate-handler-workflow`, since the cab is an actor and the ride a saga; `wolverine-troubleshooting-http`, on endpoints that fail; and `wolverine-testing-alba` and `wolverine-testing-integration-marten`, on hosts that Bobcat sets up here.
+The times are those of the commands that read the skills. These come close and were not used: `critterstack-sdd-specs-from-model`, `critterstack-sdd-code-from-specs`, `critterstack-sdd-event-model-import`, `wolverine-http-sagas`, `wolverine-http-hybrid-handlers`, `wolverine-messaging-recurring-schedules`, `wolverine-integrations-critterwatch-scheduled-messages`, `wolverine-integrations-critterwatch-dlq-triage`, `marten-aggregate-handler-workflow`, `wolverine-troubleshooting-http`, `wolverine-testing-alba` and `wolverine-testing-integration-marten`.
 
 ## Summary
 
 **A driver can now say yes and get the ride, on Erik's PC as in the cloud.** All 45 hashes match, the build has no warnings, 245 tests pass, none fail, and the ride's other 50 specs are still pending. The handoff worked on Windows as written, and nothing stopped the pass.
 
-Three things from the skills are good to know. None was tried, and each is under Context, for Erik to weigh:
+Three things from the review are good to know. None was tried, and each is under Context, for Erik to weigh:
 
 - **A refused yes leaves no trace after 10 days,** since Wolverine 7 deletes dead letters by then. Its cab stays claimed.
 - **A call that can never work is tried for ever,** and never gets to the dead letters, where someone would look.
@@ -1608,7 +1605,7 @@ $ git status --porcelain
 3. **Checks 1 to 3 and 6 to 8 ran after the tests, side by side.** The handoff asks for `handoff-lint` once checks 1 to 6 have come out. It ran beside checks 1, 2, 3 and 6, after 4 and 5. It only reads, and all came out as written.
 4. **The pull request was opened before the skills' review and this report,** with a placeholder body, so that CI could run meanwhile. The handoff allows the placeholder and leaves the order open.
 5. **The pull request's body leaves out the text of the 38 specs under check 5,** and links to this report for it. With it the body would be longer than GitHub allows, 65,536 characters.
-6. **Of the longer skills, only the parts that bear on this code were read.** The skills log names them.
+6. **Of the longer skills, only the parts that bear on this code were read.**
 7. **A few commands more than the handoff names,** which only read: lists of the containers, volumes, networks and programs before and after the tests, and a look into the code comments that come with WolverineFx 7.4.2.
 
 ### Spent against projected

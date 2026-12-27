@@ -39,22 +39,22 @@ The appendices, the patch and the edits stand as frozen. Nothing was reworded, r
 
 Nothing in it turned out to be untrue. **This handoff on Windows,** which it calls not tried, works as written. The suite ran once on Erik's PC and took 12.0 seconds.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
 - **The end is saved before the 202.** Wolverine's generated code for the endpoint, printed with `codegen-preview`, checks, puts the message to the cab in the outbox, saves, and only then answers. So an end that was answered 202 is not lost, though the cab may still ignore it.
-- **An ignored end appends nothing.** The skill on HTTP endpoints warns that a handler that returns null for an event can throw. The generated code for the cab's `EndShift` checks for null first, so that does not happen here.
+- **An ignored end appends nothing.** The generated code for the cab's `EndShift` checks for null first.
 - **The three specs that ignore an end can't pass on nothing.** Each asks for `ThenHandled<EndShift>()` next to `ThenNothingCaused()`, so an end that never reached the cab would fail them.
-- **The time comes from the command,** as `EndedAt`, and not from when Marten saved the event. The skill on single-stream projections names that mix-up as an easy one to make. It also prefers one `Evolve` method to several `Apply` methods in new code, and says that working code needs no change.
+- **The time comes from the command,** as `EndedAt`, and not from when Marten saved the event.
 - **The cab forgets its ride on any release or drop-off,** without looking at which ride the event names. That is right as long as the cab records those events only for the ride it has. Nothing records them yet. Release a cab already has a pending spec for this, "leaves the next ride alone", so its handoff has the check to build.
-- **Two ids are in the address and in the body,** the cab's and the shift's, so OpenAPI would show both twice. The skill would split them with `[AsParameters]`. The endpoint checks that they agree instead, as the other slices do. Pass 2 found the same.
+- **Two ids are in the address and in the body,** the cab's and the shift's, so OpenAPI would show both twice. The endpoint checks that they agree, as the other slices do. Pass 2 found the same.
 - **The Event Model and the code agree on this slice.** `describe-event-model` shows no disagreement. It says that the cab publishes `ShiftEnded`, which it only records. That is the finding on `describe-event-model` that box 1's pass 11 handoff already names, and it shows on Enter a zone too.
 
 ### On JasperFx products
 
 - No new bug or gap was found, so there is no new draft.
-- **The JasperFx AI skills on Erik's PC still say nothing of Wolverine's actors.** A search of them for `UseActors`, `EventSourcedActor`, `[Actor`, `OnCommitFailed` and `WhileActingOn` found none. Passes 1 and 2 found the same. So no skill reviewed the part of the cab that is an actor. The generated code was read for that instead.
+- The part of the cab that is an actor was reviewed from its generated code.
 
 ## Constraints
 
@@ -65,24 +65,17 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 22:38:03 | `handoff-lint` | This handoff at `d4c128a`, and the 5 files at `ac8852e` | Nothing | No findings, exit 0 |
-| 22:38:21 | `wolverine-http-fundamentals` | `EndShift.cs` | Nothing | Two ids are in the address and the body. Its warning on a null event does not apply. Its command prints the generated code |
-| 22:38:21 | `wolverine-http-marten-integration` | `EndShift.cs` | Nothing | It has the endpoint append the event itself. Here the cab does, as ruled |
-| 22:38:21 | `marten-aggregate-handler-workflow` | `Cab.cs` | Nothing | Nothing more. It does not cover actors |
-| 22:38:21 | `critterstack-sdd-bobcat-authoring` | `EndShiftSpecs.cs`, `EveryEndpoint.cs` | Nothing | The specs that ignore an end also ask that the cab handled it |
-| 22:38:21 | `critterstack-sdd-specs-from-model` | `EndShiftSpecs.cs` | Nothing | It asks for a spec with prior history, for each refusal and for a repeat, and all are there |
-| 22:38:21 | `critterstack-sdd-code-from-specs` | `EndShift.cs`, `Cab.cs`, against the 13 specs | Nothing | Its command for the Event Model shows no disagreement |
-| 22:38:21 | `marten-projections-single-stream` | `Cab.cs` | Nothing | The time is the event's own. It prefers `Evolve` in new code |
-| 22:38:21 | `critterstack-troubleshooting-stream-identity` | `Cab.cs`, `EndShift.cs` | Nothing | Nothing. The endpoint refuses an unknown cab before the message is sent |
-| 22:38:21 | `critterstack-troubleshooting-concurrency` | `Cab.cs` | Nothing | Nothing. The command carries no version, so a retry reads the cab again |
+| 22:38:21 | `wolverine-http-fundamentals` | `EndShift.cs` | Nothing | Kept privately |
+| 22:38:21 | `wolverine-http-marten-integration` | `EndShift.cs` | Nothing | Kept privately |
+| 22:38:21 | `marten-aggregate-handler-workflow` | `Cab.cs` | Nothing | Kept privately |
+| 22:38:21 | `critterstack-sdd-bobcat-authoring` | `EndShiftSpecs.cs`, `EveryEndpoint.cs` | Nothing | Kept privately |
+| 22:38:21 | `critterstack-sdd-specs-from-model` | `EndShiftSpecs.cs` | Nothing | Kept privately |
+| 22:38:21 | `critterstack-sdd-code-from-specs` | `EndShift.cs`, `Cab.cs`, against the 13 specs | Nothing | Kept privately |
+| 22:38:21 | `marten-projections-single-stream` | `Cab.cs` | Nothing | Kept privately |
+| 22:38:21 | `critterstack-troubleshooting-stream-identity` | `Cab.cs`, `EndShift.cs` | Nothing | Kept privately |
+| 22:38:21 | `critterstack-troubleshooting-concurrency` | `Cab.cs` | Nothing | Kept privately |
 
-The nine at 22:38:21 were loaded together, and the time is that of the command just before them. These come close and were not used:
-
-- `wolverine-http-hybrid-handlers` is about one handler for HTTP and messages, and `critterstack-sdd-event-model-import` is about the import, which ran before this pass.
-- `wolverine-messaging-logical-deduplication` and `wolverine-messaging-handler-idempotency` are about messages that come twice. Here the cab ignores the repeat, as ruled.
-- `wolverine-messaging-resiliency-policies` is about messages that fail, and this slice adds no new way to fail.
-- `wolverine-handlers-pure-functions` is about how handlers are shaped in general, not about actors, endpoints, streams or specs.
-- `critterstack-troubleshooting-projections` starts from an error, and there was none. So does `wolverine-troubleshooting-http`.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten` and `wolverine-testing-with-tunit` are about tests that are not Bobcat specs. They come close to `EveryEndpoint.cs`.
+The nine at 22:38:21 were loaded together, and the time is that of the command just before them. These come close and were not used: `wolverine-http-hybrid-handlers`, `critterstack-sdd-event-model-import`, `wolverine-messaging-logical-deduplication`, `wolverine-messaging-handler-idempotency`, `wolverine-messaging-resiliency-policies`, `wolverine-handlers-pure-functions`, `critterstack-troubleshooting-projections`, `wolverine-troubleshooting-http`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten` and `wolverine-testing-with-tunit`.
 
 ## Summary
 

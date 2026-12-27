@@ -41,11 +41,11 @@ The easy answer held: the cab moves and nothing is lost. The work went into what
 - **Not in the handoff's trial:** a handler that a clean stop gave time to finish started three times on the short timings, one handler cannot set two reminders, a killed node reads as healthy on the Cluster tab, and an actor's history can be short and call itself complete.
 - **As in the trial:** the console that isn't told to listen stays empty and logs nothing about it, and "At a glance" says that the service cannot count its actors. Both are drafted, the second with what cures it.
 - **Repeats that disagree:** the order, in clean stops. `FINDINGS.md` says so in its Finding.
-- **What the skills found**, as claims about the spike or about Wolverine:
-  - `wolverine-messaging-endpoint-modes` says that `GlobalPartitioned` has no local shortcut. That is true of the topologies with native acknowledgement only. On a durable one there is a shortcut, and it is what breaks the order.
-  - The same skill names `EnableQueueNotifications()`, which may take away most of the wait for a poll. It was not measured, and `FINDINGS.md` says so.
-  - `wolverine-integrations-critterwatch-setup` ends the console's listener with `.Sequential()`, which the spike's console does not have. Its table for database queues gives the service's side and not the line that the console needs, like CritterWatch's own docs.
-  - `wolverine-integrations-critterwatch-alerts` has no alert for a node that is gone, and says that having no alert is not the same as being healthy. Measure 7 agrees.
+- **From the review**, about the spike or about Wolverine:
+  - On a durable topology `GlobalPartitioned` has a local shortcut, and it is what breaks the order. The topologies with native acknowledgement only have none.
+  - `EnableQueueNotifications()` may take away most of the wait for a poll. It was not measured, and `FINDINGS.md` says so.
+  - The spike's console does not end its listener with `.Sequential()`. CritterWatch's own docs give the service's side of a database queue, and not the line that the console needs.
+  - CritterWatch has no alert for a node that is gone, as measure 7 shows.
 - NuGet had no version that the handoff does not name.
 
 ## Constraints
@@ -57,12 +57,12 @@ The easy answer held: the cab moves and nothing is lost. The work went into what
 
 | Time (UTC, 2026-12-23) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 04:32 | `wolverine-messaging-endpoint-modes` | `Cab`, `Console` and `Run` | Nothing | One claim that does not hold for a durable topology, and one option worth measuring, above |
-| 04:32 | `wolverine-integrations-critterwatch-setup` | `Cab`, `Console` and `Run` | Nothing | The console's listener lacks `.Sequential()`, and the skill lacks the console's side of a database queue |
-| 04:32 | `wolverine-integrations-critterwatch-lifecycle-diagnostics` | `Cab`, `Console` and `Run` | Nothing | Nothing. It is about where a message goes, and not about nodes |
-| 04:32 | `wolverine-integrations-critterwatch-alerts` | `Cab`, `Console` and `Run` | Nothing | No alert exists for a node that is gone |
+| 04:32 | `wolverine-messaging-endpoint-modes` | `Cab`, `Console` and `Run` | Nothing | Kept privately |
+| 04:32 | `wolverine-integrations-critterwatch-setup` | `Cab`, `Console` and `Run` | Nothing | Kept privately |
+| 04:32 | `wolverine-integrations-critterwatch-lifecycle-diagnostics` | `Cab`, `Console` and `Run` | Nothing | Kept privately |
+| 04:32 | `wolverine-integrations-critterwatch-alerts` | `Cab`, `Console` and `Run` | Nothing | Kept privately |
 
-Close, and not used: `critterwatch-install`, which is for 0.9; `wolverine-messaging-message-routing`; `wolverine-troubleshooting-transports`; `marten-advanced-load-distribution`; `marten-advanced-async-daemon-deep-dive`; and the other `wolverine-integrations-critterwatch-` skills, on routing, service actions, dead letters, the command line and more. No skill on the PC covers actors.
+Close, and not used: `critterwatch-install`, `wolverine-messaging-message-routing`, `wolverine-troubleshooting-transports`, `marten-advanced-load-distribution`, `marten-advanced-async-daemon-deep-dive` and the other skills named `wolverine-integrations-critterwatch-…`.
 
 ## Summary
 
