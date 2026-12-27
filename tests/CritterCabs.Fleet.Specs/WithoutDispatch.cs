@@ -1,6 +1,7 @@
 using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using Grpc.Core;
+using JasperFx;
 using JasperFx.Core;
 using Marten;
 using Microsoft.AspNetCore.Hosting;
@@ -73,14 +74,21 @@ public class WithoutDispatch(FleetHost fleet) : FleetSpec(fleet)
         await Assert.That(LastEventsAsync).Eventually(events => events.IsEqualTo("OfferAccepted, ZoneEntered"), 20.Seconds());
     }
 
-    // A message is stopped after a minute, also one that the PC slept through
+    // A message is stopped after a minute, also one that the PC slept through. And another copy of Fleet can hold the same cab for
+    // a moment, and save first
     [Test]
     [Arguments("PostgreSQL is away")]
     [Arguments("It took a minute")]
+    [Arguments("Another copy was first")]
     public async Task A_yes_waits_for_as_long_as_it_can_t_be_saved(string why)
     {
         await GivenAnOfferAsync();
-        (NextSave.Fails, NextSave.More) = (why == "It took a minute" ? new OperationCanceledException() : Away, 5);
+        (NextSave.Fails, NextSave.More) = (why switch
+        {
+            "It took a minute" => new OperationCanceledException(),
+            "Another copy was first" => new ConcurrencyException(typeof(Cab), Cab12),
+            _ => Away
+        }, 5);
 
         await PublishAsync(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
 

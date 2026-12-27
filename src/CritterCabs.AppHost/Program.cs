@@ -8,8 +8,11 @@ var postgres = builder.AddPostgres("postgres").WithImageTag("19.0");
 
 var console = Service("critterwatch", "Console", "CritterWatch").AsCritterWatch();
 
-// Each calls the other. The addresses are known before either runs, so neither waits for the other
-var fleet = Service("fleet", "Fleet", "Fleet").WithGrpcPort();
+// Two copies of Fleet share the cabs, and when one dies the other goes on with all of them. Aspire gives them one address, and
+// hands each new connection to a copy that runs. A dead one stays dead until someone starts it on the dashboard
+var fleet = Service("fleet", "Fleet", "Fleet").WithGrpcPort().WithReplicas(2);
+
+// Each service calls the other. The addresses are known before either runs, so neither waits for the other
 var dispatch = Service("dispatch", "Dispatch", "Dispatch").WithGrpcPort();
 fleet.WithEnvironment("Services__Dispatch", dispatch.GetEndpoint("grpc"));
 dispatch.WithEnvironment("Services__Fleet", fleet.GetEndpoint("grpc"));
