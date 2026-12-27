@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
 using Aspire.Hosting;
@@ -44,7 +45,7 @@ public class WholeCompany(Company company)
     /// <summary>
     /// A shift and a ride, from the start of the one to its end. The office puts a cab on shift, Dispatch finds it for a ride, and
     /// its driver says yes, picks the customer up, drops them off and goes home. So each of the two has the other's right address.
-    /// The last of the tests here, since the others count on a company with no cab
+    /// The last of the tests here but one, since the others count on a company with no cab
     /// </summary>
     [Test]
     [DependsOn(nameof(Dispatch_takes_a_ride))]
@@ -96,6 +97,74 @@ public class WholeCompany(Company company)
         await Assert.That(async () => (await Screen())!.Status).Eventually(status => status.IsEqualTo("Off shift"), TimeSpan.FromSeconds(10));
     }
 
+    /// <summary>
+    /// One of the two copies of Fleet dies while twelve cabs have a ride, and each ride goes on to its end. With twelve, both copies
+    /// hold some of the cabs, whichever dies. The last of the tests here, since a dead copy stays dead
+    /// </summary>
+    [Test]
+    [DependsOn(nameof(A_shift_and_a_ride_run_from_end_to_end))]
+    [DependsOn(nameof(CritterWatch_and_both_services_hear_each_other))]
+    public async Task A_ride_goes_on_when_the_copy_of_Fleet_that_holds_its_cab_dies()
+    {
+        using var fleet = company.App.CreateHttpClient("fleet", "http");
+        using var dispatch = company.App.CreateHttpClient("dispatch", "http");
+        var cabs = await Task.WhenAll(Enumerable.Range(21, 12).Select(OnShiftAsync));
+        await Task.WhenAll(cabs.Select(_ => dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"))));
+        var rides = await Task.WhenAll(cabs.Select(WithARideAsync));
+
+        await company.KillACopyOfFleetAsync();
+
+        await Task.WhenAll(cabs.Zip(rides, async (cab, ride) =>
+        {
+            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/rides/{ride}/pick-up", new PickUpCustomer(cab, ride, DateTimeOffset.UtcNow));
+            await UntilAsync(ride, "On board");
+            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/rides/{ride}/drop-off", new DropOffCustomer(cab, ride, DateTimeOffset.UtcNow));
+            await UntilAsync(ride, "Dropped off");
+        }));
+
+        async Task<Guid> OnShiftAsync(int number)
+        {
+            var (now, terminal) = (DateTimeOffset.UtcNow, Guid.CreateVersion7());
+            var cab = await IdOf(fleet.PostAsJsonAsync("/cabs", new CommissionCab(number, now)));
+            var driver = await IdOf(fleet.PostAsJsonAsync("/drivers", new OnboardDriver(number, now)));
+            await SendAsync(HttpMethod.Put, $"/cabs/{cab}/terminal", new InstallTerminal(cab, terminal, now));
+            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/shifts", new StartShift(cab, Guid.CreateVersion7(), driver, terminal, "Harbour", now));
+            return cab;
+        }
+
+        // Its driver says yes to the offer, and Dispatch confirms the ride
+        async Task<Guid> WithARideAsync(Guid cab)
+        {
+            var offer = (await ScreenAsync(cab, "Offer")).OfferId!.Value;
+            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/offers/{offer}/accept", new AcceptOffer(cab, offer, DateTimeOffset.UtcNow));
+            return (await ScreenAsync(cab, "On the way")).RideId!.Value;
+        }
+
+        async Task<TerminalScreen> ScreenAsync(Guid cab, string status)
+        {
+            TerminalScreen? screen = null;
+            await Assert.That(async () => (screen = await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen"))!.Status)
+                .Eventually(now => now.IsEqualTo(status), TimeSpan.FromSeconds(60));
+            return screen!;
+        }
+
+        // A terminal sends again until it has its 202: the cab can lag behind, and the copy that has the call can die with it
+        async Task SendAsync(HttpMethod method, string address, object command) => await Assert.That(async () =>
+        {
+            try
+            {
+                return (await fleet.SendAsync(new HttpRequestMessage(method, address) { Content = JsonContent.Create(command, command.GetType()) })).StatusCode;
+            }
+            catch (HttpRequestException)
+            {
+                return HttpStatusCode.ServiceUnavailable;
+            }
+        }).Eventually(status => status.IsEqualTo(HttpStatusCode.Accepted), TimeSpan.FromSeconds(30));
+
+        async Task UntilAsync(Guid ride, string status) => await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
+            .Eventually(now => now.IsEqualTo(status), TimeSpan.FromSeconds(30));
+    }
+
     private static async Task<Guid> IdOf(Task<HttpResponseMessage> created) => await (await created).Content.ReadFromJsonAsync<Guid>();
 
     /// <summary>
@@ -130,6 +199,18 @@ public class Company : IAsyncInitializer, IAsyncDisposable
         _app = await builder.BuildAsync(patience.Token);
         await _app.StartAsync(patience.Token);
         await Task.WhenAll(new[] { "fleet", "dispatch" }.Select(service => _app.ResourceNotifications.WaitForResourceHealthyAsync(service, WaitBehavior.StopOnResourceUnavailable, patience.Token)));
+    }
+
+    /// <summary>Ends one copy's process at once, as a crash does. It has no time to hand its cabs over. Aspire has to see it end, or the kill hit something else</summary>
+    public async Task KillACopyOfFleetAsync()
+    {
+        var copy = await App.ResourceNotifications.WaitForResourceAsync("fleet", copy => ProcessOf(copy) is not null);
+        Process.GetProcessById(ProcessOf(copy)!.Value).Kill();
+        await App.ResourceNotifications.WaitForResourceAsync("fleet", now => now.ResourceId == copy.ResourceId && now.Snapshot.State?.Text == KnownResourceStates.Finished)
+            .WaitAsync(TimeSpan.FromSeconds(15));
+
+        static int? ProcessOf(ResourceEvent copy) =>
+            copy.Snapshot.Properties.FirstOrDefault(property => property.Name == "executable.pid")?.Value is { } id ? Convert.ToInt32(id) : null;
     }
 
     public async ValueTask DisposeAsync()

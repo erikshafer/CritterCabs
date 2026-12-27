@@ -13,6 +13,7 @@ using Wolverine.Grpc;
 using Wolverine.Http;
 using Wolverine.Marten;
 using Wolverine.Postgresql;
+using Wolverine.Postgresql.Transport;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
@@ -56,6 +57,17 @@ builder.Host.UseWolverine(opts =>
 
     // A cab lives in one of these slots, which one node owns at a time, and handles its messages one by one
     opts.UseActors(actors => actors.GlobalPartitioned(slots => slots.UseShardedPostgresqlQueues("cabs", 4)));
+
+    // Each copy of Fleet has some of the slots. A message for a cab in the other copy waits in a queue, where that copy looks every
+    // 5 seconds. With this, PostgreSQL tells it at once
+    opts.Transports.GetOrCreate<PostgresqlTransport>().EnableQueueNotifications = true;
+
+    // Each copy says every second that it is alive. One that has said nothing for 5 seconds counts as dead, and the other takes its
+    // cabs. By default that takes a minute, and an offer holds for half of one. A copy that only stood still can come back and
+    // save nothing wrong, since the cab's stream has moved on
+    opts.Durability.HealthCheckPollingTime = TimeSpan.FromSeconds(1);
+    opts.Durability.StaleNodeTimeout = TimeSpan.FromSeconds(5);
+    opts.Policies.Add<TryAgainAfterAClash>();
 
     // An endpoint saves the message it sends to a cab before it answers
     opts.Policies.AutoApplyTransactions();

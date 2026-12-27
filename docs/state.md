@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 4: three sessions, two spent, and v1's last box. **Its goal: v1 is finished, and a cab goes on with its ride when the copy of Fleet that holds it dies.**
+Box 4: three sessions, all spent, and v1's last box. What is left of it is its close. **Its goal: v1 is finished, and a cab goes on with its ride when the copy of Fleet that holds it dies.**
 
 Box 3 closed on 2026-12-27 with its deliverable met and all seven sessions spent: a ride runs from the request to the drop-off, across both services. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24 (`docs/retros/`).
 
@@ -16,7 +16,7 @@ One session each. The counts are guesses.
 
 1. Decline an offer: a driver says no, and the ride goes to the next cab. Met on 2026-12-27.
 2. Cancel a ride: the customer or the office cancels, until the pick-up. All 18 slices are then green, and v1 meets its exit. Met on 2026-12-27.
-3. Two copies of Fleet: one command starts them, and a test kills one while its cab has a ride.
+3. Two copies of Fleet: one command starts them, and a test kills one while its cab has a ride. Met on 2026-12-27.
 
 Each reads its group in `docs/open-items.md` first. If the box runs short, it is cut from the bottom of this list and not extended.
 
@@ -46,6 +46,7 @@ Each reads its group in `docs/open-items.md` first. If the box runs short, it is
 | 3 | 7 | 2026-12-27 | The last two slices of box 3, Drop the customer off and Record the drop-off, built with their 15 specs green, and one more each in Pick the customer up and See a ride. A ride runs from the request to the drop-off: good state 7 |
 | 4 | 1 | 2026-12-27 | One more slice of the ride, Decline an offer, built with its 11 specs green, and ten more in six other slices, one of them in chapter 1: good state 1 |
 | 4 | 2 | 2026-12-27 | The last slice of the ride, Cancel a ride, built with its 13 specs green, and four more in three slices of Fleet, two of them in chapter 1. V1 meets its exit: good state 2 |
+| 4 | 3 | 2026-12-27 | Two copies of Fleet, started by the one command. When one is killed, the other goes on with its cabs and their rides after about 5 seconds, and a test shows it: good state 3 |
 
 ## Slice stages
 
