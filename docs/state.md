@@ -59,7 +59,8 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | 2, a ride | See the terminal, in Fleet | Green, 16 specs |
 | 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 18 specs |
 | 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Green, 15 specs |
-| 2, a ride | The other 2: Cancel a ride, in Dispatch, and Decline an offer, in Fleet | Declared, 17 specs pending |
+| 2, a ride | Decline an offer, in Fleet | Handed off, 11 specs, and ten more in six other slices |
+| 2, a ride | The last one, Cancel a ride, in Dispatch | Declared, 9 specs pending |
 
 ## Pinned list
 
