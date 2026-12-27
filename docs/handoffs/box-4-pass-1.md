@@ -1216,7 +1216,7 @@ You are placing the slice in which a driver says no, for an owner whose yes on t
 | Case | Answer |
 |---|---|
 | The offer is open to this cab, and its time is not over | 202 |
-| The same no again, until the driver says no to another offer | 202, and nothing is recorded or sent |
+| The same no again, until the driver says no to another offer | 202, and nothing is recorded or sent. If the offer's time is over and the cab has not recorded the first no yet, it is a 409, "This offer is not open to cab 12" |
 | The driver has accepted the offer | 409, "Cab 12 has accepted this ride" |
 | The offer's time is over, or it is an earlier one, or one that the cab never had | 409, "This offer is not open to cab 12" |
 | Fleet doesn't know the cab | 404, "There is no such cab" |
@@ -1245,7 +1245,8 @@ You are placing the slice in which a driver says no, for an owner whose yes on t
 
 - **In all of them** no ride was offered again to a cab whose driver had said no to it, every no sent again got a 202 and recorded nothing, no cab was left with a ride that wasn't its own, and nothing went to the dead letters. Some rides were still looking for a cab when their trial ended: 1 of 16 with PostgreSQL killed, 1 with Dispatch killed, and 11 with both killed, after 98 seconds. The last trial ran longer for that reason, and all 16 had a cab after about 190 seconds.
 - **On `main`, before this change,** 12 drivers went home with an offer open. Each of the 12 rides waited for the lapse: 35.7 seconds until its next offer, as the median, and 39.7 at most.
-- **What the specs and tests don't catch.** Thirty-two faults were put into the code one at a time, and the specs and tests catch all of them. Among them are the four rules about time that the review broke without a red spec.
+- **What the specs and tests don't catch.** Thirty-two faults were put into the code one at a time, and the specs and tests catch all of them. Among them are the four rules about time that the review broke without a red spec. The look-over put in three more, all about the end of a shift, and nothing caught those. The code is right in all three, and they are in `docs/open-items.md`.
+- **Tried again by the look-over,** with both services killed, in two trials of 146 seconds: all 53 noes that were answered 202 were recorded in Fleet, the last ones 72 seconds after their 202, and 13 of them came to Dispatch after the lapse. So the share in the table above can be larger.
 - **The canvas and all three board files** were changed with this handoff's pull request, before this pass. The spec names on the canvas match the board files, all 243. On the canvas two frames grew, and the row of questions moved down, to make room.
 - Not in this pass: the cancel, two copies of Fleet, and any move of a pin. No CI change.
 - Checked before the freeze, in a cloud container on 2026-12-27, with SDK 11.0.101, WolverineFx 7.4.2, Marten 10.7.0, Bobcat 1.5.2, critterstack 1.0.0 and PostgreSQL 19.0, on Linux with 4 cores:
