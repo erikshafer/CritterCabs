@@ -175,6 +175,17 @@
           "contextNote": "The clock says 08:00:00. Fleet finds no cab. Nothing is recorded, and FindCab is due again at 08:00:30. The same goes when Fleet does not answer"
         },
         {
+          "title": "Still looks a second before the 10 minutes are over",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+          ],
+          "then": [],
+          "contextNote": "The clock says 08:09:59. Fleet finds no cab. Nothing is recorded, and FindCab is due again at 08:10:29"
+        },
+        {
           "title": "Gives up after 10 minutes",
           "given": [
             {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]}
@@ -236,6 +247,19 @@
           ],
           "then": [],
           "contextNote": "The clock says 08:00:30. The ride handles it and records nothing, and it is no refusal. The look that follows the offer goes on with the ride"
+        },
+        {
+          "title": "Ignores an answer that names a cab whose driver said no",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]},
+            {"title": "OfferTurnedDown", "type": "SPEC_EVENT", "linkedId": "OfferTurnedDown", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "turnedDownBy", "example": "Driver"}, {"name": "turnedDownAt", "example": "2027-01-04T08:00:11Z"}]}
+          ],
+          "when": [
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "after", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}]}
+          ],
+          "then": [],
+          "contextNote": "The clock says 08:00:12. The answer was held up, and names cab 12. The ride records nothing, and FindCab is due again at 08:00:42"
         }
       ]
     },
