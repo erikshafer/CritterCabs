@@ -47,6 +47,7 @@
 - **Dispatch.** The service that takes a customer's request and holds the ride.
 - **Domain exception.** An exception a handler throws to refuse a command on a business rule, such as a cab that is not on shift refusing a ride.
 - **Driver.** A person who takes a cab out for a shift. Fleet knows a driver by a number and keeps no name.
+- **Drop-off.** The end of a ride: the customer gets out where they asked to go, as the driver or the office reports it. The cab is free again with it.
 - **EC.** Evaluation Criteria: the quality bar for a skill's output, owned by Erik.
 - **Ejection.** The removal of a node that has stopped reporting, by the other nodes. The messages it had taken in are released, and its slots go to other nodes.
 - **EM Spec JSON.** The format of the board file: slices with typed fields and their specs, as eventmodelers.ai exports them.

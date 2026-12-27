@@ -164,3 +164,22 @@ Proposed in the slices' handoff, and ruled by its freeze:
 - Four specs more than were modelled in Pick the customer up: "Lets the office record a pick-up", "Takes a pick-up whose time is too far ahead", "Refuses the last ride once the cab has the next" and "Leaves the next ride alone". With the three of the screen, "Shows a cab as free once its shift has started", "Says why an offer was taken back" and "Goes on saying why in another zone", chapter 2 has 164 specs. (Pass 7, 2026-12-26.)
 - The two slices together are box 3's sixth session. (Pass 7, 2026-12-26.)
 - Pass 7 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 7, 2026-12-26.)
+
+## Drop the customer off, and Record the drop-off
+
+Ruled on a card on 2026-12-27:
+
+- A ride does not close as a saga after its drop-off, for now. It is an open item, due with the first data that is kept. (Pass 8, 2026-12-27; the option Claude recommended.)
+
+Proposed in the slices' handoff, and ruled by its freeze:
+
+- A drop-off is a POST to `/cabs/{cabId}/rides/{rideId}/drop-off`, from the driver or the office. It gets a 202, a 404 for a cab that Fleet doesn't know, or a 409 when the cab doesn't have the ride or the customer is not on board. It takes the same way as a pick-up. (Pass 8, 2026-12-27.)
+- The time of a drop-off is the terminal's, recorded as it comes, also when it is before the pick-up or too far ahead. A refusal would keep a cab from its next ride over a wrong clock. (Pass 8, 2026-12-27.)
+- The cab remembers the last ride that it dropped off, and only that one. The drop-off or the pick-up of that ride sent again gets the same 202, and nothing is recorded or sent. Two rides later it gets a 409. (Pass 8, 2026-12-27.)
+- A drop-off that comes before the cab has recorded the pick-up is refused with "The customer is not on board", as modelled, and the sender sends it again. (Pass 8, 2026-12-27.)
+- The cab tells Dispatch in a call of its own, `TakeDropOff`, sent every 5 seconds until Dispatch has answered, with no limit. The call names the ride, the cab and the time of the drop-off. It does not carry the time of the pick-up, since nothing reads that. (Pass 8, 2026-12-27.)
+- A ride is completed once, only for the cab that has it, also before its pick-up has come and after a cancel that crossed the pick-up. The customer reads "Dropped off", and the reason for the cancel goes. (Pass 8, 2026-12-27.)
+- One check in `Calls.cs` holds for the time in each of the five calls that have one. A time that is missing or can't be read is refused as `InvalidArgument`, and the call is not sent again. (Pass 8, 2026-12-27.)
+- Five specs more than were modelled: "Takes a drop-off whose time is before the pick-up", "Takes a drop-off whose time is too far ahead" and "Leaves the next ride alone" in Drop the customer off, "Does nothing when it comes again after the drop-off" in Pick the customer up, and "Shows a completed ride whose cancel crossed the pick-up" in See a ride. Chapter 2 has 169 specs with them. (Pass 8, 2026-12-27.)
+- The two slices together are box 3's seventh and last session. (Pass 8, 2026-12-27.)
+- Pass 8 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 8, 2026-12-27.)
