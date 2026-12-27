@@ -1,3 +1,4 @@
+using CritterCabs.Contracts;
 using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using CritterCabs.ServiceDefaults;
@@ -5,7 +6,9 @@ using JasperFx;
 using JasperFx.Events.Projections;
 using JasperFx.Resources;
 using Marten;
+using Npgsql;
 using Wolverine;
+using Wolverine.ErrorHandling;
 using Wolverine.Grpc;
 using Wolverine.Http;
 using Wolverine.Marten;
@@ -54,14 +57,30 @@ builder.Host.UseWolverine(opts =>
     // An endpoint saves the message it sends to a cab before it answers
     opts.Policies.AutoApplyTransactions();
 
+    // And what a cab has for Dispatch is saved until Dispatch has answered. In memory, it would end with the process
+    opts.Policies.UseDurableLocalQueues();
+
+    // PostgreSQL can stop between saving a message and saying so. Nobody handles that message then, until it is this old. The
+    // default is an hour. One that waits its turn, or takes long, is not touched
+    opts.Durability.InboxStaleTime = TimeSpan.FromMinutes(1);
+
+    // A message that fails since the database is away is handled once it is back. For the first 8 seconds it stays with its cab,
+    // and the cab's next messages wait behind it. After that they can pass it. Wolverine stops a message after a minute, also one
+    // that the PC slept through, and that one is handled again too
+    opts.OnException<NpgsqlException>(e => e.IsTransient).OrInner<NpgsqlException>(e => e.IsTransient)
+        .Or<OperationCanceledException>()
+        .RetryWithCooldown(TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(400), TimeSpan.FromMilliseconds(1500), TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(3))
+        .Then.ScheduleRetryIndefinitely(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5));
+
     opts.ReportToCritterWatch(builder.Configuration);
 });
 
 builder.Services.AddWolverineHttp();
 
-// Dispatch calls by gRPC
+// Dispatch and Fleet call each other by gRPC
 builder.Services.AddGrpc();
 builder.Services.AddWolverineGrpc();
+builder.AddCallsTo<DispatchCalls.DispatchCallsClient>("Dispatch");
 
 // A command that leaves a field out is refused, and not read as an empty id or the year 1
 builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);

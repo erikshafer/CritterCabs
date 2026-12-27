@@ -1,6 +1,8 @@
 using Bobcat;
 using Bobcat.Engine;
 using Bobcat.Runtime;
+using CritterCabs.Contracts;
+using Grpc.Core;
 using Wolverine.Bobcat.Http;
 
 namespace CritterCabs.Dispatch.Specs;
@@ -17,11 +19,16 @@ public abstract class DispatchSpec(DispatchHost dispatch) : WolverineHttpSpec(di
     /// <summary>Lets a save fail, as it does when PostgreSQL stops</summary>
     protected NextSave NextSave { get; } = dispatch.NextSave;
 
+    /// <summary>Dispatch's gRPC calls, as Fleet makes them, but in memory</summary>
+    protected DispatchCalls.DispatchCallsClient Calls { get; } = dispatch.Calls();
+
+    private RpcException? _refusal;
+
     [Before(Test)]
     public Task ForgetTheSpecBefore()
     {
         Fleet.Forget();
-        NextSave.Fails = null;
+        (NextSave.Fails, NextSave.Losses) = (null, 0);
         return ResetAsync();
     }
 
@@ -36,6 +43,31 @@ public abstract class DispatchSpec(DispatchHost dispatch) : WolverineHttpSpec(di
             Expected = $"{due:O}", Actual = found.Length == 0 ? "not scheduled" : string.Join(", ", found.Select(scheduled => $"{scheduled.ScheduledTime:O}"))
         });
     }
+
+    /// <summary>A gRPC call that Dispatch is to refuse. One that it takes is handed in as a message instead, by its spec</summary>
+    protected Task WhenCalled(string description, Func<Task> call) => WhenTracked(description, async () =>
+    {
+        try { await call(); }
+        catch (RpcException e) { _refusal = e; }
+    });
+
+    [StepText("the call is refused: {reason}")]
+    protected void ThenTheCallIsRefused(StatusCode status, string reason)
+    {
+        using var step = ScenarioRecorder.Step("Then", $"the call is refused: {reason}");
+        Check("status", status, _refusal?.StatusCode);
+        Check("reason", reason, _refusal?.Status.Detail);
+    }
+
+    [StepText("Dispatch asks Fleet {times} times")]
+    protected void ThenDispatchAsks(int times)
+    {
+        using var step = ScenarioRecorder.Step("Then", $"Dispatch asks Fleet {times} times");
+        Check("times", times, Fleet.Searches.Count);
+    }
+
+    protected static void Check<T>(string name, T expected, object? actual) => ScenarioRecorder.RecordCell(
+        new CellResult(name, Equals(expected, actual) ? ResultStatus.success : ResultStatus.failed) { Expected = $"{expected}", Actual = $"{actual}" });
 
     // Bobcat.TUnit 1.5.2 does not fail a test whose steps found a wrong, so the spec does (JasperFx/bobcat#991)
     [After(Test)]

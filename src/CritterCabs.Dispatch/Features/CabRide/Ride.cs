@@ -31,8 +31,17 @@ public class Ride : EventSourcedSaga
     /// <summary>The ride needs a cab, and no offer is open</summary>
     public bool Looking { get; set; }
 
+    /// <summary>The newest offer, open or not</summary>
+    public Guid? LastOffer { get; set; }
+
     /// <summary>The offer that is open</summary>
     public RideOffered? Offer { get; set; }
+
+    /// <summary>The offer that the ride's cab said yes to</summary>
+    public Guid? AssignedOffer { get; set; }
+
+    /// <summary>Why the ride was cancelled, if no cab had it yet</summary>
+    public string? Cancelled { get; set; }
 
     /// <summary>The cabs that had an offer of this ride. They are asked again only when no other is free</summary>
     public HashSet<Guid> AskedAlready { get; set; } = [];
@@ -40,16 +49,16 @@ public class Ride : EventSourcedSaga
     /// <summary>The cabs whose own driver said no. They are not asked again</summary>
     public HashSet<Guid> SaidNo { get; set; } = [];
 
-    public (NoCabFound?, OutgoingMessages) Handle(FindCab _, TimeProvider time)
+    public (NoCabFound?, OutgoingMessages) Handle(FindCab command, TimeProvider time)
     {
-        if (!Looking) return (null, []);
+        if (!Looking || command.After != LastOffer) return (null, []);
 
         var now = time.GetUtcNow();
         if (now - RequestedAt >= LongestSearch) return (new NoCabFound(Id, now), []);
 
         // The next look is saved together with the question. The answer can get lost, and nobody else would look then
         var next = new OutgoingMessages { new AskForCab(Id, Zone, [.. SaidNo], [.. AskedAlready]) };
-        next.Schedule(new FindCab(Id), now + NextLook);
+        next.Schedule(new FindCab(Id, LastOffer), now + NextLook);
         return (null, next);
     }
 
@@ -70,7 +79,20 @@ public class Ride : EventSourcedSaga
     // The timer of an offer runs on after its answer. So it names its offer, and an answered one is no longer open
     public (OfferLapsed?, OutgoingMessages) Handle(LapseOffer command, TimeProvider time) =>
         Offer is { } offer && offer.OfferId == command.OfferId
-            ? (new OfferLapsed(Id, offer.OfferId, offer.CabId, time.GetUtcNow()), [new FindCab(Id)])
+            ? (new OfferLapsed(Id, offer.OfferId, offer.CabId, time.GetUtcNow()), [new FindCab(Id, offer.OfferId)])
+            : (null, []);
+
+    // Every yes is answered, or its cab would wait for ever. Only the ride's own cab is told nothing, when its yes comes again
+    public (RideAssigned?, OutgoingMessages) Handle(AssignRide command, TimeProvider time) =>
+        Offer is { } offer && offer.OfferId == command.OfferId
+            ? (new RideAssigned(Id, offer.CabId, offer.CabNumber, time.GetUtcNow()), [new SendConfirmation(Id, offer.OfferId, offer.CabId, Address)])
+        : AssignedOffer == command.OfferId ? (null, [])
+        : (null, [new SendRelease(Id, command.OfferId, command.CabId, Cancelled ?? "Too late")]);
+
+    // A no can come after the lapse, or twice. Then its offer is no longer open
+    public (OfferTurnedDown?, OutgoingMessages) Handle(TurnDownOffer command, TimeProvider time) =>
+        Offer is { } offer && offer.OfferId == command.OfferId
+            ? (new OfferTurnedDown(Id, offer.OfferId, offer.CabId, command.TurnedDownBy, time.GetUtcNow()), [new FindCab(Id, offer.OfferId)])
             : (null, []);
 
     public void Apply(RideRequested e) => (Id, Zone, Address, RequestedAt, Looking) = (e.RideId, e.Zone, e.Address, e.RequestedAt, true);
@@ -78,7 +100,7 @@ public class Ride : EventSourcedSaga
     public void Apply(RideOffered e)
     {
         AskedAlready.Add(e.CabId);
-        (Looking, Offer) = (false, e);
+        (Looking, Offer, LastOffer) = (false, e, e.OfferId);
     }
 
     public void Apply(OfferLapsed _) => LookAgain();
@@ -89,9 +111,18 @@ public class Ride : EventSourcedSaga
         LookAgain();
     }
 
-    public void Apply(RideAssigned _) => StopLooking();
+    public void Apply(RideAssigned _)
+    {
+        AssignedOffer = Offer?.OfferId;
+        StopLooking();
+    }
 
-    public void Apply(RideCancelled _) => StopLooking();
+    // The reason is about the ride's own cab when there was one, such as "Cab can't come". Any other cab's yes is only too late
+    public void Apply(RideCancelled e)
+    {
+        if (AssignedOffer is null) Cancelled = e.Reason;
+        StopLooking();
+    }
 
     public void Apply(NoCabFound _) => StopLooking();
 

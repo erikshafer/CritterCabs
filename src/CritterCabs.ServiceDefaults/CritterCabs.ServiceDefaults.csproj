@@ -14,6 +14,7 @@
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
     <PackageReference Include="Wolverine.CritterWatch" />
+    <PackageReference Include="WolverineFx.Grpc" />
     <PackageReference Include="WolverineFx.Http" />
     <!-- Not used here. Without it, the one that Wolverine.CritterWatch brings would be older than Fleet's -->
     <PackageReference Include="WolverineFx.Actors" />

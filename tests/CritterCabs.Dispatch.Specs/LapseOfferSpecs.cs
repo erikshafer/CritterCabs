@@ -23,7 +23,7 @@ public class LapseOfferSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         await WhenReceived(new LapseOffer(Ride1, Offer1));
 
         ThenEventsOn<Ride>(Ride1, new OfferLapsed(Ride1, Offer1, Cab12, Jan(4, 8, 0, 36)));
-        ThenMessageSent(new FindCab(Ride1));
+        ThenMessageSent(new FindCab(Ride1, Offer1));
     }
 
     [Test]

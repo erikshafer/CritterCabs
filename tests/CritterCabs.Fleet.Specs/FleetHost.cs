@@ -23,6 +23,12 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
 
     public IAlbaHost Host => _host!;
 
+    /// <summary>Stands in for Dispatch, which has specs of its own</summary>
+    public FakeDispatch Dispatch { get; } = new();
+
+    /// <summary>Lets a save fail, as it does when PostgreSQL stops</summary>
+    public NextSave NextSave { get; } = new();
+
     /// <summary>Fleet's gRPC calls, as Dispatch makes them, but in memory</summary>
     public FleetCalls.FleetCallsClient Calls() => new(GrpcChannel.ForAddress("http://fleet", new() { HttpHandler = Host.GetTestServer().CreateHandler() }));
 
@@ -31,11 +37,14 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
         await _postgres.StartAsync();
         _host = await AlbaHost.For<Program>(builder => builder
             .UseSetting("ConnectionStrings:Fleet", _postgres.GetConnectionString())
+            .UseSetting("Services:Dispatch", "http://dispatch")
             .ConfigureLogging(logging => logging.ClearProviders())
             .ConfigureServices(services =>
             {
                 services.RunWolverineInSoloMode(); // One node, which owns every slot from the start
                 services.ShareClock();
+                services.AddSingleton<DispatchCalls.DispatchCallsClient>(Dispatch);
+                services.ConfigureMarten(marten => marten.Listeners.Add(NextSave));
 
                 // Marten has a clock of its own for the time at which it records an event
                 services.ConfigureMarten((provider, marten) => marten.Events.TimeProvider = provider.GetRequiredService<TimeProvider>());
@@ -46,5 +55,24 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
     {
         if (_host is not null) await _host.DisposeAsync();
         await _postgres.DisposeAsync();
+    }
+}
+
+/// <summary>
+/// Lets a save of Marten's fail, as it does when PostgreSQL stops.
+/// </summary>
+public class NextSave : DocumentSessionListenerBase
+{
+    /// <summary>What the next save fails with. None, unless a test says so</summary>
+    public Exception? Fails { get; set; }
+
+    /// <summary>How many saves fail after that one</summary>
+    public int More { get; set; }
+
+    public override Task BeforeSaveChangesAsync(IDocumentSession session, CancellationToken token)
+    {
+        var failure = Fails;
+        if (failure is null || More-- <= 0) (Fails, More) = (null, 0);
+        return failure is null ? Task.CompletedTask : Task.FromException(failure);
     }
 }

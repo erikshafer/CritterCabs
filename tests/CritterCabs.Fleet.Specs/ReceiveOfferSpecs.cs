@@ -157,6 +157,7 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenHandled<ReceiveOffer>();
         ThenNothingCaused();
+        ThenDispatchHearsNothing();
     }
 
     [Test]
@@ -171,6 +172,7 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenHandled<ReceiveOffer>();
         ThenNothingCaused();
+        ThenDispatchHearsNothing();
     }
 
     [Test]
@@ -186,6 +188,7 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenHandled<ReceiveOffer>();
         ThenNothingCaused();
+        ThenDispatchHears(new CabNo { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}" });
     }
 
     [Test]
@@ -201,6 +204,7 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenHandled<ReceiveOffer>();
         ThenNothingCaused();
+        ThenDispatchHearsNothing();
     }
 
     [Test]
@@ -217,6 +221,7 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenHandled<ReceiveOffer>();
         ThenNothingCaused();
+        ThenDispatchHearsNothing();
     }
 
     // The request that a call of Dispatch's brings. The act is not the call itself, since Wolverine 7.4.2 stamps a call with the

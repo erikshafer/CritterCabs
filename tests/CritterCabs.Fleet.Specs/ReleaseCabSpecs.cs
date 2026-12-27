@@ -1,119 +1,155 @@
 using Bobcat;
 using Bobcat.TUnit;
+using CritterCabs.Contracts;
 using CritterCabs.Fleet.CabRide;
+using CritterCabs.Fleet.CabShift;
+using Google.Protobuf.WellKnownTypes;
+using Grpc.Core;
+using static CritterCabs.Fleet.Specs.Known;
 
 namespace CritterCabs.Fleet.Specs;
 
 // Release a cab. The ride is not this cab's, or no longer: its yes came too late, or the ride was cancelled. The cab
 // keeps its place in the zone, unless it can't come.
-[BobcatFeature("ReleaseCab"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<FleetHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("ReleaseCab"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(ReleaseCab), Chapter = "Cab ride")]
-public class ReleaseCabSpecs
+public class ReleaseCabSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
-    public void releases_a_cab_whose_yes_came_too_late()
+    public async Task releases_a_cab_whose_yes_came_too_late()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // When ReleaseCab: cab 12, offer f1, ride a1, Too late, sent Jan 4, 08:00:32
-        // Then CabReleased: cab 12, ride a1, Too late, Jan 4, 08:00:32
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)));
+        GivenTheTimeIs(Jan(4, 8, 0, 32));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Too late", Jan(4, 8, 0, 32)));
+
+        ThenEventsOn<Cab>(Cab12, new CabReleased(Cab12, Ride1, "Too late", Jan(4, 8, 0, 32)));
     }
 
     [Test]
-    public void releases_a_cab_that_is_on_its_way()
+    public async Task releases_a_cab_that_is_on_its_way()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // And RideConfirmed: cab 12, ride a1, 1 Quay Street, Jan 4, 08:00:11
-        // When ReleaseCab: cab 12, offer f1, ride a1, Customer cancelled, sent Jan 4, 08:04
-        // Then CabReleased: cab 12, ride a1, Customer cancelled, Jan 4, 08:04
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 4));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+
+        ThenEventsOn<Cab>(Cab12, new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 4)));
     }
 
     [Test]
-    public void takes_an_open_offer_back()
+    public async Task takes_an_open_offer_back()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And the clock says 08:00:20
-        // When ReleaseCab: cab 12, offer f1, ride a1, Customer cancelled, sent Jan 4, 08:00:20
-        // Then CabReleased: cab 12, ride a1, Customer cancelled, Jan 4, 08:00:20
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 20));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Customer cancelled", Jan(4, 8, 0, 20)));
+
+        ThenEventsOn<Cab>(Cab12, new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 0, 20)));
     }
 
     [Test]
-    public void ignores_a_release_once_the_customer_is_on_board()
+    public async Task ignores_a_release_once_the_customer_is_on_board()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // And RideConfirmed: cab 12, ride a1, 1 Quay Street, Jan 4, 08:00:11
-        // And CustomerPickedUp: cab 12, ride a1, Jan 4, 08:10
-        // When ReleaseCab: cab 12, offer f1, ride a1, Customer cancelled, sent Jan 4, 08:04
-        // Then the cab handles it and records nothing, and it is no refusal
-        // And the ride goes on
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CustomerPickedUp(Cab12, Ride1, Jan(4, 8, 10)));
+        GivenTheTimeIs(Jan(4, 8, 4));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+
+        ThenHandled<ReleaseCab>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void leaves_a_second_offer_of_the_same_ride_alone()
+    public async Task leaves_a_second_offer_of_the_same_ride_alone()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferReceived: cab 12, offer f4, ride a1, Harbour, holds until Jan 4, 08:01:06, offered Jan 4, 08:00:36
-        // And the clock says 08:00:40
-        // When ReleaseCab: cab 12, offer f1, ride a1, Too late, sent Jan 4, 08:00:37
-        // Then the cab handles it and records nothing, and it is no refusal
-        // And the second offer stays open
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferReceived(Cab12, Offer4, Ride1, "Harbour", Jan(4, 8, 1, 6), Jan(4, 8, 0, 36)));
+        GivenTheTimeIs(Jan(4, 8, 0, 40));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Too late", Jan(4, 8, 0, 37)));
+
+        ThenHandled<ReleaseCab>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void leaves_the_next_ride_alone()
+    public async Task leaves_the_next_ride_alone()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // And RideConfirmed: cab 12, ride a1, 1 Quay Street, Jan 4, 08:00:11
-        // And CabReleased: cab 12, ride a1, Customer cancelled, Jan 4, 08:04
-        // And OfferReceived: cab 12, offer f2, ride a2, Harbour, holds until Jan 4, 08:05:30, offered Jan 4, 08:05
-        // And OfferAccepted: cab 12, offer f2, ride a2, Jan 4, 08:05:10
-        // When ReleaseCab: cab 12, offer f1, ride a1, Customer cancelled, sent Jan 4, 08:04
-        // Then the cab handles it and records nothing, and it is no refusal
-        // And the cab keeps ride 2
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 4)),
+            new OfferReceived(Cab12, Offer2, Ride2, "Harbour", Jan(4, 8, 5, 30), Jan(4, 8, 5)),
+            new OfferAccepted(Cab12, Offer2, Ride2, Jan(4, 8, 5, 10)));
+        GivenTheTimeIs(Jan(4, 8, 4));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+
+        ThenHandled<ReleaseCab>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void does_nothing_the_second_time()
+    public async Task does_nothing_the_second_time()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // And RideConfirmed: cab 12, ride a1, 1 Quay Street, Jan 4, 08:00:11
-        // And CabReleased: cab 12, ride a1, Customer cancelled, Jan 4, 08:04
-        // When ReleaseCab: cab 12, offer f1, ride a1, Customer cancelled, sent Jan 4, 08:04
-        // Then the cab handles it and records nothing, and it is no refusal
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+        GivenTheTimeIs(Jan(4, 8, 4));
+
+        await WhenTold(new ReleaseCab(Cab12, Offer1, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+
+        ThenHandled<ReleaseCab>();
+        ThenNothingCaused();
     }
 
     [Test]
-    public void refuses_a_cab_fleet_does_not_know()
+    public async Task refuses_a_cab_fleet_does_not_know()
     {
-        // Given nothing
-        // When ReleaseCab: cab 99, offer f1, ride a1, Customer cancelled, sent Jan 4, 08:04
-        // Then it is refused: "There is no such cab"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await WhenCalled(new ReleaseCab(Cab99, Offer1, Ride1, "Customer cancelled", Jan(4, 8, 4)));
+
+        ThenTheCallIsRefused(StatusCode.NotFound, "There is no such cab");
+        ThenNothingCaused();
     }
+
+    // The request that a call of Dispatch's brings. See ReceiveOfferSpecs for why the act is not the call itself
+    private Task WhenTold(ReleaseCab command) => WhenReceived(Request(command));
+
+    private Task WhenCalled(ReleaseCab command) => WhenCalled("Dispatch calls Fleet", async () => await Calls.ReleaseCabAsync(Request(command)));
+
+    private static CabRelease Request(ReleaseCab command) => new()
+    {
+        CabId = command.CabId.ToString(), OfferId = command.OfferId.ToString(), RideId = command.RideId.ToString(),
+        Reason = command.Reason, SentAt = command.SentAt.ToTimestamp()
+    };
 }

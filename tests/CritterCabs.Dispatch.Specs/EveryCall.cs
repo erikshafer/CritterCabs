@@ -1,0 +1,28 @@
+using CritterCabs.Contracts;
+using Grpc.Core;
+
+namespace CritterCabs.Dispatch.Specs;
+
+/// <summary>
+/// What every gRPC call refuses, whichever slice it belongs to: a request that no handler could read. A new call adds a
+/// test here.
+/// </summary>
+[ClassDataSource<DispatchHost>(Shared = SharedType.PerTestSession)]
+[NotInParallel("Dispatch")]
+public class EveryCall(DispatchHost dispatch)
+{
+    private const string Id = "01a2dfb6-5c00-7000-8000-0000000000a1";
+
+    [Test]
+    [Arguments("", Id, Id, "")]
+    [Arguments(Id, "f1", Id, "f1")]
+    [Arguments(Id, Id, "12", "12")]
+    public async Task An_answer_to_an_offer_that_can_t_be_read_is_refused(string ride, string offer, string cab, string wrong)
+    {
+        var yes = await Assert.That(async () => await dispatch.Calls().TakeYesAsync(new CabYes { RideId = ride, OfferId = offer, CabId = cab })).Throws<RpcException>();
+        var no = await Assert.That(async () => await dispatch.Calls().TakeNoAsync(new CabNo { RideId = ride, OfferId = offer, CabId = cab })).Throws<RpcException>();
+
+        await Assert.That(new[] { yes!.Status, no!.Status }.Select(status => (status.StatusCode, status.Detail)))
+            .IsEquivalentTo(Enumerable.Repeat((StatusCode.InvalidArgument, $"\"{wrong}\" is not an id"), 2));
+    }
+}
