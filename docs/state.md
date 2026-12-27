@@ -57,7 +57,8 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | 2, a ride | Find a free cab, in Fleet | Green, 21 specs |
 | 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 30 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
-| 2, a ride | The other 7: three in Dispatch, four in Fleet | Declared, 50 specs pending |
+| 2, a ride | See the terminal, in Fleet | Handed off, 13 specs |
+| 2, a ride | The other 6: three in Dispatch, three in Fleet | Declared, 42 specs pending |
 
 ## Pinned list
 

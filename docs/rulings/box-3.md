@@ -127,3 +127,23 @@ Proposed in the slices' handoff, and ruled by its freeze:
 - Five specs more than were modelled: "Takes a yes that gets to the cab after the offer's time", "Refuses a yes at the second the time is over", "Refuses a yes after the end of the shift", "Tells a late cab only that it is too late" and "Ignores a look planned before the last offer". Chapter 2 has 152 specs with them. (Pass 5, 2026-12-26.)
 - The five slices together are box 3's fourth session. (Pass 5, 2026-12-26.)
 - Pass 5 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 5, 2026-12-26.)
+
+## See the terminal
+
+Ruled on a card on 2026-12-26:
+
+- The three doubts in pass 5's report become open items, and no code changes for them. (Pass 6, 2026-12-26; ruled with pull request 63; the option Claude recommended.)
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- A cab's screen is read at `/cabs/{cabId}/screen`, by whoever has the cab's id. An unknown cab is answered with 404. (Pass 6, 2026-12-26.)
+- A cab that is not on shift, or never was, reads "Off shift" and nothing else. That is no refusal. (Pass 6, 2026-12-26.)
+- The screen shows an offer until the very second at which a yes to it is refused, by Fleet's clock. (Pass 6, 2026-12-26.)
+- The offer's id is on the screen only while the offer is open. (Pass 6, 2026-12-26.)
+- The zone on the screen is the ride's, wherever the cab is. A cab without a ride or an offer has none there. (Pass 6, 2026-12-26.)
+- The reason why a ride is gone stays on the screen until the next offer, or the end of the shift. An offer that nobody answered leaves none. (Pass 6, 2026-12-26.)
+- The next offer shows nothing of the last ride, neither its address nor the reason why it is gone. (Pass 6, 2026-12-26.)
+- The terminal asks for its screen again and again. Nothing is pushed to it in v1. (Pass 6, 2026-12-26.)
+- Five specs more than were modelled: "Shows the ride's zone, wherever the cab is", "Shows an offer no more at the second its time is over", "Shows an offer no more after a no", "Shows the next offer with nothing of the last ride" and "Shows a cab that had no shift yet as off shift". Chapter 2 has 157 specs with them. (Pass 6, 2026-12-26.)
+- See the terminal is box 3's fifth session by itself. (Pass 6, 2026-12-26.)
+- Pass 6 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 6, 2026-12-26.)
