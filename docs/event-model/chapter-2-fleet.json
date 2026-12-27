@@ -526,7 +526,7 @@
             {"title": "ReceiveOffer", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "sentAt", "example": "2027-01-04T08:00:00Z"}]}
           ],
           "then": [],
-          "contextNote": "The clock says 08:00:00. The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal"
+          "contextNote": "The clock says 08:00:00. The message reaches the cab itself. The cab handles it and records nothing, and it is no refusal. Dispatch is told, and looks for the next cab at once"
         },
         {
           "title": "Does nothing the second time",
@@ -722,6 +722,21 @@
           "contextNote": "The clock says 08:00:10. Dispatch is told"
         },
         {
+          "title": "Takes a yes that gets to the cab after the offer's time",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:28Z"}]}
+          ],
+          "then": [
+            {"title": "OfferAccepted", "type": "SPEC_EVENT", "linkedId": "OfferAccepted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "acceptedAt", "example": "2027-01-04T08:00:33Z"}]}
+          ],
+          "contextNote": "The clock says 08:00:33. Fleet took the call in time, and the message reaches the cab itself. Dispatch is told"
+        },
+        {
           "title": "Refuses once the time is over",
           "given": [
             {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
@@ -735,6 +750,21 @@
             {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}
           ],
           "contextNote": "The clock says 08:00:31. The sent time does not count"
+        },
+        {
+          "title": "Refuses a yes at the second the time is over",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [
+            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
+          ],
+          "then": [
+            {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "The clock says 08:00:30. The sent time does not count"
         },
         {
           "title": "Refuses an offer the cab does not have",
@@ -756,6 +786,22 @@
             {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
             {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]},
             {"title": "OfferDeclined", "type": "SPEC_EVENT", "linkedId": "OfferDeclined", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "declinedAt", "example": "2027-01-04T08:00:05Z"}]}
+          ],
+          "when": [
+            {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}
+          ],
+          "then": [
+            {"title": "This offer is not open to cab 12", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "The clock says 08:00:10"
+        },
+        {
+          "title": "Refuses a yes after the end of the shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T08:00:05Z"}]}
           ],
           "when": [
             {"title": "AcceptOffer", "type": "SPEC_COMMAND", "linkedId": "AcceptOffer", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "sentAt", "example": "2027-01-04T08:00:10Z"}]}

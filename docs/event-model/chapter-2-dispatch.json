@@ -82,7 +82,7 @@
         {"id": "FindCabTrigger", "title": "Cab finder", "type": "AUTOMATION", "fields": []}
       ],
       "commands": [
-        {"id": "FindCab", "title": "FindCab", "type": "COMMAND", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]}
+        {"id": "FindCab", "title": "FindCab", "type": "COMMAND", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "after", "type": "UUID", "cardinality": "Single", "optional": true}]}
       ],
       "events": [
         {"id": "RideOffered", "title": "RideOffered", "type": "EVENT", "aggregate": "Ride", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "offerId", "type": "UUID", "cardinality": "Single"}, {"name": "cabId", "type": "UUID", "cardinality": "Single"}, {"name": "cabNumber", "type": "Int", "cardinality": "Single"}, {"name": "holdsUntil", "type": "DateTime", "cardinality": "Single"}]},
@@ -111,7 +111,7 @@
             {"title": "OfferTurnedDown", "type": "SPEC_EVENT", "linkedId": "OfferTurnedDown", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "turnedDownBy", "example": "Driver"}, {"name": "turnedDownAt", "example": "2027-01-04T08:00:11Z"}]}
           ],
           "when": [
-            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "after", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}]}
           ],
           "then": [
             {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-e8a0-7000-8000-0000000000f7"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:41Z"}]}
@@ -126,7 +126,7 @@
             {"title": "OfferLapsed", "type": "SPEC_EVENT", "linkedId": "OfferLapsed", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "lapsedAt", "example": "2027-01-04T08:00:36Z"}]}
           ],
           "when": [
-            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "after", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}]}
           ],
           "then": [
             {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-e8a0-7000-8000-0000000000f7"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "holdsUntil", "example": "2027-01-04T08:01:06Z"}]}
@@ -141,7 +141,7 @@
             {"title": "OfferLapsed", "type": "SPEC_EVENT", "linkedId": "OfferLapsed", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "lapsedAt", "example": "2027-01-04T08:00:36Z"}]}
           ],
           "when": [
-            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "after", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}]}
           ],
           "then": [
             {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-e8a0-7000-8000-0000000000f4"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:01:06Z"}]}
@@ -156,7 +156,7 @@
             {"title": "OfferTurnedDown", "type": "SPEC_EVENT", "linkedId": "OfferTurnedDown", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "turnedDownBy", "example": "Fleet"}, {"name": "turnedDownAt", "example": "2027-01-04T08:00:11Z"}]}
           ],
           "when": [
-            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "after", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}]}
           ],
           "then": [
             {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-e8a0-7000-8000-0000000000f4"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:01:11Z"}]}
@@ -207,7 +207,7 @@
             {"title": "RideAssigned", "type": "SPEC_EVENT", "linkedId": "RideAssigned", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "assignedAt", "example": "2027-01-04T08:00:11Z"}]}
           ],
           "when": [
-            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "after", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}]}
           ],
           "then": [],
           "contextNote": "The ride handles it and records nothing, and it is no refusal"
@@ -223,6 +223,19 @@
           ],
           "then": [],
           "contextNote": "The ride handles it and records nothing, and it is no refusal. Dispatch looks no more"
+        },
+        {
+          "title": "Ignores a look planned before the last offer",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]},
+            {"title": "OfferTurnedDown", "type": "SPEC_EVENT", "linkedId": "OfferTurnedDown", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "turnedDownBy", "example": "Fleet"}, {"name": "turnedDownAt", "example": "2027-01-04T08:00:11Z"}]}
+          ],
+          "when": [
+            {"title": "FindCab", "type": "SPEC_COMMAND", "linkedId": "FindCab", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}]}
+          ],
+          "then": [],
+          "contextNote": "The clock says 08:00:30. The ride handles it and records nothing, and it is no refusal. The look that follows the offer goes on with the ride"
         }
       ]
     },
@@ -325,6 +338,22 @@
           ],
           "then": [],
           "contextNote": "The ride records nothing, and Dispatch releases cab 12: Customer cancelled"
+        },
+        {
+          "title": "Tells a late cab only that it is too late",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]},
+            {"title": "OfferLapsed", "type": "SPEC_EVENT", "linkedId": "OfferLapsed", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "lapsedAt", "example": "2027-01-04T08:00:36Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-e8a0-7000-8000-0000000000f7"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "holdsUntil", "example": "2027-01-04T08:01:06Z"}]},
+            {"title": "RideAssigned", "type": "SPEC_EVENT", "linkedId": "RideAssigned", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-0000000000c7"}, {"name": "cabNumber", "example": "7"}, {"name": "assignedAt", "example": "2027-01-04T08:00:46Z"}]},
+            {"title": "RideCancelled", "type": "SPEC_EVENT", "linkedId": "RideCancelled", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Cab can't come"}, {"name": "cancelledAt", "example": "2027-01-04T08:02:00Z"}]}
+          ],
+          "when": [
+            {"title": "AssignRide", "type": "SPEC_COMMAND", "linkedId": "AssignRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}
+          ],
+          "then": [],
+          "contextNote": "The ride records nothing, and Dispatch releases cab 12: Too late. That the other cab can't come is not about cab 12"
         },
         {
           "title": "Does nothing the second time",
