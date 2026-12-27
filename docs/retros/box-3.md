@@ -71,3 +71,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 - The spec that would let you give up after a minute.
 - Thirty rides, one free cab, and two hundred noes.
 - One command, two services, and a model that draws itself.
+
+## Put to Erik
+
+Box 4's goal, on a card: finish the ride and then run two copies of Fleet, only finish the ride, or finish it and add a cab that sets itself a reminder. Only finishing was the cheapest, at about two sessions and not three. Erik picked the first, which Claude had recommended.
