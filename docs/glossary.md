@@ -105,7 +105,7 @@
 - **Node.** One running process of a service. A service with two nodes shares its actors' slots between them.
 - **NuGet.** .NET's package registry, nuget.org, where every pinned package's versions are checked.
 - **Offer.** Dispatch asking a cab to take a ride. It holds until a time it states, 30 seconds after it was made, and the cab accepts it, declines it or lets it lapse.
-- **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift, can end a shift, and can cancel a ride or record its drop-off.
+- **Office.** The people who run the company's cabs. They commission cabs, onboard drivers, install terminals, see the cabs on shift, can end a shift, and can cancel a ride or record its pick-up and its drop-off.
 - **Office's board.** The office's list of the cabs on shift, by zone. Each cab on it is Free, has an Offer, is Waiting for Dispatch after its driver's yes, is On the way to its customer, or has the customer On board.
 - **Onboard.** To take a driver on at the company, with a number. It is done once for each driver, and is not a shift.
 - **Open item.** Something known and not settled, kept in `docs/open-items.md` under the moment it comes due.
