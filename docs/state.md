@@ -12,7 +12,11 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each ha
 
 ## What comes next
 
-V1 is written up first: the first posts come out of the four retrospectives, and no code is planned meanwhile. Drafts stay out of this repo. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
+V1 is written up first: the first posts come out of the four retrospectives. No slice is planned meanwhile. Drafts stay out of this repo.
+
+One spike runs beside it, the seventh: [can Fleet push each offer to a driver's terminal over an open gRPC stream](handoffs/spike-7.md)? It ends in findings, and changes nothing under `src/`.
+
+When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
 ## Ledger
 

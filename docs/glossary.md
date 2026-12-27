@@ -37,6 +37,7 @@
 - **Critter Stack.** JasperFx's family of .NET tools: Marten, Wolverine, Alba, Bobcat and CritterWatch, among others.
 - **CritterWatch.** JasperFx's console for watching and running Wolverine and Marten apps. It comes in with box 3's pass 3.
 - **Crossing.** One message from Dispatch to Fleet, or from Fleet to Dispatch.
+- **Cursor.** What a terminal remembers of an open stream, to go on where it left off: the version of the last event it has had.
 - **Customer.** A person who asks the company for a ride.
 - **Cut list.** The parked items, each with its trigger, kept in `docs/cut-list.md`.
 - **Dashboard.** Aspire's web page for what an AppHost started. It shows each part with its address, its logs and its traces.
@@ -85,6 +86,7 @@
 - **Interceptor.** Code that runs around every gRPC call of a client or a service. Wolverine adds its headers and its error handling with them.
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Judge.** A model that grades one soft EC, by two votes of three.
+- **Keep-alive ping.** A small message that one end of an HTTP/2 connection sends to learn whether the other is still there. Without it a dead connection can look like a quiet one.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
 - **Known finding.** A finding on a frozen handoff that Erik has ruled stays. The list changes only by his ruling.
@@ -126,6 +128,7 @@
 - **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
 - **Question list.** The questions an expert review asks about one subject, such as messaging. It is a file of the skill.
 - **Rails.** The goal, the charter and the session budget. Work that conflicts with one of the first two is off the rails.
+- **Relay.** In spike 7, the part that stands between a terminal and Fleet, passes bytes on, and can go silent without closing the connection.
 - **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Refusal.** An answer that turns a command down in the same call, with the reason in words.
@@ -141,6 +144,7 @@
 - **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
 - **Seeded fault.** A mistake put into a copy of a handoff or a model on purpose, to see whether a check finds it.
+- **Server stream.** A gRPC call with one request and any number of replies, which stays open until one side ends it. An open stream is one that has not ended. It is not an event stream.
 - **Service defaults.** The project that holds what each service does so that it can be watched: its health check, its logs and traces for the dashboard, and its reports to CritterWatch.
 - **Service.** One separately run app of CritterCabs. Services call each other by gRPC. V1 has two, Dispatch and Fleet.
 - **Session.** One sitting of Erik's attention with a stated outcome. An unattended run does not count; reviewing it does. Box 1's are counted by result, on Erik's ruling: its five spikes are one session.
