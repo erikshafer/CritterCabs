@@ -36,3 +36,17 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - Eight specs more than were modelled. Four are in Cancel a ride. The other four are in End a shift, Put the offer to the cab and Decline an offer, and hold rules about the end of a shift that the code kept already. Chapter 1 has 64 specs with them, and chapter 2 has 187. (Pass 2, 2026-12-27.)
 - Cancel a ride is box 4's second session, by itself. (Pass 2, 2026-12-27.)
 - Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 2, 2026-12-27.)
+
+## Two copies of Fleet
+
+Proposed in the handoff, and ruled by its freeze:
+
+- The AppHost starts two copies of Fleet, as two replicas of one resource. They share one address and one database. The other programs run once. (Pass 3, 2026-12-27.)
+- A copy says every second that it is alive, and counts as dead once it has said nothing for 5 seconds. The other then takes its cabs. Wolverine's own timings make that about a minute, and an offer holds for half of one. (Pass 3, 2026-12-27.)
+- PostgreSQL tells a copy at once when a message for one of its cabs is waiting (`EnableQueueNotifications`). Until now it looked every 5 seconds. (Pass 3, 2026-12-27.)
+- A cab's message that clashes with another copy's is tried again until it works, as a ride's message in Dispatch is. The rule stands on the cab's messages themselves, in `TryAgainAfterAClash.cs`, until JasperFx/wolverine issue 7023 is fixed. (Pass 3, 2026-12-27.)
+- The test that kills a copy does so while twelve cabs have a ride, and not one. With twelve both copies hold some of them, so it doesn't matter which one dies. The chance that the dead one holds none is 1 in 4,096. (Pass 3, 2026-12-27.)
+- Dispatch stays one copy, on Wolverine's own timings. The box's goal asks for no more. (Pass 3, 2026-12-27.)
+- No spec, board file or canvas changes. Two tests are new. (Pass 3, 2026-12-27.)
+- Two copies of Fleet is box 4's third session, by itself. (Pass 3, 2026-12-27.)
+- Pass 3 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 3, 2026-12-27.)
