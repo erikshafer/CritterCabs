@@ -57,3 +57,11 @@ Ruled on two cards on 2026-12-27:
 
 - After v1 comes its write-up: the first posts come out of the four retrospectives, with no new code meanwhile. A simulator that runs the company by itself is wanted later, and is on the pinned list in `docs/state.md`. (Box 4's close, 2026-12-27; the option Claude recommended, and the pin is Erik's own.)
 - When two commands can write the same event stream and no actor holds it, the handoff gives a spec or a test of the two at the same instant. It holds for handoffs written from now on, and stands in `docs/handoffs/template.md`. It is CritterCards' rule of thumb, fitted to this repo. (Box 4's close, 2026-12-27; the option Claude recommended.)
+
+## WolverineFx 7.4.3 and CritterWatch 2.2.0
+
+After v1, with no box open. The first is Erik's ruling. The other two were proposed in the pull request that made the move, and are ruled by its merge:
+
+- The eleven WolverineFx packages move from 7.4.2 to 7.4.3, and the three CritterWatch packages from 2.1.0 to 2.2.0, in one pull request. CritterWatch 2.2.0 needs WolverineFx 7.4.3. The other 16 pins were the newest on NuGet already. (2026-12-27; the option Claude recommended.)
+- WolverineFx 7.5 is a later move of its own, once it is out. The fixes merged into Wolverine on 2026-12-27 are not in 7.4.3, so what `docs/open-items.md` says to take out on a newer Wolverine stays in. (2026-12-27.)
+- What the code and the docs say of 7.4.2 holds for 7.4.3 too, so those lines stay as they are. Between the two releases Wolverine's source changes only in how a node gets its control queue at a message broker, such as RabbitMQ, and this repo has no broker. That is also why the spikes were built on the new versions and not run again. (2026-12-27.)
