@@ -25,6 +25,7 @@ When a handoff is written for a slice, read its group here first.
 - **The office has no spec for recording a pick-up,** as it has for a drop-off. When a terminal dies before the customer gets in, a drop-off is refused with "The customer is not on board", and what is left is a cancel that isn't true.
 - **A mistaken pick-up can't be undone.** After it a cancel is refused. The way out is a drop-off that never happened, and the customer has to ask again.
 - **The time of a pick-up or a drop-off is not checked.** A start or a position more than 5 minutes ahead is refused.
+- **Three rules of the driver's screen work, but no spec holds them.** A cab that has just started its shift reads Free. The reason a ride is gone also shows when an unanswered offer is taken back, and it stays when the cab enters another zone. Each was broken on purpose on 2026-12-27, and all 13 specs still passed. This slice's handoff can add a spec for each.
 
 ### Cancel a ride
 
@@ -84,6 +85,8 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 - **A yes that Dispatch refuses leaves its cab at Waiting for good.** Dispatch refuses one for a ride it doesn't know, as when its database was put back to an older state and Fleet's was not. Fleet sets the message aside as a dead letter, and deletes it there after 10 days. The office's board and the cab's screen go on saying Waiting, and the driver can't end the shift. Until it is deleted the message can be sent again: with the ride back in place, the cab was then confirmed. Tried on 2026-12-26.
 
 - **Nothing the AppHost starts is kept.** Its PostgreSQL has no volume, so each start has empty databases. A volume brings the items under "An update of a service on a database that is kept".
+
+- **The driver's screen doesn't say which events it is made from.** So a rebuild reads every event of Fleet, and each position saves the screen again, unchanged. A list with `IncludeType<T>()` stops both: with 60,607 events a rebuild took 0.5 seconds, not 2.1. But an event left out of the list never reaches the screen, and no spec shows it, since a spec saves all its events at once. Without `ShiftStarted` a cab on shift read Off shift, and all 13 specs passed. Tried on 2026-12-27. The office's board and the list of free cabs are written the same way.
 
 ### The first run with two nodes of a service
 

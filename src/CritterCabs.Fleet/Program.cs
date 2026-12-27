@@ -36,6 +36,9 @@ builder.Services.AddMarten(marten =>
     // So is which of them are free, or Dispatch could find a cab that has just taken an offer
     marten.Projections.Add<FreeCabProjection>(ProjectionLifecycle.Inline);
 
+    // And what each cab's terminal shows, or a driver could see an offer that the cab no longer has
+    marten.Projections.Add<TerminalScreenProjection>(ProjectionLifecycle.Inline);
+
     // No two cabs share a number, and no two drivers do, even when both are saved at the same instant
     marten.Schema.For<Cab>().UniqueIndex(cab => cab.CabNumber);
     marten.Schema.For<Driver>().UniqueIndex(driver => driver.DriverNumber);

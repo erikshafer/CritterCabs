@@ -8,7 +8,6 @@ using CritterCabs.Dispatch.CabRide;
 using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using Grpc.Net.Client;
-using Npgsql;
 using TUnit.Core.Interfaces;
 
 namespace CritterCabs.EndToEnd.Specs;
@@ -68,17 +67,18 @@ public class WholeCompany(Company company)
 
         await dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"));
 
-        await Assert.That(async () => (await fleet.GetFromJsonAsync<CabOnShift[]>("/cabs/on-shift"))!.Single().Status)
+        // The driver has only what the cab's terminal shows. The offer can be for the ride of another test here
+        TerminalScreen screen = null!;
+        await Assert.That(async () => (screen = (await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen"))!).Status)
             .Eventually(status => status.IsEqualTo("Offer"), TimeSpan.FromSeconds(10));
-
-        // Nobody shows a driver their offer yet. See the terminal does, and then this can ask it
-        await using var database = NpgsqlDataSource.Create((await company.App.GetConnectionStringAsync("fleet-db"))!);
-        var ids = (string)(await database.CreateCommand("select data ->> 'OfferId' || ' ' || (data ->> 'OfferedRideId') from fleet.mt_doc_cab").ExecuteScalarAsync())!;
-        var (offer, ride) = (Guid.Parse(ids.Split(' ')[0]), ids.Split(' ')[1]);
+        var (offer, ride) = (screen.OfferId!.Value, screen.RideId);
         (await fleet.PostAsJsonAsync($"/cabs/{cab}/offers/{offer}/accept", new AcceptOffer(cab, offer, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
 
-        await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
+        await Assert.That(async () => (screen = (await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen"))!).Status)
             .Eventually(status => status.IsEqualTo("On the way"), TimeSpan.FromSeconds(10));
+        var customer = (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!;
+        await Assert.That(customer.Status).IsEqualTo("On the way");
+        await Assert.That(screen).IsEqualTo(new TerminalScreen(cab, "On the way", RideId: ride, Zone: "Harbour", Address: customer.Address));
     }
 
     private static async Task<Guid> IdOf(Task<HttpResponseMessage> created) => await (await created).Content.ReadFromJsonAsync<Guid>();

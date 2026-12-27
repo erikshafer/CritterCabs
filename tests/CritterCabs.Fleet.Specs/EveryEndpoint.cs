@@ -97,6 +97,16 @@ public class EveryEndpoint(FleetHost fleet)
         await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two offers");
     }
 
+    [Test]
+    public async Task The_screen_of_a_cab_that_Fleet_does_not_know_is_not_found()
+    {
+        using var http = fleet.Host.GetTestServer().CreateClient();
+        using var answer = await http.GetAsync($"/cabs/{Cab99}/screen");
+
+        await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.NotFound);
+        await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("There is no such cab");
+    }
+
     private async Task<HttpResponseMessage> SendAsync(string method, string address, object body)
     {
         using var http = fleet.Host.GetTestServer().CreateClient();

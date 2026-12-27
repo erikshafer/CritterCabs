@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 3: seven sessions, four spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
+Box 3: seven sessions, five spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
 
 V1's cap is four boxes in all, so box 4 is the last. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24, each with its deliverable met, box 2 with one of its seven sessions unused (`docs/retros/`).
 
@@ -16,7 +16,7 @@ One session each. The count is a guess until the first call between the services
 2. Find a free cab: the first call between the services. Met on 2026-12-25.
 3. Offer the ride to a cab, Put the offer to the cab, and Let an offer lapse. Met on 2026-12-25.
 4. Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab, and Take a cab's no. Met on 2026-12-26.
-5. See the terminal.
+5. See the terminal. Met on 2026-12-26.
 6. The pick-up, on both sides.
 7. The drop-off, on both sides.
 
@@ -45,6 +45,7 @@ If the box runs short, it is cut from the bottom of this list and not extended. 
 | 3 | 2 | 2026-12-25 | The third slice of the ride, Find a free cab, built in Fleet with its 19 specs green, and the first call between the services: good state 2 |
 | 3 | 3 | 2026-12-25 | Three more slices of the ride, Offer the ride to a cab, Put the offer to the cab and Let an offer lapse, built with their 29 specs green, and two more in Find a free cab: good state 3 |
 | 3 | 4 | 2026-12-26 | Five more slices of the ride, Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab and Take a cab's no, built with their 38 specs green, and one more in Offer the ride to a cab: good state 4 |
+| 3 | 5 | 2026-12-26 | One more slice of the ride, See the terminal, built with its 13 specs green: good state 5 |
 
 ## Slice stages
 
@@ -57,7 +58,7 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | 2, a ride | Find a free cab, in Fleet | Green, 21 specs |
 | 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 30 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
-| 2, a ride | See the terminal, in Fleet | Handed off, 13 specs |
+| 2, a ride | See the terminal, in Fleet | Green, 13 specs |
 | 2, a ride | The other 6: three in Dispatch, three in Fleet | Declared, 42 specs pending |
 
 ## Pinned list
