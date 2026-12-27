@@ -1,3 +1,4 @@
+using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Grpc.Net.ClientFactory;
 using Microsoft.Extensions.Configuration;
@@ -55,5 +56,17 @@ public static class Calls
     {
         foreach (var id in ids)
             if (!Guid.TryParse(id, out _)) throw new ArgumentException($"\"{id}\" is not an id");
+    }
+
+    /// <summary>
+    /// Refuses a call with a time that is missing or can't be read. Without this, one that can't be read fails in the handler, and
+    /// its sender takes that for a failure that passes, and calls again for ever
+    /// </summary>
+    public static void CheckTime(Timestamp? time, string name)
+    {
+        if (time is null) throw new ArgumentException($"{name} is missing");
+
+        try { time.ToDateTimeOffset(); }
+        catch (InvalidOperationException) { throw new ArgumentException($"{name} can't be read"); }
     }
 }

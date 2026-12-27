@@ -46,6 +46,9 @@ public class Ride : EventSourcedSaga
     /// <summary>The customer has got in, and perhaps out again</summary>
     public bool Started { get; set; }
 
+    /// <summary>The customer is out again, so the ride is over</summary>
+    public bool Completed { get; set; }
+
     /// <summary>Why the ride was cancelled, if no cab had it yet</summary>
     public string? Cancelled { get; set; }
 
@@ -105,6 +108,10 @@ public class Ride : EventSourcedSaga
     public RideStarted? Handle(RecordPickUp command) =>
         CabId == command.CabId && !Started ? new RideStarted(Id, command.CabId, command.PickedUpAt) : null;
 
+    // It can come twice, and before the pick-up, since the two calls don't keep their order. It can cross a cancel too
+    public RideCompleted? Handle(RecordDropOff command) =>
+        CabId == command.CabId && !Completed ? new RideCompleted(Id, command.CabId, command.DroppedOffAt) : null;
+
     public void Apply(RideRequested e) => (Id, Zone, Address, RequestedAt, Looking) = (e.RideId, e.Zone, e.Address, e.RequestedAt, true);
 
     public void Apply(RideOffered e)
@@ -129,7 +136,7 @@ public class Ride : EventSourcedSaga
 
     public void Apply(RideStarted _) => Started = true;
 
-    public void Apply(RideCompleted _) => Started = true;
+    public void Apply(RideCompleted _) => (Started, Completed) = (true, true);
 
     // The reason is about the ride's own cab when there was one, such as "Cab can't come". Any other cab's yes is only too late
     public void Apply(RideCancelled e)

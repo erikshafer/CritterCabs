@@ -72,11 +72,19 @@ public abstract class FleetSpec(FleetHost fleet) : WolverineHttpSpec(fleet.Host)
         Check("yeses and noes", 0, Dispatch.Yeses.Count + Dispatch.Nos.Count);
     }
 
+    [StepText("Dispatch hears of the drop-off")]
+    protected void ThenDispatchHears(CabDropOff dropOff)
+    {
+        using var step = ScenarioRecorder.Step("Then", "Dispatch hears of the drop-off");
+        Check("drop-off", dropOff, Dispatch.DropOffs.Count == 1 ? Dispatch.DropOffs[0] : null);
+        Check("yeses, noes and pick-ups", 0, Dispatch.Yeses.Count + Dispatch.Nos.Count + Dispatch.PickUps.Count);
+    }
+
     [StepText("Dispatch hears nothing")]
     protected void ThenDispatchHearsNothing()
     {
         using var step = ScenarioRecorder.Step("Then", "Dispatch hears nothing");
-        Check("yeses, noes and pick-ups", 0, Dispatch.Yeses.Count + Dispatch.Nos.Count + Dispatch.PickUps.Count);
+        Check("yeses, noes, pick-ups and drop-offs", 0, Dispatch.Yeses.Count + Dispatch.Nos.Count + Dispatch.PickUps.Count + Dispatch.DropOffs.Count);
     }
 
     protected static void Check<T>(string name, T expected, object? actual) => ScenarioRecorder.RecordCell(

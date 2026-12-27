@@ -220,4 +220,25 @@ public class PickUpCustomerSpecs(FleetHost fleet) : FleetSpec(fleet)
         ThenNothingCaused();
         ThenDispatchHearsNothing();
     }
+
+    [Test]
+    public async Task does_nothing_when_it_comes_again_after_the_drop_off()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CustomerPickedUp(Cab12, Ride1, Jan(4, 8, 10)),
+            new CustomerDroppedOff(Cab12, Ride1, Jan(4, 8, 25)));
+        GivenTheTimeIs(Jan(4, 8, 25));
+
+        await WhenPosted(new PickUpCustomer(Cab12, Ride1, Jan(4, 8, 10)));
+
+        ThenResponseIs(202);
+        ThenHandled<PickUpCustomer>();
+        ThenNothingCaused();
+        ThenDispatchHearsNothing();
+    }
 }

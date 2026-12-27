@@ -31,6 +31,9 @@ public class Cab : EventSourcedActor
     /// <summary>The customer of that ride is in the cab</summary>
     public bool OnBoard { get; set; }
 
+    /// <summary>The last ride that ended with a drop-off, to know its pick-up and its drop-off when they come again</summary>
+    public Guid? LastRideId { get; set; }
+
     /// <summary>The newest offer the cab has had. It stays after its answer, to know the offer when it comes again</summary>
     public Guid? OfferId { get; set; }
 
@@ -117,14 +120,31 @@ public class Cab : EventSourcedActor
 
     // The customer can cancel while the pick-up waits for the cab. So the cab looks again
     public (CustomerPickedUp?, OutgoingMessages) Handle(PickUpCustomer command) =>
-        WhyNot(command) is null && !OnBoard
+        RideId == command.RideId && WhyNot(command) is null && !OnBoard
             ? (new CustomerPickedUp(Id, command.RideId, command.SentAt), [new SendPickUp(command.RideId, Id, command.SentAt)])
             : (null, []);
 
-    /// <summary>Why the cab can't pick up the customer of that ride. One who is on board already is no refusal</summary>
+    /// <summary>
+    /// Why the cab can't pick up the customer of that ride. One who is on board already, or out again, is no refusal. So a driver
+    /// who never got the answer can send the pick-up again
+    /// </summary>
     public string? WhyNot(PickUpCustomer pickUp) =>
-        RideId != pickUp.RideId ? $"Cab {CabNumber} does not have this ride"
+        LastRideId == pickUp.RideId ? null
+        : RideId != pickUp.RideId ? $"Cab {CabNumber} does not have this ride"
         : !Confirmed ? "Dispatch has not confirmed this ride"
+        : null;
+
+    // The driver and the office can both report it, or one of them twice. By then the cab can have its next customer on board
+    public (CustomerDroppedOff?, OutgoingMessages) Handle(DropOffCustomer command) =>
+        RideId == command.RideId && OnBoard
+            ? (new CustomerDroppedOff(Id, command.RideId, command.SentAt), [new SendDropOff(command.RideId, Id, command.SentAt)])
+            : (null, []);
+
+    /// <summary>Why the cab can't drop off the customer of that ride. One who is out already is no refusal</summary>
+    public string? WhyNot(DropOffCustomer dropOff) =>
+        LastRideId == dropOff.RideId ? null
+        : RideId != dropOff.RideId ? $"Cab {CabNumber} does not have this ride"
+        : !OnBoard ? "The customer is not on board"
         : null;
 
     public TerminalInstalled? Handle(InstallTerminal command) =>
@@ -158,7 +178,11 @@ public class Cab : EventSourcedActor
 
     public void Apply(CabReleased _) => EndRide();
 
-    public void Apply(CustomerDroppedOff _) => EndRide();
+    public void Apply(CustomerDroppedOff e)
+    {
+        LastRideId = e.RideId;
+        EndRide();
+    }
 
     public void Apply(ShiftEnded e)
     {

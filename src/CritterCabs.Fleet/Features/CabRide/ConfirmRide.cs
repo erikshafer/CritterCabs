@@ -27,7 +27,7 @@ public static class RideConfirmationHandler
     {
         Calls.CheckIds(confirmation.CabId, confirmation.OfferId, confirmation.RideId);
         if (confirmation.Address.Length == 0) throw new ArgumentException("The ride's address is missing");
-        if (confirmation.SentAt is null) throw new ArgumentException("The sent time is missing");
+        Calls.CheckTime(confirmation.SentAt, "The sent time");
     }
 
     public static async Task<(Empty, ConfirmRide)> Handle(RideConfirmation confirmation, IDocumentSession session, CancellationToken token)

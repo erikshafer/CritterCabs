@@ -42,6 +42,7 @@ public class WithoutDispatch(FleetHost fleet) : FleetSpec(fleet)
     [Arguments(typeof(SendYes))]
     [Arguments(typeof(SendNo))]
     [Arguments(typeof(SendPickUp))]
+    [Arguments(typeof(SendDropOff))]
     public async Task What_a_cab_says_is_sent_until_Dispatch_has_answered(Type message)
     {
         var handlers = AlbaHost.Services.GetRequiredService<HandlerGraph>();

@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 3: seven sessions, six spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
+Box 3: seven sessions, all spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
 
 V1's cap is four boxes in all, so box 4 is the last. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24, each with its deliverable met, box 2 with one of its seven sessions unused (`docs/retros/`).
 
@@ -18,7 +18,7 @@ One session each. The count is a guess until the first call between the services
 4. Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab, and Take a cab's no. Met on 2026-12-26.
 5. See the terminal. Met on 2026-12-26.
 6. The pick-up, on both sides. Met on 2026-12-27.
-7. The drop-off, on both sides.
+7. The drop-off, on both sides. Met on 2026-12-27.
 
 Aspire and CritterWatch came in between the second and the third, on 2026-12-25, with a pass of their own that spent none of the seven sessions. One command starts the whole company.
 
@@ -47,6 +47,7 @@ If the box runs short, it is cut from the bottom of this list and not extended. 
 | 3 | 4 | 2026-12-26 | Five more slices of the ride, Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab and Take a cab's no, built with their 38 specs green, and one more in Offer the ride to a cab: good state 4 |
 | 3 | 5 | 2026-12-26 | One more slice of the ride, See the terminal, built with its 13 specs green: good state 5 |
 | 3 | 6 | 2026-12-27 | Two more slices of the ride, Pick the customer up and Record the pick-up, built with their 17 specs green, and three more in See the terminal: good state 6 |
+| 3 | 7 | 2026-12-27 | The last two slices of box 3, Drop the customer off and Record the drop-off, built with their 15 specs green, and one more each in Pick the customer up and See a ride. A ride runs from the request to the drop-off: good state 7 |
 
 ## Slice stages
 
@@ -55,13 +56,13 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | Chapter | Slices | Stage |
 |---|---|---|
 | 1, a cab's shift | All seven | Green, 61 specs |
-| 2, a ride | Request a ride and See a ride, in Dispatch | Green, 13 specs |
+| 2, a ride | Request a ride and See a ride, in Dispatch | Green, 14 specs |
 | 2, a ride | Find a free cab, in Fleet | Green, 21 specs |
 | 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 30 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
 | 2, a ride | See the terminal, in Fleet | Green, 16 specs |
-| 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 17 specs |
-| 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Handed off, 15 specs, and one more each in Pick the customer up and See a ride |
+| 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 18 specs |
+| 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Green, 15 specs |
 | 2, a ride | The other 2: Cancel a ride, in Dispatch, and Decline an offer, in Fleet | Declared, 17 specs pending |
 
 ## Pinned list
