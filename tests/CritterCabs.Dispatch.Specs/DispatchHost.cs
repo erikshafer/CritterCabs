@@ -1,8 +1,11 @@
 using Alba;
 using Bobcat.Runtime;
 using CritterCabs.Contracts;
+using CritterCabs.Dispatch.CabRide;
+using Grpc.Net.Client;
 using Marten;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Testcontainers.PostgreSql;
@@ -23,6 +26,9 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
 
     /// <summary>Stands in for Fleet, which has specs of its own</summary>
     public FakeFleet Fleet { get; } = new();
+
+    /// <summary>Dispatch's gRPC calls, as Fleet makes them, but in memory</summary>
+    public DispatchCalls.DispatchCallsClient Calls() => new(GrpcChannel.ForAddress("http://dispatch", new() { HttpHandler = Host.GetTestServer().CreateHandler() }));
 
     /// <summary>Lets a save fail, as it does when PostgreSQL stops</summary>
     public NextSave NextSave { get; } = new();
@@ -55,13 +61,24 @@ public class DispatchHost : IAsyncInitializer, IAsyncDisposable
 /// </summary>
 public class NextSave : DocumentSessionListenerBase
 {
+    /// <summary>How many saves of a ride still lose to another message's. That one saves its event just before</summary>
+    public int Losses { get; set; }
+
     /// <summary>What the next save fails with. None, unless a test says so</summary>
     public Exception? Fails { get; set; }
 
-    public override Task BeforeSaveChangesAsync(IDocumentSession session, CancellationToken token)
+    public override async Task BeforeSaveChangesAsync(IDocumentSession session, CancellationToken token)
     {
+        if (Losses > 0 && session.PendingChanges.Streams().FirstOrDefault() is { } ride && ride.Events.All(e => e.Data is not RideStarted))
+        {
+            Losses--;
+            await using var other = session.DocumentStore.LightweightSession();
+            other.Events.Append(ride.Id, new RideStarted(ride.Id, Guid.Empty, DateTimeOffset.UtcNow)); // It changes nothing here
+            await other.SaveChangesAsync(token);
+        }
+
         var failure = Fails;
         Fails = null;
-        return failure is null ? Task.CompletedTask : Task.FromException(failure);
+        if (failure is not null) throw failure;
     }
 }

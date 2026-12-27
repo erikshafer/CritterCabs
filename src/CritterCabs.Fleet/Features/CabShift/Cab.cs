@@ -25,8 +25,17 @@ public class Cab : EventSourcedActor
     /// <summary>The ride the cab has, from its driver's yes until the drop-off or a release</summary>
     public Guid? RideId { get; set; }
 
+    /// <summary>Dispatch has confirmed that ride. Until then the yes is only a claim</summary>
+    public bool Confirmed { get; set; }
+
+    /// <summary>The customer of that ride is in the cab</summary>
+    public bool OnBoard { get; set; }
+
     /// <summary>The newest offer the cab has had. It stays after its answer, to know the offer when it comes again</summary>
     public Guid? OfferId { get; set; }
+
+    /// <summary>The ride that offer is for. The cab has it only once its driver says yes</summary>
+    public Guid? OfferedRideId { get; set; }
 
     /// <summary>Until when that offer holds, as long as nobody has answered it</summary>
     public DateTimeOffset? OfferHoldsUntil { get; set; }
@@ -59,13 +68,14 @@ public class Cab : EventSourcedActor
             ? new ShiftEnded(Id, command.ShiftId, command.SentAt)
             : null;
 
-    // Two offers can both pass the check while the first waits for the cab. So the cab looks again, and ignores the second
-    public OfferReceived? Handle(ReceiveOffer command, TimeProvider time)
+    // Two offers can both pass the check while the first waits for the cab. So the cab looks again, and says no to the second.
+    // Without that no, its ride would wait 36 seconds for the lapse
+    public (OfferReceived?, OutgoingMessages) Handle(ReceiveOffer command, TimeProvider time)
     {
         var now = time.GetUtcNow();
-        return Ignores(command, now) || WhyNot(command, now) is not null
-            ? null
-            : new OfferReceived(Id, command.OfferId, command.RideId, command.Zone, command.HoldsUntil, now);
+        return Ignores(command, now) ? (null, [])
+            : WhyNot(command, now) is not null ? (null, [new SendNo(command.RideId, command.OfferId, Id)])
+            : (new OfferReceived(Id, command.OfferId, command.RideId, command.Zone, command.HoldsUntil, now), []);
     }
 
     /// <summary>
@@ -80,6 +90,30 @@ public class Cab : EventSourcedActor
         : null;
 
     private bool Ignores(ReceiveOffer offer, DateTimeOffset now) => OfferId == offer.OfferId || OfferTime.IsOver(offer.HoldsUntil, now);
+
+    // The endpoint has judged the time, by Fleet's clock, and the yes can take 5 seconds more to get here. So the cab looks only
+    // whether the offer is still open. It has told Dispatch once the yes is recorded, and not before
+    public (OfferAccepted?, OutgoingMessages) Handle(AcceptOffer command, TimeProvider time) =>
+        HasOpen(command.OfferId)
+            ? (new OfferAccepted(Id, command.OfferId, OfferedRideId!.Value, time.GetUtcNow()), [new SendYes(OfferedRideId.Value, command.OfferId, Id)])
+            : (null, []);
+
+    /// <summary>The offer is the cab's newest, and nobody has answered it. Its time can be over</summary>
+    public bool HasOpen(Guid offerId) => OfferId == offerId && OfferHoldsUntil is not null;
+
+    /// <summary>The cab has a ride by a yes to this offer</summary>
+    public bool HasRideBy(Guid offerId) => OfferId == offerId && RideId is not null;
+
+    public RideConfirmed? Handle(ConfirmRide command, TimeProvider time) =>
+        HasRideBy(command.OfferId) && !Confirmed
+            ? new RideConfirmed(Id, command.RideId, command.Address, time.GetUtcNow())
+            : null;
+
+    // A customer who is on board has a ride, whatever Dispatch thought when it sent this
+    public CabReleased? Handle(ReleaseCab command, TimeProvider time) =>
+        HasOpen(command.OfferId) || HasRideBy(command.OfferId) && !OnBoard
+            ? new CabReleased(Id, command.RideId, command.Reason, time.GetUtcNow())
+            : null;
 
     public TerminalInstalled? Handle(InstallTerminal command) =>
         TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
@@ -100,19 +134,25 @@ public class Cab : EventSourcedActor
 
     public void Apply(ZoneEntered e) => NewestPositionAt = e.EnteredAt;
 
-    public void Apply(OfferReceived e) => (OfferId, OfferHoldsUntil) = (e.OfferId, e.HoldsUntil);
+    public void Apply(OfferReceived e) => (OfferId, OfferedRideId, OfferHoldsUntil) = (e.OfferId, e.RideId, e.HoldsUntil);
 
     public void Apply(OfferAccepted e) => (RideId, OfferHoldsUntil) = (e.RideId, null);
 
     public void Apply(OfferDeclined _) => OfferHoldsUntil = null;
 
-    public void Apply(CabReleased _) => (RideId, OfferHoldsUntil) = (null, null);
+    public void Apply(RideConfirmed _) => Confirmed = true;
 
-    public void Apply(CustomerDroppedOff _) => RideId = null;
+    public void Apply(CustomerPickedUp _) => OnBoard = true;
+
+    public void Apply(CabReleased _) => EndRide();
+
+    public void Apply(CustomerDroppedOff _) => EndRide();
 
     public void Apply(ShiftEnded e)
     {
         EndedShifts.Add(e.ShiftId);
         (ShiftId, DriverId, OfferHoldsUntil) = (null, null, null); // An offer ends with its shift
     }
+
+    private void EndRide() => (RideId, OfferHoldsUntil, Confirmed, OnBoard) = (null, null, false, false);
 }

@@ -26,7 +26,7 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
 
         await WhenReceived(new FindCab(Ride1));
 
-        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 0, 30));
+        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 0, 30), after: null);
     }
 
     [Test]
@@ -39,10 +39,10 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         GivenTheTimeIs(Jan(4, 8, 0, 11));
         GivenFleetFinds(Cab7, 7);
 
-        await WhenReceived(new FindCab(Ride1));
+        await WhenReceived(new FindCab(Ride1, Offer1));
 
         ThenDispatchNames(saidNo: [Cab12], askedAlready: [Cab12]);
-        await ThenTheRideIsOffered(Cab7, 7, until: Jan(4, 8, 0, 41));
+        await ThenTheRideIsOffered(Cab7, 7, until: Jan(4, 8, 0, 41), after: Offer1);
     }
 
     [Test]
@@ -55,10 +55,10 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         GivenTheTimeIs(Jan(4, 8, 0, 36));
         GivenFleetFinds(Cab7, 7);
 
-        await WhenReceived(new FindCab(Ride1));
+        await WhenReceived(new FindCab(Ride1, Offer1));
 
         ThenDispatchNames(saidNo: [], askedAlready: [Cab12]);
-        await ThenTheRideIsOffered(Cab7, 7, until: Jan(4, 8, 1, 6));
+        await ThenTheRideIsOffered(Cab7, 7, until: Jan(4, 8, 1, 6), after: Offer1);
     }
 
     [Test]
@@ -71,10 +71,10 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         GivenTheTimeIs(Jan(4, 8, 0, 36));
         GivenFleetFinds(Cab12, 12);
 
-        await WhenReceived(new FindCab(Ride1));
+        await WhenReceived(new FindCab(Ride1, Offer1));
 
         ThenDispatchNames(saidNo: [], askedAlready: [Cab12]);
-        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 1, 6));
+        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 1, 6), after: Offer1);
     }
 
     [Test]
@@ -87,10 +87,10 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         GivenTheTimeIs(Jan(4, 8, 0, 41));
         GivenFleetFinds(Cab12, 12);
 
-        await WhenReceived(new FindCab(Ride1));
+        await WhenReceived(new FindCab(Ride1, Offer1));
 
         ThenDispatchNames(saidNo: [], askedAlready: [Cab12]);
-        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 1, 11));
+        await ThenTheRideIsOffered(Cab12, 12, until: Jan(4, 8, 1, 11), after: Offer1);
     }
 
     // Fleet that does not answer has no cab free either. WithoutFleet holds that
@@ -145,7 +145,7 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         GivenTheTimeIs(Jan(4, 8, 0, 41));
         GivenFleetFinds(Cab7, 7);
 
-        await WhenReceived(new FindCab(Ride1));
+        await WhenReceived(new FindCab(Ride1, Offer1));
 
         ThenHandled<FindCab>();
         ThenNothingCaused();
@@ -168,18 +168,30 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         ThenDispatchAsks(0);
     }
 
+    // Each look plans the next one, and so does the look that follows the offer. Without this the ride would have two rows of looks
+    [Test]
+    public async Task ignores_a_look_planned_before_the_last_offer()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new OfferTurnedDown(Ride1, Offer1, Cab12, "Fleet", Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 0, 30));
+        GivenFleetFinds(Cab7, 7);
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenHandled<FindCab>();
+        ThenNothingCaused();
+        ThenNoMessageScheduled<FindCab>();
+        ThenDispatchAsks(0);
+    }
+
     [StepText("Fleet finds cab {number}")]
     private void GivenFleetFinds(Guid cab, int number)
     {
         using var step = ScenarioRecorder.Step("Given", $"Fleet finds cab {number}");
         Fleet.FreeCab = new FoundCab { CabId = cab.ToString(), CabNumber = number, Zone = "Harbour", WaitingSince = Jan(4, 6, 0).ToTimestamp() };
-    }
-
-    [StepText("Dispatch asks Fleet {times} times")]
-    private void ThenDispatchAsks(int times)
-    {
-        using var step = ScenarioRecorder.Step("Then", $"Dispatch asks Fleet {times} times");
-        Check("times", times, Fleet.Searches.Count);
     }
 
     [StepText("Dispatch names the cabs that said no, and the ones it asked already")]
@@ -191,14 +203,14 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
     }
 
     // Dispatch makes the offer's id. So the spec takes it from the event, and looks for it in the offer and in its timer
-    private async Task ThenTheRideIsOffered(Guid cab, int number, DateTimeOffset until)
+    private async Task ThenTheRideIsOffered(Guid cab, int number, DateTimeOffset until, Guid? after)
     {
         ThenEventsOn<Ride>(Ride1, Expect.Value(new RideOffered(Ride1, Guid.Empty, cab, number, until)).Ignoring(offered => offered.OfferId));
 
         var offer = await NewOfferIdAsync();
         ThenMessageSent(new SendOffer(Ride1, offer, cab, "Harbour", until));
         ThenDue(new LapseOffer(Ride1, offer), until.AddSeconds(6));
-        ThenDue(new FindCab(Ride1), until); // It finds the offer open. Without one it is what goes on with the ride
+        ThenDue(new FindCab(Ride1, after), until); // Out of date once there is an offer. Without one it is what goes on with the ride
         ThenFleetGets(new RideOffer
         {
             OfferId = offer.ToString(), RideId = Ride1.ToString(), CabId = cab.ToString(), Zone = "Harbour",
@@ -222,7 +234,4 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         Check("new id", true, id != Guid.Empty && id != Offer1 && id != Ride1);
         return id;
     }
-
-    private static void Check<T>(string name, T expected, T? actual) => ScenarioRecorder.RecordCell(
-        new CellResult(name, Equals(expected, actual) ? ResultStatus.success : ResultStatus.failed) { Expected = $"{expected}", Actual = $"{actual}" });
 }

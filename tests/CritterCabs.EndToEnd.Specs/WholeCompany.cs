@@ -5,8 +5,10 @@ using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
 using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
+using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using Grpc.Net.Client;
+using Npgsql;
 using TUnit.Core.Interfaces;
 
 namespace CritterCabs.EndToEnd.Specs;
@@ -41,13 +43,13 @@ public class WholeCompany(Company company)
     }
 
     /// <summary>
-    /// The office puts a cab on shift, and Dispatch finds it for a ride, so Dispatch has Fleet's right address. The last of the
-    /// tests here, since the others count on a company with no cab
+    /// The office puts a cab on shift, Dispatch finds it for a ride, and its driver says yes. So each of the two has the other's
+    /// right address. The last of the tests here, since the others count on a company with no cab
     /// </summary>
     [Test]
     [DependsOn(nameof(Dispatch_takes_a_ride))]
     [DependsOn(nameof(Fleet_answers_over_both_its_ports))]
-    public async Task A_ride_is_offered_to_a_cab()
+    public async Task A_ride_gets_a_cab()
     {
         using var fleet = company.App.CreateHttpClient("fleet", "http");
         using var dispatch = company.App.CreateHttpClient("dispatch", "http");
@@ -68,6 +70,15 @@ public class WholeCompany(Company company)
 
         await Assert.That(async () => (await fleet.GetFromJsonAsync<CabOnShift[]>("/cabs/on-shift"))!.Single().Status)
             .Eventually(status => status.IsEqualTo("Offer"), TimeSpan.FromSeconds(10));
+
+        // Nobody shows a driver their offer yet. See the terminal does, and then this can ask it
+        await using var database = NpgsqlDataSource.Create((await company.App.GetConnectionStringAsync("fleet-db"))!);
+        var ids = (string)(await database.CreateCommand("select data ->> 'OfferId' || ' ' || (data ->> 'OfferedRideId') from fleet.mt_doc_cab").ExecuteScalarAsync())!;
+        var (offer, ride) = (Guid.Parse(ids.Split(' ')[0]), ids.Split(' ')[1]);
+        (await fleet.PostAsJsonAsync($"/cabs/{cab}/offers/{offer}/accept", new AcceptOffer(cab, offer, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
+
+        await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
+            .Eventually(status => status.IsEqualTo("On the way"), TimeSpan.FromSeconds(10));
     }
 
     private static async Task<Guid> IdOf(Task<HttpResponseMessage> created) => await (await created).Content.ReadFromJsonAsync<Guid>();

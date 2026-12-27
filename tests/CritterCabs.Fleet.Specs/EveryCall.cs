@@ -44,4 +44,36 @@ public class EveryCall(FleetHost fleet)
         await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
         await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
     }
+
+    [Test]
+    [Arguments("", Id, Id, "Pier 7", true, "\"\" is not an id")]
+    [Arguments(Id, "f1", Id, "Pier 7", true, "\"f1\" is not an id")]
+    [Arguments(Id, Id, "a1", "Pier 7", true, "\"a1\" is not an id")]
+    [Arguments(Id, Id, Id, "", true, "The ride's address is missing")]
+    [Arguments(Id, Id, Id, "Pier 7", false, "The sent time is missing")]
+    public async Task A_confirmation_that_can_t_be_read_is_refused(string cab, string offer, string ride, string address, bool sent, string reason)
+    {
+        var confirmation = new RideConfirmation { CabId = cab, OfferId = offer, RideId = ride, Address = address, SentAt = sent ? new Timestamp() : null };
+
+        var refusal = await Assert.That(async () => await fleet.Calls().ConfirmRideAsync(confirmation)).Throws<RpcException>();
+
+        await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
+        await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
+    }
+
+    [Test]
+    [Arguments("", Id, Id, "Too late", true, "\"\" is not an id")]
+    [Arguments(Id, "f1", Id, "Too late", true, "\"f1\" is not an id")]
+    [Arguments(Id, Id, "a1", "Too late", true, "\"a1\" is not an id")]
+    [Arguments(Id, Id, Id, "", true, "The reason is missing")]
+    [Arguments(Id, Id, Id, "Too late", false, "The sent time is missing")]
+    public async Task A_release_that_can_t_be_read_is_refused(string cab, string offer, string ride, string why, bool sent, string reason)
+    {
+        var release = new CabRelease { CabId = cab, OfferId = offer, RideId = ride, Reason = why, SentAt = sent ? new Timestamp() : null };
+
+        var refusal = await Assert.That(async () => await fleet.Calls().ReleaseCabAsync(release)).Throws<RpcException>();
+
+        await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
+        await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
+    }
 }

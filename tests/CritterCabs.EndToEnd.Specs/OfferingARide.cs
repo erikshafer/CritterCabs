@@ -8,13 +8,14 @@ using Marten;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Wolverine;
 using Wolverine.Runtime;
 
 namespace CritterCabs.EndToEnd.Specs;
 
 /// <summary>
-/// A customer's request in Dispatch ends as an offer in a cab of Fleet. What each side does with it is held by the specs of the
-/// two slices. Here it is what crosses.
+/// A customer's request in Dispatch ends as an offer in a cab of Fleet, the driver's yes goes back, and Dispatch's answer to it
+/// comes. What each side does with these is held by the specs of the slices. Here it is what crosses.
 /// </summary>
 [ClassDataSource<BothServices>(Shared = SharedType.PerTestSession)]
 [NotInParallel]
@@ -67,6 +68,45 @@ public class OfferingARide(BothServices services)
         await Assert.That(new[] { _dispatch.First().CorrelationId, received.CorrelationId }).IsEquivalentTo([offered.CorrelationId, offered.CorrelationId]);
         await Assert.That(offered.CausationId).IsNotNullOrEmpty();
         await Assert.That(received.CausationId).IsNotNullOrEmpty().And.IsNotEqualTo(offered.CausationId);
+    }
+
+    [Test]
+    public async Task A_yes_gets_the_ride_and_the_customer_s_address()
+    {
+        await SayYesAsync();
+
+        var confirmed = (RideConfirmed)await NextInFleetAsync();
+        var assigned = (RideAssigned)(await EventsAsync(Dispatch, _ride)).Last().Data;
+
+        await Assert.That(confirmed).IsEqualTo(new RideConfirmed(_cab, _ride, "1 Quay Street", confirmed.ConfirmedAt));
+        await Assert.That(assigned).IsEqualTo(new RideAssigned(_ride, _cab, 12, assigned.AssignedAt));
+        await Assert.That(_fleet[^2..].Select(e => e.CorrelationId).Append((await EventsAsync(Dispatch, _ride)).Last().CorrelationId).Distinct().Count()).IsEqualTo(1);
+    }
+
+    [Test]
+    public async Task A_yes_that_comes_too_late_frees_the_cab()
+    {
+        var offer = (RideOffered)_dispatch.Last().Data;
+        await new MessageBus(services.Dispatch.Services.GetRequiredService<IWolverineRuntime>()).InvokeAsync(new LapseOffer(_ride, offer.OfferId));
+
+        await SayYesAsync();
+
+        var released = (CabReleased)await NextInFleetAsync();
+        await Assert.That(released).IsEqualTo(new CabReleased(_cab, _ride, "Too late", released.ReleasedAt));
+    }
+
+    private async Task SayYesAsync()
+    {
+        var offer = ((OfferReceived)_fleet.Last().Data).OfferId;
+        using var terminal = services.Terminal();
+        (await terminal.PostAsJsonAsync($"/cabs/{_cab}/offers/{offer}/accept", new AcceptOffer(_cab, offer, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
+    }
+
+    /// <summary>What the cab has after its driver's yes</summary>
+    private async Task<object> NextInFleetAsync()
+    {
+        await Assert.That(async () => (_fleet = await EventsAsync(Fleet, _cab)).Length).Eventually(events => events.IsEqualTo(5), TimeSpan.FromSeconds(20));
+        return _fleet.Last().Data;
     }
 
     private IDocumentStore Dispatch => services.Dispatch.Services.GetRequiredService<IDocumentStore>();

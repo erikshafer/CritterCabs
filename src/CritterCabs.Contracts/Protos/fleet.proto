@@ -2,17 +2,25 @@ syntax = "proto3";
 
 package crittercabs;
 
+import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 
 option csharp_namespace = "CritterCabs.Contracts";
 
-// What Dispatch asks of Fleet. An id is a GUID, written as text
+// What Dispatch asks of Fleet, and tells it. An id is a GUID, written as text
 service FleetCalls {
   // The free cab that comes first for one ride. It only reads, so it can be asked again at any time
   rpc FindFreeCab (CabWanted) returns (CabAnswer);
 
   // Offers one ride to one cab. The same offer sent again is still one offer, so it can be repeated until it is answered
   rpc OfferRide (RideOffer) returns (OfferAnswer);
+
+  // The ride is the cab's own, and this is where its customer waits. Each of these two is answered once it is saved, and changes
+  // nothing the second time, so it is sent until it is answered. A cab that Fleet doesn't know is answered with NOT_FOUND
+  rpc ConfirmRide (RideConfirmation) returns (google.protobuf.Empty);
+
+  // The ride is not the cab's, or no longer. An offer that is still open is taken back
+  rpc ReleaseCab (CabRelease) returns (google.protobuf.Empty);
 }
 
 message CabWanted {
@@ -55,4 +63,24 @@ message RideOffer {
 message OfferAnswer {
   // Why Fleet did not pass the offer on, such as "Cab 12 has a ride". Not set when it is on its way to the cab
   optional string refusal = 1;
+}
+
+message RideConfirmation {
+  string cab_id = 1;
+  string offer_id = 2;
+  string ride_id = 3;
+  string address = 4;
+  google.protobuf.Timestamp sent_at = 5;
+}
+
+message CabRelease {
+  string cab_id = 1;
+
+  // Only this offer is over. A second one of the same ride to the same cab stays
+  string offer_id = 2;
+  string ride_id = 3;
+
+  // Such as "Too late" or "Customer cancelled"
+  string reason = 4;
+  google.protobuf.Timestamp sent_at = 5;
 }

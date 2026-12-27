@@ -1,16 +1,14 @@
 using CritterCabs.Contracts;
 using CritterCabs.Dispatch.CabRide;
 using CritterCabs.ServiceDefaults;
-using Grpc.Net.ClientFactory;
 using JasperFx;
 using JasperFx.Events.Projections;
 using JasperFx.Resources;
 using Marten;
-using Microsoft.Extensions.Options;
 using Npgsql;
 using Wolverine;
 using Wolverine.ErrorHandling;
-using Wolverine.Grpc.Client;
+using Wolverine.Grpc;
 using Wolverine.Http;
 using Wolverine.Marten;
 
@@ -39,37 +37,36 @@ builder.Host.UseWolverine(opts =>
     // A message that Dispatch sends itself is saved until it is handled. In memory, a ride's search would end with the process
     opts.Policies.UseDurableLocalQueues();
 
+    // PostgreSQL can stop between saving a message and saying so. Nobody handles that message then, until it is this old. The
+    // default is an hour. One that waits its turn, or takes long, is not touched
+    opts.Durability.InboxStaleTime = TimeSpan.FromMinutes(1);
+
     // A handler's work and the messages it sends are saved together
     opts.Policies.AutoApplyTransactions();
 
     // Two messages can reach a ride at the same instant, and only one is saved. The other is handled again, with the ride as it
-    // is then. Without this it would go to the dead letters, and the ride would wait for a cab that nobody looks for
+    // is then. Without this it would go to the dead letters, and the ride would wait for a cab that nobody looks for. In a crowd
+    // it can lose each of the first four tries, so it is tried again every 5 seconds. A try that failed for another reason counts too
     opts.OnException<ConcurrencyException>().RetryWithCooldown(
-        TimeSpan.FromMilliseconds(50), TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1));
+        TimeSpan.FromMilliseconds(50), TimeSpan.FromMilliseconds(250), TimeSpan.FromSeconds(1))
+        .Then.ScheduleRetryIndefinitely(TimeSpan.FromSeconds(5));
 
     // A message that fails since the database is away is handled once it is back, however long that takes. In the dead letters,
-    // the timer of an offer or of a search would leave its ride with no next step
+    // the timer of an offer or of a search would leave its ride with no next step. So is one that Wolverine stopped after a minute,
+    // as it does with a message that the PC slept through
     opts.OnException<NpgsqlException>(e => e.IsTransient).OrInner<NpgsqlException>(e => e.IsTransient)
+        .Or<OperationCanceledException>()
         .ScheduleRetryIndefinitely(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(5));
 
     opts.ReportToCritterWatch(builder.Configuration);
 });
 
-// The client that asks Fleet. The address is read here and not with the first call, or Dispatch would start without one and
-// lose each ride's search to the dead letters
-var fleet = new Uri(builder.Configuration["Services:Fleet"]
-                    ?? throw new InvalidOperationException("Dispatch needs Fleet's address, named Services:Fleet"));
-builder.Services.AddWolverineGrpcClient<FleetCalls.FleetCallsClient>(client => client.Address = fleet);
-
-// WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the first.
-// This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)
-var fleetCalls = typeof(FleetCalls.FleetCallsClient).FullName!;
-builder.Services.Configure<GrpcClientFactoryOptions>(fleetCalls, client => client.InterceptorRegistrations.Add(new InterceptorRegistration(
-    InterceptorScope.Client,
-    services => new WolverineGrpcClientPropagationInterceptor(
-        services, services.GetRequiredService<IOptionsMonitor<WolverineGrpcClientOptions>>(), fleetCalls))));
-
 builder.Services.AddWolverineHttp();
+
+// Dispatch and Fleet call each other by gRPC
+builder.Services.AddGrpc();
+builder.Services.AddWolverineGrpc();
+builder.AddCallsTo<FleetCalls.FleetCallsClient>("Fleet");
 
 // A command that leaves a field out is refused, and not read as an empty id
 builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);
@@ -79,6 +76,7 @@ builder.Services.AddResourceSetupOnStartup();
 var app = builder.Build();
 app.MapWolverineEndpoints();
 app.MapDefaultEndpoints();
+app.MapWolverineGrpcServices();
 return await app.RunJasperFxCommands(args);
 
 public partial class Program;

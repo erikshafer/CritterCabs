@@ -1,4 +1,5 @@
 using CritterCabs.Contracts;
+using CritterCabs.ServiceDefaults;
 
 namespace CritterCabs.Dispatch.CabRide;
 
@@ -19,9 +20,6 @@ public record CabFound(Guid CabId, int CabNumber);
 
 public static class AskForCabHandler
 {
-    // Fleet answers in milliseconds. The ride looks again after 30 seconds, so there is no point in a long wait
-    public static readonly TimeSpan LongestWait = TimeSpan.FromSeconds(5);
-
     public static async Task<FleetAnswered> Handle(AskForCab ask, FleetCalls.FleetCallsClient fleet, ILogger logger, CancellationToken token)
     {
         // A record of our own goes on the queue, and the generated class only over the wire. On a queue it would lose its lists
@@ -31,7 +29,7 @@ public static class AskForCabHandler
 
         try
         {
-            var answer = await fleet.FindFreeCabAsync(wanted, deadline: DateTime.UtcNow + LongestWait, cancellationToken: token);
+            var answer = await fleet.FindFreeCabAsync(wanted, deadline: DateTime.UtcNow + Calls.LongestWait, cancellationToken: token);
             return new FleetAnswered(ask.RideId, answer.Cab is { } cab ? new CabFound(Guid.Parse(cab.CabId), cab.CabNumber) : null);
         }
         catch (Exception e) when (!token.IsCancellationRequested)

@@ -8,15 +8,12 @@ var postgres = builder.AddPostgres("postgres").WithImageTag("19.0");
 
 var console = Service("critterwatch", "Console", "CritterWatch").AsCritterWatch();
 
-// Without TLS, a port takes gRPC only when it speaks nothing but HTTP/2. So Fleet has two, one for each
-var fleet = Service("fleet", "Fleet", "Fleet").WithHttpEndpoint(name: "grpc");
-fleet
-    .WithEnvironment("Kestrel__Endpoints__Http__Url", $"http://localhost:{fleet.GetEndpoint("http").Property(EndpointProperty.TargetPort)}")
-    .WithEnvironment("Kestrel__Endpoints__Grpc__Url", $"http://localhost:{fleet.GetEndpoint("grpc").Property(EndpointProperty.TargetPort)}")
-    .WithEnvironment("Kestrel__Endpoints__Grpc__Protocols", "Http2");
+// Each calls the other. The addresses are known before either runs, so neither waits for the other
+var fleet = Service("fleet", "Fleet", "Fleet").WithGrpcPort();
+var dispatch = Service("dispatch", "Dispatch", "Dispatch").WithGrpcPort();
+fleet.WithEnvironment("Services__Dispatch", dispatch.GetEndpoint("grpc"));
+dispatch.WithEnvironment("Services__Fleet", fleet.GetEndpoint("grpc"));
 ReportsToConsole(fleet);
-
-var dispatch = Service("dispatch", "Dispatch", "Dispatch").WithEnvironment("Services__Fleet", fleet.GetEndpoint("grpc"));
 ReportsToConsole(dispatch);
 
 builder.Build().Run();
@@ -39,3 +36,13 @@ void ReportsToConsole(IResourceBuilder<DotnetProjectResource> service) => servic
     .WithCritterWatch(console)
     .WithEnvironment("CritterWatch__Console", console.GetEndpoint("http"))
     .WithEnvironment("CritterWatch__Service", service.GetEndpoint("http"));
+
+static class Ports
+{
+    // Without TLS, a port takes gRPC only when it speaks nothing but HTTP/2. So a service that is called has two, one for each
+    public static IResourceBuilder<DotnetProjectResource> WithGrpcPort(this IResourceBuilder<DotnetProjectResource> service) => service
+        .WithHttpEndpoint(name: "grpc")
+        .WithEnvironment("Kestrel__Endpoints__Http__Url", $"http://localhost:{service.GetEndpoint("http").Property(EndpointProperty.TargetPort)}")
+        .WithEnvironment("Kestrel__Endpoints__Grpc__Url", $"http://localhost:{service.GetEndpoint("grpc").Property(EndpointProperty.TargetPort)}")
+        .WithEnvironment("Kestrel__Endpoints__Grpc__Protocols", "Http2");
+}

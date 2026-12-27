@@ -1,4 +1,5 @@
 using CritterCabs.Contracts;
+using CritterCabs.ServiceDefaults;
 using Google.Protobuf.WellKnownTypes;
 using Wolverine;
 
@@ -15,7 +16,7 @@ public static class SendOfferHandler
     public static readonly TimeSpan NextTry = TimeSpan.FromSeconds(2);
 
     // An offer is worth sending only until its time is over. Then the ride lets it lapse, and looks for a cab again. It does
-    // so too when Fleet refuses the offer, or when the cab ignores it
+    // so too when the cab ignores it
     public static async Task<OutgoingMessages> Handle(
         SendOffer offer, FleetCalls.FleetCallsClient fleet, TimeProvider time, ILogger logger, CancellationToken token)
     {
@@ -33,9 +34,13 @@ public static class SendOfferHandler
                 Zone = offer.Zone,
                 HoldsUntil = offer.HoldsUntil.ToTimestamp(),
                 SentAt = now.ToTimestamp()
-            }, deadline: DateTime.UtcNow + AskForCabHandler.LongestWait, cancellationToken: token);
+            }, deadline: DateTime.UtcNow + Calls.LongestWait, cancellationToken: token);
 
-            if (answer.HasRefusal) logger.LogInformation("Fleet refused the offer of ride {RideId}: {Refusal}", offer.RideId, answer.Refusal);
+            if (answer.HasRefusal)
+            {
+                logger.LogInformation("Fleet refused the offer of ride {RideId}: {Refusal}", offer.RideId, answer.Refusal);
+                next.Add(new TurnDownOffer(offer.RideId, offer.OfferId, offer.CabId, "Fleet"));
+            }
         }
         catch (Exception e) when (!token.IsCancellationRequested)
         {

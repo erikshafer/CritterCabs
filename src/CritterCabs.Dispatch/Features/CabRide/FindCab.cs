@@ -1,17 +1,13 @@
-// Imported from an event model by `critterstack import-event-model`.
-//
-// A stub has only the fields the model names, typed from what it declares or from its
-// example values, plus an Id where the model names no identity. Add the rest as the
-// behaviour takes shape. Nothing regenerates this file, so your edits are safe.
-
-using System;
-
 namespace CritterCabs.Dispatch.CabRide;
 
 /// <summary>
 /// the command of FindCab.
 /// </summary>
-public record FindCab(Guid RideId);
+/// <param name="After">
+/// The ride's last offer when this look was planned, or none before the first. Each look plans the next, so a look that is planned
+/// before an offer is out of date after it. Otherwise each no would leave the ride with one more row of looks
+/// </param>
+public record FindCab(Guid RideId, Guid? After = null);
 
 /// <summary>
 /// emitted by FindCab.

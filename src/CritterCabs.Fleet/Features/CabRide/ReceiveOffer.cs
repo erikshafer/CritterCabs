@@ -1,6 +1,8 @@
 using CritterCabs.Contracts;
 using CritterCabs.Fleet.CabShift;
+using CritterCabs.ServiceDefaults;
 using Marten;
+using Wolverine.Runtime.Handlers;
 
 namespace CritterCabs.Fleet.CabRide;
 
@@ -23,9 +25,7 @@ public static class RideOfferHandler
 {
     public static void Validate(RideOffer offer)
     {
-        if (new[] { offer.CabId, offer.OfferId, offer.RideId }.FirstOrDefault(id => !Guid.TryParse(id, out _)) is { } wrong)
-            throw new ArgumentException($"\"{wrong}\" is not an id");
-
+        Calls.CheckIds(offer.CabId, offer.OfferId, offer.RideId);
         if (offer.Zone.Length == 0) throw new ArgumentException("The ride's zone is missing");
         if (offer.HoldsUntil is null || offer.SentAt is null) throw new ArgumentException("An offer needs both of its times");
     }
@@ -44,4 +44,22 @@ public static class RideOfferHandler
     }
 
     private static OfferAnswer Refused(string reason) => new() { Refusal = reason };
+}
+
+/// <summary>
+/// Tells Dispatch that a cab could not take an offer. No driver has seen it.
+/// </summary>
+public record SendNo(Guid RideId, Guid OfferId, Guid CabId);
+
+public static class SendNoHandler
+{
+    public static void Configure(HandlerChain chain) => chain.SendUntilItArrives();
+
+    public static async Task Handle(SendNo no, DispatchCalls.DispatchCallsClient dispatch, CancellationToken token) =>
+        await dispatch.TakeNoAsync(new CabNo
+        {
+            RideId = no.RideId.ToString(),
+            OfferId = no.OfferId.ToString(),
+            CabId = no.CabId.ToString()
+        }, deadline: DateTime.UtcNow + Calls.LongestWait, cancellationToken: token);
 }
