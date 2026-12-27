@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Spike07</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Compiled once, as the terminals' client and as a base class for Fleet's service -->
+  <ItemGroup>
+    <Protobuf Include="Protos/*.proto" GrpcServices="Both" />
+  </ItemGroup>
+
+  <!-- WolverineFx.Grpc brings the libraries that the generated C# uses, and Grpc.Net.Client -->
+  <ItemGroup>
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+    <PackageReference Include="WolverineFx.Grpc" />
+  </ItemGroup>
+
+</Project>

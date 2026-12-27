@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package spike07;
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Spike07";
+
+// What a driver's terminal asks of Fleet. Each shape has a request of its own, since a Wolverine handler is found by it
+service DriverTerminal {
+  rpc Told (OffersAsTold) returns (stream Offer);
+  rpc Look (OffersByLooking) returns (stream Offer);
+  rpc Bell (OffersByBell) returns (stream Offer);
+
+  // The fourth shape: the screen as it stands, and not each offer
+  rpc Screen (ScreenByBell) returns (stream ScreenAsItStands);
+
+  // Measure 1: ends in the cab's own message
+  rpc AskTheCab (OffersFromTheCab) returns (stream Offer);
+
+  // Measure 5: both load the cab first, one before it returns its stream and one inside it
+  rpc LoadBefore (LoadsBefore) returns (stream Offer);
+  rpc LoadInside (LoadsInside) returns (stream Offer);
+}
+
+message OffersAsTold {
+  string cab_id = 1;
+  string terminal = 2;
+}
+
+message OffersByLooking {
+  string cab_id = 1;
+  string terminal = 2;
+  // The version of the last event that the terminal has had, or 0
+  int64 after = 3;
+}
+
+message OffersByBell {
+  string cab_id = 1;
+  string terminal = 2;
+  int64 after = 3;
+}
+
+message ScreenByBell {
+  string cab_id = 1;
+  string terminal = 2;
+}
+
+message OffersFromTheCab {
+  string cab_id = 1;
+}
+
+message LoadsBefore {
+  string cab_id = 1;
+}
+
+message LoadsInside {
+  string cab_id = 1;
+}
+
+message Offer {
+  int32 no = 1;
+  // Its place in the cab's event stream, which is the terminal's next cursor. Told doesn't know it, and gives 0
+  int64 version = 2;
+  // Which copy recorded it, and which one sent it to the terminal
+  string recorded_by = 3;
+  string sent_by = 4;
+  google.protobuf.Timestamp sent_at = 5;
+  google.protobuf.Timestamp recorded_at = 6;
+  google.protobuf.Timestamp holds_until = 7;
+}
+
+message ScreenAsItStands {
+  // The offer that is open, or 0
+  int32 offer = 1;
+  google.protobuf.Timestamp holds_until = 2;
+  string sent_by = 3;
+}
