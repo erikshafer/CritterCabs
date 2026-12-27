@@ -13,7 +13,7 @@
 
 ## Projected spend
 
-- **Wall-clock:** 10 to 20 minutes. Box 3's pass 4, the last like pass, took about 6 minutes from the plan's commit to its report. This one has 120 more tests to run, one of which takes 30 seconds, and more skills to read.
+- **Wall-clock:** 10 to 20 minutes. Box 3's pass 4, the last like pass, took about 6 minutes from the plan's commit to its report. This one has 72 more tests to run, one of which takes 30 seconds, and more skills to read.
 - **Compute:** One build, one run of the suite with its PostgreSQL containers and the starts of the whole company inside it, one run of a single-file script, and two or three short CI runs.
 - **Erik's attention:** None until the pull request, since Docker is running. Then one read and one merge verdict.
 - **Context and tokens:** One session, inside one context window.
