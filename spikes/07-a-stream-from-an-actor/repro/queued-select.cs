@@ -1,4 +1,5 @@
-// QueueSqlCommand with a statement that returns a row, beside an appended event. Needs Docker.
+// QueueSqlCommand with a statement that returns a row: beside a document that another session has changed, and beside an
+// appended event. Needs Docker.
 // In this folder: dotnet run --file queued-select.cs
 #:property PublishAot=false
 #:package Marten
@@ -22,9 +23,53 @@ await using var store = DocumentStore.For(opts =>
     opts.Connection(postgres.GetConnectionString());
     opts.DisableNpgsqlLogging = true;
     opts.Projections.Snapshot<Cab>(SnapshotLifecycle.Inline);
+    opts.Schema.For<Driver>().UseOptimisticConcurrency(true);
 });
 await store.Storage.ApplyAllConfiguredChangesToDatabaseAsync();
 
+Console.WriteLine("A document that another session has changed, so that its save has to fail:");
+foreach (var (sql, before) in new[]
+         {
+             ("notify offers, 'cab 12'", true), ("select pg_notify('offers', 'cab 12')", true), ("select 1", true), ("select 1", false)
+         })
+{
+    var id = Guid.NewGuid();
+    await using (var session = store.LightweightSession())
+    {
+        session.Store(new Driver { Id = id, Name = "first" });
+        await session.SaveChangesAsync();
+    }
+
+    await using var late = store.LightweightSession();
+    var mine = (await late.LoadAsync<Driver>(id))!;
+    await using (var other = store.LightweightSession())
+    {
+        var theirs = (await other.LoadAsync<Driver>(id))!;
+        theirs.Name = "the other's";
+        other.Store(theirs);
+        await other.SaveChangesAsync();
+    }
+
+    if (before) late.QueueSqlCommand(sql);
+    mine.Name = "mine";
+    late.Store(mine);
+    if (!before) late.QueueSqlCommand(sql);
+    string how;
+    try
+    {
+        await late.SaveChangesAsync();
+        how = "no error";
+    }
+    catch (Exception e)
+    {
+        how = e.GetType().Name;
+    }
+
+    await using var query = store.QuerySession();
+    Console.WriteLine($"  {sql}, queued {(before ? "before" : "after")} the Store: {how}, and the document says \"{(await query.LoadAsync<Driver>(id))!.Name}\"");
+}
+
+Console.WriteLine("An appended event with an inline snapshot:");
 foreach (var sql in new[] { "notify offers, 'cab 12'", "select pg_notify('offers', 'cab 12')", "select 1" })
 {
     var id = Guid.NewGuid();
@@ -33,7 +78,7 @@ foreach (var sql in new[] { "notify offers, 'cab 12'", "select pg_notify('offers
     await using var second = store.LightweightSession();
     await SaveAsync(second, id, new Offered(1), sql);
     await using var query = store.QuerySession();
-    Console.WriteLine($"  the stream now has {(await query.Events.FetchStreamAsync(id)).Count} of 2 events");
+    Console.WriteLine($"    the stream now has {(await query.Events.FetchStreamAsync(id)).Count} of 2 events");
 }
 
 static async Task SaveAsync(IDocumentSession session, Guid id, object @event, string? sql)
@@ -45,12 +90,18 @@ static async Task SaveAsync(IDocumentSession session, Guid id, object @event, st
     try
     {
         await session.SaveChangesAsync();
-        if (sql != null) Console.WriteLine($"{sql}: saved");
+        if (sql != null) Console.WriteLine($"  {sql}: saved");
     }
     catch (Exception e)
     {
-        Console.WriteLine($"{sql}: {e.GetType().Name}: {e.Message.ReplaceLineEndings(" ")}");
+        Console.WriteLine($"  {sql}: {e.GetType().Name}: {e.Message.ReplaceLineEndings(" ")}");
     }
+}
+
+public class Driver
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; } = "";
 }
 
 public record Started;

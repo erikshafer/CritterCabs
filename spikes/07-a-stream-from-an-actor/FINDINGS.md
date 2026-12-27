@@ -38,12 +38,12 @@ dotnet run --project spikes/07-a-stream-from-an-actor/Run
 |---|---|---|---|
 | Lost, over all runs | 3,197 of 10,736 | 0 of 10,728 | 0 of 10,744 |
 | Got twice | 0 | 0 | 0 |
-| Out of the cab's order | 0, but once in a trial | 0 | 0 |
+| Out of the cab's order | 0, but it does happen | 0 | 0 |
 | Late, as the median of a run | 2 to 3 ms | 0.35 to 0.69 s | 4 ms |
 | Late, at most: terminals that stayed | 80 ms | 1.0 s | 30 ms |
 | Late, at most: terminals that moved | 78 ms | 1.1 s | 123 ms |
 
-- **Told (2)** lost every offer when cab and terminal were at different copies, 456 of 456 with nothing stopped, and no error said so. A kill or a clean stop put such a terminal right, since only one copy was left, but the 25, 26 or 176 offers from before never came. In a clean stop, a terminal at the cab's own copy lost 1 offer in 11 of 12 runs. In one trial it also got offers in another order than the cab's, after a kill. Its line says "in the cab's order" also where nothing came.
+- **Told (2)** lost every offer when cab and terminal were at different copies, 456 of 456 with nothing stopped, and no error said so. A kill or a clean stop put such a terminal right, since only one copy was left, but the 25, 26 or 176 offers from before never came. In a clean stop, a terminal at the cab's own copy lost 1 offer in 11 of 12 runs. In one trial it also got offers in another order than the cab's, after a kill. The second run, below, shows more of that. Its line says "in the cab's order" also where nothing came.
 - **The cab itself (2)** was silent for 4.9 to 5.8 s after a kill, and 0.2 to 1.2 s after a clean stop. No cab recorded an offer after a later one, so the only gap a terminal had was the cab's.
 - **A clean stop (3).** With a stream that takes no notice the copy was gone after 30.1 s, with 24 as with 1. It went on handling its cab until +30.0 s, its slots moved after that, and each stream broke with `Unavailable`. With streams that end by themselves it was gone after 0.1 s, as with no stream at all, and its cab went on at the other copy after 0.2 to 0.9 s. With `HostOptions.ShutdownTimeout` at 5 seconds, streams that take no notice held it for 5.1 s.
 - **A silent line (4).**
@@ -52,8 +52,8 @@ dotnet run --project spikes/07-a-stream-from-an-actor/Run
   - *Dead, where a new connection would work.* A terminal that pings had everything after 11.2 to 12.5 s, from the other copy. One that doesn't never noticed, and got none of the 375 or 376 offers of the next 75 s.
   - *Fleet's side.* With pings of its own it dropped a silent terminal's stream after 11.9 to 12.5 s. Without them it still had the stream when the measure ended, after 81 s.
   - The relay takes in what is sent to it while it is silent. On a real dead line TCP itself would give up at some time, later than this measure lasted.
-- **A stream that fails first (5).** While the database was away, a handler that loads the cab before it returns its stream gave one that ended well and empty, with Fleet's rule, 6 times in 6. Without the rule the caller got the error, and so it did from a handler that loads inside its stream, with the rule or without. No handler ran a second time. Over gRPC the error was `Internal`, and over `StreamAsync` alone `NpgsqlException`. Each took about 8.5 s.
-- **The database goes away (6).** Nothing was lost or doubled, 0 of 2,900. Bell's streams held through both. After the cut an offer was at most 0.21 s late. Look's streams held through the cut, and each broke once with `Internal` while PostgreSQL was stopped.
+- **A stream that fails first (5).** While the database was away, a handler that loads the cab before it returns its stream gave one that ended well and empty, with Fleet's rule, 6 times in 6. Without the rule the caller got the error, and so it did from a handler that loads inside its stream, with the rule or without. No handler ran a second time. Over gRPC the error was `Internal`, and over `StreamAsync` alone `NpgsqlException`. Each took about 8.5 s on this PC, where it takes that long to find that PostgreSQL is away.
+- **The database goes away (6).** Nothing was lost or doubled, 0 of 2,900. Bell's streams held through both. After the cut an offer was at most 0.21 s late. Look's streams held through the cut, and each broke once with `Internal` while PostgreSQL was stopped. That is so on Windows (see the second run, below).
 - **After an absence (7).** Bell sent offers that were already over: 1 of 2 to a terminal that was away for 40 s, and 2 of 3 to a new one. It showed a withdrawn offer as open, and said nothing when one ran out. The screen was right in all five steps, and said that an offer had run out 4 ms after its time.
 - **Logs and traces (9).** No span of an open stream comes out while it is open. At its end two do, Wolverine's `wolverine.streaming`, with status `Error`, and ASP.NET Core's. A terminal that closes its stream, or loses its connection, leaves a warning with a stack trace of 17 calls, "Mapped System.OperationCanceledException … to gRPC status Cancelled", and three lines at `Information`.
 - **The cab asked for a stream (1).** Its handler ran beside the mailbox and not through it: in the terminal's own copy, also when the other held the cab, and at once while the cab was busy for 3 more seconds. Wolverine took the `IAsyncEnumerable` for an event of the cab, and Marten couldn't save it. No offer came and nothing was saved. The terminal saw `Unimplemented`, or, with a retry rule that matches, a stream that ended well and empty.
@@ -71,6 +71,13 @@ dotnet run --project spikes/07-a-stream-from-an-actor/Run
 Bell's connections were at most 13 for each copy, as were Look's but for one count of 21. Marten's signal took 99, all that its pool allows. The 36 or 37 "without a stream" in some lines are left from starting 200 cabs. Memory counts Fleet's managed heap, with the stream's connection.
 
 **Repeats disagree in three places,** none of them on what was lost by Look or Bell. Look's latest offer in the outage was 11.8 or 11.9 s late in two repeats and 1.0 in the third. Probably that depends on whether the stream had just read when PostgreSQL stopped. A 10-second silence was once just long enough for the terminal's ping. And Told lost its one offer in 11 of 12 clean stops.
+
+**A second run, for the look-over,** went through everything once, and measures 5 and 6 three times more, in a Linux container with four cores and up to five databases side by side. Look and Bell lost none of 11,156 offers and doubled none, and the cab was silent for 4.6 to 5.7 s after a kill. Its lines are not below. What differed:
+
+- **Told got offers out of the cab's order** for 10 of the 14 terminals that were at their cab's own copy, also with nothing stopped. So it isn't sound there either.
+- **While PostgreSQL was stopped, every stream broke 12 to 23 times,** Bell's too, since on Linux a call to it fails at once. Each new one failed as fast, until PostgreSQL was back. A terminal that waits only 0.1 s before it tries again keeps Fleet busy with that.
+- **Bell can be late there too.** For 3 of 16 terminals one offer, recorded just before PostgreSQL stopped, came 10.7 or 10.8 s late.
+- **A busy small machine is slower.** With 200 terminals, Bell's last offer came after 0.3 s, and after 1.0 s with positions. Look's came after 1.2 and 1.6.
 
 **The class that Wolverine generates (1).** The other six methods are the same but for their types:
 
@@ -687,9 +694,9 @@ namespace Internal.Generated.WolverineHandlers
 
 **Yes, if the stream reads the cab's events from where the terminal left off, and no if the cab only tells it.**
 
-- **Once, and in order.** Look and Bell delivered all 24,372 offers that the cabs recorded for their terminals, none twice and all in the cab's order: with nothing stopped, in 12 kills and 24 clean stops, and when the database went away. Told lost every offer that was recorded by the other copy, without an error.
-- **After a kill.** Nothing is lost, but the cab itself records nothing for about 5 seconds, until the other copy has it. A terminal whose copy was killed had its next offer from the other one at most 0.13 seconds late.
-- **How late.** Bell's offers came 4 ms after the cab had recorded them, as the median, and 0.12 seconds at most, or 0.21 when the database's connections were cut. Look's came after half a second, and 1.1 at most. This is one PC, so a phone's network comes on top.
+- **Once, and in order.** The cabs recorded 12,186 offers in Look's and Bell's runs, and each had two terminals. All 24,372 arrived, none twice and all in the cab's order: with nothing stopped, in 12 kills and 24 clean stops, and when the database went away. Told lost every offer that was recorded by the other copy, without an error.
+- **After a kill.** Nothing is lost, but the cab itself records nothing for about 5 seconds, until the other copy has it. With Bell, a terminal whose copy was killed had each offer from the other one at most 0.12 seconds late.
+- **How late.** Bell's offers came 4 ms after the cab had recorded them, as the median, and 0.12 seconds at most, or 0.21 when the database's connections were cut. An offer that is recorded just before the database stops can come only once it is back: Look's after 11.9 seconds, and Bell's, in the second run, after 10.8. Look's came after half a second, and 1.1 at most. This is one PC, so a phone's network comes on top.
 
 **Where it goes wrong, it says nothing.** A terminal without pings waits for ever on a dead connection. A handler that loads something before it returns its stream gives an empty one that ends well while the database is away, because of the retry rule that Fleet has. A copy with an open stream takes 30 seconds to stop. All three have a cure, below.
 
@@ -712,7 +719,7 @@ Nothing changes until Erik rules that Fleet gets a stream. If it does, this is w
 
 **What it costs beside asking once a second.** The gain is time: 4 ms and not half a second, and at most 0.12 seconds and not a second. It isn't fewer reads, once the cabs drive. A cab that sends a position each second rings its own bell each second, so Bell then reads as often as Look, and as often as today's terminals ask. A bell that rings only for what a terminal shows would save those reads; that was not tried. Each copy keeps one connection to PostgreSQL that listens, and each stream takes about 40 KB of memory. Marten's own signal is no way round the cab's `NOTIFY`: it names no cab, so every save wakes every stream, 27,050 reads a second with 200 terminals.
 
-**The screen, not each offer.** An event is true when it is recorded, and a driver needs what is true now. After 40 seconds away Bell sent offers that were already over, showed a withdrawn one as open, and said nothing when an open one ran out. The screen was right each time. It also needs no cursor, since what it sends each time is the whole of it, and nothing is lost that the driver could still use. Its projection has to be saved with the cab's events, as Fleet's `TerminalScreen` already is.
+**The screen, not each offer.** An event is true when it is recorded, and a driver needs what is true now. After 40 seconds away Bell sent offers that were already over, showed a withdrawn one as open, and said nothing when an open one ran out. The screen was right each time. It also needs no cursor, since what it sends each time is the whole of it, and nothing is lost that the driver could still use. Its projection has to be saved with the cab's events, as Fleet's `TerminalScreen` already is. The run on Erik's PC tried it only where nothing was stopped. The second run took it through 2 kills, 2 clean stops and 2 cuts of every connection: no terminal's screen ever went back to an older offer, and each showed the cab's last one at the end. A new offer showed after 5 to 7 ms, as the median, and 0.21 s at most.
 
 **What each side needs:**
 
@@ -735,7 +742,7 @@ Nothing changes until Erik rules that Fleet gets a stream. If it does, this is w
 
 ## For JasperFx
 
-Five drafted, and none opened. On 2026-12-27 a search of the open and closed issues and pull requests of JasperFx/wolverine and JasperFx/marten found none of them open or mended. The code behind 1, 2 and 4 and the page behind 5 are the same on Wolverine's `main`, at `91f0d57`, as at `V7.4.3`. Each repro runs by itself in `repro/`, with `dotnet run --file <name>`. Those for 2 and 3 need Docker, and the others no database.
+Five drafted, and none opened. On 2026-12-27 a search of the open and closed issues and pull requests of JasperFx/wolverine and JasperFx/marten found none of them open or mended. The code behind 1, 2 and 4 and the page behind 5 are the same on Wolverine's `main`, at `fc073e5`, as at `V7.4.3`, and the repros for 1, 2, 4 and 5 print the same on it. Each repro runs by itself in `repro/`, with `dotnet run --file <name>`. Those for 2 and 3 need Docker, and the others no database.
 
 ### 1. JasperFx/wolverine: a streaming handler that fails before it returns its stream gives an empty one, when a retry rule matches
 
@@ -771,25 +778,34 @@ The caller got NotSupportedException: The type 'Counter+<Handle>d__5' can only b
 Events saved: 1, the start's among them
 ```
 
-### 3. JasperFx/marten: `QueueSqlCommand` with a function that returns `void` breaks the save it is part of
+### 3. JasperFx/marten: `QueueSqlCommand` with SQL that returns a row can hide a failed concurrency check
 
-> With Marten 10.7.0, `session.QueueSqlCommand("select pg_notify('offers', 'cab 12')")` beside an appended event and an inline snapshot fails the save: `InvalidCastException: Reading as 'System.Int64' is not supported for fields having DataTypeName 'void'`. The snapshot's own command reads the row that the select returned. The error names neither. `notify offers, 'cab 12'` returns no row and works. `select 1` did no harm here, though it returns a row too.
+> With Marten 10.7.0, SQL that is queued with `session.QueueSqlCommand` and returns a row shifts every answer after it in the batch by one. The next command reads that row as its own answer. Two things come of it:
 >
-> #5210 was the same mistake in Marten's own signal, mended by #5214, and #5213 added a test that holds Marten's own operations to it. SQL that a caller queues can't be held to it by a test.
+> - **A lost write that nobody hears of.** Queue `select 1`, or `select pg_notify('offers', 'cab 12')`, and then store a document with optimistic concurrency that another session has changed meanwhile. `SaveChangesAsync` gives no error, and the document keeps the other session's value. Without the queued SQL, with `notify offers, 'cab 12'`, or with the select queued after the `Store`, it throws the `ConcurrencyException` that it should.
+> - **A save that fails for no visible reason.** `select pg_notify(…)` beside an appended event and an inline snapshot gives `InvalidCastException: Reading as 'System.Int64' is not supported for fields having DataTypeName 'void'`. The error names neither the statement nor the snapshot.
+>
+> #5210 was the same mistake in Marten's own signal, mended by #5214, and #5219 added a test that holds Marten's own operations to it. SQL that a caller queues can't be held to it by a test.
 >
 > The cause is known in the code. The remarks on Weasel's `QueuedSqlOperation` say that queued SQL which returns rows would misalign every operation after it, and that its own batch executor refuses it with a `SurplusResultSetsException`. Marten's `OperationPage` doesn't refuse it, on `master` at `7276813` either. Marten's `docs/documents/storing.md` warns of it for an operation that one writes oneself, and no page says it of `QueueSqlCommand`.
 >
-> Suggested: refuse it in Marten too, with an error that names the statement, and say in `docs/documents/execute-custom-sql.md` that a queued statement must not return a row. `docs/configuration/storeoptions.md` speaks of "a guard function queued with `QueueSqlCommand`", which is a select of a function as well.
+> Suggested: refuse it in Marten too, since the lost write gives no sign, with an error that names the statement, and say in `docs/documents/execute-custom-sql.md` that a queued statement must not return a row. `docs/configuration/storeoptions.md` speaks of "a guard function queued with `QueueSqlCommand`", which is a select of a function as well.
 >
 > Repro: `queued-select.cs`.
 
 ```text
-notify offers, 'cab 12': saved
-  the stream now has 2 of 2 events
-select pg_notify('offers', 'cab 12'): InvalidCastException: Reading as 'System.Int64' is not supported for fields having DataTypeName 'void'.
-  the stream now has 1 of 2 events
-select 1: saved
-  the stream now has 2 of 2 events
+A document that another session has changed, so that its save has to fail:
+  notify offers, 'cab 12', queued before the Store: ConcurrencyException, and the document says "the other's"
+  select pg_notify('offers', 'cab 12'), queued before the Store: no error, and the document says "the other's"
+  select 1, queued before the Store: no error, and the document says "the other's"
+  select 1, queued after the Store: ConcurrencyException, and the document says "the other's"
+An appended event with an inline snapshot:
+  notify offers, 'cab 12': saved
+    the stream now has 2 of 2 events
+  select pg_notify('offers', 'cab 12'): InvalidCastException: Reading as 'System.Int64' is not supported for fields having DataTypeName 'void'.
+    the stream now has 1 of 2 events
+  select 1: saved
+    the stream now has 2 of 2 events
 ```
 
 ### 4. JasperFx/wolverine: a client that closes its own gRPC stream leaves a warning with a stack trace
