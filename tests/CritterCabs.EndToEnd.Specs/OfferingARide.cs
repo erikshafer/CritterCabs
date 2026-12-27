@@ -15,7 +15,7 @@ namespace CritterCabs.EndToEnd.Specs;
 
 /// <summary>
 /// A customer's request in Dispatch ends as an offer in a cab of Fleet, the driver's yes goes back, and Dispatch's answer to it
-/// comes. So does the pick-up. What each side does with these is held by the specs of the slices. Here it is what crosses.
+/// comes. So do the pick-up and the drop-off. What each side does with these is held by the specs of the slices. Here it is what crosses.
 /// </summary>
 [ClassDataSource<BothServices>(Shared = SharedType.PerTestSession)]
 [NotInParallel]
@@ -98,18 +98,40 @@ public class OfferingARide(BothServices services)
     [Test]
     public async Task A_pick_up_starts_the_ride()
     {
-        await SayYesAsync();
-        await NextInFleetAsync();
-        var sentAt = DateTimeOffset.UtcNow;
-        using var terminal = services.Terminal();
+        var sentAt = await PickUpAsync();
 
-        (await terminal.PostAsJsonAsync($"/cabs/{_cab}/rides/{_ride}/pick-up", new PickUpCustomer(_cab, _ride, sentAt))).EnsureSuccessStatusCode();
-
-        await Assert.That(async () => (await EventsAsync(Dispatch, _ride)).Last().Data).Eventually(last => last.IsEqualTo(new RideStarted(_ride, _cab, sentAt)), TimeSpan.FromSeconds(20));
         var pickedUp = (await EventsAsync(Fleet, _cab)).Last();
         await Assert.That(pickedUp.Data).IsEqualTo(new CustomerPickedUp(_cab, _ride, sentAt));
         await Assert.That((await EventsAsync(Dispatch, _ride)).Last().CorrelationId).IsEqualTo(pickedUp.CorrelationId);
     }
+
+    [Test]
+    public async Task A_drop_off_completes_the_ride()
+    {
+        await PickUpAsync();
+        var sentAt = DateTimeOffset.UtcNow;
+        using var terminal = services.Terminal();
+
+        (await terminal.PostAsJsonAsync($"/cabs/{_cab}/rides/{_ride}/drop-off", new DropOffCustomer(_cab, _ride, sentAt))).EnsureSuccessStatusCode();
+
+        await Assert.That(LastInDispatchAsync).Eventually(last => last.IsEqualTo(new RideCompleted(_ride, _cab, sentAt)), TimeSpan.FromSeconds(20));
+        await Assert.That((await EventsAsync(Fleet, _cab)).Last().Data).IsEqualTo(new CustomerDroppedOff(_cab, _ride, sentAt));
+    }
+
+    /// <summary>Goes on once Dispatch has it. Gives the time that the terminal sent</summary>
+    private async Task<DateTimeOffset> PickUpAsync()
+    {
+        await SayYesAsync();
+        await NextInFleetAsync();
+        var sentAt = DateTimeOffset.UtcNow;
+        using var terminal = services.Terminal();
+        (await terminal.PostAsJsonAsync($"/cabs/{_cab}/rides/{_ride}/pick-up", new PickUpCustomer(_cab, _ride, sentAt))).EnsureSuccessStatusCode();
+
+        await Assert.That(LastInDispatchAsync).Eventually(last => last.IsEqualTo(new RideStarted(_ride, _cab, sentAt)), TimeSpan.FromSeconds(20));
+        return sentAt;
+    }
+
+    private async Task<object> LastInDispatchAsync() => (await EventsAsync(Dispatch, _ride)).Last().Data;
 
     private async Task SayYesAsync()
     {

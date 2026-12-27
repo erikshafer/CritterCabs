@@ -42,13 +42,14 @@ public class WholeCompany(Company company)
     }
 
     /// <summary>
-    /// The office puts a cab on shift, Dispatch finds it for a ride, and its driver says yes and picks the customer up. So each of
-    /// the two has the other's right address. The last of the tests here, since the others count on a company with no cab
+    /// A shift and a ride, from the start of the one to its end. The office puts a cab on shift, Dispatch finds it for a ride, and
+    /// its driver says yes, picks the customer up, drops them off and goes home. So each of the two has the other's right address.
+    /// The last of the tests here, since the others count on a company with no cab
     /// </summary>
     [Test]
     [DependsOn(nameof(Dispatch_takes_a_ride))]
     [DependsOn(nameof(Fleet_answers_over_both_its_ports))]
-    public async Task A_ride_gets_a_cab()
+    public async Task A_shift_and_a_ride_run_from_end_to_end()
     {
         using var fleet = company.App.CreateHttpClient("fleet", "http");
         using var dispatch = company.App.CreateHttpClient("dispatch", "http");
@@ -66,15 +67,17 @@ public class WholeCompany(Company company)
             .Eventually(cabs => cabs.IsEqualTo(1), TimeSpan.FromSeconds(10));
 
         await dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"));
+        Task<TerminalScreen?> Screen() => fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen");
+        async Task<string> StatusOf(Guid? asked) => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{asked}"))!.Status;
 
         // The driver has only what the cab's terminal shows. The offer can be for the ride of another test here
         TerminalScreen screen = null!;
-        await Assert.That(async () => (screen = (await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen"))!).Status)
+        await Assert.That(async () => (screen = (await Screen())!).Status)
             .Eventually(status => status.IsEqualTo("Offer"), TimeSpan.FromSeconds(10));
         var (offer, ride) = (screen.OfferId!.Value, screen.RideId);
         (await fleet.PostAsJsonAsync($"/cabs/{cab}/offers/{offer}/accept", new AcceptOffer(cab, offer, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
 
-        await Assert.That(async () => (screen = (await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen"))!).Status)
+        await Assert.That(async () => (screen = (await Screen())!).Status)
             .Eventually(status => status.IsEqualTo("On the way"), TimeSpan.FromSeconds(10));
         var customer = (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!;
         await Assert.That(customer.Status).IsEqualTo("On the way");
@@ -82,8 +85,15 @@ public class WholeCompany(Company company)
 
         (await fleet.PostAsJsonAsync($"/cabs/{cab}/rides/{ride}/pick-up", new PickUpCustomer(cab, ride!.Value, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
 
-        await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
-            .Eventually(status => status.IsEqualTo("On board"), TimeSpan.FromSeconds(10));
+        await Assert.That(() => StatusOf(ride)).Eventually(status => status.IsEqualTo("On board"), TimeSpan.FromSeconds(10));
+
+        (await fleet.PostAsJsonAsync($"/cabs/{cab}/rides/{ride}/drop-off", new DropOffCustomer(cab, ride.Value, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
+
+        await Assert.That(() => StatusOf(ride)).Eventually(status => status.IsEqualTo("Dropped off"), TimeSpan.FromSeconds(10));
+
+        // The cab can have its next offer by now, for the other ride here. The end of the shift ends that too
+        (await fleet.PostAsJsonAsync($"/cabs/{cab}/shifts/{shift.ShiftId}/end", new EndShift(cab, shift.ShiftId, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
+        await Assert.That(async () => (await Screen())!.Status).Eventually(status => status.IsEqualTo("Off shift"), TimeSpan.FromSeconds(10));
     }
 
     private static async Task<Guid> IdOf(Task<HttpResponseMessage> created) => await (await created).Content.ReadFromJsonAsync<Guid>();

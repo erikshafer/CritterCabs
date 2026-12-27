@@ -29,15 +29,17 @@ public class EveryCall(FleetHost fleet)
     }
 
     [Test]
-    [Arguments(Id, "", Id, "Harbour", true, "\"\" is not an id")]
-    [Arguments("f1", Id, Id, "Harbour", true, "\"f1\" is not an id")]
-    [Arguments(Id, Id, "a1", "Harbour", true, "\"a1\" is not an id")]
-    [Arguments(Id, Id, Id, "", true, "The ride's zone is missing")]
-    [Arguments(Id, Id, Id, "Harbour", false, "An offer needs both of its times")]
-    public async Task An_offer_that_can_t_be_read_is_refused(string offer, string cab, string ride, string zone, bool holds, string reason)
+    [Arguments(Id, "", Id, "Harbour", "1970", "1970", "\"\" is not an id")]
+    [Arguments("f1", Id, Id, "Harbour", "1970", "1970", "\"f1\" is not an id")]
+    [Arguments(Id, Id, "a1", "Harbour", "1970", "1970", "\"a1\" is not an id")]
+    [Arguments(Id, Id, Id, "", "1970", "1970", "The ride's zone is missing")]
+    [Arguments(Id, Id, Id, "Harbour", "", "1970", "The time until which the offer holds is missing")]
+    [Arguments(Id, Id, Id, "Harbour", "broken", "1970", "The time until which the offer holds can't be read")]
+    [Arguments(Id, Id, Id, "Harbour", "1970", "", "The sent time is missing")]
+    [Arguments(Id, Id, Id, "Harbour", "1970", "broken", "The sent time can't be read")]
+    public async Task An_offer_that_can_t_be_read_is_refused(string offer, string cab, string ride, string zone, string holds, string sent, string reason)
     {
-        var now = Timestamp.FromDateTimeOffset(DateTimeOffset.UtcNow);
-        var wanted = new RideOffer { OfferId = offer, CabId = cab, RideId = ride, Zone = zone, HoldsUntil = holds ? now : null, SentAt = now };
+        var wanted = new RideOffer { OfferId = offer, CabId = cab, RideId = ride, Zone = zone, HoldsUntil = Time(holds), SentAt = Time(sent) };
 
         var refusal = await Assert.That(async () => await fleet.Calls().OfferRideAsync(wanted)).Throws<RpcException>();
 
@@ -46,14 +48,15 @@ public class EveryCall(FleetHost fleet)
     }
 
     [Test]
-    [Arguments("", Id, Id, "Pier 7", true, "\"\" is not an id")]
-    [Arguments(Id, "f1", Id, "Pier 7", true, "\"f1\" is not an id")]
-    [Arguments(Id, Id, "a1", "Pier 7", true, "\"a1\" is not an id")]
-    [Arguments(Id, Id, Id, "", true, "The ride's address is missing")]
-    [Arguments(Id, Id, Id, "Pier 7", false, "The sent time is missing")]
-    public async Task A_confirmation_that_can_t_be_read_is_refused(string cab, string offer, string ride, string address, bool sent, string reason)
+    [Arguments("", Id, Id, "Pier 7", "1970", "\"\" is not an id")]
+    [Arguments(Id, "f1", Id, "Pier 7", "1970", "\"f1\" is not an id")]
+    [Arguments(Id, Id, "a1", "Pier 7", "1970", "\"a1\" is not an id")]
+    [Arguments(Id, Id, Id, "", "1970", "The ride's address is missing")]
+    [Arguments(Id, Id, Id, "Pier 7", "", "The sent time is missing")]
+    [Arguments(Id, Id, Id, "Pier 7", "broken", "The sent time can't be read")]
+    public async Task A_confirmation_that_can_t_be_read_is_refused(string cab, string offer, string ride, string address, string sent, string reason)
     {
-        var confirmation = new RideConfirmation { CabId = cab, OfferId = offer, RideId = ride, Address = address, SentAt = sent ? new Timestamp() : null };
+        var confirmation = new RideConfirmation { CabId = cab, OfferId = offer, RideId = ride, Address = address, SentAt = Time(sent) };
 
         var refusal = await Assert.That(async () => await fleet.Calls().ConfirmRideAsync(confirmation)).Throws<RpcException>();
 
@@ -62,18 +65,22 @@ public class EveryCall(FleetHost fleet)
     }
 
     [Test]
-    [Arguments("", Id, Id, "Too late", true, "\"\" is not an id")]
-    [Arguments(Id, "f1", Id, "Too late", true, "\"f1\" is not an id")]
-    [Arguments(Id, Id, "a1", "Too late", true, "\"a1\" is not an id")]
-    [Arguments(Id, Id, Id, "", true, "The reason is missing")]
-    [Arguments(Id, Id, Id, "Too late", false, "The sent time is missing")]
-    public async Task A_release_that_can_t_be_read_is_refused(string cab, string offer, string ride, string why, bool sent, string reason)
+    [Arguments("", Id, Id, "Too late", "1970", "\"\" is not an id")]
+    [Arguments(Id, "f1", Id, "Too late", "1970", "\"f1\" is not an id")]
+    [Arguments(Id, Id, "a1", "Too late", "1970", "\"a1\" is not an id")]
+    [Arguments(Id, Id, Id, "", "1970", "The reason is missing")]
+    [Arguments(Id, Id, Id, "Too late", "", "The sent time is missing")]
+    [Arguments(Id, Id, Id, "Too late", "broken", "The sent time can't be read")]
+    public async Task A_release_that_can_t_be_read_is_refused(string cab, string offer, string ride, string why, string sent, string reason)
     {
-        var release = new CabRelease { CabId = cab, OfferId = offer, RideId = ride, Reason = why, SentAt = sent ? new Timestamp() : null };
+        var release = new CabRelease { CabId = cab, OfferId = offer, RideId = ride, Reason = why, SentAt = Time(sent) };
 
         var refusal = await Assert.That(async () => await fleet.Calls().ReleaseCabAsync(release)).Throws<RpcException>();
 
         await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
         await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
     }
+
+    // A time that no clock gives. A call from another program can hold one
+    private static Timestamp? Time(string kind) => kind switch { "" => null, "broken" => new Timestamp { Nanos = -1 }, _ => new Timestamp() };
 }

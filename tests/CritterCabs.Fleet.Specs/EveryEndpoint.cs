@@ -46,6 +46,7 @@ public class EveryEndpoint(FleetHost fleet)
     public static IEnumerable<(string, string, object)> CommandsToRide1(Guid cab, Guid address) =>
     [
         ("POST", $"/cabs/{cab}/rides/{address}/pick-up", new PickUpCustomer(Cab12, Ride1, Jan(4, 8, 10))),
+        ("POST", $"/cabs/{cab}/rides/{address}/drop-off", new DropOffCustomer(Cab12, Ride1, Jan(4, 8, 25))),
     ];
 
     public static IEnumerable<(string, string, object)> CommandsSentToAnotherCab() => CommandsToCab12(Cab7);

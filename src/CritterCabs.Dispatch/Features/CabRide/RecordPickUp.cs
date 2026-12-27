@@ -25,7 +25,7 @@ public static class CabPickUpHandler
     public static void Validate(CabPickUp pickUp)
     {
         Calls.CheckIds(pickUp.RideId, pickUp.CabId);
-        if (pickUp.PickedUpAt is null) throw new ArgumentException("The time of the pick-up is missing");
+        Calls.CheckTime(pickUp.PickedUpAt, "The time of the pick-up");
     }
 
     public static async Task<(Empty, RecordPickUp)> Handle(CabPickUp pickUp, IDocumentSession session, CancellationToken token)

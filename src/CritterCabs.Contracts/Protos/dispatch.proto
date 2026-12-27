@@ -19,6 +19,10 @@ service DispatchCalls {
 
   // The customer is on board, so the ride has begun, also when a cancel crossed this. It is sent until it is answered too
   rpc TakePickUp (CabPickUp) returns (google.protobuf.Empty);
+
+  // The customer is out of the cab, so the ride is over, also when the pick-up has not come yet. It is sent until it is answered
+  // too
+  rpc TakeDropOff (CabDropOff) returns (google.protobuf.Empty);
 }
 
 message CabYes {
@@ -43,4 +47,12 @@ message CabPickUp {
 
   // When the customer got in, by the clock of the cab's terminal
   google.protobuf.Timestamp picked_up_at = 3;
+}
+
+message CabDropOff {
+  string ride_id = 1;
+  string cab_id = 2;
+
+  // When the customer got out, by the clock of the cab's terminal
+  google.protobuf.Timestamp dropped_off_at = 3;
 }

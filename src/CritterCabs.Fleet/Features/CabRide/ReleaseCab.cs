@@ -27,7 +27,7 @@ public static class CabReleaseHandler
     {
         Calls.CheckIds(release.CabId, release.OfferId, release.RideId);
         if (release.Reason.Length == 0) throw new ArgumentException("The reason is missing");
-        if (release.SentAt is null) throw new ArgumentException("The sent time is missing");
+        Calls.CheckTime(release.SentAt, "The sent time");
     }
 
     public static async Task<(Empty, ReleaseCab)> Handle(CabRelease release, IDocumentSession session, CancellationToken token)

@@ -28,16 +28,35 @@ public class EveryCall(DispatchHost dispatch)
     }
 
     [Test]
-    [Arguments("", Id, true, "\"\" is not an id")]
-    [Arguments(Id, "12", true, "\"12\" is not an id")]
-    [Arguments(Id, Id, false, "The time of the pick-up is missing")]
-    public async Task A_pick_up_that_can_t_be_read_is_refused(string ride, string cab, bool timed, string reason)
+    [Arguments("", Id, "1970", "\"\" is not an id")]
+    [Arguments(Id, "12", "1970", "\"12\" is not an id")]
+    [Arguments(Id, Id, "", "The time of the pick-up is missing")]
+    [Arguments(Id, Id, "broken", "The time of the pick-up can't be read")]
+    public async Task A_pick_up_that_can_t_be_read_is_refused(string ride, string cab, string at, string reason)
     {
-        var pickUp = new CabPickUp { RideId = ride, CabId = cab, PickedUpAt = timed ? new Timestamp() : null };
+        var pickUp = new CabPickUp { RideId = ride, CabId = cab, PickedUpAt = Time(at) };
 
         var refusal = await Assert.That(async () => await dispatch.Calls().TakePickUpAsync(pickUp)).Throws<RpcException>();
 
         await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
         await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
     }
+
+    [Test]
+    [Arguments("", Id, "1970", "\"\" is not an id")]
+    [Arguments(Id, "12", "1970", "\"12\" is not an id")]
+    [Arguments(Id, Id, "", "The time of the drop-off is missing")]
+    [Arguments(Id, Id, "broken", "The time of the drop-off can't be read")]
+    public async Task A_drop_off_that_can_t_be_read_is_refused(string ride, string cab, string at, string reason)
+    {
+        var dropOff = new CabDropOff { RideId = ride, CabId = cab, DroppedOffAt = Time(at) };
+
+        var refusal = await Assert.That(async () => await dispatch.Calls().TakeDropOffAsync(dropOff)).Throws<RpcException>();
+
+        await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
+        await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
+    }
+
+    // A time that no clock gives. A call from another program can hold one
+    private static Timestamp? Time(string kind) => kind switch { "" => null, "broken" => new Timestamp { Nanos = -1 }, _ => new Timestamp() };
 }

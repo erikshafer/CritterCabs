@@ -110,6 +110,22 @@ public class RideStatusSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
     }
 
     [Test]
+    public async Task shows_a_completed_ride_whose_cancel_crossed_the_pick_up()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)),
+            new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 10, 1)),
+            new RideCompleted(Ride1, Cab12, Jan(4, 8, 25)));
+        GivenTheTimeIs(Jan(4, 8, 25));
+
+        var ride = await WhenReading<RideStatus>($"/rides/{Ride1}");
+
+        ThenMatches(ride, new RideStatus(Ride1, "Dropped off", 12, "Harbour", "1 Quay Street", null));
+    }
+
+    [Test]
     public async Task shows_that_no_cab_was_found()
     {
         await GivenEvents<Ride>(Ride1,

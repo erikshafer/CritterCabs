@@ -27,7 +27,8 @@ public static class RideOfferHandler
     {
         Calls.CheckIds(offer.CabId, offer.OfferId, offer.RideId);
         if (offer.Zone.Length == 0) throw new ArgumentException("The ride's zone is missing");
-        if (offer.HoldsUntil is null || offer.SentAt is null) throw new ArgumentException("An offer needs both of its times");
+        Calls.CheckTime(offer.HoldsUntil, "The time until which the offer holds");
+        Calls.CheckTime(offer.SentAt, "The sent time");
     }
 
     public static async Task<(OfferAnswer, ReceiveOffer?)> Handle(RideOffer offer, IQuerySession session, TimeProvider time, CancellationToken token)
