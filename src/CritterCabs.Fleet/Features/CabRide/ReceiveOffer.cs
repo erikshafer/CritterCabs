@@ -48,9 +48,10 @@ public static class RideOfferHandler
 }
 
 /// <summary>
-/// Tells Dispatch that a cab could not take an offer. No driver has seen it.
+/// Tells Dispatch that a cab does not take an offer.
 /// </summary>
-public record SendNo(Guid RideId, Guid OfferId, Guid CabId);
+/// <param name="DriverSaidNo">Not set when another offer was there first, or when the shift ended. Then the cab can be asked again</param>
+public record SendNo(Guid RideId, Guid OfferId, Guid CabId, bool DriverSaidNo = false);
 
 public static class SendNoHandler
 {
@@ -61,6 +62,7 @@ public static class SendNoHandler
         {
             RideId = no.RideId.ToString(),
             OfferId = no.OfferId.ToString(),
-            CabId = no.CabId.ToString()
+            CabId = no.CabId.ToString(),
+            DriverSaidNo = no.DriverSaidNo
         }, deadline: DateTime.UtcNow + Calls.LongestWait, cancellationToken: token);
 }

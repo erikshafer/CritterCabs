@@ -43,6 +43,9 @@ public class Cab : EventSourcedActor
     /// <summary>Until when that offer holds, as long as nobody has answered it</summary>
     public DateTimeOffset? OfferHoldsUntil { get; set; }
 
+    /// <summary>The last offer that a driver said no to, to know that no when it comes again</summary>
+    public Guid? DeclinedOfferId { get; set; }
+
     /// <summary>When the newest position of the open shift was sent. The start gives the first one</summary>
     public DateTimeOffset NewestPositionAt { get; set; }
 
@@ -65,11 +68,13 @@ public class Cab : EventSourcedActor
             ? new ZoneEntered(Id, command.ShiftId, command.Zone, command.SentAt)
             : null;
 
-    // The driver can say yes to a ride while the end waits for the cab. So the cab looks again, and stays on shift for the ride
-    public ShiftEnded? Handle(EndShift command) =>
+    // The driver can say yes to a ride while the end waits for the cab. So the cab looks again, and stays on shift for the ride.
+    // An offer that is open ends with the shift. Without the no, its ride would wait for the lapse
+    public (ShiftEnded?, OutgoingMessages) Handle(EndShift command, TimeProvider time) =>
         ShiftId == command.ShiftId && RideId is null
-            ? new ShiftEnded(Id, command.ShiftId, command.SentAt)
-            : null;
+            ? (new ShiftEnded(Id, command.ShiftId, command.SentAt),
+                HasOffer(time.GetUtcNow()) ? [new SendNo(OfferedRideId!.Value, OfferId!.Value, Id)] : [])
+            : (null, []);
 
     // Two offers can both pass the check while the first waits for the cab. So the cab looks again, and says no to the second.
     // Without that no, its ride would wait 36 seconds for the lapse
@@ -89,10 +94,13 @@ public class Cab : EventSourcedActor
         Ignores(offer, now) ? null
         : ShiftId is null ? $"Cab {CabNumber} is not on shift"
         : RideId is not null ? $"Cab {CabNumber} has a ride"
-        : OfferHoldsUntil is not null && !OfferTime.IsOver(OfferHoldsUntil, now) ? $"Cab {CabNumber} has another offer"
+        : HasOffer(now) ? $"Cab {CabNumber} has another offer"
         : null;
 
     private bool Ignores(ReceiveOffer offer, DateTimeOffset now) => OfferId == offer.OfferId || OfferTime.IsOver(offer.HoldsUntil, now);
+
+    /// <summary>An offer is open, and its time is not over</summary>
+    private bool HasOffer(DateTimeOffset now) => OfferHoldsUntil is not null && !OfferTime.IsOver(OfferHoldsUntil, now);
 
     // The endpoint has judged the time, by Fleet's clock, and the yes can take 5 seconds more to get here. So the cab looks only
     // whether the offer is still open. It has told Dispatch once the yes is recorded, and not before
@@ -106,6 +114,23 @@ public class Cab : EventSourcedActor
 
     /// <summary>The cab has a ride by a yes to this offer</summary>
     public bool HasRideBy(Guid offerId) => OfferId == offerId && RideId is not null;
+
+    // As with a yes, the endpoint has judged the time, and the cab looks only whether the offer is still open
+    public (OfferDeclined?, OutgoingMessages) Handle(DeclineOffer command, TimeProvider time) =>
+        HasOpen(command.OfferId)
+            ? (new OfferDeclined(Id, command.OfferId, OfferedRideId!.Value, time.GetUtcNow()),
+                [new SendNo(OfferedRideId.Value, command.OfferId, Id, DriverSaidNo: true)])
+            : (null, []);
+
+    /// <summary>
+    /// Why the driver can't say no to that offer. One who has said it already is no refusal. So a driver who never got the answer
+    /// can send the no again, also when the cab has its next offer by then
+    /// </summary>
+    public string? WhyNot(DeclineOffer no, DateTimeOffset now) =>
+        DeclinedOfferId == no.OfferId ? null
+        : HasRideBy(no.OfferId) ? $"Cab {CabNumber} has accepted this ride"
+        : HasOpen(no.OfferId) && HasOffer(now) ? null
+        : $"This offer is not open to cab {CabNumber}";
 
     public RideConfirmed? Handle(ConfirmRide command, TimeProvider time) =>
         HasRideBy(command.OfferId) && !Confirmed
@@ -170,7 +195,7 @@ public class Cab : EventSourcedActor
 
     public void Apply(OfferAccepted e) => (RideId, OfferHoldsUntil) = (e.RideId, null);
 
-    public void Apply(OfferDeclined _) => OfferHoldsUntil = null;
+    public void Apply(OfferDeclined e) => (DeclinedOfferId, OfferHoldsUntil) = (e.OfferId, null);
 
     public void Apply(RideConfirmed _) => Confirmed = true;
 

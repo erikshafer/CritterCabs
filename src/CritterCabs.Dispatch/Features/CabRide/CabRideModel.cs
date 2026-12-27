@@ -172,6 +172,19 @@ public class CabRideModel : EventModelDefinition
                     SpecificationOutcomeDescriptor.NothingEmitted(),
                 ],
             })
+            .LinksToSpecification("FindCab/still looks a second before the 10 minutes are over", new SpecificationBody
+            {
+                Note = "The clock says 08:09:59. Fleet finds no cab. Nothing is recorded, and FindCab is due again at 08:10:29",
+                GivenEvents =
+                [
+                    new GivenEventDescriptor("RideRequested") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["requestedAt"] = "2027-01-04T08:00:00Z" }, Stream = "Ride" },
+                ],
+                Act = SpecificationActDescriptor.MessageReceived("FindCab", new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1" }),
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.NothingEmitted(),
+                ],
+            })
             .LinksToSpecification("FindCab/gives up after 10 minutes", new SpecificationBody
             {
                 Note = "The clock says 08:10:00. Dispatch does not ask Fleet any more, so a cab that is free makes no difference",
@@ -238,6 +251,21 @@ public class CabRideModel : EventModelDefinition
                     new GivenEventDescriptor("OfferTurnedDown") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["offerId"] = "01a2dfb6-5c00-7000-8000-0000000000f1", ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["turnedDownBy"] = "Fleet", ["turnedDownAt"] = "2027-01-04T08:00:11Z" }, Stream = "Ride" },
                 ],
                 Act = SpecificationActDescriptor.MessageReceived("FindCab", new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1" }),
+                Outcomes =
+                [
+                    SpecificationOutcomeDescriptor.NothingEmitted(),
+                ],
+            })
+            .LinksToSpecification("FindCab/ignores an answer that names a cab whose driver said no", new SpecificationBody
+            {
+                Note = "The clock says 08:00:12. The answer was held up, and names cab 12. The ride records nothing, and FindCab is due again at 08:00:42",
+                GivenEvents =
+                [
+                    new GivenEventDescriptor("RideRequested") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["requestedAt"] = "2027-01-04T08:00:00Z" }, Stream = "Ride" },
+                    new GivenEventDescriptor("RideOffered") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["offerId"] = "01a2dfb6-5c00-7000-8000-0000000000f1", ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["cabNumber"] = "12", ["holdsUntil"] = "2027-01-04T08:00:30Z" }, Stream = "Ride" },
+                    new GivenEventDescriptor("OfferTurnedDown") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["offerId"] = "01a2dfb6-5c00-7000-8000-0000000000f1", ["cabId"] = "01a2d07a-3680-7000-8000-000000000c12", ["turnedDownBy"] = "Driver", ["turnedDownAt"] = "2027-01-04T08:00:11Z" }, Stream = "Ride" },
+                ],
+                Act = SpecificationActDescriptor.MessageReceived("FindCab", new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["after"] = "01a2dfb6-5c00-7000-8000-0000000000f1" }),
                 Outcomes =
                 [
                     SpecificationOutcomeDescriptor.NothingEmitted(),

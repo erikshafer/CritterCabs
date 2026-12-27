@@ -24,7 +24,8 @@ public static class CabNoHandler
 
     public static async Task<(Empty, TurnDownOffer)> Handle(CabNo no, IDocumentSession session, CancellationToken token)
     {
-        var command = new TurnDownOffer(Guid.Parse(no.RideId), Guid.Parse(no.OfferId), Guid.Parse(no.CabId), "Fleet");
+        var command = new TurnDownOffer(Guid.Parse(no.RideId), Guid.Parse(no.OfferId), Guid.Parse(no.CabId),
+            no.DriverSaidNo ? "Driver" : "Fleet");
 
         if (!await session.CheckExistsAsync<Ride>(command.RideId, token)) throw new KeyNotFoundException("There is no such ride");
         return (new Empty(), command);

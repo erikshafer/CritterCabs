@@ -1,5 +1,6 @@
 using Bobcat;
 using Bobcat.TUnit;
+using CritterCabs.Contracts;
 using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using static CritterCabs.Fleet.Specs.Known;
@@ -198,6 +199,23 @@ public class EndShiftSpecs(FleetHost fleet) : FleetSpec(fleet)
 
         ThenResponseIs(202);
         ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
+        ThenDispatchHears(new CabNo { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}" });
+    }
+
+    [Test]
+    public async Task tells_dispatch_nothing_of_an_offer_whose_time_is_over()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 17, 59, 55), Jan(4, 17, 59, 25)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)));
+        ThenDispatchHearsNothing();
     }
 
     [Test]

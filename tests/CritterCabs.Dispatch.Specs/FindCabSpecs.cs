@@ -107,6 +107,19 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
     }
 
     [Test]
+    public async Task still_looks_a_second_before_the_10_minutes_are_over()
+    {
+        await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 9, 59));
+
+        await WhenReceived(new FindCab(Ride1));
+
+        ThenNothingCaused();
+        ThenDispatchAsks(1);
+        ThenDue(new FindCab(Ride1), Jan(4, 8, 10, 29));
+    }
+
+    [Test]
     public async Task gives_up_after_10_minutes()
     {
         await GivenEvents<Ride>(Ride1, new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)));
@@ -185,6 +198,25 @@ public class FindCabSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         ThenNothingCaused();
         ThenNoMessageScheduled<FindCab>();
         ThenDispatchAsks(0);
+    }
+
+    // Fleet leaves such a cab out. But an answer from before the no can be held up, and come after it
+    [Test]
+    public async Task ignores_an_answer_that_names_a_cab_whose_driver_said_no()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new OfferTurnedDown(Ride1, Offer1, Cab12, "Driver", Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 0, 12));
+        GivenFleetFinds(Cab12, 12);
+
+        await WhenReceived(new FindCab(Ride1, Offer1));
+
+        ThenHandled<FleetAnswered>();
+        ThenNothingCaused();
+        ThenNoMessageSent<SendOffer>();
+        ThenDue(new FindCab(Ride1, Offer1), Jan(4, 8, 0, 42));
     }
 
     [StepText("Fleet finds cab {number}")]

@@ -40,9 +40,9 @@ public class FreeCabProjection : SingleStreamProjection<FreeCab, Guid>
     {
         var now = e.Timestamp;
 
-        // An offer can have passed unanswered since the event before this one. A yes is itself the answer, even one that the
-        // cab got to late
-        if (e.Data is not OfferAccepted) cab = cab?.At(now);
+        // An offer can have passed unanswered since the event before this one. A yes or a no is itself the answer, even one that
+        // the cab got to late
+        if (e.Data is not (OfferAccepted or OfferDeclined)) cab = cab?.At(now);
 
         return e.Data switch
         {
