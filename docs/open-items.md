@@ -6,10 +6,10 @@ When a handoff is written for a slice, read its group here first.
 
 ## Before the ride's slices
 
-### The next calls between the services, from the pick-up on
+### The next call between the services, the drop-off
 
 - **Keep `TriggerKind.MessageHandler`** on the slices that still have to cross, where a handler turns the `.proto` request into the slice's own command. `TriggerKind.Grpc` gave a disagreement in a trial on WolverineFx 7.4.2. Change it only where the call carries the command itself.
-- **The two notices that are left, a pick-up and a drop-off,** have to be sent until they arrive too, or the customer never reads that the ride began or ended. `SendUntilItArrives` in `Calls.cs` does it. Each needs a line in the test that holds it, `What_a_cab_says_is_sent_until_Dispatch_has_answered`.
+- **The notice of a drop-off** has to be sent until it arrives too, or the customer never reads that the ride ended. `SendUntilItArrives` in `Calls.cs` does it. It needs a line in the test that holds it, `What_a_cab_says_is_sent_until_Dispatch_has_answered`.
 - **An accepted message can still be lost after a failed save, and nobody is told.** A driver ends the shift, gets a 202 and goes home. The save fails, Fleet sets the end aside as a dead letter, and the cab stays on the office's board as Free. Tried on 2026-12-24 with a save made to fail with a serialization error. Since box 3's pass 5 a message waits when PostgreSQL is away or has too many connections, or when Wolverine stopped it after a minute, in both services. Any other failure still ends so. So does a cab's message, a driver's yes too, that clashes with another one for the same cab on its second try or a later one. The first try can have been a clash too, or have failed since PostgreSQL was away or Wolverine stopped it. An actor has its own rule for a clash, which gives the message one more try and wins over the rules in `Program.cs`. As far as the code shows, a clash takes two copies of Fleet that hold the cab at once, and the AppHost starts one. Seen on 2026-12-26 and 2026-12-27 with a save made to clash, on WolverineFx 7.4.2.
 
 ### Decline an offer
@@ -19,16 +19,15 @@ When a handoff is written for a slice, read its group here first.
 - **`CabNo` doesn't say who said no.** Until a driver can, every no that crosses is Fleet's, and `CabNoHandler` in Dispatch writes "Fleet". Decline an offer has to add a field for it to `dispatch.proto`, or the cab is asked again for the same ride.
 - **A no that reaches Dispatch after the lapse is ignored.** The cab can be asked again for the ride, and its driver has to say no again.
 
-### Pick the customer up
+### Drop the customer off
 
-- **A release can get to the cab before the pick-up.** The customer cancels, then gets in. The cab refuses the pick-up with "Cab 12 does not have this ride". So it counts as free, and gets offers, with a customer on board. "A pick-up beats a cancel" holds only when the cab records the pick-up first.
-- **The office has no spec for recording a pick-up,** as it has for a drop-off. When a terminal dies before the customer gets in, a drop-off is refused with "The customer is not on board", and what is left is a cancel that isn't true.
+- **A drop-off can come before the cab has recorded the pick-up,** which was answered 202. It is then refused with "The customer is not on board", though the driver said so. In a trial the cab had recorded each pick-up within 0.14 seconds, with two copies of Fleet within 4.2, and within 72 when both services were killed meanwhile. Until then the screen says "On the way".
 - **A mistaken pick-up can't be undone.** After it a cancel is refused. The way out is a drop-off that never happened, and the customer has to ask again.
-- **The time of a pick-up or a drop-off is not checked.** A start or a position more than 5 minutes ahead is refused.
-- **Three rules of the driver's screen work, but no spec holds them.** A cab that has just started its shift reads Free. The reason a ride is gone also shows when an unanswered offer is taken back, and it stays when the cab enters another zone. Each was broken on purpose on 2026-12-27, and all 13 specs still passed. This slice's handoff can add a spec for each.
+- **The time of a pick-up is not checked, and the drop-off's has no rule yet.** A pick-up is recorded with the time its terminal gives, also one that is hours off, since the customer is on board all the same. So a ride could end before it began. Nothing reads either time yet.
 
 ### Cancel a ride
 
+- **A release can get to the cab before the pick-up.** The customer cancels, then gets in. The cab refuses the pick-up with "Cab 12 does not have this ride". So it counts as free, and gets offers, with a customer on board. "A pick-up beats a cancel" holds only when the cab records the pick-up first. It can't happen before this slice is built, since nothing cancels a ride that a cab has.
 - **No spec says that a cancel is refused once no cab was found.** The canvas says it, and the board file's example has only a completed ride.
 - **A cab that can't come stands free after the cancel,** and is offered the next ride, until the office ends its shift.
 - **"Cab can't come" meets a trigger on the cut list,** the one for handing a ride back: the customer still waits, and their ride is over. Queensland's guidance is to [issue such a job again, with priority](https://www.business.qld.gov.au/industries/transport/personalised-transport/inclusive-bookings/dispatching). That source is newer than the ruling.
@@ -57,7 +56,7 @@ An answer of 202 means that the message is saved, not that the cab has acted on 
 - **It makes the ride's id, one for each ride, and keeps it until it has the answer.** The same request sent again is then the same ride. A program that makes a new id for each try asks for two rides, and two cabs come.
 - **A customer can't correct the address.** The same id with another address is refused with 409, and names the first one. A new id is a second ride, and the first can't be cancelled until Cancel a ride is built.
 - **Whoever has the id can read the ride,** and with it the customer's address. Nothing in v1 has a sign-in, and none is on the cut list either.
-- **A ride that has a cab stops at "On the way"** until the pick-up, the drop-off and the cancel are built. Its cab can't take another ride or end its shift.
+- **A ride stops at "On board"** until the drop-off is built, and one whose customer never gets in stops at "On the way" until the cancel is. Its cab can't take another ride or end its shift.
 - **A cab that comes free can stand for half a minute while customers wait.** When there are more rides than cabs, a ride looks every 30 seconds, and a free cab waits until one does. In a trial on 2026-12-25 with 90 rides and 30 cabs that came one by one, the 30 cabs had their rides after 64 seconds. For a single cab it was 23 seconds, as the median, and up to 47. Nothing tells the rides that a cab came free. `NextLook`, shorter than 30 seconds, would shorten it.
 - **Many rides that look at the same instant ask the same cab first.** One gets it, and each of the others gets a no and looks on. With 30 rides and 30 free cabs at one instant, that was about 200 noes until all 30 had a cab. It costs calls. Fleet could hand out several cabs at once, or mark one as asked. Neither was tried.
 - **An outage looks like no cab.** Dispatch takes no answer from Fleet as "no cab", logs a warning, and the ride looks again. So if Fleet is down for 10 minutes, the customer reads "No cab found", though cabs stood free.
@@ -98,13 +97,14 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 - **An older copy of Fleet leaves the newer rows as they were.** One from before Find a free cab ran last on the new database. A cab that ended its shift there could still be found for a ride, and one that started there could not. `projections rebuild` put both right. Tried on 2026-12-25.
 - **The ids on events change a function in the database.** Marten's docs say that an older copy that still saves events can fail once a newer one has turned them on. Not tried. Events saved before have no ids, and never get them.
 - **A ride from before Offer the ride to a cab is never offered to a cab.** Nothing in it was saved that starts the search. The customer has to ask again. A ride whose offer is open during the update to Accept an offer looks no more once it lapses, and a yes to that offer fails. The older snapshots of the ride and the cab don't hold what the new code asks for. That comes from reading the code, and was not tried.
+- **A ride that got its cab before Pick the customer up stays at "On the way" for its customer.** Its snapshot doesn't say which cab has it, so Dispatch ignores the pick-up, and nothing says so. The cab's screen says "On board". Tried on 2026-12-26. A rebuild of the ride's snapshot before the pick-up should help, and was not tried.
 - **No spec shows an old Fleet with a new Dispatch,** since both compile the same `.proto` project. It comes due when one is first deployed without the other.
 
 ## When someone first needs it
 
 | Item | Trigger |
 |---|---|
-| An end sent by a clock that is behind is recorded before its own start, since an end's time is not checked. Nothing reads that time yet | The first thing that counts a driver's hours |
+| An end sent by a clock that is behind is recorded before its own start, since an end's time is not checked. Nothing reads that time yet, nor the time of a pick-up, which isn't checked either | The first thing that counts a driver's hours or a ride's length |
 | No view shows which terminal a cab has, so the office can't see that a cab ignored an install that was answered 202. It can send the install again, and a refusal names the cab that has the terminal. But that is a real install: an older terminal sent again puts the newer one out, and a start from the newer one is then refused. So it may only send the newest it knows of | The office first has to look up which terminal a cab has |
 | A queue between Dispatch and Fleet, in place of a gRPC call. Erik is open to it. A PostgreSQL queue would need a database that both services reach | gRPC turns out not to suit a crossing, or what a crossing does has to change |
 | A message in Dispatch whose save fails for two reasons at once goes to the dead letters, and a yes that is lost this way leaves its cab claimed. Marten then throws one exception that holds both, and the rule in `Program.cs` for two messages at once doesn't see the clash in it. It was only ever forced: in 1,096 real clashes on 2026-12-26 it never came up, since each save there is of one ride. `.OrInner<ConcurrencyException>()` in that rule helps only when the clash is the first of the two, which is a gap in WolverineFx 7.4.2 | A message in Dispatch that saves the events and views of more than one ride |
@@ -126,5 +126,5 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 | `WolverineFx.ServiceDefaults`, a package that could replace part of `Defaults.cs`: OpenTelemetry, the health checks and Marten's meters. It has neither the rule on which requests start a trace nor the reports to CritterWatch | Erik says whether to pin it |
 | The first build on a Windows PC that doesn't have the `aspire` command. Erik's had it, at 13.3.5, and the build took the dashboard from there. Without it the build downloads it, which was tried on Linux only | Someone first builds on such a PC |
 | PostgreSQL 19 on Azure, in preview there on 2026-12-18 | The first Azure deploy: check that 19 is generally available in the region, or rule a move to 18 |
-| A check that the spec names on the canvas match the board files. All 218 did on 2026-12-26, by a throwaway script, after the change for box 3's pass 6 | The next change to the canvas or to a board file |
+| A check that the spec names on the canvas match the board files. All 225 did on 2026-12-26, by a throwaway script, after the change for box 3's pass 7 | The next change to the canvas or to a board file |
 | A script for the NuGet check, as CritterCards has. It has been done by hand on three pin moves | The next pin move |

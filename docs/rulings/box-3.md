@@ -147,3 +147,20 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - Five specs more than were modelled: "Shows the ride's zone, wherever the cab is", "Shows an offer no more at the second its time is over", "Shows an offer no more after a no", "Shows the next offer with nothing of the last ride" and "Shows a cab that had no shift yet as off shift". Chapter 2 has 157 specs with them. (Pass 6, 2026-12-26.)
 - See the terminal is box 3's fifth session by itself. (Pass 6, 2026-12-26.)
 - Pass 6 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name, as the passes before it did. (Pass 6, 2026-12-26.)
+
+## Pick the customer up, and Record the pick-up
+
+Proposed in the slices' handoff, and ruled by its freeze:
+
+- This handoff adds a spec for each of three rules of the driver's screen that worked without one. They were noted in `docs/open-items.md` with pull request 65. (Pass 7, 2026-12-26.)
+- A pick-up is a POST to `/cabs/{cabId}/rides/{rideId}/pick-up`. It gets a 202, a 404 for a cab that Fleet doesn't know, or a 409 when the cab doesn't have the ride or Dispatch hasn't confirmed it. (Pass 7, 2026-12-26.)
+- The endpoint and the cab judge a pick-up by the same method. The cab judges again, since the ride can be taken away in between. (Pass 7, 2026-12-26.)
+- The same pick-up again gets the same 202, and nothing is recorded or sent. (Pass 7, 2026-12-26.)
+- The office records a pick-up at the same address, with the ride's id from its board. Nothing tells the two apart. (Pass 7, 2026-12-26.)
+- The time of a pick-up is the terminal's, recorded as it comes, also when it is too far ahead or behind. A customer who is on board has a ride, whatever the clock says. (Pass 7, 2026-12-26.)
+- The cab tells Dispatch in a call of its own, `TakePickUp`, which names the ride and the cab but no offer. It is sent every 5 seconds until Dispatch has answered, with no limit. (Pass 7, 2026-12-26.)
+- A ride begins once, only for the cab that has it, also after a cancel that crossed the pick-up. A pick-up that comes after the drop-off changes nothing. (Pass 7, 2026-12-26.)
+- A cab's refusal of a pick-up after the ride was taken away stays as modelled. It is an open item of Cancel a ride, since it can't happen before. (Pass 7, 2026-12-26.)
+- Four specs more than were modelled in Pick the customer up: "Lets the office record a pick-up", "Takes a pick-up whose time is too far ahead", "Refuses the last ride once the cab has the next" and "Leaves the next ride alone". With the three of the screen, "Shows a cab as free once its shift has started", "Says why an offer was taken back" and "Goes on saying why in another zone", chapter 2 has 164 specs. (Pass 7, 2026-12-26.)
+- The two slices together are box 3's sixth session. (Pass 7, 2026-12-26.)
+- Pass 7 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 7, 2026-12-26.)

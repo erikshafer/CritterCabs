@@ -113,6 +113,7 @@
 - **Pass.** One implementing thread's work on one handoff.
 - **Patch.** A change to files that already exist, given in a handoff as the lines that go and the lines that come in, which `git apply` places.
 - **Pending spec.** A spec in the Declared stage: an acceptance spec whose body holds its Given, When and Then as comments, and throws until its slice is built.
+- **Pick-up.** The customer getting into the cab, as the driver or the office reports it. The ride begins with it.
 - **Pin.** An exact version, written in one place.
 - **Pinned list.** Things that came up mid-box, one line each on the state page. It has nothing to do with version pins.
 - **Plugin.** The form in which `claude plugin eval` loads a skill: the skill's folder with a `.claude-plugin/plugin.json` in it.
