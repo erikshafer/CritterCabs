@@ -30,7 +30,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 
 ## The expert's review of the box
 
-**[Its verdict was Sound](https://claude.ai/artifact/1LqQaZEY3tv72qjRc9RYEN),** with nothing to settle first and no card. It took about 21 minutes. Its cost was not measured.
+**Its verdict was Sound,** with nothing to settle first and no card. It took about 21 minutes. Its cost was not measured.
 
 - **It found four new things,** all about a cab's place in the line or a driver's no. They are in `docs/open-items.md`, due with the next handoff that changes `Cab.cs` or `FreeCab.cs`.
 - **What found them:** five wrong changes put into one copy of the code, as at box 3. All 353 specs and tests of the two services stayed green. Three of the five showed rules that nobody knew had no spec, one was known, and one only changes the words of a refusal. Probes on the running code found the rest.
