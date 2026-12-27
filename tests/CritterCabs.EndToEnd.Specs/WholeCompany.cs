@@ -201,11 +201,13 @@ public class Company : IAsyncInitializer, IAsyncDisposable
         await Task.WhenAll(new[] { "fleet", "dispatch" }.Select(service => _app.ResourceNotifications.WaitForResourceHealthyAsync(service, WaitBehavior.StopOnResourceUnavailable, patience.Token)));
     }
 
-    /// <summary>Ends one copy's process at once, as a crash does. It has no time to hand its cabs over</summary>
+    /// <summary>Ends one copy's process at once, as a crash does. It has no time to hand its cabs over. Aspire has to see it end, or the kill hit something else</summary>
     public async Task KillACopyOfFleetAsync()
     {
         var copy = await App.ResourceNotifications.WaitForResourceAsync("fleet", copy => ProcessOf(copy) is not null);
         Process.GetProcessById(ProcessOf(copy)!.Value).Kill();
+        await App.ResourceNotifications.WaitForResourceAsync("fleet", now => now.ResourceId == copy.ResourceId && now.Snapshot.State?.Text == KnownResourceStates.Finished)
+            .WaitAsync(TimeSpan.FromSeconds(15));
 
         static int? ProcessOf(ResourceEvent copy) =>
             copy.Snapshot.Properties.FirstOrDefault(property => property.Name == "executable.pid")?.Value is { } id ? Convert.ToInt32(id) : null;
