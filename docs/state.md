@@ -14,7 +14,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each ha
 
 V1 is written up first: the first posts come out of the four retrospectives. No slice is planned meanwhile. Drafts stay out of this repo.
 
-One spike runs beside it, the seventh: [can Fleet push each offer to a driver's terminal over an open gRPC stream](handoffs/spike-7.md)? It ends in findings, and changes nothing under `src/`.
+The seventh spike ran beside it on 2026-12-27: [Fleet can push each offer to a driver's terminal over an open gRPC stream](../spikes/07-a-stream-from-an-actor/FINDINGS.md), and none is lost when a copy of Fleet is killed, if the stream reads the cab's events. It changed nothing under `src/`. Whether Fleet gets a stream is not ruled.
 
 When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
