@@ -65,3 +65,14 @@ After v1, with no box open. The first is Erik's ruling. The other two were propo
 - The eleven WolverineFx packages move from 7.4.2 to 7.4.3, and the three CritterWatch packages from 2.1.0 to 2.2.0, in one pull request. CritterWatch 2.2.0 needs WolverineFx 7.4.3. The other 16 pins were the newest on NuGet already. (2026-12-27; the option Claude recommended.)
 - WolverineFx 7.5 is a later move of its own, once it is out. The fixes merged into Wolverine on 2026-12-27 are not in 7.4.3, so what `docs/open-items.md` says to take out on a newer Wolverine stays in. (2026-12-27.)
 - What the code and the docs say of 7.4.2 holds for 7.4.3 too, so those lines stay as they are. Between the two releases Wolverine's source changes only in how a node gets its control queue at a message broker, such as RabbitMQ, and this repo has no broker. That is also why the spikes were built on the new versions and not run again. (2026-12-27.)
+
+## Spike 7, a gRPC stream from an actor
+
+After v1, with no box open. The first is Erik's ruling. The others are proposed in the spike's handoff, and ruled by its freeze:
+
+- A seventh spike asks whether Fleet can push each offer to a driver's terminal over an open gRPC stream, also when the copy of Fleet that holds the cab is killed. It runs while the first posts are written, so it is the one piece of code between v1 and its write-up. (2026-12-27; the option Claude recommended.)
+- The spike belongs to no box, so its handoff and its report are `docs/handoffs/spike-7.md` and `docs/handoffs/spike-7-report.md`. It spends no session of a box, and gets no row in the ledger. (Spike 7, 2026-12-27.)
+- It gives findings only. Nothing under `src/` changes for it, and whether Fleet ever gets a stream is a later ruling. (Spike 7, 2026-12-27.)
+- It adds no pin and moves none. It runs on WolverineFx 7.4.3, and looks at Wolverine's `main` before it calls anything a bug. (Spike 7, 2026-12-27.)
+- Its pass updates two records itself, the table of spikes in `README.md` and one open item on the terminal's screen, so that neither goes stale. (Spike 7, 2026-12-27.)
+- Its pass picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Spike 7, 2026-12-27.)

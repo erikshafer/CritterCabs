@@ -1,6 +1,6 @@
 # Spikes
 
-A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, except the sixth, so that the model and the handoffs rest on what Wolverine does, not on what was read about it.
+A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, except the sixth and the seventh, so that the model and the handoffs rest on what Wolverine does, not on what was read about it.
 
 ## Rules
 
@@ -32,3 +32,9 @@ What was read before them is in `docs/research/wolverine-7-actors-sagas-grpc.md`
 | 4 | Can two hosts started with Alba in one spec run call each other by gRPC? |
 | 5 | With two nodes sharing actor slots on PostgreSQL queues, what happens to a cab actor when its node stops, and what does CritterWatch show? |
 | 6 | Do spike 1's call into the cab and spike 4's two services in one spec run still work with `.proto` contracts? It runs before the first slice that uses gRPC. |
+
+## After v1
+
+| No. | Question |
+|---|---|
+| 7 | Fleet pushes each new offer to a driver's terminal over an open gRPC stream. Does every offer arrive once and in order, also when the copy of Fleet that holds the cab is killed, and how late does it come? |
