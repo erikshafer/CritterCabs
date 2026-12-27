@@ -113,7 +113,6 @@ The AppHost of box 3's pass 3 gives the settings below itself.
 | The `[After(Test)]` hook that fails a spec whose steps found a wrong | A Bobcat.TUnit release that fixes [JasperFx/bobcat#991](https://github.com/JasperFx/bobcat/issues/991) |
 | Packages not yet pinned, such as WolverineFx.Postgresql | A project first needs one; it is pinned at the newest on NuGet, as a ruled step |
 | The PostgreSQL image, `postgres:19.0`, in the specs and in the AppHost | Its next release; moving it is a ruled step |
-| CritterWatch 2.2.0, which needs WolverineFx 7.4.3. The two move together | Erik says when. It was put off on 2026-12-24 |
 | The pin and the reference on YamlDotNet, which are there only since Aspire 17.0.2 brings a version with a security flaw | An Aspire release that brings YamlDotNet 18.1.2 or later: take both out |
 | The `HttpClientHandler` in `AddCallsTo`, which is there only since two first calls at the same instant can leave a gRPC client unable to connect ([grpc/grpc-dotnet#2777](https://github.com/grpc/grpc-dotnet/issues/2777)). No test holds it | A pin on a Grpc.Net.Client that fixes the issue: take it out |
 | `TryAgainAfterAClash.cs` in Fleet, which is there only since an actor's own rule for a clash comes before the one in `Program.cs` ([JasperFx/wolverine#7023](https://github.com/JasperFx/wolverine/issues/7023)) | A pin on a WolverineFx that fixes the issue: put the rule into `Program.cs`, as Dispatch has it, and take the file out |
