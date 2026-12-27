@@ -40,6 +40,12 @@ public class Ride : EventSourcedSaga
     /// <summary>The offer that the ride's cab said yes to</summary>
     public Guid? AssignedOffer { get; set; }
 
+    /// <summary>The cab that has the ride. A cancel leaves it here, since the customer can have got in just before</summary>
+    public Guid? CabId { get; set; }
+
+    /// <summary>The customer has got in, and perhaps out again</summary>
+    public bool Started { get; set; }
+
     /// <summary>Why the ride was cancelled, if no cab had it yet</summary>
     public string? Cancelled { get; set; }
 
@@ -95,6 +101,10 @@ public class Ride : EventSourcedSaga
             ? (new OfferTurnedDown(Id, offer.OfferId, offer.CabId, command.TurnedDownBy, time.GetUtcNow()), [new FindCab(Id, offer.OfferId)])
             : (null, []);
 
+    // It can come twice, and after the drop-off. It can cross a cancel too, and then the ride goes on, with the customer on board
+    public RideStarted? Handle(RecordPickUp command) =>
+        CabId == command.CabId && !Started ? new RideStarted(Id, command.CabId, command.PickedUpAt) : null;
+
     public void Apply(RideRequested e) => (Id, Zone, Address, RequestedAt, Looking) = (e.RideId, e.Zone, e.Address, e.RequestedAt, true);
 
     public void Apply(RideOffered e)
@@ -111,11 +121,15 @@ public class Ride : EventSourcedSaga
         LookAgain();
     }
 
-    public void Apply(RideAssigned _)
+    public void Apply(RideAssigned e)
     {
-        AssignedOffer = Offer?.OfferId;
+        (AssignedOffer, CabId) = (Offer?.OfferId, e.CabId);
         StopLooking();
     }
+
+    public void Apply(RideStarted _) => Started = true;
+
+    public void Apply(RideCompleted _) => Started = true;
 
     // The reason is about the ride's own cab when there was one, such as "Cab can't come". Any other cab's yes is only too late
     public void Apply(RideCancelled e)

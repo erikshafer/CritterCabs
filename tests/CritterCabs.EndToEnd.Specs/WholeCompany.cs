@@ -42,8 +42,8 @@ public class WholeCompany(Company company)
     }
 
     /// <summary>
-    /// The office puts a cab on shift, Dispatch finds it for a ride, and its driver says yes. So each of the two has the other's
-    /// right address. The last of the tests here, since the others count on a company with no cab
+    /// The office puts a cab on shift, Dispatch finds it for a ride, and its driver says yes and picks the customer up. So each of
+    /// the two has the other's right address. The last of the tests here, since the others count on a company with no cab
     /// </summary>
     [Test]
     [DependsOn(nameof(Dispatch_takes_a_ride))]
@@ -79,6 +79,11 @@ public class WholeCompany(Company company)
         var customer = (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!;
         await Assert.That(customer.Status).IsEqualTo("On the way");
         await Assert.That(screen).IsEqualTo(new TerminalScreen(cab, "On the way", RideId: ride, Zone: "Harbour", Address: customer.Address));
+
+        (await fleet.PostAsJsonAsync($"/cabs/{cab}/rides/{ride}/pick-up", new PickUpCustomer(cab, ride!.Value, DateTimeOffset.UtcNow))).EnsureSuccessStatusCode();
+
+        await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
+            .Eventually(status => status.IsEqualTo("On board"), TimeSpan.FromSeconds(10));
     }
 
     private static async Task<Guid> IdOf(Task<HttpResponseMessage> created) => await (await created).Content.ReadFromJsonAsync<Guid>();

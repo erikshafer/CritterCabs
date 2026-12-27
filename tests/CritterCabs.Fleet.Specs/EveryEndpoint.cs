@@ -29,6 +29,7 @@ public class EveryEndpoint(FleetHost fleet)
         ("POST", $"/cabs/{address}/shifts", new StartShift(Cab12, Shift1, Driver4, TerminalE12, "Harbour", Jan(4, 6, 0))),
         .. CommandsToShift1(address, Shift1),
         .. AnswersToOffer1(address, Offer1),
+        .. CommandsToRide1(address, Ride1),
     ];
 
     public static IEnumerable<(string, string, object)> CommandsToShift1(Guid cab, Guid address) =>
@@ -42,11 +43,18 @@ public class EveryEndpoint(FleetHost fleet)
         ("POST", $"/cabs/{cab}/offers/{address}/accept", new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10))),
     ];
 
+    public static IEnumerable<(string, string, object)> CommandsToRide1(Guid cab, Guid address) =>
+    [
+        ("POST", $"/cabs/{cab}/rides/{address}/pick-up", new PickUpCustomer(Cab12, Ride1, Jan(4, 8, 10))),
+    ];
+
     public static IEnumerable<(string, string, object)> CommandsSentToAnotherCab() => CommandsToCab12(Cab7);
 
     public static IEnumerable<(string, string, object)> CommandsSentToAnotherShift() => CommandsToShift1(Cab12, Shift2);
 
     public static IEnumerable<(string, string, object)> AnswersSentToAnotherOffer() => AnswersToOffer1(Cab12, Offer2);
+
+    public static IEnumerable<(string, string, object)> CommandsSentToAnotherRide() => CommandsToRide1(Cab12, Ride2);
 
     // A field that is left out is not read as an empty id or the year 1
     [Test]
@@ -95,6 +103,16 @@ public class EveryEndpoint(FleetHost fleet)
 
         await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
         await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two offers");
+    }
+
+    [Test]
+    [MethodDataSource(nameof(CommandsSentToAnotherRide))]
+    public async Task A_command_that_names_another_ride_than_its_address_is_refused(string method, string address, object command)
+    {
+        using var answer = await SendAsync(method, address, command);
+
+        await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
+        await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two rides");
     }
 
     [Test]

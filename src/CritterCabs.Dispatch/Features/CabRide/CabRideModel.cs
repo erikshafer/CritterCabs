@@ -576,6 +576,7 @@ public class CabRideModel : EventModelDefinition
             .OnStream<Ride>()
             .LinksToSpecification("RecordPickUp/starts the ride", new SpecificationBody
             {
+                Note = "The clock says 08:10:05",
                 GivenEvents =
                 [
                     new GivenEventDescriptor("RideRequested") { Values = new Dictionary<string, string> { ["rideId"] = "01a2dfb6-5c00-7000-8000-0000000000a1", ["zone"] = "Harbour", ["address"] = "1 Quay Street", ["requestedAt"] = "2027-01-04T08:00:00Z" }, Stream = "Ride" },
