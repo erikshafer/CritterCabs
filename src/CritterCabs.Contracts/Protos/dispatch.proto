@@ -3,6 +3,7 @@ syntax = "proto3";
 package crittercabs;
 
 import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
 
 option csharp_namespace = "CritterCabs.Contracts";
 
@@ -15,6 +16,9 @@ service DispatchCalls {
   // A cab could not take an offer that Fleet had passed on to it, since another offer got there first. Dispatch looks for the next
   // cab at once. It is sent until it is answered too
   rpc TakeNo (CabNo) returns (google.protobuf.Empty);
+
+  // The customer is on board, so the ride has begun, also when a cancel crossed this. It is sent until it is answered too
+  rpc TakePickUp (CabPickUp) returns (google.protobuf.Empty);
 }
 
 message CabYes {
@@ -30,4 +34,13 @@ message CabNo {
   string ride_id = 1;
   string offer_id = 2;
   string cab_id = 3;
+}
+
+message CabPickUp {
+  // A ride is given to a cab once, so this needs no offer
+  string ride_id = 1;
+  string cab_id = 2;
+
+  // When the customer got in, by the clock of the cab's terminal
+  google.protobuf.Timestamp picked_up_at = 3;
 }

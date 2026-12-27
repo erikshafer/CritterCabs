@@ -115,6 +115,18 @@ public class Cab : EventSourcedActor
             ? new CabReleased(Id, command.RideId, command.Reason, time.GetUtcNow())
             : null;
 
+    // The customer can cancel while the pick-up waits for the cab. So the cab looks again
+    public (CustomerPickedUp?, OutgoingMessages) Handle(PickUpCustomer command) =>
+        WhyNot(command) is null && !OnBoard
+            ? (new CustomerPickedUp(Id, command.RideId, command.SentAt), [new SendPickUp(command.RideId, Id, command.SentAt)])
+            : (null, []);
+
+    /// <summary>Why the cab can't pick up the customer of that ride. One who is on board already is no refusal</summary>
+    public string? WhyNot(PickUpCustomer pickUp) =>
+        RideId != pickUp.RideId ? $"Cab {CabNumber} does not have this ride"
+        : !Confirmed ? "Dispatch has not confirmed this ride"
+        : null;
+
     public TerminalInstalled? Handle(InstallTerminal command) =>
         TerminalId == command.TerminalId ? null : new TerminalInstalled(Id, command.TerminalId, command.SentAt);
 

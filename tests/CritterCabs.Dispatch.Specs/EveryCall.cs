@@ -1,4 +1,5 @@
 using CritterCabs.Contracts;
+using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 
 namespace CritterCabs.Dispatch.Specs;
@@ -24,5 +25,19 @@ public class EveryCall(DispatchHost dispatch)
 
         await Assert.That(new[] { yes!.Status, no!.Status }.Select(status => (status.StatusCode, status.Detail)))
             .IsEquivalentTo(Enumerable.Repeat((StatusCode.InvalidArgument, $"\"{wrong}\" is not an id"), 2));
+    }
+
+    [Test]
+    [Arguments("", Id, true, "\"\" is not an id")]
+    [Arguments(Id, "12", true, "\"12\" is not an id")]
+    [Arguments(Id, Id, false, "The time of the pick-up is missing")]
+    public async Task A_pick_up_that_can_t_be_read_is_refused(string ride, string cab, bool timed, string reason)
+    {
+        var pickUp = new CabPickUp { RideId = ride, CabId = cab, PickedUpAt = timed ? new Timestamp() : null };
+
+        var refusal = await Assert.That(async () => await dispatch.Calls().TakePickUpAsync(pickUp)).Throws<RpcException>();
+
+        await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
+        await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
     }
 }

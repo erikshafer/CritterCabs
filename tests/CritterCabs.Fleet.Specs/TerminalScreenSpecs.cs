@@ -13,6 +13,19 @@ namespace CritterCabs.Fleet.Specs;
 public class TerminalScreenSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
+    public async Task shows_a_cab_as_free_once_its_shift_has_started()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 6, 0));
+
+        var screen = await WhenReading<TerminalScreen>($"/cabs/{Cab12}/screen");
+
+        ThenMatches(screen, new TerminalScreen(Cab12, "Free"));
+    }
+
+    [Test]
     public async Task shows_an_offer_by_its_zone()
     {
         await GivenEvents<Cab>(Cab12,
@@ -127,6 +140,39 @@ public class TerminalScreenSpecs(FleetHost fleet) : FleetSpec(fleet)
             new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
             new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 4)));
         GivenTheTimeIs(Jan(4, 8, 4));
+
+        var screen = await WhenReading<TerminalScreen>($"/cabs/{Cab12}/screen");
+
+        ThenMatches(screen, new TerminalScreen(Cab12, "Free", Notice: "Customer cancelled"));
+    }
+
+    [Test]
+    public async Task says_why_an_offer_was_taken_back()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 0, 9)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        var screen = await WhenReading<TerminalScreen>($"/cabs/{Cab12}/screen");
+
+        ThenMatches(screen, new TerminalScreen(Cab12, "Free", Notice: "Customer cancelled"));
+    }
+
+    [Test]
+    public async Task goes_on_saying_why_in_another_zone()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new RideConfirmed(Cab12, Ride1, "1 Quay Street", Jan(4, 8, 0, 11)),
+            new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 4)),
+            new ZoneEntered(Cab12, Shift1, "Station", Jan(4, 8, 6)));
+        GivenTheTimeIs(Jan(4, 8, 6));
 
         var screen = await WhenReading<TerminalScreen>($"/cabs/{Cab12}/screen");
 

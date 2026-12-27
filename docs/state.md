@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 3: seven sessions, five spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
+Box 3: seven sessions, six spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
 
 V1's cap is four boxes in all, so box 4 is the last. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24, each with its deliverable met, box 2 with one of its seven sessions unused (`docs/retros/`).
 
@@ -17,7 +17,7 @@ One session each. The count is a guess until the first call between the services
 3. Offer the ride to a cab, Put the offer to the cab, and Let an offer lapse. Met on 2026-12-25.
 4. Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab, and Take a cab's no. Met on 2026-12-26.
 5. See the terminal. Met on 2026-12-26.
-6. The pick-up, on both sides.
+6. The pick-up, on both sides. Met on 2026-12-27.
 7. The drop-off, on both sides.
 
 Aspire and CritterWatch came in between the second and the third, on 2026-12-25, with a pass of their own that spent none of the seven sessions. One command starts the whole company.
@@ -46,6 +46,7 @@ If the box runs short, it is cut from the bottom of this list and not extended. 
 | 3 | 3 | 2026-12-25 | Three more slices of the ride, Offer the ride to a cab, Put the offer to the cab and Let an offer lapse, built with their 29 specs green, and two more in Find a free cab: good state 3 |
 | 3 | 4 | 2026-12-26 | Five more slices of the ride, Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab and Take a cab's no, built with their 38 specs green, and one more in Offer the ride to a cab: good state 4 |
 | 3 | 5 | 2026-12-26 | One more slice of the ride, See the terminal, built with its 13 specs green: good state 5 |
+| 3 | 6 | 2026-12-27 | Two more slices of the ride, Pick the customer up and Record the pick-up, built with their 17 specs green, and three more in See the terminal: good state 6 |
 
 ## Slice stages
 
@@ -58,8 +59,8 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | 2, a ride | Find a free cab, in Fleet | Green, 21 specs |
 | 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 30 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
-| 2, a ride | See the terminal, in Fleet | Green, 13 specs |
-| 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Handed off, 17 specs, and 3 more in See the terminal |
+| 2, a ride | See the terminal, in Fleet | Green, 16 specs |
+| 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 17 specs |
 | 2, a ride | The other 4: two in Dispatch, two in Fleet | Declared, 29 specs pending |
 
 ## Pinned list
