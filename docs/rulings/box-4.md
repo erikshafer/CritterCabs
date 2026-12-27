@@ -17,3 +17,22 @@ Proposed in the slice's handoff, and ruled by its freeze:
 - Thirteen specs more than were modelled, three of them in Decline an offer. The others are in six slices that are built. Chapter 1 has 62 specs with them, and chapter 2 has 181. (Pass 1, 2026-12-27.)
 - Decline an offer is box 4's first session, by itself. (Pass 1, 2026-12-27.)
 - Pass 1 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 1, 2026-12-27.)
+
+## Cancel a ride
+
+- Cancel a ride is built as modelled. A pick-up that gets to the cab after the release stays refused, and a ride whose cab can't come ends. Both leave a customer to ask again, and both are written down with a trigger, in `docs/open-items.md` and on the cut list. (Pass 2, 2026-12-27; the option Claude recommended.)
+
+Proposed in the slice's handoff, and ruled by its freeze:
+
+- A cancel is a POST to `/rides/{rideId}/cancel`, with one of the three reasons. It gets a 204, a 400 for a reason that Dispatch doesn't know, a 404 for a ride that it doesn't know, or a 409 when the ride can't be cancelled any more. (Pass 2, 2026-12-27.)
+- The endpoint cancels the ride itself, and sends it no message. So the answer says that the ride is cancelled. When another message for the ride is saved first, such as a yes or a pick-up, the endpoint runs again and judges the ride as it is by then. (Pass 2, 2026-12-27.)
+- The same cancel sent again gets the same 204, and nothing is recorded or sent. One with another reason is refused, and names the first. (Pass 2, 2026-12-27.)
+- No-show and Cab can't come are refused while no cab has the ride, with "No cab has this ride yet". (Pass 2, 2026-12-27.)
+- Once the customer got in all the same, a cancel is refused with "The customer is on board", also one that was sent before. A ride that ended since no cab was found is over, as one that ended with the drop-off is. (Pass 2, 2026-12-27.)
+- A cancel releases the cab that has the ride, or the one with an open offer of it, with the reason of the cancel. (Pass 2, 2026-12-27.)
+- The three reasons stand in the contracts, in `CancelReasons.cs`, and both services take them from there. `fleet.proto` says that Cab can't come sends a cab to the back of the line. Until now only Fleet's code did. (Pass 2, 2026-12-27.)
+- Dispatch doesn't ask who cancels. Nothing in v1 has a sign-in. (Pass 2, 2026-12-27.)
+- The ride stays open as a saga after its cancel too, as Erik ruled for the drop-off. A pick-up can cross the cancel. (Pass 2, 2026-12-27.)
+- Eight specs more than were modelled. Four are in Cancel a ride. The other four are in End a shift, Put the offer to the cab and Decline an offer, and hold rules about the end of a shift that the code kept already. Chapter 1 has 64 specs with them, and chapter 2 has 187. (Pass 2, 2026-12-27.)
+- Cancel a ride is box 4's second session, by itself. (Pass 2, 2026-12-27.)
+- Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 2, 2026-12-27.)
