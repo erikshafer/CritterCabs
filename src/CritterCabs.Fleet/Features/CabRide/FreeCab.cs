@@ -62,7 +62,7 @@ public class FreeCabProjection : SingleStreamProjection<FreeCab, Guid>
 
             // A driver may say no to a ride in another zone and keep the place in the line of this one
             OfferDeclined when cab.OfferIsElsewhere => cab.InItsPlace(),
-            OfferDeclined or CustomerDroppedOff or CabReleased { Reason: "Cab can't come" } => cab.Back(now),
+            OfferDeclined or CustomerDroppedOff or CabReleased { Reason: CancelReasons.CabCantCome } => cab.Back(now),
 
             // It lost the ride through no fault of its own
             CabReleased => cab.InItsPlace(),

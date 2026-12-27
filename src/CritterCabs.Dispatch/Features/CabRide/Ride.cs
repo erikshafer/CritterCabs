@@ -1,3 +1,4 @@
+using CritterCabs.Contracts;
 using Wolverine;
 
 namespace CritterCabs.Dispatch.CabRide;
@@ -49,8 +50,11 @@ public class Ride : EventSourcedSaga
     /// <summary>The customer is out again, so the ride is over</summary>
     public bool Completed { get; set; }
 
-    /// <summary>Why the ride was cancelled, if no cab had it yet</summary>
+    /// <summary>Why the ride was cancelled. The customer can have got in all the same</summary>
     public string? Cancelled { get; set; }
+
+    /// <summary>Dispatch looks no more, and no cab was found</summary>
+    public bool GaveUp { get; set; }
 
     /// <summary>The cabs that had an offer of this ride. They are asked again only when no other is free</summary>
     public HashSet<Guid> AskedAlready { get; set; } = [];
@@ -93,12 +97,13 @@ public class Ride : EventSourcedSaga
             ? (new OfferLapsed(Id, offer.OfferId, offer.CabId, time.GetUtcNow()), [new FindCab(Id, offer.OfferId)])
             : (null, []);
 
-    // Every yes is answered, or its cab would wait for ever. Only the ride's own cab is told nothing, when its yes comes again
+    // Every yes is answered, or its cab would wait for ever. Only the ride's own cab is told nothing, when its yes comes again.
+    // The reason of a cancel is about the ride's own cab when there was one, such as "Cab can't come". Any other cab is only too late
     public (RideAssigned?, OutgoingMessages) Handle(AssignRide command, TimeProvider time) =>
         Offer is { } offer && offer.OfferId == command.OfferId
             ? (new RideAssigned(Id, offer.CabId, offer.CabNumber, time.GetUtcNow()), [new SendConfirmation(Id, offer.OfferId, offer.CabId, Address)])
         : AssignedOffer == command.OfferId ? (null, [])
-        : (null, [new SendRelease(Id, command.OfferId, command.CabId, Cancelled ?? "Too late")]);
+        : (null, [new SendRelease(Id, command.OfferId, command.CabId, CabId is null && Cancelled is { } reason ? reason : "Too late")]);
 
     // A no can come after the lapse, or twice. Then its offer is no longer open
     public (OfferTurnedDown?, OutgoingMessages) Handle(TurnDownOffer command, TimeProvider time) =>
@@ -113,6 +118,27 @@ public class Ride : EventSourcedSaga
     // It can come twice, and before the pick-up, since the two calls don't keep their order. It can cross a cancel too
     public RideCompleted? Handle(RecordDropOff command) =>
         CabId == command.CabId && !Completed ? new RideCompleted(Id, command.CabId, command.DroppedOffAt) : null;
+
+    /// <summary>
+    /// Why the ride can't be cancelled. The same cancel again is no refusal, so whoever never got the answer can send it again. It is
+    /// one once the customer has got in all the same, since the ride goes on then
+    /// </summary>
+    public string? WhyNot(CancelRide cancel) =>
+        Completed || GaveUp ? "The ride is over"
+        : Started ? "The customer is on board"
+        : Cancelled == cancel.Reason ? null
+        : Cancelled is not null ? $"This ride was already cancelled: {Cancelled}"
+        : CabId is null && cancel.Reason != CancelReasons.CustomerCancelled ? "No cab has this ride yet"
+        : null;
+
+    // The cab that has the ride is released, or the one that has an offer of it. An offer can still be on its way then, and get to
+    // the cab after this. A yes to it is answered with the reason
+    public (RideCancelled?, OutgoingMessages) Cancel(string reason, DateTimeOffset now) =>
+        Cancelled is not null ? (null, [])
+        : (new RideCancelled(Id, reason, now),
+            Offer is { } offer ? [new SendRelease(Id, offer.OfferId, offer.CabId, reason)]
+            : CabId is { } cab ? [new SendRelease(Id, AssignedOffer!.Value, cab, reason)]
+            : []);
 
     public void Apply(RideRequested e) => (Id, Zone, Address, RequestedAt, Looking) = (e.RideId, e.Zone, e.Address, e.RequestedAt, true);
 
@@ -140,14 +166,17 @@ public class Ride : EventSourcedSaga
 
     public void Apply(RideCompleted _) => (Started, Completed) = (true, true);
 
-    // The reason is about the ride's own cab when there was one, such as "Cab can't come". Any other cab's yes is only too late
     public void Apply(RideCancelled e)
     {
-        if (AssignedOffer is null) Cancelled = e.Reason;
+        Cancelled = e.Reason;
         StopLooking();
     }
 
-    public void Apply(NoCabFound _) => StopLooking();
+    public void Apply(NoCabFound _)
+    {
+        GaveUp = true;
+        StopLooking();
+    }
 
     private void LookAgain() => (Looking, Offer) = (true, null);
 

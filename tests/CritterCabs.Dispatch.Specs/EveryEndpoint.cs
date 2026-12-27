@@ -18,6 +18,7 @@ public class EveryEndpoint(DispatchHost dispatch)
     public static IEnumerable<(string, string, object)> Commands() =>
     [
         ("POST", "/rides", new RequestRide(Ride1, "Harbour", "1 Quay Street")),
+        ("POST", $"/rides/{Ride1}/cancel", new CancelRide(Ride1, "Customer cancelled")),
     ];
 
     // A field that is left out is not read as an empty id
@@ -39,5 +40,16 @@ public class EveryEndpoint(DispatchHost dispatch)
             await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.UnprocessableEntity).Because($"{field} is left out");
             await Assert.That(await answer.Content.ReadAsStringAsync()).Contains(field);
         }
+    }
+
+    [Test]
+    public async Task A_cancel_that_names_another_ride_than_its_address_is_refused()
+    {
+        using var http = dispatch.Host.GetTestServer().CreateClient();
+
+        using var answer = await http.PostAsJsonAsync($"/rides/{Ride99}/cancel", new CancelRide(Ride1, "Customer cancelled"));
+
+        await Assert.That(answer.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
+        await Assert.That(await answer.Content.ReadAsStringAsync()).Contains("The address and the command name two rides");
     }
 }

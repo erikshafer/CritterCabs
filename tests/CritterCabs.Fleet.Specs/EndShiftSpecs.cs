@@ -219,6 +219,41 @@ public class EndShiftSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task goes_by_fleet_s_clock_whether_an_offer_is_open()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 18, 0, 20), Jan(4, 17, 59, 50)));
+        GivenTheTimeIs(Jan(4, 18, 0));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0, 25)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0, 25)));
+        ThenDispatchHears(new CabNo { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}" });
+    }
+
+    [Test]
+    public async Task leaves_the_next_shift_s_offer_alone()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 18, 0)),
+            new ShiftStarted(Cab12, 12, Shift2, Driver4, 4, "Harbour", Jan(5, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(5, 6, 1, 30), Jan(5, 6, 1)));
+        GivenTheTimeIs(Jan(5, 6, 1, 5));
+
+        await WhenPosted(new EndShift(Cab12, Shift1, Jan(4, 18, 0)));
+
+        ThenResponseIs(202);
+        ThenHandled<EndShift>();
+        ThenNothingCaused();
+        ThenDispatchHearsNothing();
+    }
+
+    [Test]
     public async Task ignores_an_end_that_got_past_the_check()
     {
         await GivenEvents<Cab>(Cab12,

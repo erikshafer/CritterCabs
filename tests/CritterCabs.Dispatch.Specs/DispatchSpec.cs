@@ -2,8 +2,10 @@ using Bobcat;
 using Bobcat.Engine;
 using Bobcat.Runtime;
 using CritterCabs.Contracts;
+using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Wolverine.Bobcat.Http;
+using static CritterCabs.Dispatch.Specs.Known;
 
 namespace CritterCabs.Dispatch.Specs;
 
@@ -64,6 +66,24 @@ public abstract class DispatchSpec(DispatchHost dispatch) : WolverineHttpSpec(di
     {
         using var step = ScenarioRecorder.Step("Then", $"Dispatch asks Fleet {times} times");
         Check("times", times, Fleet.Searches.Count);
+    }
+
+    [StepText("Dispatch releases cab 12: {reason}")]
+    protected void ThenDispatchReleasesCab12(string reason, DateTimeOffset sentAt)
+    {
+        using var step = ScenarioRecorder.Step("Then", $"Dispatch releases cab 12: {reason}");
+        Check("release", new CabRelease
+        {
+            CabId = $"{Cab12}", OfferId = $"{Offer1}", RideId = $"{Ride1}", Reason = reason, SentAt = sentAt.ToTimestamp()
+        }, Fleet.Releases.Count == 1 ? Fleet.Releases[0] : null);
+        Check("confirmations", 0, Fleet.Confirmations.Count);
+    }
+
+    [StepText("Dispatch tells no cab anything")]
+    protected void ThenDispatchTellsNoCab()
+    {
+        using var step = ScenarioRecorder.Step("Then", "Dispatch tells no cab anything");
+        Check("confirmations and releases", 0, Fleet.Confirmations.Count + Fleet.Releases.Count);
     }
 
     protected static void Check<T>(string name, T expected, object? actual) => ScenarioRecorder.RecordCell(
