@@ -1,114 +1,199 @@
 using Bobcat;
 using Bobcat.TUnit;
+using CritterCabs.Contracts;
 using CritterCabs.Fleet.CabRide;
+using CritterCabs.Fleet.CabShift;
+using static CritterCabs.Fleet.Specs.Known;
 
 namespace CritterCabs.Fleet.Specs;
 
 // Accept an offer. The driver says yes. The cab is taken from here on, and the ride is its own once Dispatch confirms
 // it.
-[BobcatFeature("AcceptOffer"), BobcatScenario(Lifecycle = Lifecycle.Acceptance)]
+[ClassDataSource<FleetHost>(Shared = SharedType.PerTestSession)]
+[BobcatFeature("AcceptOffer"), BobcatScenario]
 [BobcatSlice(SliceType = typeof(AcceptOffer), Chapter = "Cab ride")]
-public class AcceptOfferSpecs
+public class AcceptOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
 {
     [Test]
-    public void accepts_the_offer()
+    public async Task accepts_the_offer()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And the clock says 08:00:10
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // Then OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // And Dispatch is told
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenResponseIs(202);
+        ThenEventsOn<Cab>(Cab12, new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)));
+        ThenDispatchHears(new CabYes { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}" });
     }
 
     [Test]
-    public void refuses_once_the_time_is_over()
+    public async Task takes_a_yes_that_gets_to_the_cab_after_the_offer_s_time()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And the clock says 08:00:31
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // Then it is refused: "This offer is not open to cab 12"
-        // And nothing is recorded
-        // And the sent time does not count
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 33));
+
+        await WhenReceived(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 28)));
+
+        ThenEventsOn<Cab>(Cab12, new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 33)));
+        ThenDispatchHears(new CabYes { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}" });
     }
 
     [Test]
-    public void refuses_an_offer_the_cab_does_not_have()
+    public async Task refuses_once_the_time_is_over()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // Then it is refused: "This offer is not open to cab 12"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 31));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("This offer is not open to cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
     }
 
     [Test]
-    public void refuses_an_offer_the_driver_declined()
+    public async Task refuses_a_yes_at_the_second_the_time_is_over()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferDeclined: cab 12, offer f1, ride a1, Jan 4, 08:00:05
-        // And the clock says 08:00:10
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // Then it is refused: "This offer is not open to cab 12"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 30));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("This offer is not open to cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
     }
 
     [Test]
-    public void refuses_a_yes_to_an_earlier_offer_of_the_same_ride()
+    public async Task refuses_an_offer_the_cab_does_not_have()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferReceived: cab 12, offer f4, ride a1, Harbour, holds until Jan 4, 08:01:06, offered Jan 4, 08:00:36
-        // And the clock says 08:00:40
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // Then it is refused: "This offer is not open to cab 12"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("This offer is not open to cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
     }
 
     [Test]
-    public void refuses_a_cab_fleet_does_not_know()
+    public async Task refuses_an_offer_the_driver_declined()
     {
-        // Given nothing
-        // When AcceptOffer: cab 99, offer f1, sent Jan 4, 08:00:10
-        // Then it is refused: "There is no such cab"
-        // And nothing is recorded
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferDeclined(Cab12, Offer1, Ride1, Jan(4, 8, 0, 5)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("This offer is not open to cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
     }
 
     [Test]
-    public void ignores_a_yes_that_got_past_the_check()
+    public async Task refuses_a_yes_after_the_end_of_the_shift()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And CabReleased: cab 12, ride a1, Customer cancelled, Jan 4, 08:00:09
-        // And the clock says 08:00:10
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // And the message reaches the cab itself
-        // Then the cab handles it and records nothing, and it is no refusal
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 8, 0, 5)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("This offer is not open to cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
     }
 
     [Test]
-    public void does_nothing_the_second_time()
+    public async Task refuses_a_yes_to_an_earlier_offer_of_the_same_ride()
     {
-        // Given CabCommissioned: cab 12, Jan 1, 09:00
-        // And ShiftStarted: cab 12, shift 1, driver 4, Harbour, Jan 4, 06:00
-        // And OfferReceived: cab 12, offer f1, ride a1, Harbour, holds until Jan 4, 08:00:30, offered Jan 4, 08:00
-        // And OfferAccepted: cab 12, offer f1, ride a1, Jan 4, 08:00:10
-        // When AcceptOffer: cab 12, offer f1, sent Jan 4, 08:00:10
-        // Then the cab handles it and records nothing, and it is no refusal
-        throw new NotImplementedException("Pending: declared before the behaviour it describes.");
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferReceived(Cab12, Offer4, Ride1, "Harbour", Jan(4, 8, 1, 6), Jan(4, 8, 0, 36)));
+        GivenTheTimeIs(Jan(4, 8, 0, 40));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("This offer is not open to cab 12");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
+    }
+
+    [Test]
+    public async Task refuses_a_cab_fleet_does_not_know()
+    {
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        await WhenPosted(new AcceptOffer(Cab99, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenRefusedWith("There is no such cab");
+        ThenResponseIs(404);
+        ThenNothingCaused();
+        ThenNoMessageSent<AcceptOffer>();
+    }
+
+    [Test]
+    public async Task ignores_a_yes_that_got_past_the_check()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 0, 9)));
+        GivenTheTimeIs(Jan(4, 8, 0, 10));
+
+        await WhenReceived(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenHandled<AcceptOffer>();
+        ThenNothingCaused();
+        ThenDispatchHearsNothing();
+    }
+
+    [Test]
+    public async Task does_nothing_the_second_time()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferAccepted(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)));
+        GivenTheTimeIs(Jan(4, 8, 0, 15));
+
+        await WhenPosted(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenResponseIs(202);
+        ThenHandled<AcceptOffer>();
+        ThenNothingCaused();
+        ThenDispatchHearsNothing();
     }
 }

@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package crittercabs;
+
+import "google/protobuf/empty.proto";
+
+option csharp_namespace = "CritterCabs.Contracts";
+
+// What Fleet tells Dispatch. An id is a GUID, written as text
+service DispatchCalls {
+  // A driver said yes. The answer says only that the yes is saved. Dispatch then decides who has the ride, and calls Fleet to
+  // confirm it to the cab or to release the cab. The same yes changes nothing the second time, so it is sent until it is answered
+  rpc TakeYes (CabYes) returns (google.protobuf.Empty);
+
+  // A cab could not take an offer that Fleet had passed on to it, since another offer got there first. Dispatch looks for the next
+  // cab at once. It is sent until it is answered too
+  rpc TakeNo (CabNo) returns (google.protobuf.Empty);
+}
+
+message CabYes {
+  // A ride that Dispatch doesn't know is answered with NOT_FOUND
+  string ride_id = 1;
+
+  // The offer that the driver said yes to. The same cab can have had an earlier offer of the ride
+  string offer_id = 2;
+  string cab_id = 3;
+}
+
+message CabNo {
+  string ride_id = 1;
+  string offer_id = 2;
+  string cab_id = 3;
+}
