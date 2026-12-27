@@ -864,6 +864,20 @@
           "contextNote": "The clock says 08:15:00. Dispatch releases cab 12: No-show"
         },
         {
+          "title": "Refuses a no-show before a cab has the ride",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]}
+          ],
+          "when": [
+            {"title": "CancelRide", "type": "SPEC_COMMAND", "linkedId": "CancelRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "No-show"}]}
+          ],
+          "then": [
+            {"title": "No cab has this ride yet", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "The clock says 08:00:20. Cab can't come is refused in the same way"
+        },
+        {
           "title": "Refuses once the customer is on board",
           "given": [
             {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
@@ -877,6 +891,23 @@
           "then": [
             {"title": "The customer is on board", "type": "SPEC_ERROR", "fields": []}
           ]
+        },
+        {
+          "title": "Refuses a second cancel once the customer got in all the same",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]},
+            {"title": "RideAssigned", "type": "SPEC_EVENT", "linkedId": "RideAssigned", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "assignedAt", "example": "2027-01-04T08:00:11Z"}]},
+            {"title": "RideCancelled", "type": "SPEC_EVENT", "linkedId": "RideCancelled", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "cancelledAt", "example": "2027-01-04T08:10:01Z"}]},
+            {"title": "RideStarted", "type": "SPEC_EVENT", "linkedId": "RideStarted", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "startedAt", "example": "2027-01-04T08:10:00Z"}]}
+          ],
+          "when": [
+            {"title": "CancelRide", "type": "SPEC_COMMAND", "linkedId": "CancelRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}]}
+          ],
+          "then": [
+            {"title": "The customer is on board", "type": "SPEC_ERROR", "fields": []}
+          ],
+          "contextNote": "The first cancel crossed the pick-up"
         },
         {
           "title": "Refuses a ride that is over",
@@ -895,6 +926,19 @@
           ]
         },
         {
+          "title": "Refuses a ride that no cab was found for",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "NoCabFound", "type": "SPEC_EVENT", "linkedId": "NoCabFound", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "gaveUpAt", "example": "2027-01-04T08:10:00Z"}]}
+          ],
+          "when": [
+            {"title": "CancelRide", "type": "SPEC_COMMAND", "linkedId": "CancelRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}]}
+          ],
+          "then": [
+            {"title": "The ride is over", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
           "title": "Refuses a reason Dispatch does not know",
           "given": [
             {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]}
@@ -904,6 +948,21 @@
           ],
           "then": [
             {"title": "There is no reason called Rain", "type": "SPEC_ERROR", "fields": []}
+          ]
+        },
+        {
+          "title": "Refuses another reason once the ride is cancelled",
+          "given": [
+            {"title": "RideRequested", "type": "SPEC_EVENT", "linkedId": "RideRequested", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": "1 Quay Street"}, {"name": "requestedAt", "example": "2027-01-04T08:00:00Z"}]},
+            {"title": "RideOffered", "type": "SPEC_EVENT", "linkedId": "RideOffered", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]},
+            {"title": "RideAssigned", "type": "SPEC_EVENT", "linkedId": "RideAssigned", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "assignedAt", "example": "2027-01-04T08:00:11Z"}]},
+            {"title": "RideCancelled", "type": "SPEC_EVENT", "linkedId": "RideCancelled", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "Customer cancelled"}, {"name": "cancelledAt", "example": "2027-01-04T08:04:00Z"}]}
+          ],
+          "when": [
+            {"title": "CancelRide", "type": "SPEC_COMMAND", "linkedId": "CancelRide", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "reason", "example": "No-show"}]}
+          ],
+          "then": [
+            {"title": "This ride was already cancelled: Customer cancelled", "type": "SPEC_ERROR", "fields": []}
           ]
         },
         {
