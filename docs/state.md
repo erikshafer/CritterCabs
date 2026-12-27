@@ -4,25 +4,21 @@
 
 ## Box
 
-Box 3: seven sessions, all spent. **Its goal: a customer asks for a ride, a cab takes it, and it ends with the drop-off, across both services.** That is 16 of the ride's 18 slices.
+Box 4: three sessions, and v1's last box. **Its goal: v1 is finished, and a cab goes on with its ride when the copy of Fleet that holds it dies.**
 
-V1's cap is four boxes in all, so box 4 is the last. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24, each with its deliverable met, box 2 with one of its seven sessions unused (`docs/retros/`).
+Box 3 closed on 2026-12-27 with its deliverable met and all seven sessions spent: a ride runs from the request to the drop-off, across both services. Box 1 closed on 2026-12-23 and box 2 on 2026-12-24 (`docs/retros/`).
 
-## Plan: box 3's good states, cut from the bottom
+**V1 fits its cap of four boxes.** Two of the ride's 18 slices are left, with 17 specs, and box 3 built about 22 a session. V1's exit asks for every slice's specs green, so the second session below meets it.
 
-One session each. The count is a guess until the first call between the services is built.
+## Plan: box 4's good states, cut from the bottom
 
-1. Request a ride, and See a ride: Dispatch runs for the first time. Met on 2026-12-24.
-2. Find a free cab: the first call between the services. Met on 2026-12-25.
-3. Offer the ride to a cab, Put the offer to the cab, and Let an offer lapse. Met on 2026-12-25.
-4. Accept an offer, Assign the ride, Confirm the ride to the cab, Release a cab, and Take a cab's no. Met on 2026-12-26.
-5. See the terminal. Met on 2026-12-26.
-6. The pick-up, on both sides. Met on 2026-12-27.
-7. The drop-off, on both sides. Met on 2026-12-27.
+One session each. The counts are guesses.
 
-Aspire and CritterWatch came in between the second and the third, on 2026-12-25, with a pass of their own that spent none of the seven sessions. One command starts the whole company.
+1. Decline an offer: a driver says no, and the ride goes to the next cab.
+2. Cancel a ride: the customer or the office cancels, until the pick-up. All 18 slices are then green, and v1 meets its exit.
+3. Two copies of Fleet: one command starts them, and a test kills one while its cab has a ride.
 
-If the box runs short, it is cut from the bottom of this list and not extended. The driver's no and the cancel are left for box 4.
+Each reads its group in `docs/open-items.md` first. If the box runs short, it is cut from the bottom of this list and not extended.
 
 ## Ledger
 

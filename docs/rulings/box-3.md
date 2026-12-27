@@ -183,3 +183,9 @@ Proposed in the slices' handoff, and ruled by its freeze:
 - Five specs more than were modelled: "Takes a drop-off whose time is before the pick-up", "Takes a drop-off whose time is too far ahead" and "Leaves the next ride alone" in Drop the customer off, "Does nothing when it comes again after the drop-off" in Pick the customer up, and "Shows a completed ride whose cancel crossed the pick-up" in See a ride. Chapter 2 has 169 specs with them. (Pass 8, 2026-12-27.)
 - The two slices together are box 3's seventh and last session. (Pass 8, 2026-12-27.)
 - Pass 8 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 8, 2026-12-27.)
+
+## Box 3's close
+
+Ruled on a card on 2026-12-27:
+
+- Box 4, v1's last, finishes the ride and then runs two copies of Fleet. It is planned at about three sessions: Decline an offer, Cancel a ride, and the two copies, which are the first to be cut. V1 meets its exit with the second. (Box 3's close, 2026-12-27; the option Claude recommended.)
