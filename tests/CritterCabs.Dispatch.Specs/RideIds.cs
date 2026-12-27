@@ -20,8 +20,10 @@ public class RideIds(DispatchHost dispatch) : DispatchSpec(dispatch)
     {
         using var http = AlbaHost.GetTestServer().CreateClient();
 
-        var answers = await Task.WhenAll(Enumerable.Range(0, 8)
-            .Select(_ => http.PostAsJsonAsync("/rides", new RequestRide(Ride1, "Harbour", "1 Quay Street"))));
+        // In a step, which waits for the ride's first look for a cab too. That could still run in the next spec, and fail it
+        HttpResponseMessage[] answers = [];
+        await WhenTracked("one request is posted eight times at once", async () => answers = await Task.WhenAll(Enumerable.Range(0, 8)
+            .Select(_ => http.PostAsJsonAsync("/rides", new RequestRide(Ride1, "Harbour", "1 Quay Street")))));
 
         foreach (var answer in answers)
         {
