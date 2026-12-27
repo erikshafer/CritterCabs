@@ -45,12 +45,12 @@ The Finding says what the measurements support, and rules nothing. The specs cha
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 07:36 | `critterstack-sdd-bobcat-authoring` | `CabSpec.cs`, `WithoutTime.cs`, `TimePasses.cs`, `OneAfterAnother.cs` | Nothing | Arrange with events and act once: a spec about a deadline cannot, since no Given sets a reminder. It says that the adapter fails a test with gathered wrongs, which is not so on TUnit, and that `WolverineSpec` can run in parallel, which is not so on one host |
-| 07:36 | `wolverine-testing-with-tunit` | The same, and `Hosts.cs` | Nothing | It advises one host for the whole session, and never to wait for a set time. The specs do neither: the first broke them, and "not handled" has no signal to wait for |
-| 07:36 | `wolverine-testing-integration-marten` | `Hosts.cs`, `CabSpec.cs` | Nothing | The host is in solo mode, as it advises. It resets data between tests, which measure 7 shows is not enough for an actor |
-| 07:36 | `wolverine-testing-test-parallelization` | `Hosts.cs`, `OneAfterAnother.cs` | Nothing | It names two tracked sessions on one host as a mistake, as the shared runs show, and advises a host of its own for each |
+| 07:36 | `critterstack-sdd-bobcat-authoring` | `CabSpec.cs`, `WithoutTime.cs`, `TimePasses.cs`, `OneAfterAnother.cs` | Nothing | Kept privately |
+| 07:36 | `wolverine-testing-with-tunit` | The same, and `Hosts.cs` | Nothing | Kept privately |
+| 07:36 | `wolverine-testing-integration-marten` | `Hosts.cs`, `CabSpec.cs` | Nothing | Kept privately |
+| 07:36 | `wolverine-testing-test-parallelization` | `Hosts.cs`, `OneAfterAnother.cs` | Nothing | Kept privately |
 
-Listed on the PC and not used: `wolverine-testing-integration`, `wolverine-testing-with-testcontainers`, `marten-integration-testing`, `marten-aggregate-handler-workflow`, `wolverine-handlers-sagas` and `wolverine-messaging-scheduled-messages`. The first three cover the same ground as the four above, and the others cover handlers and messages, not specs. No skill on the PC mentions `EventSourcedActor` or `[ActorReminder]`.
+Listed on the PC and not used: `wolverine-testing-integration`, `wolverine-testing-with-testcontainers`, `marten-integration-testing`, `marten-aggregate-handler-workflow`, `wolverine-handlers-sagas` and `wolverine-messaging-scheduled-messages`.
 
 ## Summary
 

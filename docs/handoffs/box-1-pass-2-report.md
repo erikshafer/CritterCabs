@@ -36,7 +36,7 @@ The Finding says what the measurements support, and rules nothing. B and C came 
 - Everything the handoff listed as read, and not measured, held: the shim invokes, an invoke bypasses the mailbox, a sent message is placed on the actor's slot, and a message whose copy went stale is retried once.
 - Finding: TUnit is pinned at 1.95.1 and the highest stable is 1.95.6. Erik has ruled that it stays.
 - Three findings for JasperFx are drafted in `FINDINGS.md`: `Cancelled` for a call whose work was done, `Internal` for a saga that does not exist, and a gap in the docs. None is opened.
-- The two skills found nothing wrong in the spike's code. Both hold one thing the note should be read with: `UnknownSagaException` can also mean a message that outran its saga's start, and a `NotFound` method is the place to deal with a late one.
+- The two skills found nothing wrong in the spike's code.
 
 ## Constraints
 
@@ -45,8 +45,8 @@ The Finding says what the measurements support, and rules nothing. B and C came 
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 01:18 | `wolverine-handlers-sagas` | `Cab.cs`, `Calls.cs`, `CabHost.cs` | Nothing | The id is on the message, and `Start` and `Handle` follow the conventions. A `NotFound` would keep a late message out of the dead letters |
-| 01:18 | `wolverine-integrations-grpc` | `Calls.cs`, `CabHost.cs`, `Measures.cs` | Nothing | The service class only sends, and the handlers throw ordinary exceptions. The skill does not cover actors, or a handler that gives no response |
+| 01:18 | `wolverine-handlers-sagas` | `Cab.cs`, `Calls.cs`, `CabHost.cs` | Nothing | Kept privately |
+| 01:18 | `wolverine-integrations-grpc` | `Calls.cs`, `CabHost.cs`, `Measures.cs` | Nothing | Kept privately |
 
 ## Summary
 

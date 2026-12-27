@@ -41,20 +41,19 @@ Nothing in it turned out not to be true.
 
 **This handoff on Windows,** which it calls untried, works as written, the patch piped from `awk` into `git apply` included. The suite took 8.0 seconds on Erik's PC.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
 - **The save comes before the answer, as with a cab.** Wolverine's generated code for `POST /drivers`, printed with `codegen-preview`, looks for the number, saves, and only then writes the 201. A `DocumentAlreadyExistsException` from the save goes to `OnCommitFailed`, which writes the 409, after what the outbox held is dropped.
 - **A lost answer has a ready-made way out, for the open item on it.** Wolverine has `[DeduplicatedWithResponse]`, which answers a repeated request that carries the same `Idempotency-Key` header with the first answer, its id included. It is in WolverineFx.Http 7.4.2. In a copy outside the repo, Wolverine generated code for this endpoint with it, `Created<Guid>` and `OnCommitFailed` included. That code was read and not run, so no repeat was sent. It needs a client that sends the key and the same bytes again, a new table, and a scope: without sign-in, a key can't be tied to a user. It is for Erik to weigh, for a cab as well, when the open item comes up. It does not help with the other open item, on how a terminal learns the driver's id.
 - **`OnCommitFailed` answers for any unique clash in that save,** as with a cab. The number is the only one that can clash today, since the driver's id is new each time.
-- **The index makes each save of a driver a little dearer.** By the skill on indexes, PostgreSQL can't use its cheap in-place update on a document with a computed index. A driver is saved once in this chapter, so that costs nothing worth naming.
-- **The skills would return `CreationResponse`,** as they said of a cab. The finding in pass 12's handoff is the reason not to.
+- **The index makes each save of a driver a little dearer.** PostgreSQL can't use its cheap in-place update on a document with a computed index. A driver is saved once in this chapter, so that costs nothing worth naming.
+- **The endpoint returns `Created`, and not `CreationResponse`,** as with a cab. The finding in pass 12's handoff is the reason.
 
 ### On JasperFx products
 
 - No new bug was found in Wolverine, Marten or Bobcat, so there is no new draft. The gap in `SpecificationBody` that the handoff names was not looked at again.
-- **The gap in the JasperFx AI skills that pass 12 found is still there, and has a second part.** None of the Wolverine, Marten, Polecat, Fisher or Critter Stack skills on Erik's PC mentions `OnCommitFailed`. The Bobcat skills show a concurrent writer only with `WhileActing`, for a dynamic consistency boundary, and none mentions `WhileActingOn`, which both new specs use.
 
 ## Constraints
 
@@ -65,24 +64,19 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 02:47:10 | `handoff-lint` | This handoff at `5544b2f`, and the 7 files at `89f4ae2` | Nothing | No findings, exit 0 |
-| 02:47:29 | `wolverine-http-marten-integration` | `OnboardDriver.cs` | Nothing | It would return `CreationResponse` |
-| 02:47:29 | `wolverine-http-fundamentals` | `OnboardDriver.cs` | Nothing | It prefers `CreationResponse`, and allows `Created` where that does not fit. Its command prints the endpoint's generated code |
-| 02:47:29 | `marten-aggregate-handler-workflow` | `OnboardDriver.cs` | Nothing | Nothing more |
-| 02:47:29 | `marten-advanced-indexes-and-query-optimization` | `Program.cs`, `OnboardDriver.cs` | Nothing | The cost of a computed index on each save |
-| 02:47:29 | `marten-projections-single-stream` | `Program.cs`, with `Driver.cs` | Nothing | Nothing |
-| 02:47:29 | `critterstack-sdd-bobcat-authoring` | `OnboardDriverSpecs.cs`, `CommissionCabSpecs.cs` | Nothing | Nothing in the specs. It does not mention `WhileActingOn` |
-| 02:47:29 | `critterstack-sdd-specs-from-model` | `OnboardDriverSpecs.cs`, `CommissionCabSpecs.cs` | Nothing | It lists a concurrent writer among the cases worth a spec, which both now have |
-| 02:47:29 | `critterstack-sdd-code-from-specs` | `OnboardDriver.cs`, against the 3 specs | Nothing | Nothing |
-| 02:47:29 | `critterstack-troubleshooting-concurrency` | `OnboardDriver.cs`, `Program.cs` | Nothing | Nothing. A unique clash is not in its family of exceptions |
-| 02:47:29 | `critterstack-troubleshooting-stream-identity` | `OnboardDriver.cs` | Nothing | Nothing. The driver's id is new each time, so its stream can't clash |
-| 02:48:00 | `wolverine-messaging-logical-deduplication` | `OnboardDriver.cs` | Nothing | `[DeduplicatedWithResponse]`, for the open item on a lost answer |
+| 02:47:29 | `wolverine-http-marten-integration` | `OnboardDriver.cs` | Nothing | Kept privately |
+| 02:47:29 | `wolverine-http-fundamentals` | `OnboardDriver.cs` | Nothing | Kept privately |
+| 02:47:29 | `marten-aggregate-handler-workflow` | `OnboardDriver.cs` | Nothing | Kept privately |
+| 02:47:29 | `marten-advanced-indexes-and-query-optimization` | `Program.cs`, `OnboardDriver.cs` | Nothing | Kept privately |
+| 02:47:29 | `marten-projections-single-stream` | `Program.cs`, with `Driver.cs` | Nothing | Kept privately |
+| 02:47:29 | `critterstack-sdd-bobcat-authoring` | `OnboardDriverSpecs.cs`, `CommissionCabSpecs.cs` | Nothing | Kept privately |
+| 02:47:29 | `critterstack-sdd-specs-from-model` | `OnboardDriverSpecs.cs`, `CommissionCabSpecs.cs` | Nothing | Kept privately |
+| 02:47:29 | `critterstack-sdd-code-from-specs` | `OnboardDriver.cs`, against the 3 specs | Nothing | Kept privately |
+| 02:47:29 | `critterstack-troubleshooting-concurrency` | `OnboardDriver.cs`, `Program.cs` | Nothing | Kept privately |
+| 02:47:29 | `critterstack-troubleshooting-stream-identity` | `OnboardDriver.cs` | Nothing | Kept privately |
+| 02:48:00 | `wolverine-messaging-logical-deduplication` | `OnboardDriver.cs` | Nothing | Kept privately |
 
-The ten at 02:47:29 were loaded together, and the time is that of the command just before them. These come close and were not used:
-
-- `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `marten-projections-raise-side-effects`, `marten-advanced-cross-stream-operations`, `marten-advanced-dynamic-consistency-boundary`, `marten-advanced-async-daemon-deep-dive`, `marten-event-subscriptions`, `marten-event-versioning-and-upcasting` and `marten-archiving-and-stream-compaction` are about kinds of projections and event work that this slice does not have.
-- `wolverine-http-hybrid-handlers` is about one handler for HTTP and messages, `wolverine-http-sagas` is about sagas, and `critterstack-sdd-event-model-import` is about the import.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit` and `marten-integration-testing` are about tests that are not Bobcat specs. They come close to `EveryEndpoint.cs`.
-- `wolverine-troubleshooting-http`, `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting` start from an error, and there was none.
+The ten at 02:47:29 were loaded together, and the time is that of the command just before them. These come close and were not used: `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `marten-projections-raise-side-effects`, `marten-advanced-cross-stream-operations`, `marten-advanced-dynamic-consistency-boundary`, `marten-advanced-async-daemon-deep-dive`, `marten-event-subscriptions`, `marten-event-versioning-and-upcasting`, `marten-archiving-and-stream-compaction`, `wolverine-http-hybrid-handlers`, `wolverine-http-sagas`, `critterstack-sdd-event-model-import`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit`, `marten-integration-testing`, `wolverine-troubleshooting-http`, `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting`.
 
 ## Summary
 

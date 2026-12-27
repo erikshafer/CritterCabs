@@ -45,26 +45,24 @@ The trials with 30 cabs and 60 rides, the kills of PostgreSQL, the 52 faults and
 
 The end-to-end tests start the company through the AppHost. The PC still has `aspire` 13.3.5 on its PATH, as pass 3's report says.
 
-### What the skills found
+### What the review found
 
-None of these changed a file. All come from reading the skills beside the code. None was tried.
+None of these changed a file. All come from reading. None was tried.
 
-- **A ride can still lose its next step, if it loses four times in a row.** Dispatch handles a message again three times when another one reached the ride first. After that it goes to the dead letters, and a comment in `Program.cs` says what that means: nobody looks for a cab any more. `critterstack-troubleshooting-concurrency` ends the same rule with `.Then.ScheduleRetry(...)`, which tries once more, later. It takes four collisions on one ride in about 1.3 seconds, so it is unlikely. The three tries are ruled, so this is Erik's to weigh.
-- **Two failures in one save would get past that rule.** The same skill says that Marten throws an `AggregateException` when a save collects more than one failure, and that the rule then needs `OnInnerException`. The rule for a database that is away looks at the inner exception. The one for two messages at once doesn't. The test `A_lapse_loses_to_a_cancellation` shows that the ordinary case comes as a single exception.
-- **The last wait of that rule is long for its kind.** The skill advises a few hundred milliseconds at most, since the message holds its place in the queue meanwhile. The rule's last wait is 1 second.
-- **The timers are plain scheduled messages, not `TimeoutMessage`.** `wolverine-handlers-sagas` prefers the latter, mostly since it ends quietly when the saga is gone. A ride is never deleted, and the lapse is due by the offer's own end, which a type can't hold. So the skill's reason doesn't apply here. The saga's ids, its `OutgoingMessages` and its check on arrival are as the skills advise.
-- **`SendOffer` catches its own failure,** which `wolverine-messaging-resiliency-policies` calls an anti-pattern. Here the retry has to stop when the offer's time is over, and the comment in the code says so.
-- **The database rule tries for ever,** which the same skill warns of for an outside service with no circuit breaker. It is ruled, waits up to 5 seconds between tries, and covers only PostgreSQL.
-- **The ids on events are set as `wolverine-integrations-critterwatch-setup` asks.** The same skill says that documents have ids of their own, which stay off. CritterWatch's filters on documents, such as a `Ride` or a `Cab`, stay empty without them. Its conversation view needs only the ones on events.
-- **`FreeCab` goes by the time at which Fleet recorded an event.** `marten-projections-single-stream` warns of doing so by mistake. Here it is on purpose, and the class says so.
+- **A ride can still lose its next step, if it loses four times in a row.** Dispatch handles a message again three times when another one reached the ride first. After that it goes to the dead letters, and a comment in `Program.cs` says what that means: nobody looks for a cab any more. A later try after the three would close that. It takes four collisions on one ride in about 1.3 seconds, so it is unlikely. The three tries are ruled, so this is Erik's to weigh.
+- **Two failures in one save would get past that rule.** A save that collects more than one failure throws an `AggregateException`. The rule for a database that is away looks at the inner exception. The one for two messages at once doesn't. The test `A_lapse_loses_to_a_cancellation` shows that the ordinary case comes as a single exception.
+- **The last wait of that rule is long.** It is 1 second, and the message holds its place in the queue meanwhile.
+- **The timers are plain scheduled messages, not `TimeoutMessage`.** A ride is never deleted, and the lapse is due by the offer's own end, which a type can't hold.
+- **`SendOffer` catches its own failure,** since the retry has to stop when the offer's time is over. The comment in the code says so.
+- **The database rule tries for ever.** It is ruled, waits up to 5 seconds between tries, and covers only PostgreSQL.
+- **The ids on events are set, and those on documents are not.** CritterWatch's filters on documents, such as a `Ride` or a `Cab`, stay empty without them. Its conversation view needs only the ones on events.
+- **`FreeCab` goes by the time at which Fleet recorded an event.** That is on purpose, and the class says so.
 
 ### On JasperFx products
 
 - **No new bug or gap was found in the products,** so there is no new draft. The five that the handoff names stand as they are.
-- **`wolverine-integrations-grpc` repeats what the handoff found to be wrong.** It says that a `Validate` in the service class runs only for its own request, and advises that form. The handoff found that WolverineFx.Grpc 7.4.2 runs each before every call, and that two of them don't compile. The skill should change with the docs.
-- **`critterstack-sdd-bobcat-authoring` and Wolverine's own code comments** say that `ThenMessageScheduled` with a delay means "no sooner than" that delay. The handoff found that it lets a whole minute pass. That belongs in the draft on it.
-- **That skill doesn't know three steps that the specs use:** `ThenNothingCaused`, `WhileActingOn` and `ThenNotDeadLettered`. All three are in WolverineFx.Bobcat 7.4.2.
-- **The skill on actors is not on Erik's PC.** `wolverine-handlers-sagas` points to `wolverine-handlers-actors`, which is not installed, so the cab's side was not reviewed against a skill on actors. `agentskills-cli update` doesn't add skills that are new in a release.
+- **Wolverine's own code comments** say that `ThenMessageScheduled` with a delay means "no sooner than" that delay. The handoff found that it lets a whole minute pass. That belongs in the draft on it.
+- **The skill `wolverine-handlers-actors` is not on Erik's PC,** so the cab's side was reviewed without it.
 
 ## Constraints
 
@@ -77,18 +75,18 @@ None of these changed a file. All come from reading the skills beside the code. 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 05:05:15 | `handoff-lint` | This handoff at `78d0bad`, and the 27 files at `f7e6a7c` | Nothing | No findings, exit 0 |
-| 05:06:25 | `wolverine-handlers-sagas` | `Ride.cs`, `RequestRide.cs` | Nothing | It prefers `TimeoutMessage`, for a reason that doesn't apply to a ride |
-| 05:06:25 | `wolverine-messaging-scheduled-messages` | `Ride.cs`, `SendOffer.cs`, Dispatch's `Program.cs` | Nothing | As it advises: saved, returned by the handler, and checked on arrival |
-| 05:06:25 | `wolverine-messaging-resiliency-policies` | Dispatch's `Program.cs`, `SendOffer.cs` | Nothing | A catch inside a handler and a retry without end, both on purpose |
-| 05:06:25 | `wolverine-integrations-grpc` | `FleetGrpcService.cs`, `ReceiveOffer.cs`, `FreeCab.cs`, `SendOffer.cs` | Nothing | Its text on `Validate` is wrong for 7.4.2, by the handoff's trial |
-| 05:06:25 | `marten-projections-single-stream` | `FreeCab.cs` | Nothing | Its warning on an event's time is met on purpose |
-| 05:06:25 | `critterstack-troubleshooting-concurrency` | Dispatch's `Program.cs`, `TwiceOrAtOnce.cs` | Nothing | No later try after the third, two failures in one save, and a long last wait |
-| 05:06:42 | `wolverine-integrations-critterwatch-event-query`, its first half | Both `Program.cs` | Nothing | The two ids are what its filters need |
-| 05:06:42 | `wolverine-integrations-critterwatch-setup`, its part on the store's settings | Both `Program.cs` | Nothing | The events' ids are right. The documents' are off |
-| 05:06:43 | `critterstack-sdd-bobcat-authoring`, its parts on steps, the clock, messages and false greens | `FindCabSpecs.cs`, `LapseOfferSpecs.cs`, `ReceiveOfferSpecs.cs`, `DispatchSpec.cs`, `TwiceOrAtOnce.cs` | Nothing | Three steps that it doesn't know, and its text on `ThenMessageScheduled` |
-| 05:06:53 | `critterstack-arch-new-project-wolverine-marten`, its part on event metadata | Both `Program.cs` | Nothing | As it advises |
+| 05:06:25 | `wolverine-handlers-sagas` | `Ride.cs`, `RequestRide.cs` | Nothing | Kept privately |
+| 05:06:25 | `wolverine-messaging-scheduled-messages` | `Ride.cs`, `SendOffer.cs`, Dispatch's `Program.cs` | Nothing | Kept privately |
+| 05:06:25 | `wolverine-messaging-resiliency-policies` | Dispatch's `Program.cs`, `SendOffer.cs` | Nothing | Kept privately |
+| 05:06:25 | `wolverine-integrations-grpc` | `FleetGrpcService.cs`, `ReceiveOffer.cs`, `FreeCab.cs`, `SendOffer.cs` | Nothing | Kept privately |
+| 05:06:25 | `marten-projections-single-stream` | `FreeCab.cs` | Nothing | Kept privately |
+| 05:06:25 | `critterstack-troubleshooting-concurrency` | Dispatch's `Program.cs`, `TwiceOrAtOnce.cs` | Nothing | Kept privately |
+| 05:06:42 | `wolverine-integrations-critterwatch-event-query` | Both `Program.cs` | Nothing | Kept privately |
+| 05:06:42 | `wolverine-integrations-critterwatch-setup` | Both `Program.cs` | Nothing | Kept privately |
+| 05:06:43 | `critterstack-sdd-bobcat-authoring` | `FindCabSpecs.cs`, `LapseOfferSpecs.cs`, `ReceiveOfferSpecs.cs`, `DispatchSpec.cs`, `TwiceOrAtOnce.cs` | Nothing | Kept privately |
+| 05:06:53 | `critterstack-arch-new-project-wolverine-marten` | Both `Program.cs` | Nothing | Kept privately |
 
-The times are those of the commands that read the skills. These come close and were not used: `critterstack-sdd-specs-from-model`, `critterstack-sdd-code-from-specs` and `critterstack-sdd-event-model-import`, which write specs, code and models rather than review them; `marten-projections-raise-side-effects`, `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting`, on kinds of projections that are not here or on ones that fail; `wolverine-http-sagas`, since no endpoint reaches the saga itself; `wolverine-messaging-recurring-schedules` and `wolverine-integrations-critterwatch-scheduled-messages`, on fixed schedules and on a console that runs; `wolverine-messaging-handler-idempotency` and `wolverine-messaging-logical-deduplication`, since the offer's id is ruled as the key; and `wolverine-testing-with-tunit`, on TUnit without Bobcat.
+The times are those of the commands that read the skills. These come close and were not used: `critterstack-sdd-specs-from-model`, `critterstack-sdd-code-from-specs`, `critterstack-sdd-event-model-import`, `marten-projections-raise-side-effects`, `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-event-enrichment`, `marten-projections-flat-table`, `critterstack-troubleshooting-projections`, `critterstack-projection-troubleshooting`, `wolverine-http-sagas`, `wolverine-messaging-recurring-schedules`, `wolverine-integrations-critterwatch-scheduled-messages`, `wolverine-messaging-handler-idempotency`, `wolverine-messaging-logical-deduplication` and `wolverine-testing-with-tunit`.
 
 ## Summary
 
@@ -97,8 +95,8 @@ The times are those of the commands that read the skills. These come close and w
 Three things are good to know:
 
 - **Every ride still ends without a cab,** as the handoff says. The driver can't say yes until the next session.
-- **A ride that loses four collisions in a row still has no next step.** One of the skills ends the rule in Dispatch's `Program.cs` with a later try. It is unlikely, was not tried, and the three tries are ruled. It is under Context, for Erik to weigh.
-- **The skill on Wolverine's actors is not installed on the PC,** so the cab's side was reviewed without it.
+- **A ride that loses four collisions in a row still has no next step.** A later try at the end of the rule in Dispatch's `Program.cs` would give it one. It is unlikely, was not tried, and the three tries are ruled. It is under Context, for Erik to weigh.
+- **The skill `wolverine-handlers-actors` is not installed on the PC,** so the cab's side was reviewed without it.
 
 ### Verified
 

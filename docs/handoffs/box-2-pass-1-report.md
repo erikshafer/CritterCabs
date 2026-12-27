@@ -41,21 +41,20 @@ Nothing in it turned out not to be true.
 
 **This handoff on Windows,** which it calls not tried, works as written, the ten-file patch included. The suite took 7.5 seconds on Erik's PC.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
 - **The install is saved before the 202.** Wolverine's generated code for `PUT /cabs/{cabId}/terminal`, printed with `codegen-preview`, checks, puts the message to the cab in the outbox, saves, and only then answers.
 - **A clash ends in the cab, as the handoff says.** The generated code for the cab's `InstallTerminal` catches `DocumentAlreadyExistsException` from the save, drops what the outbox held, calls `OnCommitFailed` and completes the message. It does so only on the message's final attempt. So a retry policy that covers this exception, if Fleet ever gets one, would run the install again before the cab ignores it.
-- **`TypedResults.Accepted` is the right 202 here.** The skill on HTTP endpoints prefers `AcceptResponse`, but that one always sends a `Location` header. For a 202 without one it names the form that the endpoint uses.
-- **The cab's id is in the address and in the body,** so OpenAPI would show it twice. The skill would split them with `[AsParameters]`. The endpoint checks that the two agree instead, as Start a shift does.
-- **The new index makes saving a cab a little dearer.** By the skill on indexes, PostgreSQL can't use its cheap in-place update on a document with a computed index. The index on a cab's number had that cost already.
-- **The step `ThenTheRefusalGives` is `protected`.** The skill on Bobcat says that such a step isn't recorded. This one records itself through `ScenarioRecorder`, and it is in the rendered specs, as under check 5.
+- **`TypedResults.Accepted` is the right 202 here.** Wolverine's `AcceptResponse` always sends a `Location` header, and this answer has none.
+- **The cab's id is in the address and in the body,** so OpenAPI would show it twice. The endpoint checks that the two agree, as Start a shift does.
+- **The new index makes saving a cab a little dearer.** PostgreSQL can't use its cheap in-place update on a document with a computed index. The index on a cab's number had that cost already.
+- **The step `ThenTheRefusalGives` is `protected`.** It records itself through `ScenarioRecorder`, and it is in the rendered specs, as under check 5.
 
 ### On JasperFx products
 
 - No new bug was found in Wolverine, Marten or Bobcat, so there is no new draft. The gap in WolverineFx.Bobcat.Http that the handoff names was not looked at again.
-- **The JasperFx AI skills on Erik's PC say nothing of Wolverine's actors.** None names `UseActors`, `[Actor]` or `EventSourcedActor`. That adds to the gap that box 1's passes 12 and 13 found, which is still there: none mentions `OnCommitFailed` or `WhileActingOn`. The ones that mention Wolverine 7 write of it as still to come, so the copies on the PC may only be out of date.
 
 ## Constraints
 
@@ -66,31 +65,25 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 14:57:28 | `handoff-lint` | This handoff at `58d14ed`, and the 12 files at `1739eee` | Nothing | No findings, exit 0 |
-| 14:57:47 | `wolverine-http-fundamentals` | `InstallTerminal.cs`, `CommissionCab.cs`, `OnboardDriver.cs` | Nothing | The 202 is the form it names. The cab's id is in the address and the body. Its command prints the generated code |
-| 14:57:47 | `wolverine-http-marten-integration` | `InstallTerminal.cs`, `CommissionCab.cs`, `OnboardDriver.cs` | Nothing | It has the endpoint append the event itself. Here the cab does, as ruled |
-| 14:57:47 | `marten-aggregate-handler-workflow` | `Cab.cs` | Nothing | Nothing more. It does not cover actors |
-| 14:57:47 | `marten-advanced-indexes-and-query-optimization` | `Program.cs`, `InstallTerminal.cs` | Nothing | The cost of a computed index on each save |
-| 14:57:47 | `marten-projections-single-stream` | `Cab.cs` | Nothing | Nothing |
-| 14:57:47 | `critterstack-sdd-bobcat-authoring` | `InstallTerminalSpecs.cs`, `FleetSpec.cs`, `CommissionCabSpecs.cs`, `OnboardDriverSpecs.cs` | Nothing | A `protected` step, which records itself |
-| 14:57:47 | `critterstack-sdd-specs-from-model` | `InstallTerminalSpecs.cs`, `CabShiftModel.cs` | Nothing | Nothing |
-| 14:57:47 | `critterstack-sdd-code-from-specs` | `InstallTerminal.cs`, `Cab.cs`, against the 6 specs | Nothing | Nothing |
-| 14:57:47 | `critterstack-troubleshooting-concurrency` | `Cab.cs`, `Program.cs` | Nothing | Nothing. A unique clash is not in its family of exceptions |
-| 14:57:47 | `critterstack-troubleshooting-stream-identity` | `Cab.cs`, `InstallTerminal.cs` | Nothing | Nothing. The endpoint refuses an unknown cab before the message is sent |
-| 14:57:47 | `wolverine-messaging-resiliency-policies` | `Cab.cs`, `Program.cs` | Nothing | Without a policy or a method such as `OnCommitFailed`, a failed message ends in the dead letter queue, as the handoff says |
+| 14:57:47 | `wolverine-http-fundamentals` | `InstallTerminal.cs`, `CommissionCab.cs`, `OnboardDriver.cs` | Nothing | Kept privately |
+| 14:57:47 | `wolverine-http-marten-integration` | `InstallTerminal.cs`, `CommissionCab.cs`, `OnboardDriver.cs` | Nothing | Kept privately |
+| 14:57:47 | `marten-aggregate-handler-workflow` | `Cab.cs` | Nothing | Kept privately |
+| 14:57:47 | `marten-advanced-indexes-and-query-optimization` | `Program.cs`, `InstallTerminal.cs` | Nothing | Kept privately |
+| 14:57:47 | `marten-projections-single-stream` | `Cab.cs` | Nothing | Kept privately |
+| 14:57:47 | `critterstack-sdd-bobcat-authoring` | `InstallTerminalSpecs.cs`, `FleetSpec.cs`, `CommissionCabSpecs.cs`, `OnboardDriverSpecs.cs` | Nothing | Kept privately |
+| 14:57:47 | `critterstack-sdd-specs-from-model` | `InstallTerminalSpecs.cs`, `CabShiftModel.cs` | Nothing | Kept privately |
+| 14:57:47 | `critterstack-sdd-code-from-specs` | `InstallTerminal.cs`, `Cab.cs`, against the 6 specs | Nothing | Kept privately |
+| 14:57:47 | `critterstack-troubleshooting-concurrency` | `Cab.cs`, `Program.cs` | Nothing | Kept privately |
+| 14:57:47 | `critterstack-troubleshooting-stream-identity` | `Cab.cs`, `InstallTerminal.cs` | Nothing | Kept privately |
+| 14:57:47 | `wolverine-messaging-resiliency-policies` | `Cab.cs`, `Program.cs` | Nothing | Kept privately |
 
-The eleven at 14:57:47 were loaded together, and the time is that of the command just before them. These come close and were not used:
-
-- `wolverine-http-hybrid-handlers` is about one handler for HTTP and messages, `wolverine-http-sagas` and `wolverine-handlers-sagas` are about sagas, and `critterstack-sdd-event-model-import` is about the import.
-- `wolverine-messaging-logical-deduplication` is about answering a repeated request. Box 1's pass 13 ran it, and the open item it was for is closed by this slice.
-- `marten-advanced-cross-stream-operations` and `marten-advanced-dynamic-consistency-boundary` are about one decision over several streams, which a unique index makes here.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit` and `marten-integration-testing` are about tests that are not Bobcat specs. They come close to `EveryEndpoint.cs`.
-- `wolverine-troubleshooting-http`, `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting` start from an error, and there was none.
+The eleven at 14:57:47 were loaded together, and the time is that of the command just before them. These come close and were not used: `wolverine-http-hybrid-handlers`, `wolverine-http-sagas`, `wolverine-handlers-sagas`, `critterstack-sdd-event-model-import`, `wolverine-messaging-logical-deduplication`, `marten-advanced-cross-stream-operations`, `marten-advanced-dynamic-consistency-boundary`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit`, `marten-integration-testing`, `wolverine-troubleshooting-http`, `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting`.
 
 ## Summary
 
 Install a terminal is built. Its 6 specs pass on Erik's PC and on CI, with the 20 specs from before and the plain tests. The other 19 specs stay pending. All 12 hashes match, the build has no warnings, and no check stopped the pass. The handoff worked on Windows as written.
 
-The review found no fault in the code, and no new bug in a JasperFx product. The JasperFx AI skills on Erik's PC don't cover Wolverine's actors, so the cab's own code was reviewed from what Wolverine generates for it.
+The review found no fault in the code, and no new bug in a JasperFx product. The cab's own code was reviewed from what Wolverine generates for it.
 
 ### Verified
 
@@ -423,7 +416,7 @@ build-and-specs	pass	1m0s	https://github.com/erikshafer/CritterCabs/actions/runs
 1. The branch was pushed and the pull request opened with a placeholder body after check 8 and before the review, so that CI ran in the meantime.
 2. The handoff doesn't say how to make the edits in the three files. A throwaway Python script outside the repo made them from the handoff's own lines, and would have stopped if a line to be replaced was not there exactly once.
 3. For the review, the built Fleet was run twice from the repo's folder with Wolverine's `codegen-preview`, to print the code it generates for the endpoint and for the cab. The connection string was a made-up one, so no database was reached, and `git status` was clean afterwards.
-4. `wolverine-messaging-resiliency-policies` was used in the review, though its description names error handling and not actors. No skill covers actors, and this one covers what happens to a cab's message that fails.
+4. `wolverine-messaging-resiliency-policies` was used in the review, though its name is on error handling and not on actors.
 
 ### Spent against projected
 

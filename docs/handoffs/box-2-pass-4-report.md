@@ -41,15 +41,15 @@ One line in it turned out not to be true: "No new finding on a JasperFx product"
 
 **This handoff on Windows,** which it calls not tried, works as written. The suite ran once on Erik's PC and took 8.8 seconds.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file.
 
-- **The read only reads.** Wolverine's generated code for `GET /cabs/on-shift`, printed with `codegen-preview`, opens a session, calls the endpoint and writes the JSON. It saves nothing and sends nothing. The skill on HTTP endpoints says why: the endpoint asks for an `IQuerySession`, which Wolverine's transactions leave alone.
-- **`Evolve` is the form the skill prefers in new code.** It warns of one easy mistake there: taking the time from the event's envelope, which is when Marten saved it. This projection takes the start's own `StartedAt`.
-- **If the board ever moves to the background,** the projection should first name its events with `IncludeType`. Marten can't see them inside `Evolve`, so the skill says to list them for a projection that runs async. This one runs inline, with the save, so it needs nothing now.
-- **Sending the rows straight from the database would be wrong here.** The skill on HTTP with Marten offers `StreamMany`, which sends stored JSON without reading it. The board has to compare each offer's time with the clock first, or it would show an offer that is over as still open.
-- **The order of zones is the database's.** PostgreSQL sorts the names by its own collation, so a database set up with another one could order some names differently. The skill on indexes offers a computed index for a sort, which 40 rows do not need.
+- **The read only reads.** Wolverine's generated code for `GET /cabs/on-shift`, printed with `codegen-preview`, opens a session, calls the endpoint and writes the JSON. It saves nothing and sends nothing. The endpoint asks for an `IQuerySession`.
+- **The projection is an `Evolve`,** and takes the start's own `StartedAt`, not the time at which Marten saved the event.
+- **If the board ever moves to the background,** look first at whether the projection should name its events with `IncludeType`. This one runs inline, with the save, so it needs nothing now.
+- **Sending the rows straight from the database would be wrong here.** The board has to compare each offer's time with the clock first, or it would show an offer that is over as still open.
+- **The order of zones is the database's.** PostgreSQL sorts the names by its own collation, so a database set up with another one could order some names differently. 40 rows need no index for a sort.
 - **The specs are strict where it matters.** They compare whole rows, and `Expect.Exactly` checks the order and that nothing else is on the board. So an empty board is checked too.
 - **The Event Model and the code agree on this view.** `describe-event-model` shows no disagreement. It lists `GET /cabs/on-shift` as a slice of its own, outside the chapter, next to the view that it reads. It also notes that no event has a field named `Since` or `Status`, which is so: the projection works them out.
 
@@ -67,24 +67,17 @@ None of these is a fault in the frozen code, and none changed a file.
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 21:53:53 | `handoff-lint` | This handoff at `d92586c`, and the 5 files at `7932c8e` | Nothing | No findings, exit 0 |
-| 21:53:53 | `marten-projections-single-stream` | `CabOnShift.cs`, `Program.cs` | Nothing | `Evolve` is its preferred form, and the time is the event's own. `IncludeType` if it ever runs async |
-| 21:53:53 | `wolverine-http-fundamentals` | `CabOnShift.cs` | Nothing | A read with `IQuerySession` stays out of transactions. Its command prints the generated code |
-| 21:53:53 | `wolverine-http-marten-integration` | `CabOnShift.cs` | Nothing | It offers `StreamMany`, which would skip the check of an offer's time |
-| 21:53:53 | `critterstack-sdd-bobcat-authoring` | `CabOnShiftSpecs.cs` | Nothing | A bare list matches in any order, and `Expect.Exactly` claims it, as the handoff says |
-| 21:53:53 | `marten-advanced-indexes-and-query-optimization` | `CabOnShift.cs` | Nothing | No index is needed at this size |
-| 21:53:53 | `critterstack-sdd-specs-from-model` | `CabOnShiftSpecs.cs` | Nothing | It asks that a view's spec check the values, and these do |
-| 21:53:53 | `critterstack-sdd-code-from-specs` | `CabOnShift.cs`, against the 12 specs | Nothing | Its command for the Event Model shows no disagreement |
-| 21:53:53 | `critterstack-troubleshooting-projections` | `CabOnShift.cs`, `Program.cs` | Nothing | Nothing. The projection only overrides `Evolve`, so none of its startup failures apply |
-| 21:53:53 | `critterstack-troubleshooting-linq` | `CabOnShift.cs` | Nothing | Nothing. The query only sorts, and it is read async |
+| 21:53:53 | `marten-projections-single-stream` | `CabOnShift.cs`, `Program.cs` | Nothing | Kept privately |
+| 21:53:53 | `wolverine-http-fundamentals` | `CabOnShift.cs` | Nothing | Kept privately |
+| 21:53:53 | `wolverine-http-marten-integration` | `CabOnShift.cs` | Nothing | Kept privately |
+| 21:53:53 | `critterstack-sdd-bobcat-authoring` | `CabOnShiftSpecs.cs` | Nothing | Kept privately |
+| 21:53:53 | `marten-advanced-indexes-and-query-optimization` | `CabOnShift.cs` | Nothing | Kept privately |
+| 21:53:53 | `critterstack-sdd-specs-from-model` | `CabOnShiftSpecs.cs` | Nothing | Kept privately |
+| 21:53:53 | `critterstack-sdd-code-from-specs` | `CabOnShift.cs`, against the 12 specs | Nothing | Kept privately |
+| 21:53:53 | `critterstack-troubleshooting-projections` | `CabOnShift.cs`, `Program.cs` | Nothing | Kept privately |
+| 21:53:53 | `critterstack-troubleshooting-linq` | `CabOnShift.cs` | Nothing | Kept privately |
 
-The nine after `handoff-lint` were loaded together, just after it, and the time is that of the command before them. These come close and were not used:
-
-- `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-flat-table`, `marten-projections-event-enrichment` and `marten-projections-raise-side-effects` are about kinds of projection that this is not.
-- `marten-advanced-async-daemon-deep-dive` and `critterstack-projection-troubleshooting` are about projections that run in the background. This one is saved with the events.
-- `wolverine-refactor-to-compiled-query`, `wolverine-refactor-to-query-plan`, `wolverine-refactor-to-batched-loads` and `wolverine-handlers-query-plans` are about changing how a query is written, and this pass changes nothing.
-- `wolverine-troubleshooting-http` starts from an error, and there was none. `wolverine-http-hybrid-handlers` and `wolverine-http-sagas` are about endpoints that also take messages or start sagas.
-- `critterstack-sdd-event-model-import` is about the import, which ran before this pass.
-- `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit` and `marten-integration-testing` are about tests that are not Bobcat specs.
+The nine after `handoff-lint` were loaded together, just after it, and the time is that of the command before them. These come close and were not used: `marten-projections-multi-stream`, `marten-projections-composite`, `marten-projections-flat-table`, `marten-projections-event-enrichment`, `marten-projections-raise-side-effects`, `marten-advanced-async-daemon-deep-dive`, `critterstack-projection-troubleshooting`, `wolverine-refactor-to-compiled-query`, `wolverine-refactor-to-query-plan`, `wolverine-refactor-to-batched-loads`, `wolverine-handlers-query-plans`, `wolverine-troubleshooting-http`, `wolverine-http-hybrid-handlers`, `wolverine-http-sagas`, `critterstack-sdd-event-model-import`, `wolverine-testing-alba`, `wolverine-testing-integration`, `wolverine-testing-integration-marten`, `wolverine-testing-with-tunit` and `marten-integration-testing`.
 
 ## Summary
 

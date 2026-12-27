@@ -43,12 +43,11 @@ The appendices are placed as text. The trial's answer was looked at for where it
 - Other programs were in use on Erik's PC during the runs, among them another project's command-line runs. The times within a layout still agree to within 6 seconds.
 - NuGet had no version that the handoff does not name.
 - No new finding in a JasperFx product. The missing step for a reminder, and what the guide says about TUnit and parallel specs, stay as `FINDINGS.md` had them.
-- What the two skills found, as claims about the switches and the layouts:
-  - Both advise one host with a reset at the start of each spec, one spec at a time. That is layout 2, and on 7.4.1 it holds for an actor.
-  - Both say that new ids make a reset unnecessary, or rarely necessary. Layout 3 shows that this is not so for an actor with a reminder.
-  - `critterstack-sdd-bobcat-authoring` says that `WolverineSpec`s can run in parallel. On one host they cannot, as layout 4 shows. `wolverine-testing-test-parallelization` names that as a mistake.
-  - `critterstack-sdd-bobcat-authoring` says that the adapter fails a test with gathered wrongs, which Bobcat.TUnit 1.5.2 does not.
-  - Neither mentions Bobcat's clock or actors, so neither warns of layout 5.
+- From the review of the switches and the layouts, as measured here:
+  - One host with a reset at the start of each spec, one spec at a time, is layout 2. On 7.4.1 it holds for an actor.
+  - New ids don't make a reset unnecessary for an actor with a reminder, as layout 3 shows.
+  - On one host `WolverineSpec`s cannot run in parallel, as layout 4 shows.
+  - Bobcat.TUnit 1.5.2 does not fail a test with gathered wrongs.
 
 ## Constraints
 
@@ -57,8 +56,8 @@ The appendices are placed as text. The trial's answer was looked at for where it
 
 | Time (UTC, 2026-12-23) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 02:11 | `critterstack-sdd-bobcat-authoring` | The two switches and the layouts | Nothing | Its advice is layout 2. Three of its claims do not hold here, above |
-| 02:11 | `wolverine-testing-test-parallelization` | The two switches and the layouts | Nothing | The reset belongs at the start of a spec, as the switch has it, and two tracked sessions on one host are a mistake. Its preferred way, new ids and no cleanup, does not hold for reminders |
+| 02:11 | `critterstack-sdd-bobcat-authoring` | The two switches and the layouts | Nothing | Kept privately |
+| 02:11 | `wolverine-testing-test-parallelization` | The two switches and the layouts | Nothing | Kept privately |
 
 ## Summary
 

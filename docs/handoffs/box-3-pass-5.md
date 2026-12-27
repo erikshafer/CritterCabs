@@ -2354,7 +2354,7 @@ You are placing the slices in which a driver says yes and gets the ride, for an 
 | Both services are killed, and started again | 24, after 100 seconds |
 
 - **In these too** every cab that said yes was confirmed or released, and no ride had two cabs. One message went to the dead letters, an offer that was on its way when the PC slept. Its time was over by then, and the ride went to another cab.
-- **The cab's side was reviewed** on Erik's PC on 2026-12-26 with the skill `wolverine-handlers-actors`, over pass 4's code and what was planned here. Its three findings are in this handoff: Fleet tries on the spot before it puts a message aside, the cab returns its messages in `OutgoingMessages`, and the cab keeps the ride's id of its offer.
+- **The cab's side was reviewed** on Erik's PC on 2026-12-26 with the skill `wolverine-handlers-actors`, over pass 4's code and what was planned here. What it found is worked into this handoff.
 - **What the specs and tests don't catch.** A hundred and fifteen faults were put into the code one at a time, and the specs and tests catch 110. Two of those got past the first draft: a cab whose next ride was never confirmed, and a ride that looked on once it had a cab. The 22 in files that the mend changed were tried on the mended files, and the others only before it. These five are not caught. The code handles the first four: a search that comes after "No cab found" and records it a second time, an offer that waits longer than 5 seconds for a silent Fleet, a yes that waits as long for a silent Dispatch, and a mark in a cab's row that stays too long and then changes nothing. The fifth is a client without the `HttpClientHandler`, since what it prevents comes up too rarely for a test.
 - **The canvas and the board files** were changed with this handoff's pull request, before this pass. The spec names on the canvas match the three board files, all 213.
 - Not in this pass: a driver's no, the cancel, the pick-up and the drop-off, a view for the terminal, and any move of a pin. No CI change.
@@ -2370,7 +2370,7 @@ You are placing the slices in which a driver says yes and gets the ride, for an 
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
-| 05:19, on 2026-12-26 | `wolverine-handlers-actors` | The cab's side of pass 4, and the plan for a yes, on Erik's PC | Nothing | The three points above |
+| 05:19, on 2026-12-26 | `wolverine-handlers-actors` | The cab's side of pass 4, and the plan for a yes, on Erik's PC | Nothing | Kept privately |
 | 06:26, on 2026-12-26 | `handoff-lint` | This handoff, as a draft, and the 45 files placed or patched from it in a clean clone | Nothing | No findings |
 | 03:05, on 2026-12-27 | `handoff-lint` | The same, after the mend | Nothing | No findings |
 | 03:15, on 2026-12-27 | `handoff-lint` | The same, after three sentences here were put right by the second look-over | Nothing | No findings |

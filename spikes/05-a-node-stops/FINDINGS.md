@@ -223,7 +223,7 @@ Nothing contradicts `docs/research/wolverine-7-actors-sagas-grpc.md`. `partition
 
 ## For JasperFx
 
-Seven issues drafted, none opened. A search of both trackers on 2026-12-22 found none of them reported. *Look-over:* number 5 is reported, in CritterWatch's own tracker, as JasperFx/CritterWatch#1763, and closed on 2026-12-20. The newest CritterWatch on NuGet is still 2.1.0, which has it. Causes given as "read in the source" were read at `V7.4.1` and not proved by a fix.
+Seven issues drafted, none opened. A search of both trackers on 2026-12-22 found none of them reported. *Look-over:* the newest CritterWatch on NuGet is still 2.1.0, which has number 5. Causes given as "read in the source" were read at `V7.4.1` and not proved by a fix.
 
 ### 1. JasperFx/wolverine: an actor's handler that changes two reminders always fails on Marten
 

@@ -43,23 +43,22 @@ Nothing in the handoff turned out to be untrue. **This handoff on Windows,** whi
 
 The real races, the 26 faults and the trial of a message to the saga were not run again. The handoff's numbers for them are from its own trials. Dispatch ran here only inside its specs, so its warning about finding no handlers was not seen.
 
-### What the skills found
+### What the review found
 
 None of these is a fault in the frozen code, and none changed a file. All come from reading, and nothing was tried.
 
-- **The second try after a clash is right here, though a skill says never to retry it.** `critterstack-troubleshooting-stream-identity` says that a retry only fails again. That holds for code that starts the stream without looking. This endpoint looks for the ride first, so its second run finds it. The test `The_second_of_two_at_the_same_instant_gets_the_same_answer` shows it.
+- **The second try after a clash is right here.** The endpoint looks for the ride first, so its second run finds it. The test `The_second_of_two_at_the_same_instant_gets_the_same_answer` shows it.
 - **Wolverine's own deduplication would do less here.** `[DeduplicatedWithResponse]` can answer a repeat with the first answer, but it forgets after a time, 24 hours by default, and it wants the same bytes again. The ride's own stream does not forget.
 - **Dispatch does not turn on `AutoApplyTransactions`, and Fleet does.** These two slices don't need it: the ride is saved, as the specs show. A later handler in Dispatch that takes a Marten session and saves nothing itself could miss it. It is worth a look when the next handoff is written.
 - **"Only a cancelled ride has a reason" rests on the ride, not on the view.** The view clears the reason at a pick-up and a drop-off, but not when a cab is assigned or none is found. The model has specs for both after a cancel, "ignores a yes to a cancelled ride" and "stops looking when the ride is cancelled". Both are still pending, so the slices that build them have to hold to it.
-- **The refusals and the specs are in the form the skills ask for.** The endpoint refuses in `Validate`, and each refusal's spec asks for its words, its status, and that nothing was caused.
+- **Each refusal is checked in full.** The endpoint refuses in `Validate`, and each refusal's spec asks for its words, its status, and that nothing was caused.
 
 ### On JasperFx products
 
 - No new bug or gap was found in the products, so there is no new draft. The gap that the handoff names, that an event-sourced saga with no handler gets no snapshot and nothing says so, was not looked into further.
-- **The JasperFx AI skills on Erik's PC are behind the pinned versions.** They describe WolverineFx 6 and Marten 9. Three points matter for this code:
-  - Two skills say that Marten has its own `ExistingStreamIdCollisionException`. Marten 10.7.0 has none, and uses the one in `JasperFx.Events`, as the frozen code does.
-  - One skill says that this exception reaches the caller as a 500. The documentation inside WolverineFx.Http 7.4.2 says 409 by default, as the handoff does.
-  - No skill names `EventSourcedSaga`, which the ride is built on. So no skill reviewed that choice.
+- **Two points on the pinned versions matter for this code:**
+  - Marten 10.7.0 has no `ExistingStreamIdCollisionException` of its own, and uses the one in `JasperFx.Events`, as the frozen code does.
+  - The documentation inside WolverineFx.Http 7.4.2 says that this exception is answered with 409 by default, as the handoff does.
 
 ## Constraints
 
@@ -71,20 +70,20 @@ None of these is a fault in the frozen code, and none changed a file. All come f
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 04:34:03 | `handoff-lint` | This handoff at `68966d6`, and the 15 files at `0d01a5d` | Nothing | No findings, exit 0 |
-| 04:34:25 | `wolverine-handlers-sagas` | `Ride.cs`, `Program.cs` | Nothing | It does not name `EventSourcedSaga` |
-| 04:34:25 | `wolverine-http-sagas` | `RequestRide.cs` | Nothing | It knows only sagas that an endpoint returns, not one whose stream it starts |
-| 04:34:25 | `wolverine-http-marten-integration` | `RequestRide.cs`, `RideStatus.cs` | Nothing | The stream is started as it says |
-| 04:34:25 | `marten-projections-single-stream` | `RideStatus.cs`, `Ride.cs`, `Program.cs` | Nothing | The reason after a cancel rests on the ride |
-| 04:34:25 | `critterstack-troubleshooting-stream-identity` | `RequestRide.cs`, `RideIds.cs` | Nothing | The second try is right here. The skill is behind on the exception's type and on the 409 |
-| 04:34:50 | `wolverine-http-fundamentals` | `RequestRide.cs`, `RideStatus.cs`, `Program.cs` | Nothing | `AutoApplyTransactions` is not on in Dispatch |
-| 04:34:50 | `critterstack-sdd-bobcat-authoring` | The seven spec files, F to L | Nothing | No finding. One host, and a reset before each spec, as it says |
-| 04:34:50 | `critterstack-sdd-specs-from-model` | `RequestRideSpecs.cs`, `RideStatusSpecs.cs`, `CabRideModel.cs` | Nothing | Each refusal is asserted as it says |
-| 04:34:50 | `critterstack-sdd-code-from-specs` | `RequestRide.cs`, `RideStatus.cs`, against their specs | Nothing | No finding |
-| 04:34:50 | `marten-aggregate-handler-workflow` | `RequestRide.cs` | Nothing | No finding. It is for changing a stream that exists |
-| 04:34:50 | `critterstack-troubleshooting-concurrency` | `RequestRide.cs` | Nothing | Behind on the exception's type |
-| 04:34:50 | `wolverine-messaging-logical-deduplication` | `RequestRide.cs` | Nothing | The ride's own id does more here than its attributes would |
+| 04:34:25 | `wolverine-handlers-sagas` | `Ride.cs`, `Program.cs` | Nothing | Kept privately |
+| 04:34:25 | `wolverine-http-sagas` | `RequestRide.cs` | Nothing | Kept privately |
+| 04:34:25 | `wolverine-http-marten-integration` | `RequestRide.cs`, `RideStatus.cs` | Nothing | Kept privately |
+| 04:34:25 | `marten-projections-single-stream` | `RideStatus.cs`, `Ride.cs`, `Program.cs` | Nothing | Kept privately |
+| 04:34:25 | `critterstack-troubleshooting-stream-identity` | `RequestRide.cs`, `RideIds.cs` | Nothing | Kept privately |
+| 04:34:50 | `wolverine-http-fundamentals` | `RequestRide.cs`, `RideStatus.cs`, `Program.cs` | Nothing | Kept privately |
+| 04:34:50 | `critterstack-sdd-bobcat-authoring` | The seven spec files, F to L | Nothing | Kept privately |
+| 04:34:50 | `critterstack-sdd-specs-from-model` | `RequestRideSpecs.cs`, `RideStatusSpecs.cs`, `CabRideModel.cs` | Nothing | Kept privately |
+| 04:34:50 | `critterstack-sdd-code-from-specs` | `RequestRide.cs`, `RideStatus.cs`, against their specs | Nothing | Kept privately |
+| 04:34:50 | `marten-aggregate-handler-workflow` | `RequestRide.cs` | Nothing | Kept privately |
+| 04:34:50 | `critterstack-troubleshooting-concurrency` | `RequestRide.cs` | Nothing | Kept privately |
+| 04:34:50 | `wolverine-messaging-logical-deduplication` | `RequestRide.cs` | Nothing | Kept privately |
 
-The times are those of the commands that ran beside the skills. These come close and were not used: `wolverine-troubleshooting-http`, `critterstack-troubleshooting-projections` and `critterstack-projection-troubleshooting`, which are for things that fail; `wolverine-handlers-declarative-persistence`, `marten-operation-side-effects` and `wolverine-http-hybrid-handlers`, whose subject is wider or another; `wolverine-testing-alba`, since the specs go through Bobcat; the skills on other kinds of projection; and `critterstack-sdd-event-model-import`, since nothing was imported.
+The times are those of the commands that ran beside the skills. These come close and were not used: `wolverine-troubleshooting-http`, `critterstack-troubleshooting-projections`, `critterstack-projection-troubleshooting`, `wolverine-handlers-declarative-persistence`, `marten-operation-side-effects`, `wolverine-http-hybrid-handlers`, `wolverine-testing-alba` and `critterstack-sdd-event-model-import`.
 
 ## Summary
 
@@ -95,7 +94,6 @@ No cab is found for a ride yet, since the two services don't call each other. Th
 Two things from the review are for later, and neither is a fault in this pass:
 
 - Dispatch does not turn on `AutoApplyTransactions`, and Fleet does. These slices don't need it, but a later handler might.
-- The JasperFx AI skills on Erik's PC are behind the pinned versions, and none names `EventSourcedSaga`.
 
 ### Verified
 
@@ -640,7 +638,7 @@ $ git status --porcelain
 
 1. **The edits were made with a small throwaway script,** which took the lines from the handoff and stopped unless each line to be replaced was there exactly once. The handoff doesn't say how to make them.
 2. **The pull request was opened before the skills' review and this report,** with a placeholder body, so that CI could run meanwhile. The handoff allows the placeholder and leaves the order open.
-3. **A few reads more than the handoff names.** To check what the skills say, the documentation files inside the Marten, JasperFx.Events and WolverineFx.Http packages were searched, on the PC. Nothing was run or changed for it.
+3. **A few reads more than the handoff names.** The documentation files inside the Marten, JasperFx.Events and WolverineFx.Http packages were searched, on the PC. Nothing was run or changed for it.
 
 ### Spent against projected
 

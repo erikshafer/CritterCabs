@@ -74,9 +74,11 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 ## Skills
 
 - A skill brought into the repo sets `disable-model-invocation: true` and is triaged before any EC is written for it.
-- Threads on Erik's PC that write a handoff or build Critter Stack code use his JasperFx AI skills. A thread that writes a handoff uses them to draft and check its code. A pass uses the skills its handoff names, only to review the frozen code once it is placed: it reports what they find and changes no file for them.
+- Threads on Erik's PC that write a handoff or build Critter Stack code use his JasperFx AI skills. A thread that writes a handoff uses them to draft and check its code. A pass uses the skills its handoff names, only to review the frozen code once it is placed, and changes no file for them.
 - Every thread that runs a skill keeps a skills log, in its handoff or its report: one row for each run, with the time in UTC, the skill, what it was run over, what it changed and what it found.
 - The JasperFx AI skills stay on Erik's PC. They are never copied, uploaded or committed.
+- **This repo is public, and those skills are a paid product.** So nothing here says what one of them advises, lacks or gets wrong: no quote, no retelling, and none in a commit message or a pull request's body. Name the skill, and write "Kept privately" as what it found. What a review shows about our own code is written as ours, from the code, the public docs or a run, and names no skill. What a skill says or gets wrong goes to Erik in the thread, who decides whether it becomes an issue in its private repo.
+- The same goes for CritterWatch: only what its packages on NuGet, its public docs or its running console show. No source, and nothing from its private issue tracker.
 - The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message, and for `expert-review` the rule above does.
 - Claude cannot invoke a skill whose model invocation is off. A thread that is to run one reads its `SKILL.md` and follows it.
 
