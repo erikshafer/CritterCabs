@@ -80,7 +80,8 @@ message CabRelease {
   string offer_id = 2;
   string ride_id = 3;
 
-  // Such as "Too late" or "Customer cancelled"
+  // "Too late", or why the ride was cancelled, by a name from CancelReasons.cs. The driver reads it. "Cab can't come" sends the cab to
+  // the back of the line, and after any other reason it keeps its place
   string reason = 4;
   google.protobuf.Timestamp sent_at = 5;
 }

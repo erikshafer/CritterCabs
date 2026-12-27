@@ -31,6 +31,77 @@ public class TwiceOrAtOnce(DispatchHost dispatch) : DispatchSpec(dispatch)
         ThenNothingCaused();
     }
 
+    // Only one of the two is saved here too, and the endpoint runs again. The cab would keep the ride otherwise
+    [Test]
+    public async Task A_cancel_that_loses_to_a_yes_frees_the_cab()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0, 11));
+        WhileActingOn<Ride>(Ride1, new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)));
+
+        await WhenPosted(new CancelRide(Ride1, "Customer cancelled"));
+
+        ThenResponseIs(204);
+        ThenEventsOn<Ride>(Ride1, new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 0, 11)));
+        ThenDispatchReleasesCab12("Customer cancelled", sentAt: Jan(4, 8, 0, 11));
+    }
+
+    // The customer is on board, and hears it
+    [Test]
+    public async Task A_cancel_that_loses_to_a_pick_up_is_refused()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 10));
+        WhileActingOn<Ride>(Ride1, new RideStarted(Ride1, Cab12, Jan(4, 8, 10)));
+
+        await WhenPosted(new CancelRide(Ride1, "Customer cancelled"));
+
+        ThenRefusedWith("The customer is on board");
+        ThenResponseIs(409);
+        ThenNothingCaused();
+        ThenDispatchTellsNoCab();
+    }
+
+    // The offer is over by then, so there is no cab to tell
+    [Test]
+    public async Task A_cancel_that_loses_to_a_lapse_still_counts()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)));
+        GivenTheTimeIs(Jan(4, 8, 0, 36));
+        WhileActingOn<Ride>(Ride1, new OfferLapsed(Ride1, Offer1, Cab12, Jan(4, 8, 0, 36)));
+
+        await WhenPosted(new CancelRide(Ride1, "Customer cancelled"));
+
+        ThenResponseIs(204);
+        ThenEventsOn<Ride>(Ride1, new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 0, 36)));
+        ThenDispatchTellsNoCab();
+    }
+
+    // The customer taps twice
+    [Test]
+    public async Task The_second_of_two_cancels_changes_nothing()
+    {
+        await GivenEvents<Ride>(Ride1,
+            new RideRequested(Ride1, "Harbour", "1 Quay Street", Jan(4, 8, 0)),
+            new RideOffered(Ride1, Offer1, Cab12, 12, Jan(4, 8, 0, 30)),
+            new RideAssigned(Ride1, Cab12, 12, Jan(4, 8, 0, 11)));
+        GivenTheTimeIs(Jan(4, 8, 4));
+        WhileActingOn<Ride>(Ride1, new RideCancelled(Ride1, "Customer cancelled", Jan(4, 8, 4)));
+
+        await WhenPosted(new CancelRide(Ride1, "Customer cancelled"));
+
+        ThenResponseIs(204);
+        ThenNothingCaused();
+        ThenDispatchTellsNoCab();
+    }
+
     // It can lose to another message, be tried again and lose to the next. After four in a row it is tried again every
     // 5 seconds. In the dead letters, a yes would leave its cab claimed
     [Test]

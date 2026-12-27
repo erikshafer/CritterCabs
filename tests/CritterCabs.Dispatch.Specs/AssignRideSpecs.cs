@@ -166,22 +166,4 @@ public class AssignRideSpecs(DispatchHost dispatch) : DispatchSpec(dispatch)
         }, Fleet.Confirmations.Count == 1 ? Fleet.Confirmations[0] : null);
         Check("releases", 0, Fleet.Releases.Count);
     }
-
-    [StepText("Dispatch releases cab 12: {reason}")]
-    private void ThenDispatchReleasesCab12(string reason, DateTimeOffset sentAt)
-    {
-        using var step = ScenarioRecorder.Step("Then", $"Dispatch releases cab 12: {reason}");
-        Check("release", new CabRelease
-        {
-            CabId = $"{Cab12}", OfferId = $"{Offer1}", RideId = $"{Ride1}", Reason = reason, SentAt = sentAt.ToTimestamp()
-        }, Fleet.Releases.Count == 1 ? Fleet.Releases[0] : null);
-        Check("confirmations", 0, Fleet.Confirmations.Count);
-    }
-
-    [StepText("Dispatch tells no cab anything")]
-    private void ThenDispatchTellsNoCab()
-    {
-        using var step = ScenarioRecorder.Step("Then", "Dispatch tells no cab anything");
-        Check("confirmations and releases", 0, Fleet.Confirmations.Count + Fleet.Releases.Count);
-    }
 }

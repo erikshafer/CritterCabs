@@ -196,4 +196,23 @@ public class DeclineOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
         ThenNothingCaused();
         ThenDispatchHearsNothing();
     }
+
+    [Test]
+    public async Task does_nothing_when_it_comes_again_after_the_shift_s_end()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new OfferReceived(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)),
+            new OfferDeclined(Cab12, Offer1, Ride1, Jan(4, 8, 0, 10)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 8, 0, 12)));
+        GivenTheTimeIs(Jan(4, 8, 0, 14));
+
+        await WhenPosted(new DeclineOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+
+        ThenResponseIs(202);
+        ThenHandled<DeclineOffer>();
+        ThenNothingCaused();
+        ThenDispatchHearsNothing();
+    }
 }

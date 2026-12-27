@@ -207,6 +207,22 @@ public class ReceiveOfferSpecs(FleetHost fleet) : FleetSpec(fleet)
     }
 
     [Test]
+    public async Task says_no_to_an_offer_that_gets_to_the_cab_just_after_its_shift()
+    {
+        await GivenEvents<Cab>(Cab12,
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)),
+            new ShiftEnded(Cab12, Shift1, Jan(4, 8, 0)));
+        GivenTheTimeIs(Jan(4, 8, 0));
+
+        await WhenReceived(new ReceiveOffer(Cab12, Offer1, Ride1, "Harbour", Jan(4, 8, 0, 30), Jan(4, 8, 0)));
+
+        ThenHandled<ReceiveOffer>();
+        ThenNothingCaused();
+        ThenDispatchHears(new CabNo { RideId = $"{Ride1}", OfferId = $"{Offer1}", CabId = $"{Cab12}" });
+    }
+
+    [Test]
     public async Task does_nothing_the_second_time()
     {
         await GivenEvents<Cab>(Cab12,

@@ -15,8 +15,8 @@ namespace CritterCabs.EndToEnd.Specs;
 
 /// <summary>
 /// A customer's request in Dispatch ends as an offer in a cab of Fleet, the driver's yes goes back, and Dispatch's answer to it
-/// comes. So do the pick-up and the drop-off. A no sends the ride to the next cab. What each side does with these is held by the
-/// specs of the slices. Here it is what crosses.
+/// comes. So do the pick-up and the drop-off. A no sends the ride to the next cab, and a cancel frees the cab. What each side does
+/// with these is held by the specs of the slices. Here it is what crosses.
 /// </summary>
 [ClassDataSource<BothServices>(Shared = SharedType.PerTestSession)]
 [NotInParallel]
@@ -114,6 +114,25 @@ public class OfferingARide(BothServices services)
             .Eventually(ride => ride.IsEqualTo(_ride), TimeSpan.FromSeconds(20));
         var turnedDown = (await EventsAsync(Dispatch, _ride)).Select(e => e.Data).OfType<OfferTurnedDown>().Single();
         await Assert.That(turnedDown).IsEqualTo(new OfferTurnedDown(_ride, offer, _cab, "Driver", turnedDown.TurnedDownAt));
+    }
+
+    [Test]
+    [Arguments(false, "Customer cancelled")]
+    [Arguments(true, "Cab can't come")]
+    public async Task A_cancel_frees_the_cab(bool hasTheRide, string why)
+    {
+        if (hasTheRide)
+        {
+            await SayYesAsync();
+            await NextInFleetAsync();
+        }
+
+        using var customer = services.Dispatch.GetTestClient();
+        (await customer.PostAsJsonAsync($"/rides/{_ride}/cancel", new CancelRide(_ride, why))).EnsureSuccessStatusCode();
+
+        await Assert.That(async () => (await EventsAsync(Fleet, _cab)).Last().Data is CabReleased released ? released.Reason : "")
+            .Eventually(reason => reason.IsEqualTo(why), TimeSpan.FromSeconds(20));
+        await Assert.That(await LastInDispatchAsync()).IsTypeOf<RideCancelled>();
     }
 
     [Test]
