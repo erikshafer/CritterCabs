@@ -2,7 +2,7 @@
 
 - **Covers:** box 3, passes 1 to 8, and its close: 16 of the ride's 18 slices, in Dispatch and Fleet, and Aspire with CritterWatch.
 - **Held:** 2026-12-27, in the thread "Close box 3".
-- **Pull requests:** 54 to 70.
+- **Pull requests:** 54 to 70. Number 66, on naming the paid AI skills and no more, merged in between.
 - **Written:** 2026-12-27, in that thread, from the reports, the pull requests and the threads' own times.
 - **Rulings:** `docs/rulings/box-3.md`.
 - **For JasperFx:** no issue was opened. Nine more drafts are parked. What can be shown of all the drafts so far is in a public repo of small programs, [critter-stack-repros-2026-dec](https://github.com/erikshafer/critter-stack-repros-2026-dec).
@@ -23,7 +23,7 @@
 | The pick-up, 20 specs | 1 h 29 min | 29 min |
 | The drop-off, 17 specs | 1 h 17 min | 36 min |
 
-The clock runs from a part's first thread to its last merge, and drafting to its first pull request. Each pass took 4 to 6 minutes. The rulings hold 13 cards that Erik ruled, and the yeses to a merge or a run come on top. Tokens were not measured.
+The clock runs from a part's first thread to its last merge, and drafting to its first pull request. Each pass took 4 to 6 minutes. The rulings hold 14 cards that Erik ruled, the one at this close included, and the yeses to a merge or a run come on top. Tokens were not measured.
 
 ## What surprised us
 
@@ -38,7 +38,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 **Its verdict was Sound,** with nothing to settle first and no card. It took about 11 minutes. Its cost was not measured.
 
 - **It found three new things for Decline an offer,** and three smaller ones. They are in `docs/open-items.md`, but for one: the event model's notes described a reminder that no code has, and now say so.
-- **What found them:** the skill's two lists, and one trick of the reviewer's own. It put six wrong changes into one copy of the code and ran the suite once. All 319 specs and tests stayed green, so no spec holds any of the six.
+- **What found them:** the skill's two lists, and one trick of the reviewer's own. It put six wrong changes into one copy of the code and ran the suite once. All 319 specs and tests stayed green, so no spec holds any of the six. Four are in the open items. The other two change a recorded time that nothing reads.
 - **It was no clean test, as at box 2.** Project notes were shown to the reviewer before it began, and it read the open items before it wrote out its lists.
 - **It didn't check** two copies of a service, killed services, or the cab against the paid AI skill on actors.
 
@@ -46,12 +46,12 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 
 - **The look-overs earned their time on the handoffs, not on the passes.** Three of eight handoffs had a fault in their code, five faults in all, each mended before the merge. No pass had one, though a test in the last could upset the test after it.
 - **341 faults were put into the code on purpose,** and the specs and tests caught 312.
-- **Less paper for each line of code:** 6,109 lines of code and specs, and 20,376 of handoffs and reports. That is 3.3 to 1, and it was 5.6 to 1 in box 2.
+- **Less paper for each line of code:** the slices, without the Aspire pass, added 6,109 lines of code and specs, and 20,376 of handoffs and reports. That is 3.3 to 1, and it was 5.6 to 1 in box 2.
 - **Both ends of a call in one session worked.** It came to about 22 specs a session, against 10 for box 2's four slices in one service.
 
 ## What slipped
 
-- **38 of the box's 53 hours were three waits,** two for a card of Erik's and one a night before a look-over. The other six parts together took under 10 hours.
+- **38 of the box's 53 hours were three waits,** each for the answer to a card, two of them with a night in it. The other six parts together took under 10 hours.
 - **A handoff grew to 205 KB.** It holds the code again, and so does its report.
 - **Some gaps were written down where nobody would look.** Two rules without a spec stood only in pass 2's handoff. The review found them again.
 
@@ -69,7 +69,7 @@ The clock runs from a part's first thread to its last merge, and drafting to its
 
 - We killed everything but the database.
 - The spec that would let you give up after a minute.
-- Thirty rides, one free cab, and two hundred noes.
+- Thirty rides, thirty free cabs, and two hundred noes.
 - One command, two services, and a model that draws itself.
 
 ## Put to Erik
