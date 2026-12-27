@@ -777,7 +777,7 @@ Events saved: 1, the start's among them
 >
 > #5210 was the same mistake in Marten's own signal, mended by #5214, and #5213 added a test that holds Marten's own operations to it. SQL that a caller queues can't be held to it by a test.
 >
-> The cause is known in the code. The remarks on Weasel's `QueuedSqlOperation` say that queued SQL which returns rows would misalign every operation after it, and that its own batch executor refuses it with a `SurplusResultSetsException`. Marten's `OperationPage` doesn't refuse it, on `master` at `7276813` either, and no page of its docs that names `QueueSqlCommand` warns of it.
+> The cause is known in the code. The remarks on Weasel's `QueuedSqlOperation` say that queued SQL which returns rows would misalign every operation after it, and that its own batch executor refuses it with a `SurplusResultSetsException`. Marten's `OperationPage` doesn't refuse it, on `master` at `7276813` either. Marten's `docs/documents/storing.md` warns of it for an operation that one writes oneself, and no page says it of `QueueSqlCommand`.
 >
 > Suggested: refuse it in Marten too, with an error that names the statement, and say in `docs/documents/execute-custom-sql.md` that a queued statement must not return a row. `docs/configuration/storeoptions.md` speaks of "a guard function queued with `QueueSqlCommand`", which is a select of a function as well.
 >
