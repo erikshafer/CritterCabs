@@ -594,7 +594,8 @@
           ],
           "then": [
             {"title": "RideStarted", "type": "SPEC_EVENT", "linkedId": "RideStarted", "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "startedAt", "example": "2027-01-04T08:10:00Z"}]}
-          ]
+          ],
+          "contextNote": "The clock says 08:10:05"
         },
         {
           "title": "Goes on when a cancel crossed the pick-up",
