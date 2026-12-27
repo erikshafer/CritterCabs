@@ -1,10 +1,7 @@
-// Imported from an event model by `critterstack import-event-model`.
-//
-// A stub has only the fields the model names, typed from what it declares or from its
-// example values, plus an Id where the model names no identity. Add the rest as the
-// behaviour takes shape. Nothing regenerates this file, so your edits are safe.
-
-using System;
+using CritterCabs.Contracts;
+using CritterCabs.ServiceDefaults;
+using Google.Protobuf.WellKnownTypes;
+using Marten;
 
 namespace CritterCabs.Dispatch.CabRide;
 
@@ -18,3 +15,24 @@ public record RecordPickUp(Guid RideId, Guid CabId, DateTimeOffset PickedUpAt);
 /// consumed by RideStatus.
 /// </summary>
 public record RideStarted(Guid RideId, Guid CabId, DateTimeOffset StartedAt);
+
+/// <summary>
+/// Sends a cab's pick-up on to the ride, which decides. The call is answered once that message is saved, and does not wait for the
+/// ride.
+/// </summary>
+public static class CabPickUpHandler
+{
+    public static void Validate(CabPickUp pickUp)
+    {
+        Calls.CheckIds(pickUp.RideId, pickUp.CabId);
+        if (pickUp.PickedUpAt is null) throw new ArgumentException("The time of the pick-up is missing");
+    }
+
+    public static async Task<(Empty, RecordPickUp)> Handle(CabPickUp pickUp, IDocumentSession session, CancellationToken token)
+    {
+        var command = new RecordPickUp(Guid.Parse(pickUp.RideId), Guid.Parse(pickUp.CabId), pickUp.PickedUpAt.ToDateTimeOffset());
+
+        if (!await session.CheckExistsAsync<Ride>(command.RideId, token)) throw new KeyNotFoundException("There is no such ride");
+        return (new Empty(), command);
+    }
+}
