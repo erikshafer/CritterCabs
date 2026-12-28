@@ -18,7 +18,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 ## What comes next
 
-V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. Beside that runs one spike, the eighth: [how can Dispatch's gRPC calls leave a copy of Fleet that hangs](handoffs/spike-8.md)? It ends in findings, and nothing under `src/` changes for it before a ruling of its own. A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
+V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. Beside that runs one spike, the eighth: [how can Dispatch's gRPC calls leave a copy of Fleet that hangs](handoffs/spike-8.md)? It ends in findings, and nothing under `src/` changes for it before a ruling of its own. A ninth spike has its handoff and waits for a yes to its run: [where did the work wait, which check found which fault, and which work that repeats rests on nothing written](handoffs/spike-9.md)? It measures this repo's own record, and changes nothing in how we work. A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
 ## Ledger
 
