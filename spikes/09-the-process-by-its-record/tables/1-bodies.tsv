@@ -1,0 +1,93 @@
+pull	kind	headings of its body, for a pass the three of the Summary	source	basis
+1	pass	Verified | Deviations | Spent against projected	pull 1 body	read
+2	handoff	none	pull 2 body	read
+3	pass	Verified | Deviations | Spent against projected	pull 3 body	read
+4	handoff	none	pull 4 body	read
+5	other	none	pull 5 body	read
+6	pass	Verified | Deviations | Spent against projected	pull 6 body	read
+7	other	none	pull 7 body	read
+8	other	none	pull 8 body	read
+9	handoff	none	pull 9 body	read
+10	handoff	What moves | What was checked | Spike 3's handoff	pull 10 body	read
+11	pass	Verified | Deviations | Spent against projected	pull 11 body	read
+12	handoff	none	pull 12 body	read
+13	pass	Verified | Deviations | Spent against projected	pull 13 body	read
+14	handoff	none	pull 14 body	read
+15	pass	Verified | Deviations | Spent against projected	pull 15 body	read
+16	handoff	none	pull 16 body	read
+17	pass	Verified | Deviations | Spent against projected	pull 17 body	read
+18	other	none	pull 18 body	read
+19	other	none	pull 19 body	read
+20	handoff	none	pull 20 body	read
+21	handoff	none	pull 21 body	read
+22	pass	Verified | Deviations | Spent against projected	pull 22 body	read
+23	model	New since Erik read the specs: Install a terminal | The names | What merging also rules | Checked | Finding, not filed | Skills log	pull 23 body	read
+24	pass	Verified | Deviations | Spent against projected	pull 24 body	read
+25	other	Checked	pull 25 body	read
+26	handoff	What the pass makes | What merging also rules | Checked | Newer versions	pull 26 body	read
+27	pass	Verified | Deviations | Spent against projected	pull 27 body	read
+28	handoff	What the pass makes | What merging also rules | Checked, in a cloud container on Linux	pull 28 body	read
+29	other	none	pull 29 body	read
+30	pass	Verified | Deviations | Spent against projected	pull 30 body	read
+31	handoff	What the pass makes | What merging also rules | Worth Erik's look | Checked, in a cloud container on Linux	pull 31 body	read
+32	pass	Verified | Deviations | Spent against projected	pull 32 body	read
+33	handoff	What the pass makes | What merging also rules | Worth Erik's look | A JasperFx gap, drafted and not filed | Checked, in a cloud container on Linux	pull 33 body	read
+34	pass	Verified | Deviations | Spent against projected	pull 34 body	read
+35	close	none	pull 35 body	read
+36	handoff	Erik ruled two choices on cards | What the pass makes | What merging also rules | Worth Erik's look | A gap in a JasperFx product, drafted and not filed | Checked, in a cloud container on Linux | Also here	pull 36 body	read
+37	pass	Verified | Deviations | Spent against projected	pull 37 body	read
+38	handoff	What the pass makes | Worth Erik's look | Added in the look-over | What merging also rules | A gap in Wolverine's docs, drafted and not filed | Checked, in a cloud container on Linux | Also here	pull 38 body	read
+39	pass	Verified | Deviations | Spent against projected	pull 39 body	read
+40	model	Where to look | Ruled on cards | What merging also rules | Checked | Not checked, or found	pull 40 body	read
+41	other	none	pull 41 body	read
+42	handoff	What the pass makes | Worth Erik's look | Changed in this pull request | What merging also rules | Checked, in a cloud container on Linux | Also found	pull 42 body	read
+43	pass	Verified | Deviations | Spent against projected	pull 43 body	read
+44	handoff	What the pass makes | Worth Erik's look | Changed in this pull request | What merging also rules | Checked	pull 44 body	read
+45	pass	Verified | Deviations | Spent against projected	pull 45 body	read
+46	handoff	What the pass makes | Worth Erik's look | Changed in this pull request | What merging also rules | Checked	pull 46 body	read
+47	handoff	What the EC decides, in plain words | What can still change after the merge | Worth Erik's look | Changed in this pull request | What merging also rules | Checked	pull 47 body	read
+48	pass	Verified | Deviations | Spent against projected	pull 48 body	read
+49	pass	Verified | Deviations | Spent against projected	pull 49 body	read
+50	handoff	What the pass makes | Worth Erik's look | Changed in this pull request | What merging also rules | Checked	pull 50 body	read
+51	handoff	What the pass makes | Worth Erik's look | Why it has a pull request of its own | What merging also rules | Checked	pull 51 body	read
+52	pass	Verified | Deviations | Spent against projected	pull 52 body	read
+53	close	none	pull 53 body	read
+54	handoff	What the merge rules | What was tried | Also in this pull request	pull 54 body	read
+55	pass	Verified | Deviations | Spent against projected	pull 55 body	read
+56	handoff	What the merge rules | What was tried | Also in here	pull 56 body	read
+57	pass	Verified | Deviations | Spent against projected	pull 57 body	read
+58	handoff	What the merge rules | What was tried | Changed by the look-over | Also in here	pull 58 body	read
+59	pass	Verified | Deviations | Spent against projected	pull 59 body	read
+60	handoff	none	pull 60 body	read
+61	pass	Verified | Deviations | Spent against projected	pull 61 body	read
+62	handoff	none	pull 62 body	read
+63	pass	Verified | Deviations | Spent against projected	pull 63 body	read
+64	handoff	none	pull 64 body	read
+65	pass	Verified | Deviations | Spent against projected	pull 65 body	read
+66	other	none	pull 66 body	read
+67	handoff	none	pull 67 body	read
+68	pass	Verified | Deviations | Spent against projected	pull 68 body	read
+69	handoff	none	pull 69 body	read
+70	pass	Verified | Deviations | Spent against projected	pull 70 body	read
+71	close	none	pull 71 body	read
+72	handoff	none	pull 72 body	read
+73	pass	Verified | Deviations | Spent against projected	pull 73 body	read
+74	handoff	none	pull 74 body	read
+75	pass	Verified | Deviations | Spent against projected	pull 75 body	read
+76	handoff	none	pull 76 body	read
+77	pass	Verified | Deviations | Spent against projected	pull 77 body	read
+78	close	none	pull 78 body	read
+79	other	What changes for CritterCabs | Checked, on Linux in the cloud | Docs	pull 79 body	read
+80	handoff	none	pull 80 body	read
+81	pass	Verified | Deviations | Spent against projected	pull 81 body	read
+82	handoff	none	pull 82 body	read
+83	pass	Verified | Deviations | Spent against projected	pull 83 body	read
+84	close	none	pull 84 body	read
+85	handoff	none	pull 85 body	read
+86	pass	Verified | Deviations | Spent against projected	pull 86 body	read
+87	handoff	none	pull 87 body	read
+88	pass	Verified | Deviations | Spent against projected	pull 88 body	read
+89	close	none	pull 89 body	read
+90	handoff	none	pull 90 body	read
+91	pass	Verified | Deviations | Spent against projected	pull 91 body	read
+92	handoff	none	pull 92 body	read

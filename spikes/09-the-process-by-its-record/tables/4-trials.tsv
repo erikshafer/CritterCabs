@@ -1,0 +1,39 @@
+handoff	faults planted	faults caught	note	source	basis
+box-1-pass-2	0	0	Facts and a small program only	docs/handoffs/box-1-pass-2.md:98	read
+box-1-pass-3	0	0	A small program only	docs/handoffs/box-1-pass-3.md:84	read
+box-1-pass-4	0	0	A small program only	docs/handoffs/box-1-pass-4.md:100	read
+box-1-pass-4-revised	0	0	A small program only	docs/handoffs/box-1-pass-4-revised.md:101	read
+box-1-pass-5	0	0	A trial of the simplest case	docs/handoffs/box-1-pass-5.md:87	read
+box-1-pass-6	0	0	One run of each measure	docs/handoffs/box-1-pass-6.md:98	read
+box-1-pass-7	0	0	A trial of each measure	docs/handoffs/box-1-pass-7.md:114	read
+box-1-pass-8	0	0	Carried out from its own text	docs/handoffs/box-1-pass-8.md:159	read
+box-1-pass-9	0	0	A trial of each measure	docs/handoffs/box-1-pass-9.md:109	read
+box-1-pass-10	0	0	Carried out from its own text	docs/handoffs/box-1-pass-10.md:199	read
+box-1-pass-11	14	14		docs/handoffs/box-1-pass-11.md:176	read
+box-1-pass-12	10	10		docs/handoffs/box-1-pass-12.md:145	read
+box-1-pass-13	13	11		docs/handoffs/box-1-pass-13.md:224	read
+box-2-pass-1	20	20		docs/handoffs/box-2-pass-1.md:441	read
+box-2-pass-2	18	17		docs/handoffs/box-2-pass-2.md:250	read
+box-2-pass-3	0	0	Carried out from its own text	docs/handoffs/box-2-pass-3.md:827	read
+box-2-pass-4	22	20		docs/handoffs/box-2-pass-4.md:327	read
+box-2-pass-5	21	20		docs/handoffs/box-2-pass-5.md:307	read
+box-2-pass-6	0	0	The eval command was tried in the look-over only	docs/handoffs/box-2-pass-6.md:97	read
+box-2-pass-7	8	8		docs/handoffs/box-2-pass-7.md:288	read
+box-2-pass-8	0	0	The planting command was tried, on Linux	docs/handoffs/box-2-pass-8.md:123	read
+box-3-pass-1	26	23		docs/handoffs/box-3-pass-1.md:362	read
+box-3-pass-2	36	31		docs/handoffs/box-3-pass-2.md:592	read
+box-3-pass-3	20	14		docs/handoffs/box-3-pass-3.md:359	read
+box-3-pass-4	52	47	Four more got past the first draft of the specs	docs/handoffs/box-3-pass-4.md:1102	read
+box-3-pass-5	115	110	Two more got past the first draft of the specs	docs/handoffs/box-3-pass-5.md:2358	read
+box-3-pass-6	25	23		docs/handoffs/box-3-pass-6.md:524	read
+box-3-pass-7	31	29		docs/handoffs/box-3-pass-7.md:907	read
+box-3-pass-8	36	35		docs/handoffs/box-3-pass-8.md:1128	read
+box-4-pass-1	32	32	The look-over put in three more, and none was caught	docs/handoffs/box-4-pass-1.md:1248	read
+box-4-pass-2	34	33		docs/handoffs/box-4-pass-2.md:1045	read
+box-4-pass-3	9	6		docs/handoffs/box-4-pass-3.md:622	read
+spike-7	0	0	A trial of each measure	docs/handoffs/spike-7.md:95	read
+box-5-pass-1	19	19	Four things named that no test holds	docs/handoffs/box-5-pass-1.md:709	read
+box-6-pass-1	2	2	Put into the services, not the new code	docs/handoffs/box-6-pass-1.md:251	read
+box-6-pass-2	10	10		docs/handoffs/box-6-pass-2.md:660	read
+spike-8	0	0	A trial of each measure	docs/handoffs/spike-8.md:98	read
+spike-9	0	0	Counts by a throwaway script	docs/handoffs/spike-9.md:88	read

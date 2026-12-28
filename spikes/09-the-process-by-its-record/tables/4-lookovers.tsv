@@ -1,0 +1,38 @@
+pull	what was looked over	what the record shows	source	basis
+4	handoff	found	pull 9 body	read
+16	handoff	found	pull 16 commit 2	worked out
+17	spike	found	pull 17 commit 6	read
+19	charter	found	pull 19 commit 4	read
+22	spike	found	pull 22 commit 7	read
+23	model	found	pull 23 commit 2	read
+38	handoff	found	pull 38 body	read
+40	model	found	pull 40 commit 3	read
+47	handoff	found	pull 47 body	read
+49	pass	found	docs/rulings/box-2.md:135	read
+51	handoff	found	pull 51 commit 3	read
+52	pass	found	pull 52 commit 5	read
+53	close	found	pull 53 commit 5	read
+55	pass	found	pull 55 commit 6	worked out
+56	handoff	found	docs/rulings/box-3.md:29	read
+58	handoff	found	pull 58 commit 2	read
+60	handoff	found	docs/rulings/box-3.md:73	read
+62	handoff	found	pull 62 commit 2	read
+62	handoff, second time	found	pull 62 commit 3	read
+65	pass	found	pull 65 commit 6	read
+68	pass	found	pull 68 commit 6	read
+70	pass	found	pull 70 commit 6	read
+71	close	found	pull 71 commit 3	read
+72	handoff	found	pull 72 commit 2	read
+73	pass	found	pull 73 commit 6	read
+74	handoff	found	pull 74 commit 2	read
+75	pass	found	pull 75 commit 6	read
+76	handoff	nothing	commit eae02dd	read
+77	pass	found	pull 77 commit 6	read
+78	close	found	pull 78 commit 3	read
+81	spike	found	pull 81 commit 6	read
+83	pass	found	pull 83 commit 6	worked out
+85	handoff	found	pull 85 commit 2	worked out
+86	pass	found	pull 86 commit 6	read
+88	pass	found	pull 88 commit 6	read
+90	handoff	found	pull 90 commit 2	read
+91	spike	found	pull 91 commit 6	read

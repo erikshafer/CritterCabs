@@ -1,0 +1,193 @@
+kind of work	how often	thing	how it stands	what the record shows	source	basis
+Card	95 rulings made on one	what starts it	Written	a decision	AGENTS.md:39	read
+Card	95 rulings made on one	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:39	worked out
+Card	95 rulings made on one	who does it	Written	the coordinator drafts it	AGENTS.md:10	read
+Card	95 rulings made on one	what it is done by	Written	a rule: one question, two to four options, the recommended one first	AGENTS.md:39	read
+Card	95 rulings made on one	what comes out, and its form	Written	a ruling. The card itself is not kept: 0 cards in the repo	docs/glossary.md:144	read
+Card	95 rulings made on one	what checks that	Missing	nothing checks a card before Erik reads it	AGENTS.md:39	worked out
+Card	95 rulings made on one	who says yes	Written	Erik	AGENTS.md:9	read
+Card	95 rulings made on one	where the unsettled goes	Written	parked items go to the cut list	AGENTS.md:22	read
+Modelling session	2 chapters	what starts it	By habit	2 of 2 came after a box's goal or the charter was ruled	docs/state.md:23	worked out
+Modelling session	2 chapters	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	docs/glossary.md:108	worked out
+Modelling session	2 chapters	who does it	By habit	2 of 2 by a thread with Erik's cards	pull 40 body	worked out
+Modelling session	2 chapters	what it is done by	Missing	no skill, no script and no rule of its own	docs/glossary.md:108	worked out
+Modelling session	2 chapters	what comes out, and its form	Written	a board file and the canvas	AGENTS.md:20	read
+Modelling session	2 chapters	what checks that	Written	an expert review before the merge	AGENTS.md:46	read
+Modelling session	2 chapters	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
+Modelling session	2 chapters	where the unsettled goes	By habit	2 of 2 into the open items or the state page	pull 40 body	worked out
+Declaration of a chapter	2	what starts it	By habit	2 of 2 right after the model merged	docs/handoffs/box-2-pass-3.md:3	worked out
+Declaration of a chapter	2	what it is given	Written	the board file and a frozen handoff	docs/event-model/README.md:13	read
+Declaration of a chapter	2	who does it	Written	an implementing thread	AGENTS.md:11	read
+Declaration of a chapter	2	what it is done by	Written	the import command, then fixes by hand	docs/event-model/README.md:13	read
+Declaration of a chapter	2	what comes out, and its form	Written	pending specs in code	docs/glossary.md:46	read
+Declaration of a chapter	2	what checks that	Written	the audit test, and CI	docs/glossary.md:11	read
+Declaration of a chapter	2	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
+Declaration of a chapter	2	where the unsettled goes	Written	the report's Context	docs/handoffs/template.md:100	read
+Draft of a handoff	39	what starts it	By habit	39 of 39 name what they came after in their third line	docs/handoffs/template.md:9	worked out
+Draft of a handoff	39	what it is given	By habit	rulings, open items and a base commit, named in Context	docs/handoffs/template.md:44	worked out
+Draft of a handoff	39	who does it	Written	the coordinator, in a thread	AGENTS.md:10	read
+Draft of a handoff	39	what it is done by	Written	the template	docs/handoffs/template.md:1	read
+Draft of a handoff	39	what comes out, and its form	Written	one file with fixed headings	docs/handoffs/template.md:3	read
+Draft of a handoff	39	what checks that	Written	handoff-lint, and a trial by habit	.claude/skills/handoff-lint/SKILL.md:3	read
+Draft of a handoff	39	who says yes	Written	Erik, by the merge that freezes it	docs/glossary.md:68	read
+Draft of a handoff	39	where the unsettled goes	By habit	Not in this pass, under Context	docs/handoffs/template.md:45	worked out
+Trial of a handoff	38 of 39 handoffs	what starts it	By habit	38 of 39 say what was tried before the freeze	docs/handoffs/template.md:46	worked out
+Trial of a handoff	38 of 39 handoffs	what it is given	By habit	the draft, in a cloud container on Linux since box 1, pass 4	docs/handoffs/box-3-pass-8.md:1131	worked out
+Trial of a handoff	38 of 39 handoffs	who does it	By habit	the thread that wrote the draft, so its own author	docs/handoffs/box-3-pass-8.md:1134	worked out
+Trial of a handoff	38 of 39 handoffs	what it is done by	Missing	no skill, no script and no rule. Planted faults are written anew each time, for 22 handoffs	docs/handoffs/box-3-pass-8.md:1128	worked out
+Trial of a handoff	38 of 39 handoffs	what comes out, and its form	By habit	lines under Context, in no fixed form	docs/handoffs/template.md:46	worked out
+Trial of a handoff	38 of 39 handoffs	what checks that	Missing	nothing: the numbers are not run again	docs/handoffs/box-3-pass-2-report.md:44	worked out
+Trial of a handoff	38 of 39 handoffs	who says yes	Missing	no yes is asked for a trial	AGENTS.md:40	worked out
+Trial of a handoff	38 of 39 handoffs	where the unsettled goes	By habit	faults that no spec catches are named in Context, some as open items	docs/handoffs/box-4-pass-1.md:1248	worked out
+Lint	61 logged runs	what starts it	Written	a draft, a placed pass or a look-over	.claude/skills/handoff-lint/SKILL.md:3	read
+Lint	61 logged runs	what it is given	Written	the handoff, its base and the pass's commit	.claude/skills/handoff-lint/SKILL.md:4	read
+Lint	61 logged runs	who does it	Written	the drafting thread, the pass or the look-over	AGENTS.md:82	read
+Lint	61 logged runs	what it is done by	Written	a skill with its script	.claude/skills/handoff-lint/SKILL.md:1	read
+Lint	61 logged runs	what comes out, and its form	Written	findings and an exit code	.claude/skills/handoff-lint/SKILL.md:12	read
+Lint	61 logged runs	what checks that	Written	an EC, an eval set and a harness, kept in CritterCards	docs/skills/triage.md:7	read
+Lint	61 logged runs	who says yes	Missing	none is needed	.claude/skills/handoff-lint/SKILL.md:12	worked out
+Lint	61 logged runs	where the unsettled goes	Written	a known finding stays by Erik's ruling	docs/glossary.md:94	read
+Freeze	39	what starts it	Written	the merge of the handoff's pull request	docs/glossary.md:68	read
+Freeze	39	what it is given	Written	the pull request	docs/glossary.md:68	read
+Freeze	39	who does it	Written	the look-over thread merges, or Erik	AGENTS.md:57	read
+Freeze	39	what it is done by	Written	a rule	AGENTS.md:57	read
+Freeze	39	what comes out, and its form	Written	a commit on main, and the rulings it proposes	docs/glossary.md:13	read
+Freeze	39	what checks that	By habit	a look-over, which left a trace on 14 of 38 handoff pull requests	tables/4-lookovers.tsv	worked out
+Freeze	39	who says yes	Written	Erik	AGENTS.md:57	read
+Freeze	39	where the unsettled goes	Written	a revised handoff is a new file	docs/handoffs/template.md:9	read
+Pass	37	what starts it	Written	a frozen handoff	AGENTS.md:11	read
+Pass	37	what it is given	Written	the handoff	AGENTS.md:11	read
+Pass	37	who does it	Written	an implementing thread	AGENTS.md:11	read
+Pass	37	what it is done by	Written	the handoff	docs/glossary.md:118	read
+Pass	37	what comes out, and its form	Written	a branch, a pull request and a report	AGENTS.md:11	read
+Pass	37	what checks that	Written	the handoff's checks, CI, a look-over	docs/glossary.md:100	read
+Pass	37	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
+Pass	37	where the unsettled goes	Written	the report's Context and Deviations	docs/glossary.md:137	read
+Edits placed by a script	24 of 37 passes	what starts it	By habit	24 reports name one as a deviation	docs/handoffs/box-1-pass-10-report.md:348	worked out
+Edits placed by a script	24 of 37 passes	what it is given	By habit	the lines under an Edits heading of the handoff	docs/handoffs/box-1-pass-10-report.md:348	worked out
+Edits placed by a script	24 of 37 passes	who does it	By habit	the pass	docs/handoffs/box-1-pass-10-report.md:348	worked out
+Edits placed by a script	24 of 37 passes	what it is done by	Missing	a throwaway script each time, kept outside the repo. The awk line covers whole files only	docs/handoffs/box-4-pass-3-report.md:506	worked out
+Edits placed by a script	24 of 37 passes	what comes out, and its form	Written	files with the handoff's hashes	docs/handoffs/template.md:30	read
+Edits placed by a script	24 of 37 passes	what checks that	Written	the hash check, and handoff-lint	docs/handoffs/template.md:30	read
+Edits placed by a script	24 of 37 passes	who says yes	Written	the frozen handoff is the yes	AGENTS.md:57	read
+Edits placed by a script	24 of 37 passes	where the unsettled goes	Written	a numbered deviation	docs/glossary.md:47	read
+Report	37	what starts it	Written	the pass	AGENTS.md:11	read
+Report	37	what it is given	Written	the report skeleton	docs/glossary.md:138	read
+Report	37	who does it	Written	the implementing thread	AGENTS.md:11	read
+Report	37	what it is done by	Written	the template	docs/handoffs/template.md:69	read
+Report	37	what comes out, and its form	Written	one file with ten fixed headings, in 37 of 37	docs/handoffs/template.md:69	read
+Report	37	what checks that	Written	the look-over	docs/handoffs/template.md:27	read
+Report	37	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
+Report	37	where the unsettled goes	Missing	nothing says where a report's finding goes next	docs/glossary.md:62	worked out
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	what starts it	Written	the handoff names the skills	AGENTS.md:77	read
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	what it is given	Written	the frozen code, once placed	AGENTS.md:77	read
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	who does it	Written	the pass, on Erik's PC	AGENTS.md:77	read
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	what it is done by	Written	the named skills	AGENTS.md:77	read
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	what comes out, and its form	Written	rows in a skills log, and own words under Context	AGENTS.md:78	read
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	what checks that	Missing	nothing: what it found is kept privately	AGENTS.md:80	worked out
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	who says yes	Missing	none is needed, since it changes no file	AGENTS.md:77	worked out
+Review with the JasperFx AI skills	33 of 37 passes, by their logs	where the unsettled goes	Written	to Erik in the thread	AGENTS.md:80	read
+Look-over	36 pull requests with a trace	what starts it	Written	a finished pass	docs/glossary.md:100	read
+Look-over	36 pull requests with a trace	what it is given	Written	the handoff's Done when	docs/glossary.md:100	read
+Look-over	36 pull requests with a trace	who does it	Written	a thread the coordinator starts	docs/glossary.md:101	read
+Look-over	36 pull requests with a trace	what it is done by	Written	a glossary entry of two sentences. No skill, no script and no EC	docs/glossary.md:100	read
+Look-over	36 pull requests with a trace	what comes out, and its form	Written	merge or hold. No verdict is kept, and what is kept has no form: a commit, a line in a body, a line in a commit message or a ruling	docs/glossary.md:100	read
+Look-over	36 pull requests with a trace	what checks that	Missing	nothing checks a look-over	docs/glossary.md:100	worked out
+Look-over	36 pull requests with a trace	who says yes	Written	Erik, for the merge	AGENTS.md:57	read
+Look-over	36 pull requests with a trace	where the unsettled goes	By habit	open items or a mend on the same branch	tables/4-lookovers.tsv	worked out
+Merge	93 commits on main	what starts it	Written	a merge verdict and Erik's yes	AGENTS.md:57	read
+Merge	93 commits on main	what it is given	Written	the pull request, by its number	AGENTS.md:57	read
+Merge	93 commits on main	who does it	Written	the look-over thread, or Erik	AGENTS.md:57	read
+Merge	93 commits on main	what it is done by	Written	a rule: squash merges only	AGENTS.md:58	read
+Merge	93 commits on main	what comes out, and its form	Written	one commit on main. Its message has no written form	AGENTS.md:58	read
+Merge	93 commits on main	what checks that	Missing	nothing checks the message, and one at BASE has a line that the rules leave out	AGENTS.md:59	worked out
+Merge	93 commits on main	who says yes	Written	Erik	AGENTS.md:57	read
+Merge	93 commits on main	where the unsettled goes	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:57	worked out
+Expert review of a model	2	what starts it	Written	a chapter's model before its merge	AGENTS.md:46	read
+Expert review of a model	2	what it is given	Written	a folder, a subject and a commit	.claude/skills/expert-review/SKILL.md:4	read
+Expert review of a model	2	who does it	Written	a new thread that had no part in the work	AGENTS.md:47	read
+Expert review of a model	2	what it is done by	Written	the skill. Both reviews of a model came before it was built	.claude/skills/expert-review/SKILL.md:1	read
+Expert review of a model	2	what comes out, and its form	Written	a report in a fixed form. None is kept in the repo	.claude/skills/expert-review/SKILL.md:96	read
+Expert review of a model	2	what checks that	Written	an EC and four cases. No harness beside the eval command	docs/skills/expert-review/ec.md:1	read
+Expert review of a model	2	who says yes	Written	Erik, on at most one card	AGENTS.md:47	read
+Expert review of a model	2	where the unsettled goes	By habit	rulings and open items	docs/rulings/box-2.md:90	worked out
+Expert review of a box	5	what starts it	Written	a box's close	AGENTS.md:46	read
+Expert review of a box	5	what it is given	Written	a folder, a subject and a commit	.claude/skills/expert-review/SKILL.md:4	read
+Expert review of a box	5	who does it	Written	a new thread that had no part in the work	AGENTS.md:47	read
+Expert review of a box	5	what it is done by	Written	the skill, with the points on it in the open items	AGENTS.md:48	read
+Expert review of a box	5	what comes out, and its form	Written	a report in a fixed form. None is kept in the repo	.claude/skills/expert-review/SKILL.md:96	read
+Expert review of a box	5	what checks that	Missing	no case of the skill is a box: all four are a model	.claude/skills/expert-review/evals/README.md:5	worked out
+Expert review of a box	5	who says yes	Written	Erik, on at most one card	AGENTS.md:47	read
+Expert review of a box	5	where the unsettled goes	By habit	5 of 5 in the open items	docs/open-items.md:123	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	what starts it	Missing	no rule asks for one	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	who does it	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	what it is done by	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	what comes out, and its form	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	what checks that	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	who says yes	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Expert check of a plan before its freeze	0 of 39 handoffs	where the unsettled goes	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:46	worked out
+Retrospective	6	what starts it	By habit	6 of 6 at a box's close	AGENTS.md:26	worked out
+Retrospective	6	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	docs/glossary.md:140	worked out
+Retrospective	6	who does it	By habit	the coordinator, with Erik in chat	docs/glossary.md:140	worked out
+Retrospective	6	what it is done by	Missing	no skill, no template and no script	docs/glossary.md:140	worked out
+Retrospective	6	what comes out, and its form	Written	one file under docs/retros/. Its form is not written	docs/glossary.md:140	read
+Retrospective	6	what checks that	By habit	a look-over, which corrected 3 of 6	tables/4-lookovers.tsv	worked out
+Retrospective	6	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
+Retrospective	6	where the unsettled goes	Missing	no rule says where its loose ends go	docs/glossary.md:140	worked out
+Close of a box	6	what starts it	By habit	the box's sessions are spent or its good states met	docs/glossary.md:69	worked out
+Close of a box	6	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	docs/glossary.md:16	worked out
+Close of a box	6	who does it	By habit	a thread of the coordinator's	pull 89 body	worked out
+Close of a box	6	what it is done by	Missing	no skill and no list of steps	docs/glossary.md:16	worked out
+Close of a box	6	what comes out, and its form	By habit	6 of 6 have one pull request with a retrospective and rulings, and 5 of 6 with open items	pull 89 body	worked out
+Close of a box	6	what checks that	Written	an expert review	AGENTS.md:46	read
+Close of a box	6	who says yes	Written	Erik, on cards	docs/rulings/box-6.md:1	read
+Close of a box	6	where the unsettled goes	Written	the open items	AGENTS.md:18	read
+Spike	9 with this one	what starts it	Written	a question that the model or a handoff needs	spikes/README.md:3	read
+Spike	9 with this one	what it is given	Written	a frozen handoff with the question and the measures	spikes/README.md:9	read
+Spike	9 with this one	who does it	Written	an implementing thread	AGENTS.md:11	read
+Spike	9 with this one	what it is done by	Written	the handoff and the rules for spikes	spikes/README.md:5	read
+Spike	9 with this one	what comes out, and its form	Written	FINDINGS.md with seven parts, in 8 of 8	spikes/README.md:13	read
+Spike	9 with this one	what checks that	By habit	a look-over, which left a trace on 4 of 8	tables/4-lookovers.tsv	worked out
+Spike	9 with this one	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
+Spike	9 with this one	where the unsettled goes	Written	For the model and For JasperFx	spikes/README.md:19	read
+Open item	86 at BASE	what starts it	Missing	nothing says who adds one, or when	docs/glossary.md:116	worked out
+Open item	86 at BASE	what it is given	Written	the moment it comes due	docs/glossary.md:116	read
+Open item	86 at BASE	who does it	By habit	passes by their handoff, look-overs, closes and spikes	pull 65 commit 6	worked out
+Open item	86 at BASE	what it is done by	Written	one file, in groups by moment	docs/open-items.md:3	read
+Open item	86 at BASE	what comes out, and its form	Written	a list line or a table row with a trigger	docs/open-items.md:98	read
+Open item	86 at BASE	what checks that	Missing	nothing checks whether a trigger has come	docs/open-items.md:5	worked out
+Open item	86 at BASE	who says yes	Missing	no yes is asked to add one	docs/open-items.md:3	worked out
+Open item	86 at BASE	where the unsettled goes	Written	it leaves when a ruling, a spec or a note settles it	docs/open-items.md:3	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	what starts it	Written	a bug or a gap found	AGENTS.md:63	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	what it is given	Written	a small repro	AGENTS.md:64	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	who does it	Written	whoever finds it	AGENTS.md:63	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	what it is done by	Written	a rule. No template for its text	AGENTS.md:64	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	what comes out, and its form	Written	a draft and a repro. Drafts stand in findings notes, handoffs, research notes and reports	docs/open-items.md:124	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	what checks that	By habit	2 of 2 early drafts were checked by a second thread	pull 5 commit 2	worked out
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	who says yes	Written	Erik, before it is opened	AGENTS.md:64	read
+Drafted issue on a JasperFx product	in 8 of 8 findings notes	where the unsettled goes	Written	one open item	docs/open-items.md:124	read
+Move of a pin	3 pull requests of its own, 10, 29 and 79	what starts it	By habit	a new release, or a package that a pass needs	pull 79 body	worked out
+Move of a pin	3 pull requests of its own, 10, 29 and 79	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	AGENTS.md:53	worked out
+Move of a pin	3 pull requests of its own, 10, 29 and 79	who does it	By habit	a thread, or a pass whose handoff names the pin	pull 29 body	worked out
+Move of a pin	3 pull requests of its own, 10, 29 and 79	what it is done by	Written	a rule. The check on NuGet is by hand	AGENTS.md:53	read
+Move of a pin	3 pull requests of its own, 10, 29 and 79	what comes out, and its form	Written	a line in Directory.Packages.props	AGENTS.md:52	read
+Move of a pin	3 pull requests of its own, 10, 29 and 79	what checks that	Written	the check on NuGet, and CI	docs/handoffs/template.md:32	read
+Move of a pin	3 pull requests of its own, 10, 29 and 79	who says yes	Written	Erik, as a ruled step	docs/glossary.md:143	read
+Move of a pin	3 pull requests of its own, 10, 29 and 79	where the unsettled goes	Written	an open item for the next one	docs/open-items.md:137	read
+Check of the canvas against the board files	at least 5	what starts it	By habit	after a change to either	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	who does it	By habit	the thread that made the change	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	what it is done by	Missing	a throwaway script each time	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	what comes out, and its form	By habit	a number in an open item	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	what checks that	Missing	nothing in the repo says it, and no file or pull request shows it	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	who says yes	Missing	none is needed	docs/open-items.md:136	worked out
+Check of the canvas against the board files	at least 5	where the unsettled goes	Written	the same open item	docs/open-items.md:136	read
+Eval run of a skill	30 runs in 15 folders	what starts it	Written	a frozen handoff	docs/handoffs/box-2-pass-6.md:3	read
+Eval run of a skill	30 runs in 15 folders	what it is given	Written	a case with its files and graders	docs/glossary.md:22	read
+Eval run of a skill	30 runs in 15 folders	who does it	Written	the pass, on Erik's plan	.claude/skills/expert-review/evals/README.md:33	read
+Eval run of a skill	30 runs in 15 folders	what it is done by	Written	claude plugin eval	.claude/skills/expert-review/evals/README.md:36	read
+Eval run of a skill	30 runs in 15 folders	what comes out, and its form	Written	a results folder, kept in Erik's clone only	.claude/skills/expert-review/evals/.gitignore:1	read
+Eval run of a skill	30 runs in 15 folders	what checks that	Written	graders, and a judge	docs/glossary.md:70	read
+Eval run of a skill	30 runs in 15 folders	who says yes	Written	Erik, by a cap in dollars	docs/rulings/box-2.md:149	read
+Eval run of a skill	30 runs in 15 folders	where the unsettled goes	Written	one open item on the skill	docs/open-items.md:123	read
