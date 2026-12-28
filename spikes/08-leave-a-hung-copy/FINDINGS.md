@@ -99,7 +99,7 @@ dotnet run --project spikes/08-leave-a-hung-copy/Run
 
 - **With the leader standing still, no way helped.** Of 115 offers 90 went to cabs in the copy that stood still, up to ten to one cab. In Beside's first repeat it was 15 of 15, and no cab recorded an offer for 26.9 seconds, though Dispatch had an answer to every question.
 - **The slots of a copy that isn't the leader** went to the other after 5 or 6 seconds. The leader's stayed.
-- **Beside's 32.5 seconds** are one ride. No question of that time went without an answer, so it most likely heard "no cab" and looked again. I didn't trace it.
+- **Beside's 32.5 seconds** are one ride. No question of that time went without an answer, so it most likely heard "no cab" and looked again. I didn't trace it. The look-over did, in a run of its own on Linux with the same wait: Fleet had answered at once that no cab was free, since each of the six cabs without a ride had an open offer.
 - **Over each whole run** no cab recorded an offer twice, there was no dead letter, and the simulator said "All is well". A "never" in a line is a ride that got no offer at all; the simulator's customers sometimes cancel, but I didn't look into each.
 - Today never had its connection at the leader, in either repeat, so that pair is not measured.
 
@@ -359,7 +359,7 @@ The other ways are worse. Ping leaves only a copy that doesn't answer pings, and
 
 Nothing changes until Erik rules on it. This is what the measurements support.
 
-**Beside, for the client for Fleet.** In `Calls.cs` it is one changed line and about 120 new ones, two classes, in `company/beside.patch`. Redial is about 90 and Ping about 35. When Fleet is only slow, it does twice the work and loses nothing, as long as Fleet lets go of calls that are broken off. Fleet's handlers for these calls do hand the call's token on to Marten for what they read, so they should. That was read and not measured against PostgreSQL. A limit on the number of tries, which would cap the harm, was not tried.
+**Beside, for the client for Fleet.** In `Calls.cs` it is one changed line and about 120 new ones, two classes, in `company/beside.patch`. Redial is about 90 and Ping about 35. When Fleet is only slow, it does twice the work and loses nothing, as long as Fleet lets go of calls that are broken off. Fleet's handlers for these calls do hand the call's token on to Marten for what they read, so they should. That was read, and the look-over then put PostgreSQL in the stand-in's place, once each: Beside lost none of 200 calls when the small Fleet handed the token on, and 162 when it didn't. Fleet itself was not overloaded. A limit on the number of tries, which would cap the harm, was not tried.
 
 **What Beside does to the four calls,** from reading `src/` and not from a run:
 
@@ -380,7 +380,7 @@ So only a late `OfferRide` can be seen. It is the case that `docs/open-items.md`
 
 ## For JasperFx
 
-Two drafted, both on the docs, and none opened. On 2026-12-28 a search of the open and closed issues and pull requests of JasperFx/wolverine found neither, and the page says the same on `main`, at `209baa3`. The repros ran on 7.4.3 only. Each runs by itself in `repro/`, with `dotnet run --file <name>`. The leader that keeps its lock is an older find, and nothing about it is drafted here.
+Two drafted, both on the docs, and none opened. On 2026-12-28 a search of the open and closed issues and pull requests of JasperFx/wolverine found neither, and the page says the same on `main`, at `209baa3`. The nearest is [#7055](https://github.com/JasperFx/wolverine/issues/7055), from spike 7, which has brought pings to the page on streams there. The repros ran on 7.4.3, and in the look-over on that `main` too, with the same output. Each runs by itself in `repro/`, with `dotnet run --file <name>`. The leader that keeps its lock is an older find, and nothing about it is drafted here.
 
 ### 1. JasperFx/wolverine: docs: a retry below the typed gRPC client doesn't get fresh headers
 
@@ -401,9 +401,9 @@ try 2: the context's correlation id is "after the first try", and the call's hea
 
 > A typed client keeps one HTTP/2 connection for as long as it lasts. When the server at its other end hangs, with its process still there, every call runs into its deadline, and the client never tries another connection, also when a proxy has a second, healthy server behind the same address. A message with a retry rule then goes back to the hung server each time.
 >
-> This is how .NET's HTTP client works and not a bug of Wolverine's. But between two Wolverine services it stops every message that makes a call, and `docs/guide/grpc/client.md` says nothing of it. Keep-alive pings help only when the whole process hangs, and not when its handlers do.
+> This is how .NET's HTTP client works and not a bug of Wolverine's. But between two Wolverine services it stops every message that makes a call, and `docs/guide/grpc/client.md` says nothing of it. Since #7055, `streaming.md` on `main` says how to turn on keep-alive pings for a stream that stays open. A client that makes ordinary calls needs them too, and they help only when the whole process hangs, and not when its handlers do.
 >
-> Suggested: a short section that says so, shows `KeepAlivePingDelay` and `KeepAlivePingTimeout` on a `SocketsHttpHandler`, and says what they don't catch.
+> Suggested: a short section in `client.md` that says so, links to the pings in `streaming.md`, shows how a typed client gets them (a `SocketsHttpHandler` by `HttpClientBuilder.ConfigurePrimaryHttpMessageHandler`), and says what they don't catch.
 >
 > Repro: `hung-server.cs`. Its server never answers on a client's first connection, and would on any other.
 

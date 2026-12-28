@@ -41,9 +41,10 @@ static async Task CallAsync(string what, HttpMessageHandler handler)
     Console.WriteLine($"The client {what}:");
     for (var call = 1; call <= 5; call++)
     {
+        using var scope = caller.Services.CreateScope(); // As a handler has. On Wolverine's main the client needs one
         try
         {
-            var answer = await caller.Services.GetRequiredService<FleetCalls.FleetCallsClient>().AskAsync(new Question { Number = call }, deadline: DateTime.UtcNow.AddSeconds(2));
+            var answer = await scope.ServiceProvider.GetRequiredService<FleetCalls.FleetCallsClient>().AskAsync(new Question { Number = call }, deadline: DateTime.UtcNow.AddSeconds(2));
             Console.WriteLine($"  call {call}: answered over {answer.Copy}");
         }
         catch (Exception e)
