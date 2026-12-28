@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package crittercabs;
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "CritterCabs.Contracts";
+
+// What a cab's terminal asks of Fleet. An id is a GUID, written as text
+service TerminalCalls {
+  // The screen of one cab as it stands, at once, and again whenever it changes. Each is the whole screen, so a terminal that was
+  // away has missed nothing it needs. The call ends when either side ends it, and the terminal then calls again, also when it
+  // ended without an error. A cab that Fleet doesn't know is answered with NOT_FOUND.
+  //
+  // Nothing comes while nothing changes, so a dead connection looks the same as a quiet one. A terminal needs HTTP/2 pings to
+  // tell. And since the first screen comes at once, one that has none after 2 seconds calls again, over a new connection
+  rpc WatchScreen (ScreenWanted) returns (stream ScreenShown);
+}
+
+message ScreenWanted {
+  string cab_id = 1;
+}
+
+message ScreenShown {
+  // "Off shift", "Free", "Offer", "Waiting", "On the way" or "On board"
+  string status = 1;
+
+  // Set only while the driver can answer the offer
+  optional string offer_id = 2;
+  optional string ride_id = 3;
+
+  // Where the ride starts, wherever the cab is
+  optional string zone = 4;
+
+  // Where the customer waits. Set only once the ride is the cab's
+  optional string address = 5;
+
+  // The offer is over at this very second, by Fleet's clock, and the next screen says so
+  google.protobuf.Timestamp holds_until = 6;
+
+  // Why the ride is gone, such as "Too late" or "Customer cancelled"
+  optional string notice = 7;
+}
