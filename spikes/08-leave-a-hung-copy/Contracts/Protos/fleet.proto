@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package spike08;
+
+option csharp_namespace = "Spike08";
+
+// The one call that the small Fleet takes. It stands for any of the four in src/CritterCabs.Contracts/Protos/fleet.proto
+service FleetCalls {
+  rpc Ask (Question) returns (Answer);
+}
+
+message Question {
+  // The call's number. A second try has the number of the first. 0 is the relay, asking whether the copy is well
+  int32 number = 1;
+}
+
+message Answer {
+  // The copy that answered
+  string copy = 1;
+}
