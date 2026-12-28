@@ -81,6 +81,19 @@ public class EveryCall(FleetHost fleet)
         await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
     }
 
+    [Test]
+    [Arguments("")]
+    [Arguments("12")]
+    public async Task A_terminal_whose_cab_s_id_can_t_be_read_is_refused(string cab)
+    {
+        using var stream = fleet.Watch(cab);
+
+        var refusal = await Assert.That(async () => { await stream.NextAsync(TimeSpan.FromSeconds(3)); }).Throws<RpcException>();
+
+        await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
+        await Assert.That(refusal.Status.Detail).IsEqualTo($"\"{cab}\" is not an id");
+    }
+
     // A time that no clock gives. A call from another program can hold one
     private static Timestamp? Time(string kind) => kind switch { "" => null, "broken" => new Timestamp { Nanos = -1 }, _ => new Timestamp() };
 }

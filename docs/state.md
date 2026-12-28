@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 5: two sessions at most, none spent, and the first after v1. **Its goal: a driver's terminal shows each offer as soon as the cab has it, over an open gRPC stream, also after a copy of Fleet dies.** One session is planned. The second is spare, for what the reviews find.
+Box 5: two sessions at most, one spent, and the first after v1. **Its goal: a driver's terminal shows each offer as soon as the cab has it, over an open gRPC stream, also after a copy of Fleet dies.** One session is planned. The second is spare, for what the reviews find.
 
 V1 is finished. Box 4, its last, closed on 2026-12-27 with its deliverable met and all three sessions spent: a driver can say no, a ride can be cancelled, and a cab goes on with its ride when the copy of Fleet that holds it dies.
 
@@ -14,7 +14,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each ha
 
 ## Plan: box 5's good state
 
-1. The live screen: Fleet pushes the driver's screen to the terminal over an open stream, and a test kills a copy of Fleet while twelve terminals watch.
+1. The live screen: Fleet pushes the driver's screen to the terminal over an open stream, and a test kills a copy of Fleet while twelve terminals watch. Met on 2026-12-27.
 
 The box closes with an expert review and a retrospective.
 
@@ -51,6 +51,7 @@ The seventh spike ran beside it on 2026-12-27: [Fleet can push each offer to a d
 | 4 | 1 | 2026-12-27 | One more slice of the ride, Decline an offer, built with its 11 specs green, and ten more in six other slices, one of them in chapter 1: good state 1 |
 | 4 | 2 | 2026-12-27 | The last slice of the ride, Cancel a ride, built with its 13 specs green, and four more in three slices of Fleet, two of them in chapter 1. V1 meets its exit: good state 2 |
 | 4 | 3 | 2026-12-27 | Two copies of Fleet, started by the one command. When one is killed, the other goes on with its cabs and their rides after about 5 seconds, and a test shows it: good state 3 |
+| 5 | 1 | 2026-12-27 | The live screen: Fleet pushes the driver's screen to the terminal over an open gRPC stream, also after a copy of Fleet dies, with four more specs green in See the terminal: good state 1 |
 
 ## Slice stages
 
@@ -63,7 +64,7 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | 2, a ride | Find a free cab, in Fleet | Green, 25 specs |
 | 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 34 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
-| 2, a ride | See the terminal, in Fleet | Green, 16 specs. Four more are handed off |
+| 2, a ride | See the terminal, in Fleet | Green, 20 specs |
 | 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 19 specs |
 | 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Green, 16 specs |
 | 2, a ride | Decline an offer, in Fleet | Green, 12 specs |
