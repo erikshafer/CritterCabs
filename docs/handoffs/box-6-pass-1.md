@@ -179,14 +179,14 @@ tests/CritterCabs.EndToEnd.Specs/WholeCompany.cs
 ```text
 cf480a3faadf78f737baac78a91c8708fe60f412c25de130d6e970e310e1751d  src/CritterCabs.Simulator/CritterCabs.Simulator.csproj
 9290ca2b04c42aea5b41812d82495f9b1d113592c2dfacc62bfc136fd0866392  src/CritterCabs.Simulator/Program.cs
-e043371a3ac2b9bfd702379c8c4ccd6d07ea6e3f39ad457fbcd9edd908cb80eb  src/CritterCabs.Simulator/Day.cs
+86f78fec34b925e4a12c7cba1c015e775edeb20d197f7f86452c4d8e66a2a2ef  src/CritterCabs.Simulator/Day.cs
 5bce983a73b4c8593fc22e13d6bcc2e21033415854632c8c2e83fadefb305b03  src/CritterCabs.Simulator/Driver.cs
 e7066d809236ab83ca3c0e301bdcddcfccc012f451ad0125108de4a7ceb99cf0  src/CritterCabs.Simulator/Terminal.cs
 a82029517f19fa50c547fda0aeb14513196c0e59c1e082876ada1a259775c7bf  src/CritterCabs.Simulator/Customer.cs
 a706d371bcc837a7ad5c24107923bd17f890601b1b6fb6078d68cf43e35a4354  src/CritterCabs.Simulator/Company.cs
 bad47df05b19c80899f60c8f46451a17fa53eb6fab0eb304920b4eb9eb197e33  src/CritterCabs.Simulator/Chance.cs
 227f0c36df91cc58925c66d929f6956ced0507c52ce6aee9206ef1f670d3f60b  src/CritterCabs.Simulator/Tally.cs
-0571c4929372fb755235af362f07cdcf70fb557e0e9f90520ef1ee80882493ae  tests/CritterCabs.EndToEnd.Specs/SimulatedDay.cs
+311ccf4f8b39813c97bc3f0efe3a5632086c03e291d75cc09ed547df2b8a31b8  tests/CritterCabs.EndToEnd.Specs/SimulatedDay.cs
 2f27c4e23a1e0b405ea1da25f44f7f9b5e7c6c0dde4e32d93624de290f014666  CritterCabs.slnx
 fe20bb1e1e68984eb92e50050217e39dc68f3686cd9bda52b86b3caa375e0c93  src/CritterCabs.AppHost/Program.cs
 b78af9ddc7947f251cb61322aef553c80affd38642e56d628020619ca66a720b  src/CritterCabs.ServiceDefaults/Defaults.cs
@@ -203,7 +203,7 @@ git diff -U0 BASE...HEAD -- AGENTS.md README.md docs/open-items.md docs/state.md
 5. `dotnet test --solution CritterCabs.slnx` exits 0, and its summary says `total: 385`, `failed: 0`, `succeeded: 385` and `skipped: 0`. The 385 are the 255 specs, and 130 tests, of which one is new. Send its output to a file outside the repo. The report gives the summary.
 6. `dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- docs/handoffs/box-6-pass-1.md --base BASE --against HEAD` exits 0. A line for each of the 14 files in check 2 says `same at` the commit and the path, and its last line says `No findings.`
 7. `git status --porcelain` prints nothing.
-8. The simulator starts from the dashboard on Erik's PC. Run `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, open the dashboard's address, and press Start at `simulator`. If the pass can't press it, ask Erik in the thread to. After about two minutes, in its log on the dashboard, the last line says `All is well: every ride has ended, and every driver is home`. The report gives the last lines, from the one with the number of rides on. Then stop the AppHost with Ctrl+C.
+8. The simulator starts from the dashboard on Erik's PC. Run `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, open the dashboard's address, and press Start at `simulator`. If the pass can't press it, `dotnet tool exec Aspire.Cli@17.0.2 --yes -- resource simulator start --non-interactive --nologo` at the repo root does the same. That is no deviation, and the report says which it was. After about two minutes, in its log on the dashboard, the last line says `All is well: every ride has ended, and every driver is home`. The report gives the last lines, from the one with the number of rides on. Then stop the AppHost with Ctrl+C.
 9. The CI workflow ran on the pull request, and its check passed. The report names the run at the last commit pushed before its Summary was written, since a report cannot name the run that its own commit starts. The look-over names the run at the pull request's head.
 10. The report is complete. After `## Projected spend` come this handoff's four headings (Task, Role, Context, Constraints) with what was done under each, then `## Summary` with exactly `### Verified`, `### Deviations` and `### Spent against projected`. Verified holds every check that is a command, each as its command and output. Formatting this handoff does not specify (blank lines, commit messages, the pull request's title) is not a deviation.
 11. A pull request is open from the branch to `main`. Its body is the report's Summary.
@@ -244,7 +244,7 @@ You are placing the simulator, for an owner whose yes on this handoff's pull req
 
 - **What the runs showed.**
   - **No ride was lost, and no connection to PostgreSQL was refused.** Six or seven terminals had to open their stream again after the kill.
-  - **The longest waits for a cab have a known cause.** A ride that finds no free cab looks again after 30 seconds, also when one comes free meanwhile.
+  - **The longest waits for a cab come from offers that get no answer.** Each costs the ride up to 40 seconds. A ride that finds no free cab waits too: it looks again after 30 to 35 seconds, also when a cab comes free meanwhile. In the look-over's run of 10 minutes one ride met three offers without an answer, and waited 119 seconds.
   - **Stopped in the middle and started again,** the second run took over eight cabs with a customer on board and one on its way to one, and went on with them.
   - **50 drivers and 60 customers are too many at the start.** All 88 rides ended, but in the first second PostgreSQL refused 32 connections, though 50 streams that only stood open had none refused in box 5. `docs/open-items.md` has what may mend it. So the simulator plays 20 unless told otherwise.
 
@@ -255,6 +255,7 @@ You are placing the simulator, for an owner whose yes on this handoff's pull req
 - Checked before the freeze, in a cloud container on 2026-12-27, with SDK 11.0.101, WolverineFx 7.4.3, Marten 10.7.0, Aspire 17.0.2 and PostgreSQL 19.0, on Linux with 4 cores:
   - The whole suite was run 20 times on these files, 19 of them in two copies of the repo side by side: `total: 385, failed: 0, succeeded: 385, skipped: 0` each time, in 3 minutes 38 seconds at most. Alone it took 1 minute 57 seconds.
   - This handoff was carried out as written, on Linux, in a clean clone, and every check that can run there came out as written above.
+  - The look-over of this handoff then changed two time limits, in `Day.cs` and in `SimulatedDay.cs`. Before, a ride that needed more than 2 minutes at the end made the simulator say `Not all is well`, though nothing was wrong. In a small model of the searches that was about 1 run in 270 of the test. The numbers above are from before that change.
   - Not tried: this handoff on Windows.
 - **Pins stay** as they are. WolverineFx 7.4.3, Marten 10.7.0 and Aspire 17.0.2 are the newest stable ones on NuGet on 2026-12-28 at 04:22 UTC.
 - Skills run while drafting: `handoff-lint`, which `AGENTS.md` has the coordinator run on a handoff that names it. The JasperFx AI skills were not run, since they are not in the cloud.
@@ -347,10 +348,10 @@ namespace CritterCabs.Simulator;
 public class Day(Company company, int cabs, int customers)
 {
     /// <summary>
-    /// How long the open rides have at the end, and then the drivers. A ride looks for a cab every 30 seconds, and by then there are
-    /// free ones, so what takes longer is stuck
+    /// How long the open rides have at the end, and then the drivers. A ride can need more than 2 minutes with nothing wrong, since
+    /// each offer that gets no answer costs it up to 40 seconds. What takes longer than this is stuck
     /// </summary>
-    private static readonly TimeSpan Patience = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan Patience = TimeSpan.FromMinutes(5);
 
     private readonly Tally _tally = new();
 
@@ -916,7 +917,7 @@ public class SimulatedDay(ShortDay company)
         await company.KillACopyOfFleetAsync();
 
         var end = await company.App.ResourceNotifications.WaitForResourceAsync("simulator", now => now.Snapshot.ExitCode is not null)
-            .WaitAsync(TimeSpan.FromMinutes(5));
+            .WaitAsync(TimeSpan.FromMinutes(12)); // Longer than the simulator itself waits, so that it can say what is wrong
         await Assert.That(end.Snapshot.ExitCode).IsEqualTo(0);
     }
 }
