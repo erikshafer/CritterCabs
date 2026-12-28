@@ -20,3 +20,17 @@ Proposed in the handoff, and ruled by its freeze:
 - Its test starts a company of its own, since it kills a copy of Fleet. (Pass 1, 2026-12-27.)
 - No pin moves, and none comes in. (Pass 1, 2026-12-27.)
 - Pass 1 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 1, 2026-12-27.)
+
+## The drivers over gRPC
+
+Proposed in the handoff, and ruled by its freeze:
+
+- A driver's seven commands get a call each in `terminal.proto`, beside `WatchScreen`: start and end a shift, a position, a yes, a no, a pick-up and a drop-off. HTTP stays as it is. (Pass 2, 2026-12-28.)
+- The charter's line on a terminal's stream says so too: what its driver does can come in over gRPC, beside HTTP. (Pass 2, 2026-12-28.)
+- Each call has a handler beside its endpoint, and runs that endpoint's own check. So no rule is written twice, and the two ways in can't come to refuse different things. (Pass 2, 2026-12-28.)
+- A refusal comes in the answer, in the words that HTTP gives, as it does when Dispatch offers a ride. An answer without one says that the command is saved, as a 202 does. Only a call that can't be read, or that fails, ends with a gRPC error. So a terminal doesn't see whether HTTP would have said 400, 404 or 409. (Pass 2, 2026-12-28.)
+- The Event Model doesn't change. The commands, the events and the specs are the same, and the specs go on sending over HTTP. Plain tests hold the second way in. (Pass 2, 2026-12-28.)
+- A terminal sends its commands over the connection that its stream has. (Pass 2, 2026-12-28.)
+- The simulator's drivers send everything over gRPC from now on, with no setting to go back. The office's part and the customers stay on HTTP. The tests of a whole shift and of twelve cabs whose copy of Fleet dies stay on HTTP too, so both ways in are run from end to end. (Pass 2, 2026-12-28.)
+- No pin moves, and none comes in. (Pass 2, 2026-12-28.)
+- Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 2, 2026-12-28.)
