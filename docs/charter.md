@@ -1,6 +1,6 @@
 # Charter
 
-*Ruled on cards on 2026-12-23. Each ruling is in `docs/rulings/box-1.md`, under "The charter". The line on Aspire and CritterWatch was changed on 2026-12-25, as `docs/rulings/box-3.md` says. The line on a terminal's stream came in on 2026-12-27, as `docs/rulings/box-5.md` says.*
+*Ruled on cards on 2026-12-23. Each ruling is in `docs/rulings/box-1.md`, under "The charter". The line on Aspire and CritterWatch was changed on 2026-12-25, as `docs/rulings/box-3.md` says. The line on a terminal's stream came in on 2026-12-27, as `docs/rulings/box-5.md` says, and the line on the simulator on the same day, as `docs/rulings/box-6.md` says.*
 
 ## Purpose
 
@@ -14,6 +14,7 @@ Its focus is Wolverine's actors and Wolverine's gRPC support for calls between s
 - **Two services.** Fleet holds the cab, which is an actor. Dispatch holds the ride, which is a saga.
 - **Backend only.** The system is reached over HTTP, with no app and no screen built.
 - **A cab's terminal can hold a gRPC stream open to Fleet,** which sends its screen whenever it changes. It came in after v1, with box 5.
+- **A simulator can play the drivers and the customers,** from outside, to show the company at work and to try it out. It is no app and has no screen. It came in with box 6.
 - Anything else is out of scope unless a ruling adds it. A parked item is on the cut list with its trigger. Fares and payment are parked there.
 
 ## How v1 is built
