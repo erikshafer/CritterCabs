@@ -1,0 +1,70 @@
+retrospective	about	what	its number	mine is made by	why they may differ	source	basis
+box 1	waiting	the three slices' waits, h	3.5	open 28 30 31 32 33 34	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-1.md:42	read
+box 2	waiting	Install a terminal: from the end of its drafting to its last merge, h	8.70	span 36 37	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:17	read
+box 2	waiting	Enter a zone: from the end of its drafting to its last merge, h	0.92	span 38 39	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:18	read
+box 2	waiting	The ride modelled: from the end of its drafting to its last merge, h	0.62	span 40 40	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:19	read
+box 2	waiting	The ride declared: from the end of its drafting to its last merge, h	1.58	span 42 43	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:20	read
+box 2	waiting	See the cabs on shift: from the end of its drafting to its last merge, h	2.43	span 44 45	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:21	read
+box 2	waiting	End a shift: from the end of its drafting to its last merge, h	0.55	span 46 48	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:22	read
+box 2	waiting	One driver, one cab: from the end of its drafting to its last merge, h	2.10	span 50 52	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-2.md:23	read
+box 2	waiting	the office's board, between its handoff's pull and the merge, h	1.67	open 44	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-2.md:53	read
+box 2	waiting	the ride's declaration, for its pass, h	1.28	freeze box-2-pass-3	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-2.md:53	read
+box 3	waiting	Request a ride: from the end of its drafting to its last merge, h	1.02	span 54 55	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:17	read
+box 3	waiting	Find a free cab: from the end of its drafting to its last merge, h	19.95	span 56 57	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:18	read
+box 3	waiting	Aspire and CritterWatch: from the end of its drafting to its last merge, h	0.73	span 58 59	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:19	read
+box 3	waiting	The offer: from the end of its drafting to its last merge, h	1.10	span 60 61	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:20	read
+box 3	waiting	The driver's yes: from the end of its drafting to its last merge, h	21.68	span 62 63	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:21	read
+box 3	waiting	See the terminal: from the end of its drafting to its last merge, h	0.80	span 64 65	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:22	read
+box 3	waiting	The pick-up: from the end of its drafting to its last merge, h	1.00	span 67 68	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:23	read
+box 3	waiting	The drop-off: from the end of its drafting to its last merge, h	0.68	span 69 70	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-3.md:24	read
+box 3	waiting	three waits for a card, h	38	open 56 57 62	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-3.md:54	read
+box 4	waiting	Decline an offer: from the end of its drafting to its last merge, h	0.90	span 72 73	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-4.md:17	read
+box 4	waiting	Cancel a ride: from the end of its drafting to its last merge, h	0.80	span 74 75	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-4.md:18	read
+box 4	waiting	Two copies of Fleet: from the end of its drafting to its last merge, h	4.90	span 76 77	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-4.md:19	read
+box 4	waiting	one wait for a card, h	4.32	open 77	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-4.md:51	read
+box 5	waiting	The live screen: from the end of its drafting to its last merge, h	1.72	span 82 83	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-5.md:17	read
+box 5	waiting	four cards, h	2.27	open 82 83	two of the four cards waited while the handoff was drafted, before any pull request	docs/retros/box-5.md:19	read
+box 6	waiting	The simulator: from the end of its drafting to its last merge, h	9.93	span 85 86	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-6.md:17	read
+box 6	waiting	The drivers over gRPC: from the end of its drafting to its last merge, h	2.00	span 87 88	the retrospective counts from the thread's first message less the drafting, the pull requests give only their own times	docs/retros/box-6.md:18	read
+box 6	waiting	five cards and a message, h	10.58	open 85 86 87 88	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-6.md:20	read
+box 6	waiting	the longest wait, h	8.52	open 86	mine is as long as the pull was open, with the look-over's work and CI in it; the retrospective had the threads' own times	docs/retros/box-6.md:20	read
+box 1	paper	lines of code and specs	683	code 28 30 31 32 33 34	-	docs/retros/box-1.md:43	read
+box 1	paper	lines of handoffs and reports	3030	paper 28 30 31 32 33 34	-	docs/retros/box-1.md:43	read
+box 1	paper	paper to one line of code, the box as a whole	4.4	ratio 1	the retrospective counts the slices alone, mine the whole box	docs/retros/box-1.md:43	read
+box 2	paper	lines of code and specs	983	code 36 37 38 39 44 45 46 48 50 52	-	docs/retros/box-2.md:52	read
+box 2	paper	lines of handoffs and reports	5533	paper 36 37 38 39 44 45 46 48 50 52	-	docs/retros/box-2.md:52	read
+box 2	paper	paper to one line of code, the box as a whole	5.6	ratio 2	the retrospective counts the slices alone, mine the whole box	docs/retros/box-2.md:52	read
+box 3	paper	lines of code and specs	6109	code 54 55 56 57 60 61 62 63 64 65 67 68 69 70	-	docs/retros/box-3.md:49	read
+box 3	paper	lines of handoffs and reports	20376	paper 54 55 56 57 60 61 62 63 64 65 67 68 69 70	-	docs/retros/box-3.md:49	read
+box 3	paper	paper to one line of code, the box as a whole	3.3	ratio 3	the retrospective counts the slices alone, mine the whole box	docs/retros/box-3.md:49	read
+box 4	paper	lines of code and specs	1240	code 72 73 74 75	-	docs/retros/box-4.md:50	read
+box 4	paper	lines of handoffs and reports	4732	paper 72 73 74 75	-	docs/retros/box-4.md:50	read
+box 4	paper	paper to one line of code, the box as a whole	3.8	ratio 4	the retrospective counts the slices alone, mine the whole box	docs/retros/box-4.md:50	read
+box 5	paper	lines of code and specs	663	code 82 83	-	docs/retros/box-5.md:48	read
+box 5	paper	lines of handoffs and reports	1870	paper 82 83	-	docs/retros/box-5.md:48	read
+box 5	paper	paper to one line of code, the box as a whole	2.8	ratio 5	the retrospective counts the slices alone, mine the whole box	docs/retros/box-5.md:48	read
+box 6	paper	lines of code and specs	1066	code 85 86 87 88	-	docs/retros/box-6.md:46	read
+box 6	paper	lines of handoffs and reports	2510	paper 85 86 87 88	-	docs/retros/box-6.md:46	read
+box 6	paper	paper to one line of code, the box as a whole	2.4	ratio 6	the retrospective counts the slices alone, mine the whole box	docs/retros/box-6.md:46	read
+box 1	faults	look-overs' faults in the code of the three slices	0	looks 28 34	-	docs/retros/box-1.md:30	read
+box 2	faults	put in on purpose	89	planted 2	-	docs/retros/box-2.md:47	read
+box 2	faults	of them caught	85	caught 2	-	docs/retros/box-2.md:47	read
+box 2	faults	look-overs' faults in a pass that built code	0	passlooks 36 52	no difference in what was found	docs/retros/box-2.md:48	read
+box 2	faults	new things the review found	4	review 53	mine counts each rule without a spec, the retrospective counts them as one	docs/retros/box-2.md:39	read
+box 3	faults	put in on purpose	341	planted 3	-	docs/retros/box-3.md:48	read
+box 3	faults	of them caught	312	caught 3	-	docs/retros/box-3.md:48	read
+box 3	faults	in the code of handoffs, by look-overs	5	handofflooks 54 70	-	docs/retros/box-3.md:47	read
+box 3	faults	in the code of passes, by look-overs	0	passlooks 54 70	mine has a setting that Dispatch needs before its first message handler, at pull 55, and a test that leaves a search running, at pull 70, which the retrospective names apart	docs/retros/box-3.md:47	read
+box 3	faults	new things the review found	6	review 71	mine counts four rules of one row as four	docs/retros/box-3.md:40	read
+box 4	faults	put in on purpose	78	planted 4	the retrospective counts three that the look-over put in, mine counts the trials	docs/retros/box-4.md:45	read
+box 4	faults	of them caught	71	caught 4	-	docs/retros/box-4.md:45	read
+box 4	faults	in a service's code, by look-overs	0	looks 72 77	mine counts what a message does when it comes late or loses, as at pulls 72 and 75, though the code was left as it was	docs/retros/box-4.md:43	read
+box 4	faults	new things the review found	4	review 78	mine counts two rules of one row as two	docs/retros/box-4.md:35	read
+box 5	faults	put in on purpose	19	planted 5	-	docs/retros/box-5.md:40	read
+box 5	faults	of them caught	19	caught 5	-	docs/retros/box-5.md:40	read
+box 5	faults	in Fleet's code, by look-overs	0	looks 82 83	both are in one test file, which the retrospective names as the one mend	docs/retros/box-5.md:42	read
+box 5	faults	new things the review found	3	review 84	mine counts three rules of one row as three	docs/retros/box-5.md:32	read
+box 6	faults	put into the seven calls on purpose	10	planted 6	mine has the two that the first handoff put into the services too	docs/retros/box-6.md:45	read
+box 6	faults	of them caught	10	caught 6	the same two	docs/retros/box-6.md:45	read
+box 6	faults	mends to code by look-overs, in the simulator	2	looks 85 88	mine gives the terminal's open connections to the pass's own reading, which named them first	docs/retros/box-6.md:44	read
+box 6	faults	new things the review found	5	review 89	mine counts five rules of one row as five	docs/retros/box-6.md:34	read

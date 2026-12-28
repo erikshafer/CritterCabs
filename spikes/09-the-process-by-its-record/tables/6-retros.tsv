@@ -1,0 +1,41 @@
+box	section	line	what became of it	where	note	source	basis
+box 1	What slipped	Waiting was about 3½ of the three slices' 5¼ hours	a later retrospective says it again	docs/retros/box-2.md:53	-	docs/retros/box-1.md:42	read
+box 1	What slipped	683 lines of code and specs, 3,030 of handoffs and reports	a later retrospective says it again	docs/retros/box-2.md:52	-	docs/retros/box-1.md:43	read
+box 1	What slipped	Projected times ran high	nothing	-	-	docs/retros/box-1.md:44	read
+box 1	What slipped	The model's gaps showed only in building: the terminal and the driver's id, and a lost answer	an open item with a trigger	docs/open-items.md:41	the lost answer is settled in docs/event-model/README.md:50	docs/retros/box-1.md:45	read
+box 1	Watch next	The three slices are the easy kind, and a ride's may cost more	a later retrospective says it again	docs/retros/box-2.md:59	settled in docs/retros/box-3.md:50	docs/retros/box-1.md:49	read
+box 1	Watch next	Whether a small slice needs a handoff of 600 lines, two look-overs and a report	a later retrospective says it again	docs/retros/box-2.md:60	the handoff's length came back, the two look-overs did not	docs/retros/box-1.md:50	read
+box 2	What slipped	More paper for each line of code	a later retrospective says it again	docs/retros/box-4.md:50	-	docs/retros/box-2.md:52	read
+box 2	What slipped	Much of the clock was waiting	a later retrospective says it again	docs/retros/box-3.md:54	-	docs/retros/box-2.md:53	read
+box 2	What slipped	The skill took more than a slice does, and has two misses	an open item with a trigger	docs/open-items.md:123	-	docs/retros/box-2.md:54	read
+box 2	What slipped	The state page had grown to 3,080 words	a ruling	docs/rulings/box-2.md:179	1,532 words at BASE	docs/retros/box-2.md:55	read
+box 2	Watch next	What a slice between two services costs is a guess	a later retrospective says it is settled	docs/retros/box-3.md:50	-	docs/retros/box-2.md:59	read
+box 2	Watch next	Whether a handoff has to hold the whole code again	a later retrospective says it again	docs/retros/box-3.md:65	again in boxes 4, 5 and 6	docs/retros/box-2.md:60	read
+box 2	Watch next	Whether an accepted message is still lost after a failed save	an open item with a trigger	docs/open-items.md:72	-	docs/retros/box-2.md:61	read
+box 3	What slipped	38 of the box's 53 hours were three waits	a later retrospective says it again	docs/retros/box-4.md:51	-	docs/retros/box-3.md:54	read
+box 3	What slipped	A handoff grew to 205 KB	a later retrospective says it again	docs/retros/box-4.md:50	as paper, not as one handoff's size	docs/retros/box-3.md:55	read
+box 3	What slipped	Some gaps were written down where nobody would look	a later retrospective says it again	docs/retros/box-6.md:51	-	docs/retros/box-3.md:56	read
+box 3	Watch next	Two copies of a service, tried by hand only	a spec or a test	tests/CritterCabs.EndToEnd.Specs/WholeCompany.cs:101	for Fleet; Dispatch still runs as one, docs/open-items.md:116	docs/retros/box-3.md:64	read
+box 3	Watch next	Whether a handoff without the whole code would do	a later retrospective says it again	docs/retros/box-4.md:52	again in boxes 5 and 6	docs/retros/box-3.md:65	read
+box 3	Watch next	Nothing in the repo drives the company	a later retrospective says it again	docs/retros/box-4.md:61	settled by box 6	docs/retros/box-3.md:66	read
+box 4	What slipped	Rules without a spec keep turning up	a later retrospective says it again	docs/retros/box-5.md:47	again in box 6	docs/retros/box-4.md:49	read
+box 4	What slipped	More paper again	a later retrospective says it again	docs/retros/box-5.md:48	-	docs/retros/box-4.md:50	read
+box 4	What slipped	Half of the box's time was one wait	a later retrospective says it again	docs/retros/box-6.md:20	-	docs/retros/box-4.md:51	read
+box 4	What slipped	A handoff without the whole code is still not tried	a later retrospective says it again	docs/retros/box-5.md:49	again in box 6	docs/retros/box-4.md:52	read
+box 4	Watch next	What v1 has not settled is in the open items	an open item with a trigger	docs/open-items.md:7	-	docs/retros/box-4.md:60	read
+box 4	Watch next	Nothing in the repo drives the company	a ruling	docs/rulings/box-6.md:10	the simulator of box 6	docs/retros/box-4.md:61	read
+box 4	Watch next	The mended test has not run on Windows	a later retrospective says it is settled	docs/retros/box-5.md:41	-	docs/retros/box-4.md:62	read
+box 5	What slipped	The tests with an end date got through three checks	a later retrospective says it is settled	docs/retros/box-6.md:36	the specs of both services ran with the clock nine days on	docs/retros/box-5.md:46	read
+box 5	What slipped	Rules without a test turn up again	a later retrospective says it again	docs/retros/box-6.md:52	-	docs/retros/box-5.md:47	read
+box 5	What slipped	Paper, 2.8 lines for each line of code	a later retrospective says it again	docs/retros/box-6.md:46	-	docs/retros/box-5.md:48	read
+box 5	What slipped	A handoff without the whole code is still not tried	a later retrospective says it again	docs/retros/box-6.md:53	-	docs/retros/box-5.md:49	read
+box 5	Watch next	The first real user of the stream brings the 25 milliseconds and the connections	an open item with a trigger	docs/open-items.md:28	and docs/open-items.md:27	docs/retros/box-5.md:53	read
+box 5	Watch next	The specs play in January 2027	nothing	-	no open item names it; box 6's review moved the clock nine days	docs/retros/box-5.md:54	read
+box 5	Watch next	The 0.02 seconds were not measured on Windows	nothing	-	-	docs/retros/box-5.md:55	read
+box 6	What slipped	The patience at the end was set wrong twice	an open item with a trigger	docs/open-items.md:112	-	docs/retros/box-6.md:50	read
+box 6	What slipped	A known weak spot got no open item	an open item with a trigger	docs/open-items.md:112	the item on the verdict now names the kill	docs/retros/box-6.md:51	read
+box 6	What slipped	Rules without a test turn up again	an open item with a trigger	docs/open-items.md:113	the five rules; not the pattern	docs/retros/box-6.md:52	read
+box 6	What slipped	A handoff without the whole code is still not tried	nothing	-	no later retrospective yet, and no open item	docs/retros/box-6.md:53	read
+box 6	Watch next	The simulator's verdict	an open item with a trigger	docs/open-items.md:112	-	docs/retros/box-6.md:57	read
+box 6	Watch next	The run of 10 minutes was never made on Erik's PC	nothing	-	-	docs/retros/box-6.md:58	read
+box 6	Watch next	The simulator was started by Aspire's command and not by the button	nothing	-	-	docs/retros/box-6.md:59	read

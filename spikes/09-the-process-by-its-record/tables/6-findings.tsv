@@ -1,0 +1,232 @@
+pass	finding	what became of it	where	source	basis
+box-1-pass-2	Everything the handoff listed as read, and not measured, held: the shim …	nothing was left open	-	docs/handoffs/box-1-pass-2-report.md:36	read
+box-1-pass-2	Finding: TUnit is pinned at 1.95.1 and the highest stable is 1.95.6 …	a ruling	docs/rulings/box-1.md:7	docs/handoffs/box-1-pass-2-report.md:37	read
+box-1-pass-2	Three findings for JasperFx are drafted in FINDINGS.md: Cancelled for a call …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-2-report.md:38	read
+box-1-pass-2	The two skills found nothing wrong in the spike's code	nothing was left open	-	docs/handoffs/box-1-pass-2-report.md:39	read
+box-1-pass-3	What the handoff listed as read held when measured: the stranded claim …	nothing was left open	-	docs/handoffs/box-1-pass-3-report.md:33	read
+box-1-pass-3	Two issues and one comment for JasperFx are drafted in FINDINGS.md. None …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-3-report.md:34	read
+box-1-pass-3	On Windows a closed port on localhost takes about 4 seconds to …	nothing	-	docs/handoffs/box-1-pass-3-report.md:35	read
+box-1-pass-3	In the last full run before the final one, two things were …	nothing was left open	-	docs/handoffs/box-1-pass-3-report.md:36	read
+box-1-pass-3	The handoff fixes the key as the message's id, so the code …	a ruling	docs/rulings/box-1.md:94	docs/handoffs/box-1-pass-3-report.md:37	read
+box-1-pass-4	What the handoff listed as read held when measured: a reminder is …	nothing was left open	-	docs/handoffs/box-1-pass-4-report.md:35	read
+box-1-pass-4	Three issues for JasperFx are drafted in FINDINGS.md, with a gap and …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-4-report.md:36	read
+box-1-pass-4	Bobcat.TUnit 1.5.2 passes a test whose steps found a wrong. The first …	an open item with a trigger	docs/open-items.md:125	docs/handoffs/box-1-pass-4-report.md:37	read
+box-1-pass-4	Erik's public repro of that bug was copied to a scratch folder …	nothing was left open	-	docs/handoffs/box-1-pass-4-report.md:38	read
+box-1-pass-4	Local main was behind, and was fast-forwarded to the base commit before …	nothing was left open	-	docs/handoffs/box-1-pass-4-report.md:39	read
+box-1-pass-5	What the handoff's trial saw held when measured again: Internal against Unavailable …	nothing was left open	-	docs/handoffs/box-1-pass-5-report.md:36	read
+box-1-pass-5	Two issues for JasperFx/wolverine are drafted in FINDINGS.md. Issue 1 was found …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-5-report.md:37	read
+box-1-pass-5	One of the 23 repeated runs had an extra failure, where a …	nothing	-	docs/handoffs/box-1-pass-5-report.md:38	read
+box-1-pass-5	NuGet had the same newer versions that the handoff names, and no …	nothing was left open	-	docs/handoffs/box-1-pass-5-report.md:39	read
+box-1-pass-5	After the pull request was open, Erik asked whether the findings hold …	nothing was left open	-	docs/handoffs/box-1-pass-5-report.md:40	read
+box-1-pass-5	A caller catches only the base type that Wolverine's table maps, and …	nothing	-	docs/handoffs/box-1-pass-5-report.md:42	read
+box-1-pass-5	A refused call's record holds no exception, which is the cause of …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-5-report.md:43	read
+box-1-pass-5	On TUnit the adapter does not fail a test with gathered wrongs …	an open item with a trigger	docs/open-items.md:125	docs/handoffs/box-1-pass-5-report.md:44	read
+box-1-pass-6	Where this pass differs from the trial. Layouts 1 and 2 agree …	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:38	read
+box-1-pass-6	Layout 5 is worse than the trial showed. Beside the late fourth …	a ruling	docs/rulings/box-1.md:148	docs/handoffs/box-1-pass-6-report.md:39	read
+box-1-pass-6	Runs of one layout that disagree: layout 5, whose runs have 3 …	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:40	read
+box-1-pass-6	On Bobcat's clock, "nothing happens" needs no wait. The spike's 2.5 seconds …	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:41	read
+box-1-pass-6	Layout 1's last run differs from the lines in FINDINGS.md in 18 …	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:42	read
+box-1-pass-6	Other programs were in use on Erik's PC during the runs, among …	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:43	read
+box-1-pass-6	NuGet had no version that the handoff does not name	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:44	read
+box-1-pass-6	No new finding in a JasperFx product. The missing step for a …	nothing was left open	-	docs/handoffs/box-1-pass-6-report.md:45	read
+box-1-pass-6	One host with a reset at the start of each spec, one …	a ruling	docs/rulings/box-1.md:148	docs/handoffs/box-1-pass-6-report.md:47	read
+box-1-pass-6	New ids don't make a reset unnecessary for an actor with a …	a ruling	docs/rulings/box-1.md:148	docs/handoffs/box-1-pass-6-report.md:48	read
+box-1-pass-6	On one host WolverineSpecs cannot run in parallel, as layout 4 shows	a ruling	docs/rulings/box-1.md:148	docs/handoffs/box-1-pass-6-report.md:49	read
+box-1-pass-6	Bobcat.TUnit 1.5.2 does not fail a test with gathered wrongs	an open item with a trigger	docs/open-items.md:125	docs/handoffs/box-1-pass-6-report.md:50	read
+box-1-pass-7	Where this pass differs from the handoff's trial. There, the order broke …	nothing was left open	-	docs/handoffs/box-1-pass-7-report.md:40	read
+box-1-pass-7	Not in the handoff's trial: a handler that a clean stop gave …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-7-report.md:41	read
+box-1-pass-7	As in the trial: the console that isn't told to listen stays …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-7-report.md:42	read
+box-1-pass-7	Repeats that disagree: the order, in clean stops. FINDINGS.md says so in …	nothing	-	docs/handoffs/box-1-pass-7-report.md:43	read
+box-1-pass-7	On a durable topology GlobalPartitioned has a local shortcut, and it is …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-7-report.md:45	read
+box-1-pass-7	EnableQueueNotifications() may take away most of the wait for a poll. It …	a ruling	docs/rulings/box-4.md:46	docs/handoffs/box-1-pass-7-report.md:46	read
+box-1-pass-7	The spike's console does not end its listener with .Sequential(). CritterWatch's own …	nothing	-	docs/handoffs/box-1-pass-7-report.md:47	read
+box-1-pass-7	CritterWatch has no alert for a node that is gone, as measure …	nothing	-	docs/handoffs/box-1-pass-7-report.md:48	read
+box-1-pass-7	NuGet had no version that the handoff does not name	nothing was left open	-	docs/handoffs/box-1-pass-7-report.md:49	read
+box-1-pass-8	sha256sum prints * before each file name, as check 2 says it …	nothing was left open	-	docs/handoffs/box-1-pass-8-report.md:39	read
+box-1-pass-8	The tool ends its lines with CRLF. diff --strip-trailing-cr, which the handoff …	nothing was left open	-	docs/handoffs/box-1-pass-8-report.md:40	read
+box-1-pass-9	The correlation id does not only fail to cross. Every call carries …	an open item with a trigger	docs/open-items.md:131	docs/handoffs/box-1-pass-9-report.md:41	read
+box-1-pass-9	The lost list and oneof were seen over a real PostgreSQL queue …	nothing	-	docs/handoffs/box-1-pass-9-report.md:42	read
+box-1-pass-9	The override that is never run has a companion: a Validate method …	the docs or the code only	docs/event-model/README.md:99	docs/handoffs/box-1-pass-9-report.md:43	read
+box-1-pass-9	Four issues for JasperFx/wolverine are drafted in FINDINGS.md, each with a repro …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-9-report.md:44	read
+box-1-pass-9	One of measure 10's six runs failed 42 more specs, because Windows …	nothing	-	docs/handoffs/box-1-pass-9-report.md:45	read
+box-1-pass-9	After the pull request was open, its look-over asked for corrections to …	nothing was left open	-	docs/handoffs/box-1-pass-9-report.md:46	read
+box-1-pass-9	NuGet had TUnit 1.95.10, as the handoff says, and nothing else that …	nothing was left open	-	docs/handoffs/box-1-pass-9-report.md:47	read
+box-1-pass-9	A typed client for a .proto file does not pass the envelope's …	the docs or the code only	docs/event-model/README.md:115	docs/handoffs/box-1-pass-9-report.md:49	read
+box-1-pass-9	Validate works on a proto stub. A class written by hand over …	the docs or the code only	docs/event-model/README.md:99	docs/handoffs/box-1-pass-9-report.md:50	read
+box-1-pass-9	The specs wait for a fixed time twice, for 300 and 700 …	nothing	-	docs/handoffs/box-1-pass-9-report.md:51	read
+box-1-pass-10	The import on Windows works. It ends its lines with CRLF there …	nothing was left open	-	docs/handoffs/box-1-pass-10-report.md:42	read
+box-1-pass-10	The CI workflow works. Its first run took 16 seconds, with no …	nothing was left open	-	docs/handoffs/box-1-pass-10-report.md:43	read
+box-1-pass-10	The import can lose an identity mark. New, and not filed. The …	a ruling	docs/rulings/box-1.md:159	docs/handoffs/box-1-pass-10-report.md:47	read
+box-1-pass-10	The ten dropped outcomes came out as the handoff says. That finding …	the docs or the code only	docs/event-model/README.md:27	docs/handoffs/box-1-pass-10-report.md:48	read
+box-1-pass-10	A package is missing for the HTTP specs. 39 of the 42 …	a ruling	docs/rulings/box-1.md:158	docs/handoffs/box-1-pass-10-report.md:56	read
+box-1-pass-10	No slice has a trigger or an actor. The board file names …	nothing	-	docs/handoffs/box-1-pass-10-report.md:57	read
+box-1-pass-10	CabOnShift has no Id. Its identity is CabId. The model says so …	nothing	-	docs/handoffs/box-1-pass-10-report.md:58	read
+box-1-pass-10	Start a shift decides on more than its own cab. It also …	nothing	-	docs/handoffs/box-1-pass-10-report.md:59	read
+box-1-pass-10	BOBCAT_LIFECYCLE=strict turns the 42 pending specs into failures. The workflow doesn't set …	nothing	-	docs/handoffs/box-1-pass-10-report.md:60	read
+box-1-pass-11	This handoff on Windows works as written. The specs ran in 6.9 …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:40	read
+box-1-pass-11	The CI workflow with Docker works. GitHub's runner took 54 seconds for …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:41	read
+box-1-pass-11	The save comes before the answer. Wolverine's generated code for the endpoint …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:49	read
+box-1-pass-11	The body has to name the cab too. The address decides which …	nothing	-	docs/handoffs/box-1-pass-11-report.md:50	read
+box-1-pass-11	The ruled 422 has no spec. docs/rulings/box-1.md says that a command that …	a spec or a test	tests/CritterCabs.Fleet.Specs/EveryEndpoint.cs:75	docs/handoffs/box-1-pass-11-report.md:51	read
+box-1-pass-11	A spec's act has 5 seconds, Bobcat's default, and FleetSpec does not …	nothing	-	docs/handoffs/box-1-pass-11-report.md:52	read
+box-1-pass-11	Two of the endpoint's lookups have no index: the cab by its …	a ruling	docs/rulings/box-2.md:16	docs/handoffs/box-1-pass-11-report.md:53	read
+box-1-pass-11	No error policy is set for a message to the cab that …	an open item with a trigger	docs/open-items.md:130	docs/handoffs/box-1-pass-11-report.md:54	read
+box-1-pass-11	No bug was found in Wolverine, Marten or Bobcat, so there is …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:58	read
+box-1-pass-11	The cab itself was reviewed against the skills on sagas and on …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:59	read
+box-1-pass-12	The save comes before the answer. Wolverine's generated code for the endpoint …	nothing was left open	-	docs/handoffs/box-1-pass-12-report.md:46	read
+box-1-pass-12	The look uses the index too. Marten's SQL for the look and …	nothing was left open	-	docs/handoffs/box-1-pass-12-report.md:47	read
+box-1-pass-12	OnCommitFailed answers for any unique clash in that save, not only for …	nothing	-	docs/handoffs/box-1-pass-12-report.md:48	read
+box-1-pass-12	The index makes each save of a cab a little dearer. PostgreSQL …	nothing was left open	-	docs/handoffs/box-1-pass-12-report.md:49	read
+box-1-pass-12	The endpoint returns ASP.NET Core's Created, and not Wolverine's CreationResponse. The handoff's …	nothing was left open	-	docs/handoffs/box-1-pass-12-report.md:50	read
+box-1-pass-12	No new bug was found in Wolverine, Marten or Bobcat, so there …	nothing was left open	-	docs/handoffs/box-1-pass-12-report.md:54	read
+box-1-pass-13	The save comes before the answer, as with a cab. Wolverine's generated …	nothing was left open	-	docs/handoffs/box-1-pass-13-report.md:48	read
+box-1-pass-13	A lost answer has a ready-made way out, for the open item …	the docs or the code only	docs/event-model/README.md:50	docs/handoffs/box-1-pass-13-report.md:49	read
+box-1-pass-13	OnCommitFailed answers for any unique clash in that save, as with a …	nothing was left open	-	docs/handoffs/box-1-pass-13-report.md:50	read
+box-1-pass-13	The index makes each save of a driver a little dearer. PostgreSQL …	nothing was left open	-	docs/handoffs/box-1-pass-13-report.md:51	read
+box-1-pass-13	The endpoint returns Created, and not CreationResponse, as with a cab. The …	nothing was left open	-	docs/handoffs/box-1-pass-13-report.md:52	read
+box-1-pass-13	No new bug was found in Wolverine, Marten or Bobcat, so there …	nothing was left open	-	docs/handoffs/box-1-pass-13-report.md:56	read
+box-2-pass-1	The install is saved before the 202. Wolverine's generated code for PUT …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:48	read
+box-2-pass-1	A clash ends in the cab, as the handoff says. The generated …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:49	read
+box-2-pass-1	TypedResults.Accepted is the right 202 here. Wolverine's AcceptResponse always sends a Location …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:50	read
+box-2-pass-1	The cab's id is in the address and in the body, so …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:51	read
+box-2-pass-1	The new index makes saving a cab a little dearer. PostgreSQL can't …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:52	read
+box-2-pass-1	The step ThenTheRefusalGives is protected. It records itself through ScenarioRecorder, and it …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:53	read
+box-2-pass-1	No new bug was found in Wolverine, Marten or Bobcat, so there …	nothing was left open	-	docs/handoffs/box-2-pass-1-report.md:57	read
+box-2-pass-2	The position is saved before the 202. Wolverine's generated code for the …	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:48	read
+box-2-pass-2	An ignored position appends nothing. The generated code for the cab's EnterZone …	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:49	read
+box-2-pass-2	The four specs that ignore a position can't pass on nothing. Each …	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:50	read
+box-2-pass-2	The time comes from the event itself, EnteredAt, and not from when …	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:51	read
+box-2-pass-2	TypedResults.Accepted is the right 202 here, as in pass 1	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:52	read
+box-2-pass-2	Two ids are now in the address and in the body, the …	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:53	read
+box-2-pass-2	An address with an id that is not a Guid gets a …	nothing	-	docs/handoffs/box-2-pass-2-report.md:54	read
+box-2-pass-2	No new bug was found in Wolverine, Marten or Bobcat, so there …	nothing was left open	-	docs/handoffs/box-2-pass-2-report.md:58	read
+box-2-pass-3	The seven gRPC crossings are declared as message handlers. The import wrote …	the docs or the code only	docs/event-model/README.md:115	docs/handoffs/box-2-pass-3-report.md:53	read
+box-2-pass-3	Strict mode fails every pending spec. They are acceptance specs that throw …	nothing	-	docs/handoffs/box-2-pass-3-report.md:54	read
+box-2-pass-3	The streams are right. RequestRide starts the ride's stream and the rest …	nothing was left open	-	docs/handoffs/box-2-pass-3-report.md:55	read
+box-2-pass-3	The names of the specs are left as the import and the …	nothing was left open	-	docs/handoffs/box-2-pass-3-report.md:56	read
+box-2-pass-3	This pass's script wrote the specs for TUnit, as the handoff says …	nothing was left open	-	docs/handoffs/box-2-pass-3-report.md:57	read
+box-2-pass-3	One new finding on the import, drafted and not posted. When each …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-2-pass-3-report.md:61	read
+box-2-pass-3	The findings that the handoff names were not looked at again	nothing was left open	-	docs/handoffs/box-2-pass-3-report.md:62	read
+box-2-pass-4	The read only reads. Wolverine's generated code for GET /cabs/on-shift, printed with …	nothing was left open	-	docs/handoffs/box-2-pass-4-report.md:48	read
+box-2-pass-4	The projection is an Evolve, and takes the start's own StartedAt, not …	nothing was left open	-	docs/handoffs/box-2-pass-4-report.md:49	read
+box-2-pass-4	If the board ever moves to the background, look first at whether …	nothing	-	docs/handoffs/box-2-pass-4-report.md:50	read
+box-2-pass-4	Sending the rows straight from the database would be wrong here. The …	nothing was left open	-	docs/handoffs/box-2-pass-4-report.md:51	read
+box-2-pass-4	The order of zones is the database's. PostgreSQL sorts the names by …	nothing	-	docs/handoffs/box-2-pass-4-report.md:52	read
+box-2-pass-4	The specs are strict where it matters. They compare whole rows, and …	nothing was left open	-	docs/handoffs/box-2-pass-4-report.md:53	read
+box-2-pass-4	The Event Model and the code agree on this view. describe-event-model shows …	nothing was left open	-	docs/handoffs/box-2-pass-4-report.md:54	read
+box-2-pass-4	A small gap in WolverineFx.Bobcat: the last step of each of these …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-2-pass-4-report.md:58	read
+box-2-pass-4	It is drafted as an issue for JasperFx/wolverine, with a repro of …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-2-pass-4-report.md:59	read
+box-2-pass-5	The end is saved before the 202. Wolverine's generated code for the …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:46	read
+box-2-pass-5	An ignored end appends nothing. The generated code for the cab's EndShift …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:47	read
+box-2-pass-5	The three specs that ignore an end can't pass on nothing. Each …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:48	read
+box-2-pass-5	The time comes from the command, as EndedAt, and not from when …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:49	read
+box-2-pass-5	The cab forgets its ride on any release or drop-off, without looking …	a ruling	docs/rulings/box-3.md:183	docs/handoffs/box-2-pass-5-report.md:50	read
+box-2-pass-5	Two ids are in the address and in the body, the cab's …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:51	read
+box-2-pass-5	The Event Model and the code agree on this slice. describe-event-model shows …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:52	read
+box-2-pass-5	No new bug or gap was found, so there is no new …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:56	read
+box-2-pass-5	The part of the cab that is an actor was reviewed from …	nothing was left open	-	docs/handoffs/box-2-pass-5-report.md:57	read
+box-2-pass-6	Claude Code was not signed in on Erik's PC. The handoff expected …	nothing	-	docs/handoffs/box-2-pass-6-report.md:249	read
+box-2-pass-6	A run is shorter than the 6 minutes the handoff gives. The …	nothing was left open	-	docs/handoffs/box-2-pass-6-report.md:250	read
+box-2-pass-7	An older copy of Fleet can take the index away again. With …	an open item with a trigger	docs/open-items.md:91	docs/handoffs/box-2-pass-7-report.md:46	read
+box-2-pass-7	"It changes nothing" holds when the index is the only change. Marten …	nothing	-	docs/handoffs/box-2-pass-7-report.md:47	read
+box-2-pass-7	Any number of cabs can have no driver. Marten makes the index …	nothing was left open	-	docs/handoffs/box-2-pass-7-report.md:48	read
+box-2-pass-7	The end of a shift frees the driver, since Apply(ShiftEnded) empties the …	nothing was left open	-	docs/handoffs/box-2-pass-7-report.md:49	read
+box-2-pass-7	The new spec can't pass on nothing. It asks for ThenHandled<StartShift>() next …	nothing was left open	-	docs/handoffs/box-2-pass-7-report.md:50	read
+box-2-pass-7	The index adds a little work to each save of a cab …	nothing was left open	-	docs/handoffs/box-2-pass-7-report.md:51	read
+box-2-pass-7	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-2-pass-7-report.md:55	read
+box-2-pass-8	The planting command could not edit on Windows. --permission-mode acceptEdits was given …	nothing	-	docs/handoffs/box-2-pass-8-report.md:261	read
+box-2-pass-8	The skill is no longer cheaper than the rule. Pass 6 found …	nothing	-	docs/handoffs/box-2-pass-8-report.md:262	read
+box-3-pass-1	The second try after a clash is right here. The endpoint looks …	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:50	read
+box-3-pass-1	Wolverine's own deduplication would do less here. [DeduplicatedWithResponse] can answer a repeat …	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:51	read
+box-3-pass-1	Dispatch does not turn on AutoApplyTransactions, and Fleet does. These two slices …	the docs or the code only	src/CritterCabs.Dispatch/Program.cs:45	docs/handoffs/box-3-pass-1-report.md:52	read
+box-3-pass-1	"Only a cancelled ride has a reason" rests on the ride, not …	a ruling	docs/rulings/box-3.md:181	docs/handoffs/box-3-pass-1-report.md:53	read
+box-3-pass-1	Each refusal is checked in full. The endpoint refuses in Validate, and …	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:54	read
+box-3-pass-1	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:58	read
+box-3-pass-1	Two points on the pinned versions matter for this code	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:59	read
+box-3-pass-1	Marten 10.7.0 has no ExistingStreamIdCollisionException of its own, and uses the one …	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:60	read
+box-3-pass-1	The documentation inside WolverineFx.Http 7.4.2 says that this exception is answered with …	nothing was left open	-	docs/handoffs/box-3-pass-1-report.md:61	read
+box-3-pass-2	Each search gets a client of its own, so the way round …	nothing was left open	-	docs/handoffs/box-3-pass-2-report.md:50	read
+box-3-pass-2	Fleet's search only reads, and still ends with a save. In the …	nothing was left open	-	docs/handoffs/box-3-pass-2-report.md:51	read
+box-3-pass-2	The wait goes by Marten's time, on purpose. Fleet's own clock is …	nothing was left open	-	docs/handoffs/box-3-pass-2-report.md:52	read
+box-3-pass-2	TimeProvider is right here. A spec that moves the clock needs it …	nothing was left open	-	docs/handoffs/box-3-pass-2-report.md:53	read
+box-3-pass-2	The refusal has the exact form it needs. Its Validate returns Status? …	nothing was left open	-	docs/handoffs/box-3-pass-2-report.md:54	read
+box-3-pass-2	The saved queues cover only what Dispatch sends itself. There is no …	an open item with a trigger	docs/open-items.md:104	docs/handoffs/box-3-pass-2-report.md:55	read
+box-3-pass-2	No new bug or gap was found in the products, so there …	an open item with a trigger	docs/open-items.md:131	docs/handoffs/box-3-pass-2-report.md:59	read
+box-3-pass-3	The dashboard and Aspire's orchestrator were 13.3.5 here, not 17.0.2. An aspire …	an open item with a trigger	docs/open-items.md:134	docs/handoffs/box-3-pass-3-report.md:42	read
+box-3-pass-3	So one path is still not tried on Windows: a PC with …	an open item with a trigger	docs/open-items.md:134	docs/handoffs/box-3-pass-3-report.md:43	read
+box-3-pass-3	The table of "Tried by hand", the 20 faults, the 12 starts …	nothing was left open	-	docs/handoffs/box-3-pass-3-report.md:44	read
+box-3-pass-3	CritterWatch can't link a message to the events it saved. Neither service …	a ruling	docs/rulings/box-3.md:70	docs/handoffs/box-3-pass-3-report.md:50	read
+box-3-pass-3	Wolverine has a package for most of Defaults.cs. WolverineFx.ServiceDefaults is on NuGet …	an open item with a trigger	docs/open-items.md:133	docs/handoffs/box-3-pass-3-report.md:51	read
+box-3-pass-3	/health says only that the service answers. No check is registered, so …	an open item with a trigger	docs/open-items.md:133	docs/handoffs/box-3-pass-3-report.md:52	read
+box-3-pass-3	Marten's own measurements don't reach the dashboard. Defaults.cs registers Wolverine*, which covers …	an open item with a trigger	docs/open-items.md:133	docs/handoffs/box-3-pass-3-report.md:53	read
+box-3-pass-3	The versions line up. Every project here resolves WolverineFx 7.4.2, JasperFx 3.38.1 …	nothing was left open	-	docs/handoffs/box-3-pass-3-report.md:54	read
+box-3-pass-3	The services report over the batch route. Both addresses name it, the …	an open item with a trigger	docs/open-items.md:68	docs/handoffs/box-3-pass-3-report.md:55	read
+box-3-pass-3	The tests give the company 2 minutes to start. The image of …	nothing was left open	-	docs/handoffs/box-3-pass-3-report.md:56	read
+box-3-pass-3	No new bug or gap was found in the products, so there …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-3-pass-3-report.md:60	read
+box-3-pass-4	A ride can still lose its next step, if it loses four …	nothing	-	docs/handoffs/box-3-pass-4-report.md:52	read
+box-3-pass-4	Two failures in one save would get past that rule. A save …	an open item with a trigger	docs/open-items.md:105	docs/handoffs/box-3-pass-4-report.md:53	read
+box-3-pass-4	The last wait of that rule is long. It is 1 second …	nothing	-	docs/handoffs/box-3-pass-4-report.md:54	read
+box-3-pass-4	The timers are plain scheduled messages, not TimeoutMessage. A ride is never …	nothing was left open	-	docs/handoffs/box-3-pass-4-report.md:55	read
+box-3-pass-4	SendOffer catches its own failure, since the retry has to stop when …	nothing was left open	-	docs/handoffs/box-3-pass-4-report.md:56	read
+box-3-pass-4	The database rule tries for ever. It is ruled, waits up to …	an open item with a trigger	docs/open-items.md:70	docs/handoffs/box-3-pass-4-report.md:57	read
+box-3-pass-4	The ids on events are set, and those on documents are not …	nothing	-	docs/handoffs/box-3-pass-4-report.md:58	read
+box-3-pass-4	FreeCab goes by the time at which Fleet recorded an event. That …	nothing was left open	-	docs/handoffs/box-3-pass-4-report.md:59	read
+box-3-pass-4	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-3-pass-4-report.md:63	read
+box-3-pass-4	Wolverine's own code comments say that ThenMessageScheduled with a delay means "no …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-3-pass-4-report.md:64	read
+box-3-pass-4	The skill wolverine-handlers-actors is not on Erik's PC, so the cab's side …	nothing	-	docs/handoffs/box-3-pass-4-report.md:65	read
+box-3-pass-5	A refused yes leaves no trace after 10 days. SendUntilItArrives lets what …	an open item with a trigger	docs/open-items.md:83	docs/handoffs/box-3-pass-5-report.md:48	read
+box-3-pass-5	A call that can never work is tried for ever. SendUntilItArrives tries …	an open item with a trigger	docs/open-items.md:70	docs/handoffs/box-3-pass-5-report.md:49	read
+box-3-pass-5	Two failures in one save still get past Dispatch's rule for two …	an open item with a trigger	docs/open-items.md:105	docs/handoffs/box-3-pass-5-report.md:50	read
+box-3-pass-5	Fleet waits up to 8 seconds on the spot, and the message …	nothing was left open	-	docs/handoffs/box-3-pass-5-report.md:51	read
+box-3-pass-5	The cab as an actor: it has an alias, its messages carry …	nothing was left open	-	docs/handoffs/box-3-pass-5-report.md:52	read
+box-3-pass-5	The ride's later messages check on arrival whether they still apply. They …	nothing was left open	-	docs/handoffs/box-3-pass-5-report.md:53	read
+box-3-pass-5	What comes twice is told by the offer's id. A call that …	nothing was left open	-	docs/handoffs/box-3-pass-5-report.md:54	read
+box-3-pass-5	The endpoint answers 202 without a Location, and loads the cab by …	nothing was left open	-	docs/handoffs/box-3-pass-5-report.md:55	read
+box-3-pass-5	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-3-pass-5-report.md:59	read
+box-3-pass-6	Sending the saved row as it is would be wrong here. An …	nothing was left open	-	docs/handoffs/box-3-pass-6-report.md:48	read
+box-3-pass-6	The endpoint is async and loads by hand. There are two trips …	nothing	-	docs/handoffs/box-3-pass-6-report.md:49	read
+box-3-pass-6	The projection doesn't say which events it reads. Marten can't tell from …	an open item with a trigger	docs/open-items.md:87	docs/handoffs/box-3-pass-6-report.md:50	read
+box-3-pass-6	The address takes any text as the cab's id. None of Fleet's …	nothing	-	docs/handoffs/box-3-pass-6-report.md:51	read
+box-3-pass-6	The projection reads only the event's own times, and not Marten's	nothing was left open	-	docs/handoffs/box-3-pass-6-report.md:52	read
+box-3-pass-6	The specs check what is empty too. They compare the whole screen …	nothing was left open	-	docs/handoffs/box-3-pass-6-report.md:53	read
+box-3-pass-6	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-3-pass-6-report.md:57	read
+box-3-pass-7	A pick-up with a time that no clock gives is refused as …	a ruling	docs/rulings/box-3.md:182	docs/handoffs/box-3-pass-7-report.md:48	read
+box-3-pass-7	When a drop-off passes its pick-up on the way, Dispatch never learns …	the docs or the code only	docs/event-model/README.md:127	docs/handoffs/box-3-pass-7-report.md:49	read
+box-3-pass-7	A pick-up sent again after the drop-off is refused, with "Cab 12 …	a ruling	docs/rulings/box-3.md:183	docs/handoffs/box-3-pass-7-report.md:50	read
+box-3-pass-7	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-3-pass-7-report.md:54	read
+box-3-pass-8	No fault in the placed code, and nothing about it that the …	nothing was left open	-	docs/handoffs/box-3-pass-8-report.md:46	read
+box-3-pass-8	The three points that pass 7's report raised were followed up. A …	nothing was left open	-	docs/handoffs/box-3-pass-8-report.md:47	read
+box-3-pass-8	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-3-pass-8-report.md:51	read
+box-4-pass-1	No fault in the placed code. This comes from reading the two …	nothing was left open	-	docs/handoffs/box-4-pass-1-report.md:46	read
+box-4-pass-1	A line that this pass leaves alone is out of date. Near …	the docs or the code only	docs/event-model/README.md:132	docs/handoffs/box-4-pass-1-report.md:47	read
+box-4-pass-1	The new line on how long a no takes leaves out the …	the docs or the code only	docs/event-model/README.md:89	docs/handoffs/box-4-pass-1-report.md:48	read
+box-4-pass-1	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-4-pass-1-report.md:52	read
+box-4-pass-2	No fault in the placed code. This comes from reading CancelRide.cs, Ride.cs …	nothing was left open	-	docs/handoffs/box-4-pass-2-report.md:46	read
+box-4-pass-2	What the endpoint writes, the ride's next message sees. Wolverine's docs on …	nothing was left open	-	docs/handoffs/box-4-pass-2-report.md:47	read
+box-4-pass-2	The new docs lines agree with the handoff's numbers and with the …	nothing was left open	-	docs/handoffs/box-4-pass-2-report.md:48	read
+box-4-pass-2	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-4-pass-2-report.md:52	read
+box-4-pass-3	No fault in the placed code. This comes from reading the five …	nothing was left open	-	docs/handoffs/box-4-pass-3-report.md:73	read
+box-4-pass-3	The new test would pass if its kill hit nothing. After the …	a spec or a test	tests/CritterCabs.EndToEnd.Specs/WholeCompany.cs:101	docs/handoffs/box-4-pass-3-report.md:74	read
+box-4-pass-3	The two timings and the word from PostgreSQL are used as the …	nothing was left open	-	docs/handoffs/box-4-pass-3-report.md:75	read
+box-4-pass-3	Not tried here: the README's last sentence on a killed copy, that …	nothing	-	docs/handoffs/box-4-pass-3-report.md:76	read
+box-4-pass-3	No new bug or gap was found in the products, so there …	nothing was left open	-	docs/handoffs/box-4-pass-3-report.md:80	read
+box-5-pass-1	No fault in the placed code. This comes from reading the twelve …	nothing was left open	-	docs/handoffs/box-5-pass-1-report.md:62	read
+box-5-pass-1	The weak spot that box 4's pass 3 reported in this test …	nothing was left open	-	docs/handoffs/box-5-pass-1-report.md:63	read
+box-5-pass-1	That check is on the sum. It holds when one terminal alone …	nothing	-	docs/handoffs/box-5-pass-1-report.md:64	read
+box-6-pass-1	The test doesn't check that its kill hit anything of the simulator's …	an open item with a trigger	docs/open-items.md:112	docs/handoffs/box-6-pass-1-report.md:72	read
+box-6-pass-1	Terminal.cs never disposes its SocketsHttpHandler. It gives each new channel one of …	an open item with a trigger	docs/open-items.md:113	docs/handoffs/box-6-pass-1-report.md:73	read
+box-6-pass-1	A GET that fails starts no trace either. That follows from the …	an open item with a trigger	docs/open-items.md:71	docs/handoffs/box-6-pass-1-report.md:74	read
+box-6-pass-2	An empty zone is the one place where the two ways differ …	an open item with a trigger	docs/open-items.md:13	docs/handoffs/box-6-pass-2-report.md:68	read
+box-6-pass-2	That an answer means saved is tested for the yes alone. A_command_that_can_t_be_saved_has_no_answer …	nothing	-	docs/handoffs/box-6-pass-2-report.md:69	read
+box-6-pass-2	While a command has no answer, the simulator's driver doesn't look at …	an open item with a trigger	docs/open-items.md:13	docs/handoffs/box-6-pass-2-report.md:70	read
+spike-7	The span's Error when a terminal closes its stream is documented in …	nothing was left open	-	docs/handoffs/spike-7-report.md:49	read
+spike-7	Marten's docs do speak of queued selects, in docs/configuration/storeoptions.md: "a guard function …	nothing	-	docs/handoffs/spike-7-report.md:50	read
+spike-7	Fleet's own policy for two copies that clash, TryAgainAfterAClash, is not in …	nothing	-	docs/handoffs/spike-7-report.md:51	read
+spike-7	Measure 2's clean stop with streams that end by themselves, beside those …	nothing was left open	-	docs/handoffs/spike-7-report.md:59	read
+spike-7	Measure 3 with a limit of 5 seconds on the stop, HostOptions.ShutdownTimeout	nothing was left open	-	docs/handoffs/spike-7-report.md:60	read
+spike-7	Measure 4 with a connection that is dead while a new one …	nothing was left open	-	docs/handoffs/spike-7-report.md:61	read
+spike-7	Measure 5 with the database there, once, as the control	nothing was left open	-	docs/handoffs/spike-7-report.md:62	read
+spike-8	The 34 seconds a customer waits are not 5 and then 30 …	nothing was left open	-	docs/handoffs/spike-8-report.md:47	read
+spike-8	OfferRide isn't sent by the rule SendUntilItArrives. SendOffer.cs catches the failure and …	nothing	-	docs/handoffs/spike-8-report.md:48	read
+spike-8	200 new clients can't show #2777. A plain handler passed the same …	nothing was left open	-	docs/handoffs/spike-8-report.md:49	read
+spike-8	Ping did worse than in the trial: 31 to 140 of 200 …	nothing was left open	-	docs/handoffs/spike-8-report.md:50	read

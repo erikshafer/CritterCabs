@@ -63,14 +63,14 @@ Pass	37	what comes out, and its form	Written	a branch, a pull request and a repo
 Pass	37	what checks that	Written	the handoff's checks, CI, a look-over	docs/glossary.md:100	read
 Pass	37	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
 Pass	37	where the unsettled goes	Written	the report's Context and Deviations	docs/glossary.md:137	read
-Edits placed by a script	24 of 37 passes	what starts it	By habit	24 reports name one as a deviation	docs/handoffs/box-1-pass-10-report.md:348	worked out
-Edits placed by a script	24 of 37 passes	what it is given	By habit	the lines under an Edits heading of the handoff	docs/handoffs/box-1-pass-10-report.md:348	worked out
-Edits placed by a script	24 of 37 passes	who does it	By habit	the pass	docs/handoffs/box-1-pass-10-report.md:348	worked out
-Edits placed by a script	24 of 37 passes	what it is done by	Missing	a throwaway script each time, kept outside the repo. The awk line covers whole files only	docs/handoffs/box-4-pass-3-report.md:506	worked out
-Edits placed by a script	24 of 37 passes	what comes out, and its form	Written	files with the handoff's hashes	docs/handoffs/template.md:30	read
-Edits placed by a script	24 of 37 passes	what checks that	Written	the hash check, and handoff-lint	docs/handoffs/template.md:30	read
-Edits placed by a script	24 of 37 passes	who says yes	Written	the frozen handoff is the yes	AGENTS.md:57	read
-Edits placed by a script	24 of 37 passes	where the unsettled goes	Written	a numbered deviation	docs/glossary.md:47	read
+Edits placed by a script	23 of 37 passes	what starts it	By habit	23 reports name one as a deviation	docs/handoffs/box-1-pass-10-report.md:348	worked out
+Edits placed by a script	23 of 37 passes	what it is given	By habit	the lines under an Edits heading of the handoff	docs/handoffs/box-1-pass-10-report.md:348	worked out
+Edits placed by a script	23 of 37 passes	who does it	By habit	the pass	docs/handoffs/box-1-pass-10-report.md:348	worked out
+Edits placed by a script	23 of 37 passes	what it is done by	Missing	a throwaway script each time, kept outside the repo. The awk line covers whole files only	docs/handoffs/box-4-pass-3-report.md:506	worked out
+Edits placed by a script	23 of 37 passes	what comes out, and its form	Written	files with the handoff's hashes	docs/handoffs/template.md:30	read
+Edits placed by a script	23 of 37 passes	what checks that	Written	the hash check, and handoff-lint	docs/handoffs/template.md:30	read
+Edits placed by a script	23 of 37 passes	who says yes	Written	the frozen handoff is the yes	AGENTS.md:57	read
+Edits placed by a script	23 of 37 passes	where the unsettled goes	Written	a numbered deviation	docs/glossary.md:47	read
 Report	37	what starts it	Written	the pass	AGENTS.md:11	read
 Report	37	what it is given	Written	the report skeleton	docs/glossary.md:138	read
 Report	37	who does it	Written	the implementing thread	AGENTS.md:11	read
@@ -130,8 +130,8 @@ Expert check of a plan before its freeze	0 of 39 handoffs	where the unsettled go
 Retrospective	6	what starts it	By habit	6 of 6 at a box's close	AGENTS.md:26	worked out
 Retrospective	6	what it is given	Missing	nothing in the repo says it, and no file or pull request shows it	docs/glossary.md:140	worked out
 Retrospective	6	who does it	By habit	the coordinator, with Erik in chat	docs/glossary.md:140	worked out
-Retrospective	6	what it is done by	Missing	no skill, no template and no script	docs/glossary.md:140	worked out
-Retrospective	6	what comes out, and its form	Written	one file under docs/retros/. Its form is not written	docs/glossary.md:140	read
+Retrospective	6	what it is done by	Missing	its form is written, how one is held is not	docs/retros/README.md:11	worked out
+Retrospective	6	what comes out, and its form	Written	one file under docs/retros/, a header list and up to nine sections	docs/retros/README.md:11	read
 Retrospective	6	what checks that	By habit	a look-over, which corrected 3 of 6	tables/4-lookovers.tsv	worked out
 Retrospective	6	who says yes	Written	Erik, by the merge	AGENTS.md:57	read
 Retrospective	6	where the unsettled goes	Missing	no rule says where its loose ends go	docs/glossary.md:140	worked out
@@ -183,11 +183,11 @@ Check of the canvas against the board files	at least 5	what comes out, and its f
 Check of the canvas against the board files	at least 5	what checks that	Missing	nothing in the repo says it, and no file or pull request shows it	docs/open-items.md:136	worked out
 Check of the canvas against the board files	at least 5	who says yes	Missing	none is needed	docs/open-items.md:136	worked out
 Check of the canvas against the board files	at least 5	where the unsettled goes	Written	the same open item	docs/open-items.md:136	read
-Eval run of a skill	30 runs in 15 folders	what starts it	Written	a frozen handoff	docs/handoffs/box-2-pass-6.md:3	read
-Eval run of a skill	30 runs in 15 folders	what it is given	Written	a case with its files and graders	docs/glossary.md:22	read
-Eval run of a skill	30 runs in 15 folders	who does it	Written	the pass, on Erik's plan	.claude/skills/expert-review/evals/README.md:33	read
-Eval run of a skill	30 runs in 15 folders	what it is done by	Written	claude plugin eval	.claude/skills/expert-review/evals/README.md:36	read
-Eval run of a skill	30 runs in 15 folders	what comes out, and its form	Written	a results folder, kept in Erik's clone only	.claude/skills/expert-review/evals/.gitignore:1	read
-Eval run of a skill	30 runs in 15 folders	what checks that	Written	graders, and a judge	docs/glossary.md:70	read
-Eval run of a skill	30 runs in 15 folders	who says yes	Written	Erik, by a cap in dollars	docs/rulings/box-2.md:149	read
-Eval run of a skill	30 runs in 15 folders	where the unsettled goes	Written	one open item on the skill	docs/open-items.md:123	read
+Eval run of a skill	32 runs in 15 folders	what starts it	Written	a frozen handoff	docs/handoffs/box-2-pass-6.md:3	read
+Eval run of a skill	32 runs in 15 folders	what it is given	Written	a case with its files and graders	docs/glossary.md:22	read
+Eval run of a skill	32 runs in 15 folders	who does it	Written	the pass, on Erik's plan	.claude/skills/expert-review/evals/README.md:33	read
+Eval run of a skill	32 runs in 15 folders	what it is done by	Written	claude plugin eval	.claude/skills/expert-review/evals/README.md:36	read
+Eval run of a skill	32 runs in 15 folders	what comes out, and its form	Written	a results folder, kept in Erik's clone only	.claude/skills/expert-review/evals/.gitignore:1	read
+Eval run of a skill	32 runs in 15 folders	what checks that	Written	graders, and a judge	docs/glossary.md:70	read
+Eval run of a skill	32 runs in 15 folders	who says yes	Written	Erik, by a cap in dollars	docs/rulings/box-2.md:149	read
+Eval run of a skill	32 runs in 15 folders	where the unsettled goes	Written	one open item on the skill	docs/open-items.md:123	read

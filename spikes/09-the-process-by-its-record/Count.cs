@@ -84,7 +84,8 @@ var files = Lines(Git("ls-tree", "-r", "--name-only", Base, "docs/handoffs/"));
 var reports = files.Where(f => f.EndsWith("-report.md")).ToList();
 var handoffs = files.Where(f => !f.EndsWith("-report.md") && !f.EndsWith("template.md")).ToList();
 var named = tables.Values.SelectMany(t => t.Rows.Select(r => r[t.Column("source")])).Where(IsFile).Select(s => s[..s.LastIndexOf(':')]);
-var text = ReadAtBase([.. files, "docs/open-items.md", .. named]);
+var places = tables.Values.Where(t => t.Has("where")).SelectMany(t => t.Rows.Select(r => r[t.Column("where")])).Where(IsFile).Select(s => s[..s.LastIndexOf(':')]);
+var text = ReadAtBase([.. files, "docs/open-items.md", .. named, .. places]);
 Line($"handoffs: {handoffs.Count}, of which spike 9's own is 1");
 Line($"reports: {reports.Count}");
 
@@ -96,6 +97,9 @@ foreach (var thing in work.Rows.Select(r => r[2]).Distinct())
     Line($"{thing}: " + string.Join(", ", new[] { "Written", "By habit", "Missing" }.Select(s => $"{s} {work.Rows.Count(r => r[2] == thing && r[3] == s)}")));
 Line("done by nothing written: " + string.Join("; ", work.Rows.Where(r => r[2] == "what it is done by" && r[3] == "Missing").Select(r => r[0])));
 Line("checked by nothing: " + string.Join("; ", work.Rows.Where(r => r[2] == "what checks that" && r[3] == "Missing").Select(r => r[0])));
+string[] served = ["Declaration of a chapter", "Lint", "Review with the JasperFx AI skills", "Expert review of a model", "Expert review of a box", "Eval run of a skill"];
+foreach (var g in work.Rows.GroupBy(r => r[0]).Where(g => !served.Contains(g.Key)))
+    Line($"no skill and no script: {g.Key}, {g.First()[1]}: {g.Single(r => r[2] == "what it is done by")[4]}");
 foreach (var kind in new[] { "handoff", "pass", "close", "model", "other" })
 {
     var bodies = T("1-bodies").Rows.Where(r => r[1] == kind).ToList();
@@ -213,6 +217,7 @@ foreach (var kind in new[] { "the trade", "messages late, twice, lost or out of 
     var set = faults.Where(r => r[6] == kind).ToList();
     var late = set.Where(r => Later(r) > 0).ToList();
     Line($"{kind}: {set.Sum(N)}, found with at least one pass merged in between: {late.Sum(N)}, of those with an expert review passed before: {late.Where(r => r[5].Contains("expert review")).Sum(N)}, with a look-over passed before: {late.Where(r => r[5].Contains("look-over")).Sum(N)}");
+    Line($"{kind}, of those found later: {late.Where(r => r[5].Contains("review of a model")).Sum(N)} had passed the review of a chapter's model");
     foreach (var r in late) Line($"late: {Later(r)} passes, pull {r[4]} to pull {r[3]}, by {r[2]}: {r[1]}");
 }
 var trials = T("4-trials").Rows;
@@ -270,7 +275,7 @@ Line($"all handoffs: {parts2.Values.Sum(p => p.All)} lines, {parts2.Values.Sum(p
 Line($"all reports: {outputs.Values.Sum(p => p.All)} lines, {outputs.Values.Sum(p => p.Pasted)} pasted output, {outputs.Values.Sum(p => p.Left)} the rest");
 string BoxOf(string f) => Regex.Match(f, @"box-(\d)") is { Success: true } m ? "box " + m.Groups[1].Value : "spikes 7 to 9";
 var lines2 = new Dictionary<(string Commit, string Folder), int>(); var of = "";
-foreach (var l in Lines(Git("log", "--numstat", "--no-renames", "--format=commit %H", Base, "--", "src/", "tests/", "spikes/")))
+foreach (var l in Lines(Git("log", "--numstat", "--no-renames", "--format=commit %H", Base, "--", "src/", "tests/", "spikes/", "docs/handoffs/")))
 {
     if (l.StartsWith("commit ")) { of = l[7..]; continue; }
     if (l.Split('\t') is not [var plus, _, var file] || !int.TryParse(plus, out var n)) continue;
@@ -295,7 +300,7 @@ foreach (var f in handoffs.Concat(reports))
     var on = false;
     foreach (var l in text[f])
     {
-        if (Regex.IsMatch(l, @"^\| *Time \(UTC\) *\| *Skill")) { on = true; continue; }
+        if (Regex.IsMatch(l, @"^\| *Time[^|]*\| *Skill")) { on = true; continue; }
         if (!on) continue;
         if (!l.StartsWith('|')) { on = false; continue; }
         var cells = l.Trim().Trim('|').Split('|').Select(c => c.Trim()).ToArray();
@@ -327,7 +332,62 @@ var items = text["docs/open-items.md"];
 var list = items.Count(l => l.StartsWith("- ")); var rows = items.Count(l => l.StartsWith("| ") && !l.StartsWith("| Item "));
 Line($"open items: {list + rows}, {list} in lists and {rows} in tables");
 
-Extra();
+Head("Measure 6, the loose ends");
+foreach (var (name, what) in new[] { ("6-retros", "lines under Watch next and What slipped"), ("6-deviations", "numbered deviations"), ("6-findings", "points under Context in a report") })
+{
+    Line($"{what}: {T(name).Rows.Count}");
+    Tally(what, T(name).Rows, r => r[T(name).Column("what became of it")]);
+}
+foreach (var r in T("6-retros").Rows.Where(r => r[3] == "a later retrospective says it again")) Line($"came back: {r[0]}, {r[1]}: {r[2]}: {r[4]}");
+foreach (var r in T("6-retros").Rows.Where(r => r[3] == "nothing")) Line($"went nowhere: {r[0]}, {r[1]}: {r[2]}");
+Tally("deviations by kind", T("6-deviations").Rows, r => r[1]);
+foreach (var g in T("6-deviations").Rows.Where(r => r[1] != "one of its own").GroupBy(r => r[1]).OrderByDescending(g => g.Select(r => r[0]).Distinct().Count()).ThenBy(g => g.Key, StringComparer.Ordinal))
+    Line($"a deviation that repeats, {g.Key}: {g.Select(r => r[0]).Distinct().Count()} of 37 passes, of them with nothing done about it: {g.Count(r => r[3] == "nothing")} of {g.Count()}");
+var open6 = T("6-open-items").Rows;
+Line($"open items whose moment has come by the state page: {open6.Count(r => r[4] == "yes")} of {open6.Count}");
+Tally("open items added in box", open6, r => r[3] == "-" ? "no pull request" : int.Parse(r[3]) switch { <= 35 => "1", <= 53 => "2", <= 71 => "3", <= 80 => "4", <= 84 => "5", _ => "6" });
+Tally("open items added by", open6, r => r[3] == "-" ? "no pull request" : T("1-bodies").Rows.Single(b => b[0] == r[3])[1]);
+
+Head("The retrospectives' numbers against these");
+int[] Pulls(string[] words) => [.. words.Select(int.Parse)];
+int Paper(int pull, string folder) => Added(pulls[pull].Merge, folder);
+var codeKinds = new[] { "messages late, twice, lost or out of order", "none of the six", "the trade", "one machine against another" };
+int Looks(int from, int to, string? of)
+{
+    var passPulls = passes.Select(p => p.Pull.Number).ToHashSet();
+    return faults.Where(r => r[2] == "look-over" && int.Parse(r[3]) is var n && n >= from && n <= to && codeKinds.Contains(r[6]) && (of is null || passPulls.Contains(n) == (of == "pass"))).Sum(r => int.Parse(r[0]));
+}
+double Mine(string by)
+{
+    var words = by.Split(' '); var rest = words[1..];
+    switch (words[0])
+    {
+        case "open": return Pulls(rest).Sum(n => (pulls[n].Merged - pulls[n].Opened).TotalHours);
+        case "span": return (pulls[int.Parse(rest[1])].Merged - pulls[int.Parse(rest[0])].Opened).TotalHours;
+        case "freeze": return passes.Where(p => p.Name == rest[0]).Sum(p => (p.First - p.Frozen).TotalHours);
+        case "code": return Pulls(rest).Sum(n => Paper(n, "src/") + Paper(n, "tests/"));
+        case "paper": return Pulls(rest).Sum(n => Paper(n, "docs/"));
+        case "ratio":
+            var set = passes.Where(p => p.Box == rest[0]).DistinctBy(p => p.Pull.Number).ToList();
+            return (double)handoffs.Concat(reports).Where(f => f.Contains($"box-{rest[0]}-")).Sum(f => text[f].Length) / set.Sum(p => Added(p.Pull.Merge, "src/") + Added(p.Pull.Merge, "tests/"));
+        case "planted": return trials.Where(r => r[0].StartsWith($"box-{rest[0]}-")).Sum(r => int.Parse(r[1]));
+        case "caught": return trials.Where(r => r[0].StartsWith($"box-{rest[0]}-")).Sum(r => int.Parse(r[2]));
+        case "review": return faults.Where(r => r[3] == rest[0] && r[2] == "expert review of a box").Sum(r => int.Parse(r[0]));
+        case "looks": return Looks(int.Parse(rest[0]), int.Parse(rest[1]), null);
+        case "passlooks": return Looks(int.Parse(rest[0]), int.Parse(rest[1]), "pass");
+        case "handofflooks": return Looks(int.Parse(rest[0]), int.Parse(rest[1]), "handoff");
+        default: throw new InvalidOperationException(by);
+    }
+}
+var alike = 0; var unlike = 0;
+foreach (var r in T("6-claims").Rows)
+{
+    var theirs = double.Parse(r[3], System.Globalization.CultureInfo.InvariantCulture); var mine = Mine(r[4]);
+    var round = r[1] == "waiting" ? 0.1 : r[4].StartsWith("ratio") ? 0.1 : 0.5;
+    var equal = Math.Abs(theirs - mine) < round; if (equal) alike++; else unlike++;
+    Line($"{(equal ? "the same" : "differs")}: {r[0]}, {r[1]}, {r[2]}: the retrospective {theirs:0.##}, this count {mine:0.##}");
+}
+Line($"numbers held against these: {T("6-claims").Rows.Count}, the same {alike}, different {unlike}");
 
 Head("Rows without a source");
 foreach (var (name, table) in tables) Line($"{name}: {table.Rows.Count} rows, rows without a source: {table.Rows.Count(r => !Sourced(table, r))}");
@@ -336,7 +396,10 @@ bool Sourced(Table table, string[] r)
 {
     var source = r[table.Column("source")]; var basis = r[table.Column("basis")];
     if (basis is not ("read" or "worked out")) return false;
-    if (IsFile(source))
+    // Where a row says what became of something, that place has to exist too
+    if (table.Has("where") && r[table.Column("where")] is var where && where != "-" && !(IsFile(where) && Stands(where))) return false;
+    if (IsFile(source)) return Stands(source);
+    bool Stands(string source)
     {
         var cut = source.LastIndexOf(':'); var lines = text[source[..cut]]; var number = int.Parse(source[(cut + 1)..]);
         return number >= 1 && number <= lines.Length && lines[number - 1].Trim() != "";
@@ -348,15 +411,15 @@ bool Sourced(Table table, string[] r)
     return source.StartsWith("GitHub, ") || source.StartsWith("kept only in Erik's clone, ");
 }
 
-static bool IsFile(string source) => Regex.IsMatch(source, @"^(docs/|spikes/|AGENTS\.md|\.claude/)[^ ]*:\d+$");
+static bool IsFile(string source) => Regex.IsMatch(source, @"^(docs/|spikes/|src/|tests/|AGENTS\.md|\.claude/)[^ ]*:\d+$");
 
-void Extra() { }
 
 record Pull(int Number, string Title, DateTimeOffset Opened, DateTimeOffset Merged, string Merge, int Talk, DateTimeOffset[] Commits);
 record Pass(string Name, string Box, Pull? Handoff, DateTimeOffset Frozen, Pull Pull, DateTimeOffset First);
 class Table(string path)
 {
     readonly string[][] all = [.. File.ReadAllText(path).Replace("\r", "").TrimEnd('\n').Split('\n').Select(l => l.Split('\t'))];
+    public bool Has(string name) => all[0].Contains(name);
     public List<string[]> Rows => [.. all.Skip(1)];
     public int Column(string name) => Array.IndexOf(all[0], name) is >= 0 and var i ? i : throw new InvalidOperationException($"{path} has no column {name}");
 }
