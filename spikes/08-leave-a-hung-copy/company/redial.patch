@@ -1,0 +1,110 @@
+diff --git a/src/CritterCabs.ServiceDefaults/Calls.cs b/src/CritterCabs.ServiceDefaults/Calls.cs
+--- a/src/CritterCabs.ServiceDefaults/Calls.cs
++++ b/src/CritterCabs.ServiceDefaults/Calls.cs
+@@ -1,3 +1,4 @@
++using System.Net.Sockets;
+ using Google.Protobuf.WellKnownTypes;
+ using Grpc.Core;
+ using Grpc.Net.ClientFactory;
+@@ -32,7 +33,7 @@ public static class Calls
+         // client that never connects, until it starts again (grpc/grpc-dotnet issue 2777). An HttpClientHandler has nothing that the
+         // two could share
+         builder.Services.AddWolverineGrpcClient<TClient>(client => client.Address = address)
+-            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler());
++            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => service == "Fleet" ? new RedialHandler() : new HttpClientHandler());
+ 
+         // WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the
+         // first. This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)
+@@ -70,3 +71,92 @@ public static class Calls
+         catch (InvalidOperationException) { throw new ArgumentException($"{name} can't be read"); }
+     }
+ }
++
++// One connection to Fleet, as it is after the first call
++public sealed class Line(int number) : IDisposable
++{
++    private readonly HttpMessageInvoker _calls = new(Plain());
++
++    public int Number => number;
++
++    // Async, so that a line that another call has just given up fails in the task, as one that breaks does
++    public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage call, CancellationToken token) => await _calls.SendAsync(call, token);
++
++    // Takes no new call. The connection closes once the calls on it have ended
++    public void Dispose() => _calls.Dispose();
++
++    // With a ConnectCallback of its own, Grpc.Net.Client leaves the handler alone (grpc/grpc-dotnet issue 2777)
++    public static SocketsHttpHandler Plain() => new()
++    {
++        ConnectCallback = async (context, token) =>
++        {
++            var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
++            try
++            {
++                await socket.ConnectAsync(context.DnsEndPoint, token);
++                return new NetworkStream(socket, ownsSocket: true);
++            }
++            catch
++            {
++                socket.Dispose();
++                throw;
++            }
++        }
++    };
++
++    // The same call once more. What a try has sent can't be sent again, so each has a request of its own
++    public static async Task<Func<HttpRequestMessage>> CopiesOfAsync(HttpRequestMessage call, CancellationToken token)
++    {
++        var body = await call.Content!.ReadAsByteArrayAsync(token);
++        return () =>
++        {
++            var copy = new HttpRequestMessage(call.Method, call.RequestUri) { Version = call.Version, VersionPolicy = call.VersionPolicy, Content = new ByteArrayContent(body) };
++            foreach (var header in call.Headers) copy.Headers.TryAddWithoutValidation(header.Key, header.Value);
++            foreach (var header in call.Content.Headers) copy.Content.Headers.TryAddWithoutValidation(header.Key, header.Value);
++            return copy;
++        };
++    }
++}
++
++// Redial: after a second without an answer the try is broken off, its connection is given up, and the call goes out again over a
++// new one. The deadline that the caller gave ends it. A connection that breaks is given up at once
++public sealed class RedialHandler : HttpMessageHandler
++{
++    private readonly Lock _lock = new();
++    private Line _current = new(0);
++
++    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage call, CancellationToken token)
++    {
++        var copy = await Line.CopiesOfAsync(call, token);
++        while (true)
++        {
++            var line = _current;
++            var patience = CancellationTokenSource.CreateLinkedTokenSource(token);
++            patience.CancelAfter(TimeSpan.FromSeconds(1));
++            try
++            {
++                var answer = await line.SendAsync(copy(), patience.Token);
++                patience.CancelAfter(Timeout.Infinite);
++                return answer;
++            }
++            catch (Exception) when (!token.IsCancellationRequested)
++            {
++                GiveUp(line);
++                if (!patience.IsCancellationRequested) await Task.Delay(100, token); // It broke, and the next can break as fast
++            }
++        }
++    }
++
++    private void GiveUp(Line line)
++    {
++        lock (_lock)
++        {
++            if (_current != line) return;
++            _current = new Line(line.Number + 1);
++        }
++
++        line.Dispose();
++    }
++
++    protected override void Dispose(bool disposing) => _current.Dispose();
++}

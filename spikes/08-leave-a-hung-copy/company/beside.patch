@@ -1,0 +1,143 @@
+diff --git a/src/CritterCabs.ServiceDefaults/Calls.cs b/src/CritterCabs.ServiceDefaults/Calls.cs
+--- a/src/CritterCabs.ServiceDefaults/Calls.cs
++++ b/src/CritterCabs.ServiceDefaults/Calls.cs
+@@ -1,3 +1,4 @@
++using System.Net.Sockets;
+ using Google.Protobuf.WellKnownTypes;
+ using Grpc.Core;
+ using Grpc.Net.ClientFactory;
+@@ -32,7 +33,7 @@ public static class Calls
+         // client that never connects, until it starts again (grpc/grpc-dotnet issue 2777). An HttpClientHandler has nothing that the
+         // two could share
+         builder.Services.AddWolverineGrpcClient<TClient>(client => client.Address = address)
+-            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler());
++            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => service == "Fleet" ? new BesideHandler() : new HttpClientHandler());
+ 
+         // WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the
+         // first. This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)
+@@ -70,3 +71,125 @@ public static class Calls
+         catch (InvalidOperationException) { throw new ArgumentException($"{name} can't be read"); }
+     }
+ }
++
++// One connection to Fleet, as it is after the first call
++public sealed class Line(int number) : IDisposable
++{
++    private readonly HttpMessageInvoker _calls = new(Plain());
++
++    public int Number => number;
++
++    // Async, so that a line that another call has just given up fails in the task, as one that breaks does
++    public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage call, CancellationToken token) => await _calls.SendAsync(call, token);
++
++    // Takes no new call. The connection closes once the calls on it have ended
++    public void Dispose() => _calls.Dispose();
++
++    // With a ConnectCallback of its own, Grpc.Net.Client leaves the handler alone (grpc/grpc-dotnet issue 2777)
++    public static SocketsHttpHandler Plain() => new()
++    {
++        ConnectCallback = async (context, token) =>
++        {
++            var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
++            try
++            {
++                await socket.ConnectAsync(context.DnsEndPoint, token);
++                return new NetworkStream(socket, ownsSocket: true);
++            }
++            catch
++            {
++                socket.Dispose();
++                throw;
++            }
++        }
++    };
++
++    // The same call once more. What a try has sent can't be sent again, so each has a request of its own
++    public static async Task<Func<HttpRequestMessage>> CopiesOfAsync(HttpRequestMessage call, CancellationToken token)
++    {
++        var body = await call.Content!.ReadAsByteArrayAsync(token);
++        return () =>
++        {
++            var copy = new HttpRequestMessage(call.Method, call.RequestUri) { Version = call.Version, VersionPolicy = call.VersionPolicy, Content = new ByteArrayContent(body) };
++            foreach (var header in call.Headers) copy.Headers.TryAddWithoutValidation(header.Key, header.Value);
++            foreach (var header in call.Content.Headers) copy.Content.Headers.TryAddWithoutValidation(header.Key, header.Value);
++            return copy;
++        };
++    }
++}
++
++// Beside: after a second without an answer the call goes out once more over a new connection, and the tries before it go on. The
++// first answer counts, and its connection is the one that later calls take
++public sealed class BesideHandler : HttpMessageHandler
++{
++    private readonly Lock _lock = new();
++    private Line _current = new(0);
++    private int _lines;
++
++    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage call, CancellationToken token)
++    {
++        var copy = await Line.CopiesOfAsync(call, token);
++        var over = CancellationTokenSource.CreateLinkedTokenSource(token);
++        List<(Task<HttpResponseMessage> Answer, Line Line, CancellationTokenSource Stop)> tries = [];
++        HashSet<Line> tried = [], own = [];
++        try
++        {
++            while (true)
++            {
++                // Another call may have found a connection that answers. If not, this one opens its own
++                var line = _current;
++                if (!tried.Add(line))
++                {
++                    line = new Line(Interlocked.Increment(ref _lines));
++                    tried.Add(line);
++                    own.Add(line);
++                }
++
++                var stop = CancellationTokenSource.CreateLinkedTokenSource(over.Token);
++                tries.Add((line.SendAsync(copy(), stop.Token), line, stop));
++
++                var next = Task.Delay(TimeSpan.FromSeconds(1), over.Token);
++                while (true)
++                {
++                    var first = await Task.WhenAny([next, .. tries.Select(x => x.Answer)]);
++                    token.ThrowIfCancellationRequested();
++                    if (first == next) break;
++
++                    var done = tries.Single(x => x.Answer == first);
++                    tries.Remove(done);
++                    if (done.Answer.IsCompletedSuccessfully)
++                    {
++                        Answered(done.Line, own);
++                        foreach (var other in tries) other.Stop.Cancel();
++                        return await done.Answer;
++                    }
++
++                    next = Task.Delay(100, over.Token); // It broke, and the next can break as fast
++                }
++            }
++        }
++        catch
++        {
++            over.Cancel();
++            foreach (var line in own) line.Dispose();
++            throw;
++        }
++        finally
++        {
++            foreach (var other in tries) _ = other.Answer.ContinueWith(x => x.Exception, TaskContinuationOptions.OnlyOnFaulted); // Nobody waits for it
++        }
++    }
++
++    private void Answered(Line line, HashSet<Line> own)
++    {
++        Line? before = null;
++        lock (_lock)
++            if (line.Number > _current.Number) (before, _current) = (_current, line);
++
++        before?.Dispose();
++        foreach (var other in own)
++            if (other != _current) other.Dispose();
++    }
++
++    protected override void Dispose(bool disposing) => _current.Dispose();
++}
