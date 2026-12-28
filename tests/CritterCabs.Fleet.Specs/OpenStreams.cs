@@ -22,10 +22,15 @@ public class OpenStreams(FleetHost fleet) : FleetSpec(fleet)
     private readonly FleetHost _fleet = fleet;
     private IDocumentStore Store => _fleet.Host.Services.GetRequiredService<IDocumentStore>();
 
+    // At a set time, since the offer here would be over by the real clock one day
     [Before(Test)]
-    public Task ACabOnShift() => SaveAsync(
-        new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
-        new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+    public Task ACabOnShift()
+    {
+        GivenTheTimeIs(Jan(4, 8, 0));
+        return SaveAsync(
+            new CabCommissioned(Cab12, 12, Jan(1, 9, 0)),
+            new ShiftStarted(Cab12, 12, Shift1, Driver4, 4, "Harbour", Jan(4, 6, 0)));
+    }
 
     [Test]
     public async Task A_cab_that_Fleet_does_not_know_is_not_found()
@@ -94,6 +99,20 @@ public class OpenStreams(FleetHost fleet) : FleetSpec(fleet)
         await Assert.That(screens.Current.Status).IsEqualTo("Offer");
     }
 
+    // The stream waits for the second at which the offer is over, but no longer than 5 seconds at a time
+    [Test]
+    public async Task A_change_during_an_offer_comes_within_5_seconds_though_its_ring_is_lost()
+    {
+        await SaveAsync(Offer);
+        await using var screens = Screens(new Lifetime()).GetAsyncEnumerator();
+        await Assert.That(await screens.MoveNextAsync()).IsTrue();
+
+        await SaveAsync(new CabReleased(Cab12, Ride1, "Customer cancelled", Jan(4, 8, 0)));
+
+        await Assert.That(await screens.MoveNextAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(7))).IsTrue();
+        await Assert.That(screens.Current).IsEqualTo(new ScreenShown { Status = "Free", Notice = "Customer cancelled" });
+    }
+
     // Or a copy of Fleet that is told to stop would wait half a minute for the terminals
     [Test]
     public async Task A_stream_ends_when_Fleet_stops()
@@ -112,7 +131,7 @@ public class OpenStreams(FleetHost fleet) : FleetSpec(fleet)
     private IAsyncEnumerable<ScreenShown> Screens(Lifetime fleet)
     {
         var bell = new ScreenBell(new ConfigurationBuilder().Build(), NullLogger<ScreenBell>.Instance);
-        return ScreenWantedHandler.Handle(new ScreenWanted { CabId = $"{Cab12}" }, bell, Store, TimeProvider.System, fleet, CancellationToken.None);
+        return ScreenWantedHandler.Handle(new ScreenWanted { CabId = $"{Cab12}" }, bell, Store, _fleet.Host.Services.GetRequiredService<TimeProvider>(), fleet, CancellationToken.None);
     }
 
     private async Task SaveAsync(params object[] events)
