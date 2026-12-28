@@ -66,4 +66,4 @@ Counted as in boxes 4 and 5: the clock runs from a part's first thread to its la
 
 ## Put to Erik
 
-What comes next is on a card, and is still to be ruled.
+One card at the close, on what runs next beside the posts, and `docs/rulings/box-6.md` has it. Erik picked the option that Claude had recommended: a spike on how Dispatch's gRPC calls can leave a copy of Fleet that hangs. The other choices were to mend the simulator's verdict, and only the posts.
