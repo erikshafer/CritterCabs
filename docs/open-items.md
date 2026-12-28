@@ -10,7 +10,7 @@ When a handoff is written, read the group it touches here first.
 
 The simulator of box 6 is the first such program, and copes with these by one rule: its driver goes by the screen alone, and sends again what doesn't show there within 2 seconds. A real terminal or a page still has to know them all.
 
-Since box 6's pass 2 a driver's seven commands go over gRPC too, and the simulator sends them that way. What stands below holds there as well. An answer without a refusal is the 202, and one with a refusal is the 400, 404 or 409, in the same words.
+Since box 6's pass 2 a driver's seven commands go over gRPC too, and the simulator sends them that way. What stands below holds there as well. An answer without a refusal is the 202, and one with a refusal is the 400, 404 or 409, in the same words. A call that can't be read gets no answer but the error `INVALID_ARGUMENT`, and must not be sent again. An empty zone is such a call, where HTTP says 400 and "There is no zone called ". And a command that waited out a long outage can arrive when it no longer counts, such as a yes to an offer that is over. Fleet refuses it.
 
 An answer of 202 means that the message is saved, not that the cab has acted on it. `docs/event-model/README.md` has the measurements. Box 4's pass 3 starts two copies of Fleet, on shorter timings. Where a wait below is given for two copies, or after Fleet was killed, it was measured before that. With the new timings the longest was about 0.4 seconds, and 5 to 10 after one of the two copies was killed. The program has to know this:
 
