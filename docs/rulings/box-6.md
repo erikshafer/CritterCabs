@@ -1,0 +1,22 @@
+# Rulings of box 6
+
+One entry per ruling, as in `pre-footing.md`.
+
+## The box, and the simulator
+
+Ruled on two cards on 2026-12-27:
+
+- The simulator is planned now, beside the posts, and is off the pinned list. That was no yes to build it. (2026-12-27.)
+- It is box 6, with three sessions at most. Its goal: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard. Its exit: in a run of 10 minutes, with a copy of Fleet killed on the way, every ride ends, with a drop-off, a cancel or no cab found, and a short version of that is a test. The charter's scope gains one line for it. The drivers come to use gRPC for everything, in the second session: their seven calls get a second way in, and HTTP stays. The customers stay on HTTP. The third session is spare. The other choices were HTTP as it is, in two sessions, and gRPC for the customers too, in four. (2026-12-27; the option Claude recommended.)
+
+Proposed in the handoff, and ruled by its freeze:
+
+- The simulator is a program from outside. It references `CritterCabs.Contracts` and neither service, and knows of the company what a terminal and a customer's phone would. So it has no slice in the Event Model, and the model doesn't change. (Pass 1, 2026-12-27.)
+- A driver goes by the cab's screen alone, and sends again what doesn't show there within 2 seconds. (Pass 1, 2026-12-27.)
+- The AppHost knows the simulator and doesn't start it. Someone presses Start on the dashboard. (Pass 1, 2026-12-27.)
+- Without a time it runs until it is stopped. With `Simulator:Seconds` it sees every ride to its end, sends the drivers home, compares what Dispatch says of each ride with what its driver did, and ends with exit code 0 only if all was well. (Pass 1, 2026-12-27.)
+- It plays 20 drivers and 25 customers unless told otherwise. Of 100 offers, 80 get a yes, 15 a no and 5 no answer. Of 100 rides, 4 are cancelled while a cab is looked for and 6 while it is on its way, 4 customers of 100 don't show up, and 3 cabs of 100 can't come. (Pass 1, 2026-12-27.)
+- A request that only reads starts no trace, or the customers' phones would soon fill the dashboard. (Pass 1, 2026-12-27.)
+- Its test starts a company of its own, since it kills a copy of Fleet. (Pass 1, 2026-12-27.)
+- No pin moves, and none comes in. (Pass 1, 2026-12-27.)
+- Pass 1 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 1, 2026-12-27.)
