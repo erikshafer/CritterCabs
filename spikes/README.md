@@ -1,6 +1,6 @@
 # Spikes
 
-A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, except the sixth, the seventh, the eighth and the ninth, so that the model and the handoffs rest on what Wolverine does, not on what was read about it.
+A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, except the sixth, the seventh, the eighth and the ninth, so that the model and the handoffs rest on what Wolverine does, not on what was read about it. Most are about Wolverine and the other JasperFx products, but none has to be: the ninth measures our own process.
 
 ## Rules
 

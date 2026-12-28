@@ -54,11 +54,12 @@ After box 6, with no box open. Proposed in the spike's handoff, and ruled by its
 
 ## Spike 9, the process by its own record
 
-After box 6, with no box open. The first two are Erik's rulings, in the thread where the handoff was drafted, and the third was ruled on a card. The others are proposed in the spike's handoff, and ruled by its freeze:
+After box 6, with no box open. The first two are Erik's rulings, in the thread where the handoff was drafted, and the next two were ruled on cards. The others are proposed in the spike's handoff, and ruled by its freeze:
 
 - The assessment of our process runs as a spike, the ninth, though it measures the process and no JasperFx product. Spikes are about CritterCabs in general, and none has to be about Wolverine. The other choices were a kind of its own, with a new folder and a row in `AGENTS.md`, and a retrospective. (2026-12-28.)
 - It is an assessment only. (2026-12-28; Erik's words: "100% agree on the scope being an assessment only.")
 - Three of its measures are mended after a trial of the draft: the clock and the checks also read the pull requests' commits, and a ruling can also have been made by the merge of a pull request that held no handoff. (2026-12-28; the option Claude recommended.)
+- `spikes/README.md` says at its start that no spike has to be about Wolverine or another JasperFx product. (2026-12-28; the option Claude recommended.)
 - It proposes no skill, no script and no rule. What is built from it is ruled later, on cards. (Spike 9, 2026-12-28.)
 - The spike belongs to no box, so its handoff and its report are `docs/handoffs/spike-9.md` and `docs/handoffs/spike-9-report.md`. It spends no session of a box, and gets no row in the ledger. (Spike 9, 2026-12-28.)
 - Its record is this repo and its merged pull requests. The project's threads stay out of it, so how long a card waited for its answer is not measured. (Spike 9, 2026-12-28.)
