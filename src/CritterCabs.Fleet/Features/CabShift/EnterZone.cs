@@ -1,4 +1,5 @@
 using CritterCabs.Contracts;
+using CritterCabs.ServiceDefaults;
 using Marten;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -44,4 +45,23 @@ public static class EnterZoneEndpoint
     public static (Accepted, EnterZone) Post(EnterZone command) => (TypedResults.Accepted((string?)null), command);
 
     private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
+}
+
+/// <summary>
+/// The same position over gRPC, with the same check.
+/// </summary>
+public static class CabPositionHandler
+{
+    public static void Validate(CabPosition position)
+    {
+        Calls.CheckIds(position.CabId, position.ShiftId);
+        if (position.Zone.Length == 0) throw new ArgumentException("The cab's zone is missing");
+        Calls.CheckTime(position.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, EnterZone?)> Handle(CabPosition position, IQuerySession session, TimeProvider time, CancellationToken token)
+    {
+        var command = new EnterZone(Guid.Parse(position.CabId), Guid.Parse(position.ShiftId), position.Zone, position.SentAt.ToDateTimeOffset());
+        return (await EnterZoneEndpoint.ValidateAsync(command.CabId, command.ShiftId, command, session, time, token)).AnswerTo(command);
+    }
 }

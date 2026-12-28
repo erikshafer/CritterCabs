@@ -1,4 +1,6 @@
+using CritterCabs.Contracts;
 using CritterCabs.Fleet.CabShift;
+using CritterCabs.ServiceDefaults;
 using Marten;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -37,4 +39,22 @@ public static class DeclineOfferEndpoint
     public static (Accepted, DeclineOffer) Post(DeclineOffer command) => (TypedResults.Accepted((string?)null), command);
 
     private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
+}
+
+/// <summary>
+/// The same no over gRPC, with the same check.
+/// </summary>
+public static class DriverNoHandler
+{
+    public static void Validate(DriverNo no)
+    {
+        Calls.CheckIds(no.CabId, no.OfferId);
+        Calls.CheckTime(no.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, DeclineOffer?)> Handle(DriverNo no, IQuerySession session, TimeProvider time, CancellationToken token)
+    {
+        var command = new DeclineOffer(Guid.Parse(no.CabId), Guid.Parse(no.OfferId), no.SentAt.ToDateTimeOffset());
+        return (await DeclineOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+    }
 }

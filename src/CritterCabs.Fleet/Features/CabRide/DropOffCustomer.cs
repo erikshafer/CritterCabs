@@ -45,6 +45,24 @@ public static class DropOffCustomerEndpoint
 }
 
 /// <summary>
+/// The same drop-off over gRPC, with the same check.
+/// </summary>
+public static class DriverDropOffHandler
+{
+    public static void Validate(DriverDropOff dropOff)
+    {
+        Calls.CheckIds(dropOff.CabId, dropOff.RideId);
+        Calls.CheckTime(dropOff.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, DropOffCustomer?)> Handle(DriverDropOff dropOff, IQuerySession session, CancellationToken token)
+    {
+        var command = new DropOffCustomer(Guid.Parse(dropOff.CabId), Guid.Parse(dropOff.RideId), dropOff.SentAt.ToDateTimeOffset());
+        return (await DropOffCustomerEndpoint.ValidateAsync(command.CabId, command.RideId, command, session, token)).AnswerTo(command);
+    }
+}
+
+/// <summary>
 /// Tells Dispatch that the ride is over. The cab hands it to an ordinary handler, as it does a pick-up.
 /// </summary>
 public record SendDropOff(Guid RideId, Guid CabId, DateTimeOffset DroppedOffAt);

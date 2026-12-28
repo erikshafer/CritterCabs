@@ -1,4 +1,5 @@
 using CritterCabs.Contracts;
+using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 
@@ -92,6 +93,31 @@ public class EveryCall(FleetHost fleet)
 
         await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
         await Assert.That(refusal.Status.Detail).IsEqualTo($"\"{cab}\" is not an id");
+    }
+
+    [Test]
+    [MethodDataSource(typeof(EveryDriverCall), nameof(EveryDriverCall.Commands))]
+    public async Task A_command_of_a_driver_that_can_t_be_read_is_refused(IMessage command)
+    {
+        foreach (var field in command.Descriptor.Fields.InDeclarationOrder())
+        {
+            (object? Value, string Reason)[] wrongs = field.Name switch
+            {
+                "sent_at" => [(null, "The sent time is missing"), (Time("broken"), "The sent time can't be read")],
+                "zone" => [("", "The cab's zone is missing")],
+                _ => [("", "\"\" is not an id"), ("12", "\"12\" is not an id")]
+            };
+            foreach (var (value, reason) in wrongs)
+            {
+                var broken = command.Descriptor.Parser.ParseFrom(command.ToByteArray());
+                field.Accessor.SetValue(broken, value);
+
+                var refusal = await Assert.That(async () => await fleet.SendAsync(broken)).Throws<RpcException>().Because($"{field.Name} is \"{value}\"");
+
+                await Assert.That(refusal!.StatusCode).IsEqualTo(StatusCode.InvalidArgument);
+                await Assert.That(refusal.Status.Detail).IsEqualTo(reason);
+            }
+        }
     }
 
     // A time that no clock gives. A call from another program can hold one

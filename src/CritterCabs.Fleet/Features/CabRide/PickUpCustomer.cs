@@ -44,6 +44,24 @@ public static class PickUpCustomerEndpoint
 }
 
 /// <summary>
+/// The same pick-up over gRPC, with the same check.
+/// </summary>
+public static class DriverPickUpHandler
+{
+    public static void Validate(DriverPickUp pickUp)
+    {
+        Calls.CheckIds(pickUp.CabId, pickUp.RideId);
+        Calls.CheckTime(pickUp.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, PickUpCustomer?)> Handle(DriverPickUp pickUp, IQuerySession session, CancellationToken token)
+    {
+        var command = new PickUpCustomer(Guid.Parse(pickUp.CabId), Guid.Parse(pickUp.RideId), pickUp.SentAt.ToDateTimeOffset());
+        return (await PickUpCustomerEndpoint.ValidateAsync(command.CabId, command.RideId, command, session, token)).AnswerTo(command);
+    }
+}
+
+/// <summary>
 /// Tells Dispatch that the customer is on board. The cab hands it to an ordinary handler, as it does a yes.
 /// </summary>
 public record SendPickUp(Guid RideId, Guid CabId, DateTimeOffset PickedUpAt);

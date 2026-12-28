@@ -1,4 +1,5 @@
 using CritterCabs.Contracts;
+using CritterCabs.ServiceDefaults;
 using Marten;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -57,4 +58,24 @@ public static class StartShiftEndpoint
     public static (Accepted, StartShift) Post(StartShift command) => (TypedResults.Accepted((string?)null), command);
 
     private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
+}
+
+/// <summary>
+/// The same start over gRPC, with the same check.
+/// </summary>
+public static class ShiftStartHandler
+{
+    public static void Validate(ShiftStart start)
+    {
+        Calls.CheckIds(start.CabId, start.ShiftId, start.DriverId, start.TerminalId);
+        if (start.Zone.Length == 0) throw new ArgumentException("The cab's zone is missing");
+        Calls.CheckTime(start.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, StartShift?)> Handle(ShiftStart start, IQuerySession session, TimeProvider time, CancellationToken token)
+    {
+        var command = new StartShift(Guid.Parse(start.CabId), Guid.Parse(start.ShiftId), Guid.Parse(start.DriverId),
+            Guid.Parse(start.TerminalId), start.Zone, start.SentAt.ToDateTimeOffset());
+        return (await StartShiftEndpoint.ValidateAsync(command.CabId, command, session, time, token)).AnswerTo(command);
+    }
 }
