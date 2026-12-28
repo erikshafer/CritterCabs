@@ -62,4 +62,4 @@ Counted as in box 4: the clock runs from the part's first thread to its last mer
 
 ## Put to Erik
 
-One card at the close, on what comes next. It is not answered yet.
+One card at the close, on what runs next beside the posts, and `docs/rulings/box-5.md` has it. Erik picked the option that Claude had recommended: a small program and an issue draft for the leader that hangs and keeps its lock. The other choices were the simulator, and only the posts.

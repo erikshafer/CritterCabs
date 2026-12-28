@@ -14,7 +14,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 ## What comes next
 
-V1 is written up: the first posts come out of the retrospectives, and no code is planned meanwhile. Drafts stay out of this repo. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
+V1 is written up: the first posts come out of the retrospectives, and no code is planned meanwhile. Drafts stay out of this repo. Beside that, a small program is to show a gap in Wolverine that box 4 found, and an issue is drafted for Erik to read: when the copy of Fleet that hands out the cabs hangs, it keeps its lock, and no other copy takes its cabs. It changes nothing here. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
 ## Ledger
 
