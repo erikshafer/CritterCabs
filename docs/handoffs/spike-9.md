@@ -85,24 +85,24 @@ A count that surprises is worth more than a tidy one: check it, and then write i
   6. The pull requests, through `gh api`.
   7. `docs/retros/`, last, as the order says.
 - Not in this pass: a change to any rule, template, skill, EC, case or record; a proposal of what to build; a run of an eval; the threads, which only the coordinator and Erik can read; the texts of the JasperFx AI skills; the archives, whose way of working is not this one's; Erik's other projects; and any pass that has not merged before `BASE`.
-- Checked before the freeze, on 2026-12-28, in a cloud thread, over a full clone of `main` at `1ca749e` and GitHub's answers on pull requests 1 to 90. Each count is from one run of a throwaway script, and the pass counts again. Spike 8's results, pull request 91, were open then. If they merge before this handoff does, they are part of the record, and the counts grow by them:
-  - `docs/handoffs/` holds 38 handoffs and 36 reports beside the template, with 31,558 and 20,780 lines. About 11,984 of the handoffs' lines stand under an Appendix heading, in 33 handoffs.
-  - All 36 reports have a Deviations heading, with 160 numbered deviations under them.
+- Checked before the freeze, on 2026-12-28, in a cloud thread, over a full clone of `main` at `a4db05a`, with spike 8's results in it, and GitHub's answers on pull requests 1 to 91. Each count is from one run of a throwaway script, and the pass counts again. What merges between that commit and this handoff is part of the record too:
+  - `docs/handoffs/` holds 38 handoffs and 37 reports beside the template, with 31,558 and 21,216 lines. About 11,984 of the handoffs' lines stand under an Appendix heading, in 33 handoffs.
+  - All 37 reports have a Deviations heading, with 168 numbered deviations under them.
   - `docs/rulings/` holds seven files with 431 list entries. 85 lines say "the option Claude recommended", and 37 say "ruled by its freeze". About 36 entries stand under a line that says they were ruled by the merge of a pull request that held no handoff: a pin move, the charter, a chapter's model.
   - `docs/open-items.md` holds 86 items in three groups: 55 in a list, and 16 and 15 in two tables.
   - `docs/retros/` holds six retrospectives. Each has "What it cost". Together they have 17 lines under "Watch next" and 23 under "What slipped".
   - The skills logs hold about 300 rows.
   - `expert-review` has four cases in the repo. The results of its runs are not in the repo: `.claude/skills/expert-review/evals/.gitignore` leaves `results/` out, and that folder is only in Erik's clone. By the drafting thread's count it holds 15 folders, from 2026-12-24 and 2026-12-25. So what the pass takes from it goes into a table file, and the program doesn't read the folder, or its lines would differ in any other clone.
   - The repo has no `scripts/` folder.
-  - **No look-over's verdict is kept as such.** None of the 90 merged pull requests has a comment or a review. That is a result, and no reason to stop. No file under `docs/` is kept for one either. What a look-over found shows in other places: 23 commits on the pull requests name a look-over, and so do 22 of the 91 commit messages on `main` and 16 of the pull requests' bodies. One that found nothing often leaves no trace.
+  - **No look-over's verdict is kept as such.** None of the 91 merged pull requests has a comment or a review. That is a result, and no reason to stop. No file under `docs/` is kept for one either. What a look-over found shows in other places: 24 commits on the pull requests name a look-over, and so do 23 of the 92 commit messages on `main` and 16 of the pull requests' bodies. One that found nothing often leaves no trace.
 - Changed after that trial, on Erik's yes on a card: `pulls.json` also holds each pull request's commits, measure 4 reads the commits in place of the comments and reviews, and measure 3 knows a ruling made by the merge of another pull request.
 - Tried before the freeze, by the same thread, to see whether the measures can be made: the times of measure 2 for every pass, the lines of measure 5 for the handoffs, how each ruling of measure 3 was made, and by hand measure 1 for the look-over and measure 4 for two faults of box 6's pass 1. Not tried: the four kinds of ruling, what became of each loose end, and the whole of any table that has to be judged.
 - Traps in the clock, found in that trial:
-  - A squash merge leaves none of a pass's own commits on `main`, and the branches are deleted. GitHub still has them, 310 on the 90 pull requests, at `pulls/<number>/commits`.
+  - A squash merge leaves none of a pass's own commits on `main`, and the branches are deleted. GitHub still has them, 316 on the 91 pull requests, at `pulls/<number>/commits`.
   - Pull request 49 holds two passes, box 2's 6 and 8, so pass 8's first commit is not the first one there. Box 1's pass 1 was frozen by a commit on `main` without a pull request. Box 1's pass 4 has two handoffs, and ran from the revised one.
-  - A pull request opens before its pass is done. In 26 of the 34 that have a commit for the report, that commit came after the opening, in the later boxes by 3 to 5 minutes.
+  - A pull request opens before its pass is done. In 27 of the 35 that have a commit for the report, that commit came after the opening, in the later boxes by 3 to 5 minutes.
 - A trap in the program: `dotnet run` on a single `.cs` file fetches a package from NuGet the first time, though the file names none, since it is set up to compile ahead of time. With `#:property PublishAot=false` as its first line it built and ran in the SDK's container without any network.
-- A trap: the handoffs and the reports are some 52,000 lines together, more than one thread can read in full. Count with the program, and read in full only what a row needs.
+- A trap: the handoffs and the reports are some 53,000 lines together, more than one thread can read in full. Count with the program, and read in full only what a row needs.
 - Skills run while drafting: `handoff-lint`, which `AGENTS.md` has the coordinator run on a handoff that names it. The JasperFx AI skills were not run, since they are not in the cloud, and this handoff holds no code for them to check.
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
