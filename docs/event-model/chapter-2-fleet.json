@@ -658,7 +658,7 @@
       "title": "See the terminal",
       "chapter": "Cab ride",
       "sliceType": "STATE_VIEW",
-      "description": "The driver sees what the cab is asked to do now.",
+      "description": "The driver sees what the cab is asked to do now. The terminal holds a stream open, and gets the screen at once, and again whenever it changes.",
       "aggregates": [],
       "commands": [],
       "events": [
@@ -898,6 +898,58 @@
           "then": [
             {"title": "TerminalScreen", "type": "SPEC_READMODEL", "linkedId": "TerminalScreen", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "status", "example": "Off shift"}]}
           ]
+        },
+        {
+          "title": "Sends the screen at once when a terminal starts to watch",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "TerminalScreen", "type": "SPEC_READMODEL", "linkedId": "TerminalScreen", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "status", "example": "Offer"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]}
+          ],
+          "contextNote": "The clock says 08:00:05. The offer was there before the terminal began to watch, as when it calls again"
+        },
+        {
+          "title": "Sends an offer as soon as the cab has it",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "TerminalScreen", "type": "SPEC_READMODEL", "linkedId": "TerminalScreen", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "status", "example": "Offer"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}]}
+          ],
+          "contextNote": "The clock says 08:00:00. The terminal has watched since before the offer, and does nothing to get it"
+        },
+        {
+          "title": "Sends the cab as free at the second its offer is over",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "OfferReceived", "type": "SPEC_EVENT", "linkedId": "OfferReceived", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "offerId", "example": "01a2dfb6-5c00-7000-8000-0000000000f1"}, {"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "holdsUntil", "example": "2027-01-04T08:00:30Z"}, {"name": "offeredAt", "example": "2027-01-04T08:00:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "TerminalScreen", "type": "SPEC_READMODEL", "linkedId": "TerminalScreen", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "status", "example": "Free"}]}
+          ],
+          "contextNote": "The clock says 08:00:30. The terminal has watched since 08:00:29, and nothing is recorded in between"
+        },
+        {
+          "title": "Sends the end of the shift",
+          "given": [
+            {"title": "CabCommissioned", "type": "SPEC_EVENT", "linkedId": "CabCommissioned", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "commissionedAt", "example": "2027-01-01T09:00:00Z"}]},
+            {"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "cabNumber", "example": "12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "driverId", "example": "01a2d07a-3680-7000-8000-0000000000d4"}, {"name": "driverNumber", "example": "4"}, {"name": "zone", "example": "Harbour"}, {"name": "startedAt", "example": "2027-01-04T06:00:00Z"}]},
+            {"title": "ShiftEnded", "type": "SPEC_EVENT", "linkedId": "ShiftEnded", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "shiftId", "example": "01a2df48-7f00-7000-8000-000000000001"}, {"name": "endedAt", "example": "2027-01-04T07:50:00Z"}]}
+          ],
+          "when": [],
+          "then": [
+            {"title": "TerminalScreen", "type": "SPEC_READMODEL", "linkedId": "TerminalScreen", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}, {"name": "status", "example": "Off shift"}]}
+          ],
+          "contextNote": "The clock says 07:50:00. The terminal has watched since before the end"
         }
       ]
     },

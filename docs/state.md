@@ -4,19 +4,25 @@
 
 ## Box
 
-**V1 is finished, and no box is open.** Box 4, its last, closed on 2026-12-27 with its deliverable met and all three sessions spent: a driver can say no, a ride can be cancelled, and a cab goes on with its ride when the copy of Fleet that holds it dies.
+Box 5: two sessions at most, none spent, and the first after v1. **Its goal: a driver's terminal shows each offer as soon as the cab has it, over an open gRPC stream, also after a copy of Fleet dies.** One session is planned. The second is spare, for what the reviews find.
+
+V1 is finished. Box 4, its last, closed on 2026-12-27 with its deliverable met and all three sessions spent: a driver can say no, a ride can be cancelled, and a cab goes on with its ride when the copy of Fleet that holds it dies.
 
 Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each has its retrospective in `docs/retros/`.
 
 **V1 meets its exit, within its cap of four boxes.** All 25 slices of the two chapters are built, all their specs are green, and a shift and a ride run from start to end across both services.
 
+## Plan: box 5's good state
+
+1. The live screen: Fleet pushes the driver's screen to the terminal over an open stream, and a test kills a copy of Fleet while twelve terminals watch.
+
+The box closes with an expert review and a retrospective.
+
 ## What comes next
 
-V1 is written up first: the first posts come out of the four retrospectives. No slice is planned meanwhile. Drafts stay out of this repo.
+V1 is written up: the first posts come out of the four retrospectives. Box 5 runs beside that. Drafts stay out of this repo.
 
-The seventh spike ran beside it on 2026-12-27: [Fleet can push each offer to a driver's terminal over an open gRPC stream](../spikes/07-a-stream-from-an-actor/FINDINGS.md), and none is lost when a copy of Fleet is killed, if the stream reads the cab's events. It changed nothing under `src/`. Whether Fleet gets a stream is not ruled.
-
-When building goes on, the first handoff reads its group in `docs/open-items.md` first.
+The seventh spike ran beside it on 2026-12-27: [Fleet can push each offer to a driver's terminal over an open gRPC stream](../spikes/07-a-stream-from-an-actor/FINDINGS.md), and none is lost when a copy of Fleet is killed, if the stream reads the cab's events. It changed nothing under `src/`. Box 5 builds what it found.
 
 ## Ledger
 
@@ -57,7 +63,7 @@ The four stages are in `docs/charter.md`, and each chapter's slices are listed i
 | 2, a ride | Find a free cab, in Fleet | Green, 25 specs |
 | 2, a ride | Offer the ride to a cab and Let an offer lapse, in Dispatch, and Put the offer to the cab, in Fleet | Green, 34 specs |
 | 2, a ride | Assign the ride and Take a cab's no, in Dispatch, and Accept an offer, Confirm the ride to the cab and Release a cab, in Fleet | Green, 38 specs |
-| 2, a ride | See the terminal, in Fleet | Green, 16 specs |
+| 2, a ride | See the terminal, in Fleet | Green, 16 specs. Four more are handed off |
 | 2, a ride | Pick the customer up, in Fleet, and Record the pick-up, in Dispatch | Green, 19 specs |
 | 2, a ride | Drop the customer off, in Fleet, and Record the drop-off, in Dispatch | Green, 16 specs |
 | 2, a ride | Decline an offer, in Fleet | Green, 12 specs |

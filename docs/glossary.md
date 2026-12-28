@@ -137,10 +137,11 @@
 - **Reset.** What Bobcat does before each spec on a shared host: it clears the events, the documents and the saved messages, and forgets the actors and their reminders.
 - **Retrospective.** A short look back at a box, a pass, a spike or a slice, held in a thread, in chat, and written down as one file under `docs/retros/`.
 - **Ride.** One trip a customer asks the company for, from the request to its end. In v1 a ride is a saga, held by Dispatch.
+- **Ring.** The word that PostgreSQL gives to every copy of Fleet when a cab's saved screen has changed. An open stream that hears it looks at the screen again.
 - **Ruled step.** A step taken only on a ruling, such as moving a pin.
 - **Ruling.** Erik's decision, recorded as one entry under `docs/rulings/`.
 - **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
-- **Screen.** What a cab's terminal shows its driver: what the cab is asked to do now, or why its ride is gone. In v1 it is an address to read, `/cabs/{cabId}/screen`, and no page.
+- **Screen.** What a cab's terminal shows its driver: what the cab is asked to do now, or why its ride is gone. It is no page: it can be read at `/cabs/{cabId}/screen`, and since box 5 a terminal can hold a server stream open for it.
 - **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
 - **SDK.** The .NET SDK that builds and runs the repo, pinned in `global.json` with roll-forward disabled, so that no other version of it is used.
 - **Seeded fault.** A mistake put into a copy of a handoff or a model on purpose, to see whether a check finds it.
