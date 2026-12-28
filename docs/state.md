@@ -4,7 +4,9 @@
 
 ## Box
 
-Box 6: three sessions at most, two spent. **Its goal: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard.** Its exit: in a run of 10 minutes, with a copy of Fleet killed on the way, every ride ends, with a drop-off, a cancel or no cab found, and a short version of that is a test.
+**No box is open.** Box 6 closed on 2026-12-28 with its deliverable met and two of its three sessions spent: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard, and what a driver does can come in over gRPC too. The third session was spare, and the expert's review found nothing that needs it.
+
+**Box 6's exit was run at its close,** in the cloud: 10 minutes, with a copy of Fleet killed after 3, and it was the one that hands out the cabs. All 569 rides ended, 483 with a drop-off and 86 with a cancel, and the simulator's exit code was 0. A short version of that is a test.
 
 Box 5, the first after v1, closed on 2026-12-27 with its deliverable met and one of its two sessions spent: a driver's terminal shows each offer as soon as the cab has it, over an open gRPC stream, also after a copy of Fleet dies.
 
@@ -14,17 +16,9 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 **V1 meets its exit, within its cap of four boxes.** All 25 slices of the two chapters are built, all their specs are green, and a shift and a ride run from start to end across both services.
 
-## Plan: box 6's good states
-
-1. The simulator, on the calls as they are: the drivers' screens over the gRPC stream, and all else over HTTP. A test starts it and kills a copy of Fleet. Met on 2026-12-27.
-2. The drivers over gRPC alone: the seven calls of a driver get a second way in, beside HTTP, and the simulator uses it. Met on 2026-12-28.
-3. Spare, for what the first two and the reviews find.
-
-The run of 10 minutes comes at the box's close, with an expert review and a retrospective.
-
 ## What comes next
 
-V1 is written up: the first posts come out of the retrospectives. Box 6 runs beside that. Drafts stay out of this repo. Also beside it, a small program is to show a gap in Wolverine that box 4 found, and an issue is drafted for Erik to read: when the copy of Fleet that hands out the cabs hangs, it keeps its lock, and no other copy takes its cabs. It changes nothing here. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
+V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. Beside that an eighth spike is planned next: how Dispatch's gRPC calls can leave a copy of Fleet that hangs. Its handoff comes to Erik first, and nothing under `src/` changes for it before a ruling of its own. A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
 ## Ledger
 

@@ -34,3 +34,9 @@ Proposed in the handoff, and ruled by its freeze:
 - The simulator's drivers send everything over gRPC from now on, with no setting to go back. The office's part and the customers stay on HTTP. The tests of a whole shift and of twelve cabs whose copy of Fleet dies stay on HTTP too, so both ways in are run from end to end. (Pass 2, 2026-12-28.)
 - No pin moves, and none comes in. (Pass 2, 2026-12-28.)
 - Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 2, 2026-12-28.)
+
+## Box 6's close
+
+Ruled on a card on 2026-12-28:
+
+- Beside the posts, what is planned next is a spike: how Dispatch's gRPC calls can leave a copy of Fleet that hangs, and go to the other one. Erik reads its handoff first. This was no yes to run it, or to merge anything. (Box 6's close, 2026-12-28; the option Claude recommended.)
