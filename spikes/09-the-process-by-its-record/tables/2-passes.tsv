@@ -1,0 +1,38 @@
+pass	box	handoff came in by pull or commit	pass pull	first commit in it	did the start wait for Erik's yes	did the pass's merge wait for it	did the handoff's merge wait for it	note	source	basis
+box-1-pass-1	1	96d2294	1	1	not shown	yes, by AGENTS.md:57	no pull request	Its handoff came by a commit on main without a pull request	docs/handoffs/box-1-pass-1.md:3	worked out
+box-1-pass-2	1	2	3	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-2.md:3	worked out
+box-1-pass-3	1	4	6	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-3.md:3	worked out
+box-1-pass-4	1	10	11	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57	Frozen by pull 9 on 2026-12-20, revised in pull 10 for new pins, and run from the revised one	docs/handoffs/box-1-pass-4-revised.md:3	worked out
+box-1-pass-5	1	12	13	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-5.md:3	worked out
+box-1-pass-6	1	14	15	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-6.md:3	worked out
+box-1-pass-7	1	16	17	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-7.md:3	worked out
+box-1-pass-8	1	20	24	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-8.md:3	worked out
+box-1-pass-9	1	21	22	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-9.md:3	worked out
+box-1-pass-10	1	26	27	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-10.md:3	worked out
+box-1-pass-11	1	28	30	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-11.md:3	worked out
+box-1-pass-12	1	31	32	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-12.md:3	worked out
+box-1-pass-13	1	33	34	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-1-pass-13.md:3	worked out
+box-2-pass-1	2	36	37	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-1.md:3	worked out
+box-2-pass-2	2	38	39	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-2.md:3	worked out
+box-2-pass-3	2	42	43	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-3.md:3	worked out
+box-2-pass-4	2	44	45	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-4.md:3	worked out
+box-2-pass-5	2	46	48	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-5.md:3	worked out
+box-2-pass-6	2	47	49	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-6.md:3	worked out
+box-2-pass-7	2	50	52	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-2-pass-7.md:3	worked out
+box-2-pass-8	2	51	49	11	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57	Shares pull 49 with pass 6, so its first commit is the 11th there, after a merge of main	docs/handoffs/box-2-pass-8.md:3	worked out
+box-3-pass-1	3	54	55	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-1.md:3	worked out
+box-3-pass-2	3	56	57	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-2.md:3	worked out
+box-3-pass-3	3	58	59	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-3.md:3	worked out
+box-3-pass-4	3	60	61	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-4.md:3	worked out
+box-3-pass-5	3	62	63	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-5.md:3	worked out
+box-3-pass-6	3	64	65	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-6.md:3	worked out
+box-3-pass-7	3	67	68	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-7.md:3	worked out
+box-3-pass-8	3	69	70	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-3-pass-8.md:3	worked out
+box-4-pass-1	4	72	73	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-4-pass-1.md:3	worked out
+box-4-pass-2	4	74	75	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-4-pass-2.md:3	worked out
+box-4-pass-3	4	76	77	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-4-pass-3.md:3	worked out
+spike-7	after v1	80	81	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/spike-7.md:3	worked out
+box-5-pass-1	5	82	83	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-5-pass-1.md:3	worked out
+box-6-pass-1	6	85	86	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-6-pass-1.md:3	worked out
+box-6-pass-2	6	87	88	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/box-6-pass-2.md:3	worked out
+spike-8	after v1	90	91	1	not shown	yes, by AGENTS.md:57	yes, by AGENTS.md:57		docs/handoffs/spike-8.md:3	worked out

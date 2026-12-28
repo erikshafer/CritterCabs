@@ -1,0 +1,4 @@
+check	runs	what was counted	source	basis
+handoff-lint	61	rows of the skills logs with its name	docs/handoffs/spike-9.md:110	read
+CI	218	runs on GitHub from 2026-12-23T21:37:52Z, when the workflow came in, to BASE: 151 on pull requests and 67 on main, all of them green at the first attempt	GitHub, actions/runs, read on 2026-12-28	read
+Verified, on Erik's PC	37	reports. Every pass ran its checks on Erik's PC, so the two checks are one run here	docs/handoffs/template.md:112	worked out

@@ -1,0 +1,441 @@
+source	pull	how made	basis	recommended	kind	why, or the line that had answered it, or what undoing it touches	basis of the kind	entry begins
+docs/rulings/pre-footing.md:7	-	Erik's own words	read	not said	only Erik	scope	worked out	CritterCabs is the second project of Erik's Critter refresh. It starts
+docs/rulings/pre-footing.md:8	-	Erik's own words	read	not said	only Erik	scope	worked out	It is modelled with Event Modeling as if new. The archives
+docs/rulings/pre-footing.md:9	-	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	Specs written before the code are the measure of a slice.
+docs/rulings/pre-footing.md:10	-	card	read	yes	only Erik	public: the name	worked out	The repo and the solution are named CritterCabs. The archive keeps
+docs/rulings/pre-footing.md:11	-	card	read	yes	only Erik	scope	worked out	CritterCabs is one cab company with its own cabs, not a
+docs/rulings/pre-footing.md:12	-	Erik's own words	read	not said	only Erik	scope	worked out	Its focus is Wolverine's actors and Wolverine's gRPC support for calls
+docs/rulings/pre-footing.md:13	-	card	read	yes	none	every slice rests on it	worked out	In v1 the cab is an actor and the ride is
+docs/rulings/pre-footing.md:14	-	card	read	yes	only Erik	scope	worked out	V1 uses gRPC between services and PostgreSQL queues only, with no
+docs/rulings/pre-footing.md:15	-	Erik's own words	read	not said	cheap to undo	an order of work	worked out	Spikes run before modelling. (Pre-footing, 2026-12-18; proposed by Claude, Erik's yes.)
+docs/rulings/pre-footing.md:16	-	card	read	yes	only Erik	taste: where he would like to deploy	worked out	CritterCabs runs on PostgreSQL 19. Erik asked for a version that
+docs/rulings/pre-footing.md:17	-	Erik's own words	read	not said	only Erik	public	worked out	Blog posts, as a series and some on their own, and
+docs/rulings/pre-footing.md:18	-	Erik's own words	read	not said	only Erik	public	worked out	Erik is open to issues and pull requests on JasperFx's projects
+docs/rulings/pre-footing.md:22	-	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	The coordinator runs the whole loop: it runs git and gh,
+docs/rulings/pre-footing.md:23	-	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	Erik's EDD reference, version 0.4, governs skills. Every skill brought into
+docs/rulings/pre-footing.md:24	-	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	Scripts are single-file C# by default, with Python on a named
+docs/rulings/pre-footing.md:25	-	card	read	yes	only Erik	taste: who may say yes	worked out	A frozen handoff is Erik's yes for commits and pushes on
+docs/rulings/pre-footing.md:26	-	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	The rules live in AGENTS.md, and CLAUDE.md is one line that
+docs/rulings/pre-footing.md:27	-	not said	read	not said	cheap to undo	two pins	worked out	Alba is pinned at the latest stable 9.x, and Bobcat at
+docs/rulings/pre-footing.md:28	-	not said	read	not said	cheap to undo	a rule on pins, one line each	worked out	WolverineFx and its packages, Marten and CritterWatch follow the newest version
+docs/rulings/pre-footing.md:29	-	card	read	yes	cheap to undo	an order of work	worked out	No session of box 1 is spent before the footing pass
+docs/rulings/pre-footing.md:33	-	freeze	read	not said	only Erik	scope	worked out	Box 1 is seven sessions, with the five good states on
+docs/rulings/pre-footing.md:34	-	freeze	read	not said	cheap to undo	where one pass runs	worked out	The footing pass runs on Erik's PC. (Footing, 2026-12-18.)
+docs/rulings/pre-footing.md:35	-	freeze	read	not said	cheap to undo	the pins' lines	worked out	The pins start at CritterCards' own at its v2.1.0, with WolverineFx.Actors
+docs/rulings/pre-footing.md:36	-	freeze	read	not said	cheap to undo	files under docs/	worked out	Rulings are kept in docs/rulings/, one file for each box, not
+docs/rulings/pre-footing.md:37	-	freeze	read	not said	cheap to undo	a folder	worked out	Spikes are kept, under spikes/, outside the solution, each with a
+docs/rulings/pre-footing.md:38	-	freeze	read	not said	cheap to undo	a file that can still be written	worked out	There is no docs/constraints.md. CritterCards' was never written; the process rules
+docs/rulings/box-1.md:7	2	Erik's own words	read	not said	cheap to undo	one pin	worked out	TUnit stays at 1.95.1 for now, with 1.95.6 on NuGet. It
+docs/rulings/box-1.md:11	2	freeze	read	not said	cheap to undo	two pins	worked out	WolverineFx.Marten and WolverineFx.RuntimeCompilation are pinned at 7.2.0, the newest on NuGet.
+docs/rulings/box-1.md:12	2	freeze	read	not said	cheap to undo	one image tag	worked out	The PostgreSQL image is postgres:19.0, the newest release of 19 on
+docs/rulings/box-1.md:13	2	freeze	read	not said	cheap to undo	what one spike leaves out; spike 6 measured it later	worked out	Spike 1 measures code-first contracts only. Which contract style CritterCabs uses
+docs/rulings/box-1.md:17	4	freeze	read	not said	cheap to undo	what one spike leaves out	worked out	Spike 2 measures code-first contracts only, and adds no pin. Whether
+docs/rulings/box-1.md:21	9	freeze	read	not said	already answered	box-1.md:7	worked out	TUnit moves from 1.95.1 to 1.95.9, the newest on NuGet on
+docs/rulings/box-1.md:22	9	freeze	read	not said	cheap to undo	a spike's own code	worked out	Spike 3 adds no package. The clock its shape B moves
+docs/rulings/box-1.md:23	9	freeze	read	not said	cheap to undo	a list of skills to run	worked out	Spike 3's pass picks its JasperFx AI skills from those listed
+docs/rulings/box-1.md:27	12	freeze	read	not said	cheap to undo	the pins of one spike	worked out	Spike 4 stays on WolverineFx 7.3.0 and moves no pin, though
+docs/rulings/box-1.md:28	12	freeze	read	not said	already answered	box-1.md:13	worked out	Spike 4 measures code-first contracts only, and adds no package. Its
+docs/rulings/box-1.md:29	12	freeze	read	not said	already answered	box-1.md:23	worked out	Spike 4's pass picks its JasperFx AI skills from those listed
+docs/rulings/box-1.md:33	16	freeze	read	not said	cheap to undo	five pins	worked out	Five packages are pinned that CritterWatch 2.1.0 brings with it: WolverineFx.AI,
+docs/rulings/box-1.md:34	16	freeze	read	not said	cheap to undo	a spike's setting	worked out	Spike 5 runs CritterWatch in Development, without a licence key, and
+docs/rulings/box-1.md:35	16	freeze	read	not said	already answered	box-1.md:23	worked out	Spike 5's pass picks its JasperFx AI skills from those listed
+docs/rulings/box-1.md:39	21	freeze	read	not said	cheap to undo	one pin	worked out	Grpc.Tools is pinned at 2.86.0, the newest on NuGet, since a
+docs/rulings/box-1.md:40	21	freeze	read	not said	cheap to undo	what one spike leaves out	worked out	Spike 6 compares .proto contracts with spikes 1 and 4, run
+docs/rulings/box-1.md:41	21	freeze	read	not said	already answered	box-1.md:23	worked out	Spike 6's pass uses the JasperFx AI skill wolverine-integrations-grpc, and picks
+docs/rulings/box-1.md:45	10	Erik's own words	read	not said	already answered	pre-footing.md:28	worked out	The six WolverineFx packages move from 7.2.0 to 7.3.0, the newest
+docs/rulings/box-1.md:49	10	merge	read	not said	already answered	pre-footing.md:28	worked out	Marten moves with them, from 10.4.0 to 10.5.0, the newest on
+docs/rulings/box-1.md:50	10	merge	read	not said	cheap to undo	which file a pass not yet run reads	worked out	Spike 3 runs from docs/handoffs/box-1-pass-4-revised.md. The first handoff, box-1-pass-4.md, was never
+docs/rulings/box-1.md:54	14	card	read	yes	already answered	pre-footing.md:28	worked out	The six WolverineFx packages move from 7.3.0 to 7.4.1, and Marten
+docs/rulings/box-1.md:58	14	freeze	read	not said	cheap to undo	one pin	worked out	TUnit stays at 1.95.9, with 1.95.10 on NuGet, so that a
+docs/rulings/box-1.md:59	14	freeze	read	not said	cheap to undo	two switches in a spike	worked out	Spike 3's project gains two switches, for a reset before each
+docs/rulings/box-1.md:65	29	merge	read	not said	already answered	pre-footing.md:28	worked out	The ten WolverineFx packages move from 7.4.1 to 7.4.2, and Marten
+docs/rulings/box-1.md:66	29	merge	read	not said	cheap to undo	one pin	worked out	TUnit moves from 1.95.9 to 1.95.10. Every pin is then the
+docs/rulings/box-1.md:67	29	merge	read	not said	cheap to undo	a note	worked out	The spikes' notes stay as they are. What was run again
+docs/rulings/box-1.md:71	8	Erik's own words	read	not said	only Erik	public: the licence	worked out	CritterCabs is licensed MIT, as CritterCards is, with the same copyright
+docs/rulings/box-1.md:72	8	card	read	yes	only Erik	public: the page	worked out	The repo's description, website, topics and settings follow CritterCards': merges are
+docs/rulings/box-1.md:78	19	card	read	yes	only Erik	scope	worked out	V1 has two services, Dispatch and Fleet. Fleet holds the cab,
+docs/rulings/box-1.md:79	19	card	read	yes	only Erik	scope	worked out	V1's scope is a shift and a ride, from the start
+docs/rulings/box-1.md:80	19	card	read	yes	none	every slice of the cab rests on it	worked out	Each cab is stored as a Marten event stream. Whether a
+docs/rulings/box-1.md:81	19	card	read	no	only Erik	taste: he took another option than the recommended one	worked out	The gRPC contracts are .proto files. They are called through typed
+docs/rulings/box-1.md:82	19	card	read	yes	cheap to undo	an order of work	worked out	A small sixth spike measures .proto contracts before the first slice
+docs/rulings/box-1.md:83	19	card	read	yes	none	every message to a cab carries it	worked out	Every message to a cab carries the time its sender sent
+docs/rulings/box-1.md:84	19	card	read	yes	cheap to undo	a trial with a fallback named in it	worked out	The Event Model is drawn on a Claude whiteboard. A board
+docs/rulings/box-1.md:85	19	card	read	yes	already answered	pre-footing.md:7	worked out	Three rules of CritterCards' charter carry over unchanged: the stages Modelled,
+docs/rulings/box-1.md:86	19	card	read	yes	cheap to undo	an order of work, and it was changed on 2026-12-25	worked out	Aspire and CritterWatch come in with the first slice that uses
+docs/rulings/box-1.md:87	19	card	read	yes	cheap to undo	an order of work	worked out	CritterCards' handoff-lint comes into this repo before the first slice, in
+docs/rulings/box-1.md:88	19	card	read	no	only Erik	scope: he took another option than the recommended one	worked out	Box 1's sessions are counted by result. The footing is the
+docs/rulings/box-1.md:89	19	card	read	yes	only Erik	public: the name	worked out	The cab company is called CritterCabs, the same as the repo.
+docs/rulings/box-1.md:93	19	merge	read	not said	only Erik	scope	worked out	Fares and payment are parked on the cut list until a
+docs/rulings/box-1.md:94	19	merge	read	not said	cheap to undo	two notes	worked out	Two questions the spikes left open wait for a trigger, in
+docs/rulings/box-1.md:98	25	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	A script that a skill owns lives in that skill's folder,
+docs/rulings/box-1.md:102	20	freeze	read	not said	cheap to undo	two files	worked out	handoff-lint comes in as two files, its tool and its SKILL.md.
+docs/rulings/box-1.md:103	20	freeze	read	not said	cheap to undo	one line in a script	worked out	The tool gains one change: a handoff with no appendix needs
+docs/rulings/box-1.md:104	20	freeze	read	not said	cheap to undo	the form of a file	worked out	From pass 8 on, a handoff ends with the template's report
+docs/rulings/box-1.md:105	20	freeze	read	not said	cheap to undo	one file	worked out	The triage of skills is kept in docs/skills/triage.md. (Pass 8, 2026-12-23.)
+docs/rulings/box-1.md:111	23	card	read	yes	none	every slice of the cab rests on it	worked out	One event stream covers a cab's whole life. (Modelling chapter 1,
+docs/rulings/box-1.md:112	23	card	read	yes	none	every slice of the cab rests on it	worked out	A cab says where it is by zone, not by coordinates.
+docs/rulings/box-1.md:113	23	card	read	yes	only Erik	scope	worked out	Chapter 1 has these slices: start a shift, enter a zone,
+docs/rulings/box-1.md:114	23	card	read	yes	none	every endpoint on the cab rests on it	worked out	A call is checked against the cab's saved state before it
+docs/rulings/box-1.md:115	23	card	read	no	only Erik	scope: he took another option than the recommended one	worked out	Fleet has to know a cab and its driver before a
+docs/rulings/box-1.md:116	23	card	read	yes	cheap to undo	a field that can be added	worked out	Fleet keeps a driver's number and no name. (Modelling chapter 1,
+docs/rulings/box-1.md:117	23	card	read	yes	cheap to undo	one check in one endpoint	worked out	A driver who is on shift in one cab is refused
+docs/rulings/box-1.md:118	23	card	read	no	none	every event carries the id	worked out	A cab and a driver are known by a generated id,
+docs/rulings/box-1.md:119	23	card	read	yes	none	six rules in one entry, over all slices of the chapter	worked out	All six points of the review of the model are taken.
+docs/rulings/box-1.md:120	23	Erik's own words	read	not said	only Erik	scope: his own addition	worked out	A second cab with a number in use is refused at
+docs/rulings/box-1.md:121	23	Erik's own words	read	no	only Erik	scope: he took another option than the recommended one	worked out	Each terminal is installed in one cab, and a start from
+docs/rulings/box-1.md:122	23	card	read	yes	cheap to undo	one check and one spec	worked out	A start from a terminal that was replaced is refused, and
+docs/rulings/box-1.md:123	23	Erik's own words	read	not said	only Erik	taste: names	worked out	Names come from the cab trade's own language where they can,
+docs/rulings/box-1.md:124	23	card	read	yes	only Erik	taste: names	worked out	A cab is commissioned, a driver is onboarded and a terminal
+docs/rulings/box-1.md:128	23	merge	read	not said	cheap to undo	specs in a model with no code yet	worked out	The five specs of Install a terminal, and two of Start
+docs/rulings/box-1.md:129	23	merge	read	not said	cheap to undo	who makes one id, before anything calls	worked out	The cab's terminal makes a shift's id, time-ordered, so that a
+docs/rulings/box-1.md:130	23	merge	read	not said	cheap to undo	one constant	worked out	A time is too far ahead when it is more than
+docs/rulings/box-1.md:131	23	merge	read	not said	cheap to undo	two fields	worked out	ShiftStarted carries the cab's and the driver's numbers beside their ids,
+docs/rulings/box-1.md:132	23	merge	read	not said	cheap to undo	an order of work	worked out	Start a shift is the first slice built, with what comes
+docs/rulings/box-1.md:136	26	freeze	read	not said	cheap to undo	two folders	worked out	Fleet's code goes in src/CritterCabs.Fleet and its specs in tests/CritterCabs.Fleet.Specs. Fleet
+docs/rulings/box-1.md:137	26	freeze	read	not said	cheap to undo	one pin	worked out	Bobcat.Generators is pinned at 1.5.2, the newest on NuGet. Without it
+docs/rulings/box-1.md:138	26	freeze	read	not said	cheap to undo	a tool in a temporary folder	worked out	critterstack, the tool that runs the import, is not kept in
+docs/rulings/box-1.md:139	26	freeze	read	not said	cheap to undo	the form of pending specs	worked out	A pending spec is an acceptance spec, as in CritterCards: its
+docs/rulings/box-1.md:140	26	freeze	read	not said	cheap to undo	names in the specs, and one test	worked out	A spec's name in the code is the one the import
+docs/rulings/box-1.md:141	26	freeze	read	not said	already answered	box-1.md:88	worked out	Good state 4, chapter 1 modelled and declared, is box 1's
+docs/rulings/box-1.md:142	26	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 10 picks its JasperFx AI skills from those listed on
+docs/rulings/box-1.md:148	28	card	read	yes	cheap to undo	how the specs start their host	worked out	Fleet's specs share one host, run one at a time, and
+docs/rulings/box-1.md:152	28	freeze	read	not said	cheap to undo	one route and its status	worked out	A start is posted to /cabs/{cabId}/shifts. When it passes the check
+docs/rulings/box-1.md:153	28	freeze	read	not said	cheap to undo	status codes	worked out	A refusal is a problem answer whose detail is the reason,
+docs/rulings/box-1.md:154	28	freeze	read	not said	cheap to undo	one check	worked out	A start the cab has had before is not checked again.
+docs/rulings/box-1.md:155	28	freeze	read	not said	cheap to undo	one setting	worked out	A command that leaves a field out is refused by Wolverine,
+docs/rulings/box-1.md:156	28	freeze	read	not said	cheap to undo	one number	worked out	The cab is kept in four slots, on PostgreSQL queues. The
+docs/rulings/box-1.md:157	28	freeze	read	not said	cheap to undo	how one slice is written	worked out	scaffold is not used for a slice on the cab. On
+docs/rulings/box-1.md:158	28	freeze	read	not said	cheap to undo	one pin	worked out	WolverineFx.Bobcat.Http is pinned at 7.4.2, with the rest of WolverineFx. It
+docs/rulings/box-1.md:159	28	freeze	read	not said	already answered	box-1.md:118	worked out	ShiftEnded's cab id gets the identity mark in the model that
+docs/rulings/box-1.md:160	28	freeze	read	not said	already answered	box-1.md:88	worked out	Good state 5, the first slice built, is box 1's fifth
+docs/rulings/box-1.md:161	28	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 11 picks its JasperFx AI skills by topic from those
+docs/rulings/box-1.md:167	31	card	read	yes	cheap to undo	an order of work	worked out	Commission a cab is the slice built after Start a shift.
+docs/rulings/box-1.md:168	31	card	read	yes	cheap to undo	one check and one test	worked out	A start that names two different cabs, one in its address
+docs/rulings/box-1.md:172	31	freeze	read	not said	cheap to undo	one check	worked out	The refusal of two cabs reads "The address and the command
+docs/rulings/box-1.md:173	31	freeze	read	not said	cheap to undo	one route and its status	worked out	A cab is commissioned by a post to /cabs. The endpoint
+docs/rulings/box-1.md:174	31	freeze	read	not said	already answered	box-1.md:120	worked out	A number in use is refused with 409. The endpoint looks
+docs/rulings/box-1.md:175	31	freeze	read	not said	cheap to undo	where a test stands	worked out	A rule that belongs to no slice, or that needs more
+docs/rulings/box-1.md:176	31	freeze	read	not said	already answered	box-1.md:88	worked out	Commission a cab is box 1's sixth session, since sessions are
+docs/rulings/box-1.md:177	31	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 12 picks its JasperFx AI skills by topic from those
+docs/rulings/box-1.md:183	33	card	read	yes	cheap to undo	an order of work	worked out	Onboard a driver is the slice built after Commission a cab.
+docs/rulings/box-1.md:184	33	card	read	yes	cheap to undo	two specs	worked out	The Event Model gets a spec for two commissions of one
+docs/rulings/box-1.md:188	33	freeze	read	not said	cheap to undo	one route and its status	worked out	A driver is onboarded by a post to /drivers. The endpoint
+docs/rulings/box-1.md:189	33	freeze	read	not said	already answered	box-1.md:174	worked out	A driver's number in use is refused with 409, "There is
+docs/rulings/box-1.md:190	33	freeze	read	not said	cheap to undo	one spec's name	worked out	That spec is named "Refuses the second of two at the
+docs/rulings/box-1.md:191	33	freeze	read	not said	already answered	box-1.md:88	worked out	Onboard a driver is box 1's seventh session, and its last,
+docs/rulings/box-1.md:192	33	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 13 picks its JasperFx AI skills by topic from those
+docs/rulings/box-1.md:198	35	card	read	yes	only Erik	scope	worked out	Box 1 closes, with its deliverable met and its seven sessions
+docs/rulings/box-1.md:199	35	card	read	yes	only Erik	scope	worked out	V1's cap is four boxes in all, box 1 included. If
+docs/rulings/box-1.md:200	35	card	read	yes	only Erik	scope	worked out	Box 2 is seven sessions with one goal: finish chapter 1
+docs/rulings/box-2.md:9	36	card	read	yes	cheap to undo	one field in a refusal	worked out	The refusal of a cab's or a driver's number in use
+docs/rulings/box-2.md:10	36	card	read	yes	already answered	box-1.md:114	worked out	A cab that loses a terminal to another cab at the
+docs/rulings/box-2.md:14	36	freeze	read	not said	cheap to undo	one route and its status	worked out	A terminal is installed by a put to /cabs/{cabId}/terminal. The endpoint
+docs/rulings/box-2.md:15	36	freeze	read	not said	already answered	box-1.md:153	worked out	An unknown cab is refused with 404, and a terminal that
+docs/rulings/box-2.md:16	36	freeze	read	not said	already answered	box-1.md:121	worked out	No two cabs keep one terminal, by a unique index on
+docs/rulings/box-2.md:17	36	freeze	read	not said	already answered	box-1.md:88	worked out	Install a terminal is box 2's first session, since sessions are
+docs/rulings/box-2.md:18	36	freeze	read	not said	cheap to undo	the form of a handoff	worked out	A handoff may give a small change to a file as
+docs/rulings/box-2.md:19	36	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 1 picks its JasperFx AI skills by topic from those
+docs/rulings/box-2.md:25	38	freeze	read	not said	cheap to undo	one route and its status	worked out	A position is posted to /cabs/{cabId}/shifts/{shiftId}/zones. The endpoint checks the call
+docs/rulings/box-2.md:26	38	freeze	read	not said	already answered	box-1.md:153	worked out	An unknown cab, or a shift the cab never had, is
+docs/rulings/box-2.md:27	38	freeze	read	not said	already answered	box-1.md:172	worked out	A command whose shift id differs from the address's is refused
+docs/rulings/box-2.md:28	38	freeze	read	not said	cheap to undo	one line in the cab	worked out	A newer position is recorded even when the zone is the
+docs/rulings/box-2.md:29	38	freeze	read	not said	cheap to undo	one check	worked out	A position that comes before the cab has recorded its start
+docs/rulings/box-2.md:30	38	freeze	read	not said	already answered	box-1.md:130	worked out	The limit of 5 minutes ahead is in one place, SentTime.cs,
+docs/rulings/box-2.md:31	38	freeze	read	not said	already answered	box-1.md:88	worked out	Enter a zone is box 2's second session, since sessions are
+docs/rulings/box-2.md:32	38	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 2 picks its JasperFx AI skills by topic from those
+docs/rulings/box-2.md:38	44	card	read	yes	cheap to undo	words in one view	worked out	The office's board uses the same words as the cab's terminal.
+docs/rulings/box-2.md:42	44	freeze	read	not said	cheap to undo	one route	worked out	The office reads its board with a get to /cabs/on-shift. The
+docs/rulings/box-2.md:43	44	freeze	read	not said	cheap to undo	one field in a view	worked out	The board gives the ride id from the driver's yes on,
+docs/rulings/box-2.md:44	44	freeze	read	not said	cheap to undo	one comparison	worked out	Fleet's clock says whether an offer is still open. At the
+docs/rulings/box-2.md:45	44	freeze	read	not said	cheap to undo	one registration of a view that can be rebuilt	worked out	The board is saved in the same transaction as the cab's
+docs/rulings/box-2.md:46	44	freeze	read	not said	cheap to undo	one spec	worked out	A cab that is released after its shift stays off the
+docs/rulings/box-2.md:47	44	freeze	read	not said	cheap to undo	one field in a view	worked out	The board does not show which terminal a cab has. An
+docs/rulings/box-2.md:48	44	freeze	read	not said	already answered	box-1.md:88	worked out	See the cabs on shift is box 2's fourth session, since
+docs/rulings/box-2.md:49	44	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 4 picks its JasperFx AI skills by topic from those
+docs/rulings/box-2.md:55	46	freeze	read	not said	cheap to undo	one route	worked out	An end is posted to /cabs/{cabId}/shifts/{shiftId}/end, by the driver or by
+docs/rulings/box-2.md:56	46	freeze	read	not said	already answered	box-2.md:86	worked out	An unknown cab, or a shift the cab never had, is
+docs/rulings/box-2.md:57	46	freeze	read	not said	cheap to undo	one field of a snapshot	worked out	The cab keeps the id of its ride, from the driver's
+docs/rulings/box-2.md:58	46	freeze	read	not said	already answered	box-2.md:29	worked out	An end that comes before the cab has recorded its start
+docs/rulings/box-2.md:59	46	freeze	read	not said	already answered	box-1.md:130	worked out	End a shift has two specs more than it was modelled
+docs/rulings/box-2.md:60	46	freeze	read	not said	already answered	box-1.md:88	worked out	End a shift is box 2's fifth session, since sessions are
+docs/rulings/box-2.md:61	46	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 5 picks its JasperFx AI skills by topic from those
+docs/rulings/box-2.md:67	50	Erik's own words	read	not said	only Erik	scope	worked out	Everything still open from the review of the decisions of 2026-12-23
+docs/rulings/box-2.md:68	50	card	read	yes	only Erik	scope	worked out	Correcting a cab's number, and a driver leaving the company, are
+docs/rulings/box-2.md:72	50	freeze	read	not said	cheap to undo	one index	worked out	No two cabs have one driver on shift, by a unique
+docs/rulings/box-2.md:73	50	freeze	read	not said	already answered	box-2.md:10	worked out	A cab that loses a driver to another cab this way
+docs/rulings/box-2.md:74	50	freeze	read	not said	cheap to undo	nothing was built for it	worked out	A database in which a driver is already on shift in
+docs/rulings/box-2.md:75	50	freeze	read	not said	already answered	box-1.md:88	worked out	The fix is box 2's sixth session, since sessions are counted
+docs/rulings/box-2.md:76	50	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 7 picks its JasperFx AI skills by topic from those
+docs/rulings/box-2.md:82	40	card	read	yes	cheap to undo	one order in one view	worked out	The offer goes to the free cab that has waited longest
+docs/rulings/box-2.md:83	40	card	read	yes	none	both services rest on it	worked out	Dispatch alone decides that a cab has the ride. A cab's
+docs/rulings/box-2.md:84	40	card	read	yes	none	both services rest on it	worked out	Dispatch finds a free cab by asking Fleet each time, in
+docs/rulings/box-2.md:85	40	card	read	yes	none	both services rest on it	worked out	Everything that Dispatch and Fleet send each other goes by gRPC,
+docs/rulings/box-2.md:86	40	card	read	yes	cheap to undo	one check	worked out	An end of a shift is refused while the cab has
+docs/rulings/box-2.md:87	40	card	read	yes	only Erik	scope	worked out	One cancel, with a reason, covers a customer who changes their
+docs/rulings/box-2.md:88	40	card	read	yes	cheap to undo	two numbers	worked out	Dispatch looks for a cab every 30 seconds for up to
+docs/rulings/box-2.md:92	40	card	read	yes	cheap to undo	one rule of one view, before code	worked out	A cab that loses a ride keeps its place in the
+docs/rulings/box-2.md:93	40	card	read	yes	cheap to undo	two numbers, before code	worked out	Dispatch waits 6 seconds longer for an answer than the driver
+docs/rulings/box-2.md:94	40	card	read	yes	none	every message on an offer carries the id	worked out	Only a driver's own no rules a cab out for a
+docs/rulings/box-2.md:98	40	merge	read	not said	none	the model of the whole ride	worked out	Chapter 2, a ride, has 18 slices, nine in Dispatch and
+docs/rulings/box-2.md:99	40	merge	read	not said	cheap to undo	specs in a model with no code yet	worked out	Chapter 1 gets eight more specs, four in See the cabs
+docs/rulings/box-2.md:100	40	merge	read	not said	already answered	box-1.md:78	worked out	The ride is a saga kept as an event stream, one
+docs/rulings/box-2.md:101	40	merge	read	not said	cheap to undo	who makes one id, before anything calls	worked out	Whoever asks for a ride makes its id, so that a
+docs/rulings/box-2.md:102	40	merge	read	not said	cheap to undo	one number and one check	worked out	An offer holds for 30 seconds, and a cab gets no
+docs/rulings/box-2.md:103	40	merge	read	not said	cheap to undo	one order in one view	worked out	Dispatch asks a cab that was not asked yet first, in
+docs/rulings/box-2.md:104	40	merge	read	not said	already answered	box-2.md:88	worked out	After 10 minutes Dispatch looks no more, even if a cab
+docs/rulings/box-2.md:105	40	merge	read	not said	cheap to undo	one rule of one view, before code	worked out	A cab whose ride was cancelled with the reason Cab can't
+docs/rulings/box-2.md:106	40	merge	read	not said	none	both services rest on it	worked out	Dispatch's own clock decides when an offer lapses and when a
+docs/rulings/box-2.md:107	40	merge	read	not said	cheap to undo	one rule of one view, before code	worked out	A cab's wait starts again when it drops a customer off,
+docs/rulings/box-2.md:108	40	merge	read	not said	cheap to undo	one field	worked out	The offer shows the driver the zone. The address comes with
+docs/rulings/box-2.md:109	40	merge	read	not said	cheap to undo	one handler	worked out	When Fleet refuses an offer, Dispatch takes it as a no
+docs/rulings/box-2.md:110	40	merge	read	not said	none	both services rest on it	worked out	A pick-up beats a cancel that crosses it: the customer is
+docs/rulings/box-2.md:111	40	merge	read	not said	cheap to undo	a list of three words	worked out	The reasons for a cancel are Customer cancelled, No-show and Cab
+docs/rulings/box-2.md:112	40	merge	read	not said	cheap to undo	one route used by two	worked out	The office can record a drop-off for a cab whose terminal
+docs/rulings/box-2.md:113	40	merge	read	not said	only Erik	scope	worked out	V1 has no destination, no customer's name and no step for
+docs/rulings/box-2.md:114	40	merge	read	not said	cheap to undo	an estimate	worked out	Both ends of a crossing are built in one session. That
+docs/rulings/box-2.md:115	40	merge	read	not said	cheap to undo	an order of work	worked out	The path from the request to the drop-off is built first,
+docs/rulings/box-2.md:116	40	merge	read	not said	already answered	box-1.md:88	worked out	The model and its declaration in code are together box 2's
+docs/rulings/box-2.md:120	41	card	read	yes	only Erik	taste: how he wants to work	worked out	An expert reviews each chapter's model before it merges, and each
+docs/rulings/box-2.md:121	41	Erik's own words	read	not said	only Erik	taste: how he wants to work	worked out	The wording in AGENTS.md works for now. Later it becomes a
+docs/rulings/box-2.md:125	47	Erik's own words	read	not said	only Erik	taste: the EC are his, by AGENTS.md	worked out	Its EC, 8 hard and 5 soft, and its 4 cases
+docs/rulings/box-2.md:129	47	freeze	read	not said	cheap to undo	files of one skill	worked out	The expert review becomes one skill, not one for each subject.
+docs/rulings/box-2.md:130	47	freeze	read	not said	cheap to undo	the form of one report	worked out	It grades a finding as "Settle first" or "Can wait", and
+docs/rulings/box-2.md:131	47	freeze	read	not said	cheap to undo	how the eval is run	worked out	claude plugin eval runs the EC on Erik's PC, so no
+docs/rulings/box-2.md:132	47	freeze	read	not said	cheap to undo	an order of work	worked out	AGENTS.md keeps its four lines until Erik has read the scores.
+docs/rulings/box-2.md:133	47	freeze	read	not said	cheap to undo	a count in the ledger	worked out	The pass spends none of box 2's seven sessions, as handoff-lint's
+docs/rulings/box-2.md:137	51	card	read	no	only Erik	taste: he took another option than the recommended one	worked out	The skill's two misses are mended first, and then it merges.
+docs/rulings/box-2.md:138	51	card	read	yes	only Erik	taste: the EC are his, by AGENTS.md	worked out	A spec that wrong code also passes may stand under Settle
+docs/rulings/box-2.md:139	51	card	read	yes	only Erik	money	worked out	The eval runs of passes 6 and 8, with the agent
+docs/rulings/box-2.md:143	51	freeze	read	not said	cheap to undo	which branch the work is on	worked out	The mending goes on in pull request 49, on its own
+docs/rulings/box-2.md:144	51	freeze	read	not said	cheap to undo	one skill's text	worked out	The two weak questions become two lists that a review writes
+docs/rulings/box-2.md:145	51	freeze	read	not said	cheap to undo	how one test is made	worked out	The first three planted faults serve once more, for the trial.
+docs/rulings/box-2.md:146	51	freeze	read	not said	cheap to undo	runs that can still be made	worked out	The rule's three runs stand and are not repeated, since the
+docs/rulings/box-2.md:147	51	freeze	read	not said	already answered	box-2.md:133	worked out	Pass 8 spends none of box 2's sessions, as pass 6
+docs/rulings/box-2.md:151	49	card	read	yes	only Erik	money	worked out	The skill merges with 12 of its 13 criteria met. Its
+docs/rulings/box-2.md:157	42	card	read	yes	cheap to undo	specs with no code yet	worked out	The 12 specs of chapter 2 that refuse an unknown cab
+docs/rulings/box-2.md:161	42	freeze	read	not said	already answered	box-1.md:136	worked out	Dispatch starts as a library that references Marten, with a specs
+docs/rulings/box-2.md:162	42	freeze	read	not said	already answered	box-1.md:84	worked out	Chapter 2's C# comes from the import, once for each service,
+docs/rulings/box-2.md:163	42	freeze	read	not said	cheap to undo	a throwaway script	worked out	The 18 files of pending specs are written from the board
+docs/rulings/box-2.md:164	42	freeze	read	not said	cheap to undo	five acts in specs with no code yet	worked out	Five specs in which a message got past the endpoint's check
+docs/rulings/box-2.md:165	42	freeze	read	not said	already answered	box-1.md:140	worked out	Each service's specs have an audit of their own. Fleet's compares
+docs/rulings/box-2.md:166	42	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 3 picks its JasperFx AI skills by topic from those
+docs/rulings/box-2.md:172	53	card	read	yes	only Erik	scope	worked out	V1 keeps all 18 of the ride's slices. The two ends
+docs/rulings/box-2.md:173	53	card	read	yes	only Erik	scope	worked out	Box 2 closes with six of its seven sessions spent. The
+docs/rulings/box-2.md:174	53	card	read	not said	only Erik	scope	worked out	Box 3 is seven sessions with one goal: a customer asks
+docs/rulings/box-2.md:175	53	card	read	yes	only Erik	taste: how he wants to work	worked out	The expert review's rule in AGENTS.md keeps one line more: until
+docs/rulings/box-2.md:179	53	merge	read	not said	cheap to undo	a file's place	worked out	The open items move out of docs/state.md into docs/open-items.md, grouped by
+docs/rulings/box-2.md:180	53	merge	read	not said	already answered	box-2.md:132	worked out	The expert review's lines in AGENTS.md shrink to when it happens,
+docs/rulings/box-3.md:9	54	card	read	yes	cheap to undo	one field in a view	worked out	The customer's view of a ride shows why the ride was
+docs/rulings/box-3.md:13	54	freeze	read	not said	cheap to undo	one route and its status	worked out	A ride is asked for with a POST to /rides. The
+docs/rulings/box-3.md:14	54	freeze	read	not said	already answered	box-2.md:101	worked out	The same request sent again gets the same 201, and nothing
+docs/rulings/box-3.md:15	54	freeze	read	not said	cheap to undo	one check and one spec	worked out	The same ride id with another address or zone is refused
+docs/rulings/box-3.md:16	54	freeze	read	not said	cheap to undo	one check	worked out	A ride id of all zeros is refused with 400, as
+docs/rulings/box-3.md:17	54	freeze	read	not said	cheap to undo	one route	worked out	A ride is read at /rides/{rideId}, by whoever has its id.
+docs/rulings/box-3.md:18	54	freeze	read	not said	cheap to undo	one rule of one view	worked out	A ride keeps its cab number after a cancel. It has
+docs/rulings/box-3.md:19	54	freeze	read	not said	already answered	box-2.md:85	worked out	Dispatch has a database of its own, with a connection string
+docs/rulings/box-3.md:20	54	freeze	read	not said	cheap to undo	one file	worked out	Dispatch has its own copy of the list of zones, until
+docs/rulings/box-3.md:21	54	freeze	read	not said	already answered	box-1.md:88	worked out	The two slices together are box 3's first session. (Pass 1,
+docs/rulings/box-3.md:22	54	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 1 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:28	56	card	read	yes	cheap to undo	an order of work	worked out	Aspire and CritterWatch come in with a pass of their own,
+docs/rulings/box-3.md:29	56	card	read	yes	cheap to undo	one check at start	worked out	Dispatch reads Fleet's address when it starts, and does not start
+docs/rulings/box-3.md:33	56	freeze	read	not said	cheap to undo	an order of work	worked out	Box 3's second session builds Fleet's answer and the end in
+docs/rulings/box-3.md:34	56	freeze	read	not said	cheap to undo	one project's files	worked out	What both services have to agree on is in one project,
+docs/rulings/box-3.md:35	56	freeze	read	not said	cheap to undo	one view that can be rebuilt	worked out	Fleet keeps one row for each cab on shift, saved together
+docs/rulings/box-3.md:36	56	freeze	read	not said	already answered	box-2.md:106	worked out	A cab's wait goes by the time at which Fleet recorded
+docs/rulings/box-3.md:37	56	freeze	read	not said	already answered	box-2.md:44	worked out	An offer is over at the very second it holds until,
+docs/rulings/box-3.md:38	56	freeze	read	not said	already answered	box-2.md:107	worked out	A driver who let an offer pass stays at the back,
+docs/rulings/box-3.md:39	56	freeze	read	not said	cheap to undo	five specs	worked out	Find a free cab has five specs more than were modelled:
+docs/rulings/box-3.md:40	56	freeze	read	not said	cheap to undo	two checks	worked out	A search with no zone, or with a cab's id that
+docs/rulings/box-3.md:41	56	freeze	read	not said	cheap to undo	one number	worked out	Dispatch waits 5 seconds for Fleet. No answer, for whatever reason,
+docs/rulings/box-3.md:42	56	freeze	read	not said	cheap to undo	one header	worked out	The search records nothing, so it carries no idempotency key. (Pass
+docs/rulings/box-3.md:43	56	freeze	read	not said	cheap to undo	two settings	worked out	Dispatch saves the messages it sends itself, and saves a handler's
+docs/rulings/box-3.md:44	56	freeze	read	not said	cheap to undo	where tests stand	worked out	What crosses between the services is tested in a project of
+docs/rulings/box-3.md:45	56	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 2 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:53	58	freeze	read	not said	already answered	box-3.md:28	worked out	One command starts the whole company on one PC: PostgreSQL, Fleet,
+docs/rulings/box-3.md:54	58	freeze	read	not said	cheap to undo	one pin	worked out	Aspire comes in at 17.0.2, the newest on NuGet. (Pass 3,
+docs/rulings/box-3.md:55	58	freeze	read	not said	already answered	AGENTS.md:53	worked out	CritterWatch stays at 2.1.0 and WolverineFx at 7.4.2, since 2.2.0 needs
+docs/rulings/box-3.md:56	58	freeze	read	not said	cheap to undo	one pin	worked out	YamlDotNet is pinned at 18.1.2, though nothing here uses it. The
+docs/rulings/box-3.md:57	58	freeze	read	not said	cheap to undo	one setting	worked out	What the AppHost starts keeps nothing: each start has empty databases.
+docs/rulings/box-3.md:58	58	freeze	read	not said	cheap to undo	one setting	worked out	The services report to CritterWatch over HTTP, with Wolverine's HTTP transport.
+docs/rulings/box-3.md:59	58	freeze	read	not said	cheap to undo	one check at start	worked out	A service that is given no address for CritterWatch, or for
+docs/rulings/box-3.md:60	58	freeze	read	not said	cheap to undo	one filter	worked out	A trace starts only with a request from outside, and not
+docs/rulings/box-3.md:61	58	freeze	read	not said	cheap to undo	three tests	worked out	Three end-to-end tests start the company from the AppHost itself, so
+docs/rulings/box-3.md:62	58	freeze	read	not said	already answered	box-2.md:133	worked out	The pass spends none of box 3's sessions, as pass 6
+docs/rulings/box-3.md:63	58	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 3 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:69	60	card	read	yes	cheap to undo	one rule of one view	worked out	A driver who goes to another zone for a ride keeps
+docs/rulings/box-3.md:70	60	card	read	not said	cheap to undo	two settings, and no data is kept	worked out	Marten saves a correlation id and a causation id with each
+docs/rulings/box-3.md:71	60	card	read	yes	cheap to undo	an order of work	worked out	The lapse of an offer is built with the offer, and
+docs/rulings/box-3.md:72	60	card	read	yes	only Erik	scope	worked out	V1 has no order among the customers who wait for a
+docs/rulings/box-3.md:73	60	card	read	yes	cheap to undo	a handoff not yet merged	worked out	The handoff is mended before its merge, so that no ride
+docs/rulings/box-3.md:77	60	freeze	read	not said	already answered	box-3.md:69	worked out	Only those two cases keep the place. A no to a
+docs/rulings/box-3.md:78	60	freeze	read	not said	cheap to undo	one rule of one view	worked out	After a no-show the cab keeps its old wait in the
+docs/rulings/box-3.md:79	60	freeze	read	not said	cheap to undo	one comparison	worked out	A no is to a ride in another zone when the
+docs/rulings/box-3.md:80	60	freeze	read	not said	cheap to undo	one message	worked out	A request for a ride starts the search at once, and
+docs/rulings/box-3.md:81	60	freeze	read	not said	cheap to undo	guards in one handler	worked out	A ride looks for a cab only while it needs one.
+docs/rulings/box-3.md:82	60	freeze	read	not said	already answered	box-2.md:88	worked out	A ride looks again 30 seconds after each search, unless it
+docs/rulings/box-3.md:83	60	freeze	read	not said	already answered	box-2.md:93	worked out	An offer lapses 36 seconds after it was made, and the
+docs/rulings/box-3.md:84	60	freeze	read	not said	cheap to undo	one number	worked out	An offer that doesn't reach Fleet is sent again every 2
+docs/rulings/box-3.md:85	60	freeze	read	not said	cheap to undo	one call's answer	worked out	Fleet answers an offer in the same call: a refusal with
+docs/rulings/box-3.md:86	60	freeze	read	not said	already answered	box-2.md:94	worked out	The offer's id is the key. The cab knows its last
+docs/rulings/box-3.md:87	60	freeze	read	not said	cheap to undo	one rule in the cab	worked out	An offer ends with the cab's shift. A cab on a
+docs/rulings/box-3.md:88	60	freeze	read	not said	cheap to undo	one log line, replaced in the next pass	worked out	Until Take a cab's no is built, Dispatch only logs a
+docs/rulings/box-3.md:89	60	freeze	read	not said	cheap to undo	one retry rule	worked out	Two messages for one ride at the same instant are both
+docs/rulings/box-3.md:90	60	freeze	read	not said	already answered	box-3.md:73	worked out	A message that Dispatch can't handle since PostgreSQL is away is
+docs/rulings/box-3.md:91	60	freeze	read	not said	cheap to undo	where one check stands	worked out	A call that can't be read is refused by a check
+docs/rulings/box-3.md:92	60	freeze	read	not said	cheap to undo	six specs	worked out	Six specs more than were modelled: "Does nothing once a cab
+docs/rulings/box-3.md:93	60	freeze	read	not said	already answered	box-1.md:88	worked out	The three slices together are box 3's third session. (Pass 4,
+docs/rulings/box-3.md:94	60	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 4 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:100	62	card	read	not said	cheap to undo	one retry rule	worked out	A message in Dispatch that loses to another one for the
+docs/rulings/box-3.md:101	62	card	read	yes	cheap to undo	an order of work	worked out	Box 3's fourth session builds Dispatch's answer to a driver's yes
+docs/rulings/box-3.md:105	62	card	read	yes	cheap to undo	one retry rule	worked out	That later try comes every 5 seconds until it works, and
+docs/rulings/box-3.md:106	62	card	read	yes	cheap to undo	one retry rule	worked out	A message that Wolverine stopped after a minute is tried again
+docs/rulings/box-3.md:107	62	card	read	yes	cheap to undo	one line	worked out	Each service's client for the other gets a handler with which
+docs/rulings/box-3.md:108	62	card	read	yes	cheap to undo	a handoff not yet merged	worked out	The handoff is mended with these three before its merge, and
+docs/rulings/box-3.md:112	62	freeze	read	not said	cheap to undo	an order of work	worked out	Session 5 builds See the terminal by itself, and Decline an
+docs/rulings/box-3.md:113	62	freeze	read	not said	cheap to undo	one route and its status	worked out	A driver's yes is a POST to /cabs/{cabId}/offers/{offerId}/accept. It gets a
+docs/rulings/box-3.md:114	62	freeze	read	not said	already answered	box-2.md:106	worked out	Fleet judges whether a yes is in time once, when the
+docs/rulings/box-3.md:115	62	freeze	read	not said	already answered	box-3.md:86	worked out	The same yes again gets the same 202, and nothing is
+docs/rulings/box-3.md:116	62	freeze	read	not said	already answered	box-3.md:87	worked out	A yes after the end of the shift is refused, since
+docs/rulings/box-3.md:117	62	freeze	read	not said	cheap to undo	one handler	worked out	The cab says no by itself to an offer that got
+docs/rulings/box-3.md:118	62	freeze	read	not said	already answered	box-2.md:109	worked out	A refusal in Fleet's answer to an offer counts as a
+docs/rulings/box-3.md:119	62	freeze	read	not said	cheap to undo	one text	worked out	A yes for a ride that was cancelled before any cab
+docs/rulings/box-3.md:120	62	freeze	read	not said	cheap to undo	one retry rule	worked out	A yes, a no, a confirmation and a release are each
+docs/rulings/box-3.md:121	62	freeze	read	not said	already answered	box-3.md:85	worked out	Those four calls are answered once the message is saved, before
+docs/rulings/box-3.md:122	62	freeze	read	not said	cheap to undo	one field	worked out	A ride has one row of looks. Each look names the
+docs/rulings/box-3.md:123	62	freeze	read	not said	cheap to undo	one retry rule	worked out	A message that Fleet can't handle since PostgreSQL is away is
+docs/rulings/box-3.md:124	62	freeze	read	not said	cheap to undo	one setting	worked out	Both services look after a minute, and not an hour, for
+docs/rulings/box-3.md:125	62	freeze	read	not said	already answered	box-3.md:29	worked out	Each service reads the other's address when it starts, and does
+docs/rulings/box-3.md:126	62	freeze	read	not said	cheap to undo	where one file stands	worked out	What a service does to call the other is in ServiceDefaults,
+docs/rulings/box-3.md:127	62	freeze	read	not said	cheap to undo	five specs	worked out	Five specs more than were modelled: "Takes a yes that gets
+docs/rulings/box-3.md:128	62	freeze	read	not said	already answered	box-1.md:88	worked out	The five slices together are box 3's fourth session. (Pass 5,
+docs/rulings/box-3.md:129	62	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 5 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:135	64	card	read	yes	cheap to undo	three notes	worked out	The three doubts in pass 5's report become open items, and
+docs/rulings/box-3.md:139	64	freeze	read	not said	cheap to undo	one route	worked out	A cab's screen is read at /cabs/{cabId}/screen, by whoever has the
+docs/rulings/box-3.md:140	64	freeze	read	not said	cheap to undo	one answer of a view	worked out	A cab that is not on shift, or never was, reads
+docs/rulings/box-3.md:141	64	freeze	read	not said	already answered	box-3.md:37	worked out	The screen shows an offer until the very second at which
+docs/rulings/box-3.md:142	64	freeze	read	not said	cheap to undo	one field of a view	worked out	The offer's id is on the screen only while the offer
+docs/rulings/box-3.md:143	64	freeze	read	not said	cheap to undo	one field of a view	worked out	The zone on the screen is the ride's, wherever the cab
+docs/rulings/box-3.md:144	64	freeze	read	not said	cheap to undo	one field of a view	worked out	The reason why a ride is gone stays on the screen
+docs/rulings/box-3.md:145	64	freeze	read	not said	cheap to undo	one field of a view	worked out	The next offer shows nothing of the last ride, neither its
+docs/rulings/box-3.md:146	64	freeze	read	not said	only Erik	scope	worked out	The terminal asks for its screen again and again. Nothing is
+docs/rulings/box-3.md:147	64	freeze	read	not said	cheap to undo	five specs	worked out	Five specs more than were modelled: "Shows the ride's zone, wherever
+docs/rulings/box-3.md:148	64	freeze	read	not said	already answered	box-1.md:88	worked out	See the terminal is box 3's fifth session by itself. (Pass
+docs/rulings/box-3.md:149	64	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 6 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:155	67	freeze	read	not said	cheap to undo	three specs	worked out	This handoff adds a spec for each of three rules of
+docs/rulings/box-3.md:156	67	freeze	read	not said	cheap to undo	one route and its status	worked out	A pick-up is a POST to /cabs/{cabId}/rides/{rideId}/pick-up. It gets a 202,
+docs/rulings/box-3.md:157	67	freeze	read	not said	already answered	box-1.md:114	worked out	The endpoint and the cab judge a pick-up by the same
+docs/rulings/box-3.md:158	67	freeze	read	not said	already answered	box-3.md:115	worked out	The same pick-up again gets the same 202, and nothing is
+docs/rulings/box-3.md:159	67	freeze	read	not said	already answered	box-2.md:112	worked out	The office records a pick-up at the same address, with the
+docs/rulings/box-3.md:160	67	freeze	read	not said	cheap to undo	one check left out	worked out	The time of a pick-up is the terminal's, recorded as it
+docs/rulings/box-3.md:161	67	freeze	read	not said	already answered	box-3.md:120	worked out	The cab tells Dispatch in a call of its own, TakePickUp,
+docs/rulings/box-3.md:162	67	freeze	read	not said	already answered	box-2.md:110	worked out	A ride begins once, only for the cab that has it,
+docs/rulings/box-3.md:163	67	freeze	read	not said	cheap to undo	nothing was built for it	worked out	A cab's refusal of a pick-up after the ride was taken
+docs/rulings/box-3.md:164	67	freeze	read	not said	cheap to undo	seven specs	worked out	Four specs more than were modelled in Pick the customer up:
+docs/rulings/box-3.md:165	67	freeze	read	not said	already answered	box-1.md:88	worked out	The two slices together are box 3's sixth session. (Pass 7,
+docs/rulings/box-3.md:166	67	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 7 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:172	69	card	read	yes	cheap to undo	nothing was built for it	worked out	A ride does not close as a saga after its drop-off,
+docs/rulings/box-3.md:176	69	freeze	read	not said	already answered	box-3.md:156	worked out	A drop-off is a POST to /cabs/{cabId}/rides/{rideId}/drop-off, from the driver or
+docs/rulings/box-3.md:177	69	freeze	read	not said	already answered	box-3.md:160	worked out	The time of a drop-off is the terminal's, recorded as it
+docs/rulings/box-3.md:178	69	freeze	read	not said	cheap to undo	one field of a snapshot	worked out	The cab remembers the last ride that it dropped off, and
+docs/rulings/box-3.md:179	69	freeze	read	not said	cheap to undo	one check	worked out	A drop-off that comes before the cab has recorded the pick-up
+docs/rulings/box-3.md:180	69	freeze	read	not said	already answered	box-3.md:161	worked out	The cab tells Dispatch in a call of its own, TakeDropOff,
+docs/rulings/box-3.md:181	69	freeze	read	not said	already answered	box-2.md:110	worked out	A ride is completed once, only for the cab that has
+docs/rulings/box-3.md:182	69	freeze	read	not said	cheap to undo	one check	worked out	One check in Calls.cs holds for the time in each of
+docs/rulings/box-3.md:183	69	freeze	read	not said	cheap to undo	five specs	worked out	Five specs more than were modelled: "Takes a drop-off whose time
+docs/rulings/box-3.md:184	69	freeze	read	not said	already answered	box-1.md:88	worked out	The two slices together are box 3's seventh and last session.
+docs/rulings/box-3.md:185	69	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 8 picks its JasperFx AI skills by topic from those
+docs/rulings/box-3.md:191	71	card	read	yes	only Erik	scope	worked out	Box 4, v1's last, finishes the ride and then runs two
+docs/rulings/box-4.md:9	72	freeze	read	not said	already answered	box-3.md:113	worked out	A no is a POST to /cabs/{cabId}/offers/{offerId}/decline, beside the yes. It
+docs/rulings/box-4.md:10	72	freeze	read	not said	already answered	box-3.md:114	worked out	Whether a no is in time goes by Fleet's clock when
+docs/rulings/box-4.md:11	72	freeze	read	not said	already answered	box-3.md:178	worked out	The cab remembers the last offer that its driver said no
+docs/rulings/box-4.md:12	72	freeze	read	not said	cheap to undo	one field in a call	worked out	The cab tells Dispatch in the call that is there already,
+docs/rulings/box-4.md:13	72	freeze	read	not said	cheap to undo	one message	worked out	A shift that ends while an offer is open sends Dispatch
+docs/rulings/box-4.md:14	72	freeze	read	not said	cheap to undo	one guard	worked out	A ride takes no answer of Fleet's that names a cab
+docs/rulings/box-4.md:15	72	freeze	read	not said	already answered	box-3.md:69	worked out	A no that gets to the cab after the offer's time
+docs/rulings/box-4.md:16	72	freeze	read	not said	cheap to undo	nothing was built for it	worked out	A no that gets to Dispatch after the lapse stays without
+docs/rulings/box-4.md:17	72	freeze	read	not said	cheap to undo	thirteen specs	worked out	Thirteen specs more than were modelled, three of them in Decline
+docs/rulings/box-4.md:18	72	freeze	read	not said	already answered	box-1.md:88	worked out	Decline an offer is box 4's first session, by itself. (Pass
+docs/rulings/box-4.md:19	72	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 1 picks its JasperFx AI skills by topic from those
+docs/rulings/box-4.md:23	74	card	read	yes	only Erik	scope	worked out	Cancel a ride is built as modelled. A pick-up that gets
+docs/rulings/box-4.md:27	74	freeze	read	not said	cheap to undo	one route and its status	worked out	A cancel is a POST to /rides/{rideId}/cancel, with one of the
+docs/rulings/box-4.md:28	74	freeze	read	not said	cheap to undo	one endpoint	worked out	The endpoint cancels the ride itself, and sends it no message.
+docs/rulings/box-4.md:29	74	freeze	read	not said	already answered	box-3.md:15	worked out	The same cancel sent again gets the same 204, and nothing
+docs/rulings/box-4.md:30	74	freeze	read	not said	cheap to undo	one check	worked out	No-show and Cab can't come are refused while no cab has
+docs/rulings/box-4.md:31	74	freeze	read	not said	already answered	box-2.md:110	worked out	Once the customer got in all the same, a cancel is
+docs/rulings/box-4.md:32	74	freeze	read	not said	already answered	box-2.md:92	worked out	A cancel releases the cab that has the ride, or the
+docs/rulings/box-4.md:33	74	freeze	read	not said	cheap to undo	one file	worked out	The three reasons stand in the contracts, in CancelReasons.cs, and both
+docs/rulings/box-4.md:34	74	freeze	read	not said	cheap to undo	nothing was built for it	worked out	Dispatch doesn't ask who cancels. Nothing in v1 has a sign-in.
+docs/rulings/box-4.md:35	74	freeze	read	not said	already answered	box-3.md:172	worked out	The ride stays open as a saga after its cancel too,
+docs/rulings/box-4.md:36	74	freeze	read	not said	cheap to undo	eight specs	worked out	Eight specs more than were modelled. Four are in Cancel a
+docs/rulings/box-4.md:37	74	freeze	read	not said	already answered	box-1.md:88	worked out	Cancel a ride is box 4's second session, by itself. (Pass
+docs/rulings/box-4.md:38	74	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 2 picks its JasperFx AI skills by topic from those
+docs/rulings/box-4.md:44	76	freeze	read	not said	already answered	box-3.md:191	worked out	The AppHost starts two copies of Fleet, as two replicas of
+docs/rulings/box-4.md:45	76	freeze	read	not said	cheap to undo	two settings	worked out	A copy says every second that it is alive, and counts
+docs/rulings/box-4.md:46	76	freeze	read	not said	cheap to undo	one setting	worked out	PostgreSQL tells a copy at once when a message for one
+docs/rulings/box-4.md:47	76	freeze	read	not said	already answered	box-3.md:105	worked out	A cab's message that clashes with another copy's is tried again
+docs/rulings/box-4.md:48	76	freeze	read	not said	cheap to undo	one test	worked out	The test that kills a copy does so while twelve cabs
+docs/rulings/box-4.md:49	76	freeze	read	not said	already answered	box-3.md:191	worked out	Dispatch stays one copy, on Wolverine's own timings. The box's goal
+docs/rulings/box-4.md:50	76	freeze	read	not said	cheap to undo	two tests	worked out	No spec, board file or canvas changes. Two tests are new.
+docs/rulings/box-4.md:51	76	freeze	read	not said	already answered	box-1.md:88	worked out	Two copies of Fleet is box 4's third session, by itself.
+docs/rulings/box-4.md:52	76	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 3 picks its JasperFx AI skills by topic from those
+docs/rulings/box-4.md:58	78	card	read	yes	only Erik	public	worked out	After v1 comes its write-up: the first posts come out of
+docs/rulings/box-4.md:59	78	card	read	yes	only Erik	taste: how he wants to work	worked out	When two commands can write the same event stream and no
+docs/rulings/box-4.md:65	79	card	read	yes	already answered	pre-footing.md:28	worked out	The eleven WolverineFx packages move from 7.4.2 to 7.4.3, and the
+docs/rulings/box-4.md:66	79	merge	read	not said	cheap to undo	one move of pins, later	worked out	WolverineFx 7.5 is a later move of its own, once it
+docs/rulings/box-4.md:67	79	merge	read	not said	cheap to undo	notes	worked out	What the code and the docs say of 7.4.2 holds for
+docs/rulings/box-4.md:73	80	card	read	yes	only Erik	scope	worked out	A seventh spike asks whether Fleet can push each offer to
+docs/rulings/box-4.md:74	80	freeze	read	not said	cheap to undo	two files' names, and a count in the ledger	worked out	The spike belongs to no box, so its handoff and its
+docs/rulings/box-4.md:75	80	freeze	read	not said	cheap to undo	nothing under src/ changes	worked out	It gives findings only. Nothing under src/ changes for it, and
+docs/rulings/box-4.md:76	80	freeze	read	not said	already answered	AGENTS.md:53	worked out	It adds no pin and moves none. It runs on WolverineFx
+docs/rulings/box-4.md:77	80	freeze	read	not said	cheap to undo	two lines in two records	worked out	Its pass updates two records itself, the table of spikes in
+docs/rulings/box-4.md:78	80	freeze	read	not said	already answered	box-1.md:23	worked out	Its pass picks its JasperFx AI skills by topic from those
+docs/rulings/box-5.md:9	82	card	read	not said	only Erik	scope	worked out	The live stream to a driver's terminal is planned now: the
+docs/rulings/box-5.md:10	82	card	read	yes	only Erik	scope	worked out	It is box 5, with two sessions at most. Its goal:
+docs/rulings/box-5.md:11	82	card	read	yes	cheap to undo	one endpoint that is there already	worked out	The screen can still be read over HTTP, at /cabs/{cabId}/screen, beside
+docs/rulings/box-5.md:15	82	freeze	read	not said	cheap to undo	one message with one caller, which is ours	worked out	The stream carries the whole screen each time, and not each
+docs/rulings/box-5.md:16	82	freeze	read	not said	cheap to undo	one call with one caller, which is ours	worked out	A terminal calls WatchScreen in a .proto file of its own,
+docs/rulings/box-5.md:17	82	freeze	read	not said	cheap to undo	one side effect of one view	worked out	The cab's own save rings, through PostgreSQL's NOTIFY, so a stream
+docs/rulings/box-5.md:18	82	freeze	read	not said	cheap to undo	one handler	worked out	A stream reads the saved screen, and never asks the cab.
+docs/rulings/box-5.md:19	82	freeze	read	not said	cheap to undo	two settings	worked out	Fleet ends its streams itself when it is told to stop,
+docs/rulings/box-5.md:20	82	freeze	read	not said	already answered	AGENTS.md:53	worked out	Built on WolverineFx 7.4.3 and Marten 10.7.0, with no wait for
+docs/rulings/box-5.md:21	82	freeze	read	not said	cheap to undo	one description and four specs	worked out	The canvas and the board file get no slice of their
+docs/rulings/box-5.md:22	82	freeze	read	not said	cheap to undo	one test	worked out	The test that kills a copy of Fleet has its drivers
+docs/rulings/box-5.md:23	82	freeze	read	not said	already answered	box-1.md:88	worked out	The live screen is box 5's first session, by itself. (Pass
+docs/rulings/box-5.md:24	82	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 1 picks its JasperFx AI skills by topic from those
+docs/rulings/box-5.md:30	84	card	read	yes	only Erik	public	worked out	Beside the posts, what runs next is a small program that
+docs/rulings/box-6.md:9	85	card	read	not said	only Erik	scope	worked out	The simulator is planned now, beside the posts, and is off
+docs/rulings/box-6.md:10	85	card	read	yes	only Erik	scope	worked out	It is box 6, with three sessions at most. Its goal:
+docs/rulings/box-6.md:14	85	freeze	read	not said	cheap to undo	which projects one program references	worked out	The simulator is a program from outside. It references CritterCabs.Contracts and
+docs/rulings/box-6.md:15	85	freeze	read	not said	cheap to undo	one rule in the simulator	worked out	A driver goes by the cab's screen alone, and sends again
+docs/rulings/box-6.md:16	85	freeze	read	not said	cheap to undo	one line in the AppHost	worked out	The AppHost knows the simulator and doesn't start it. Someone presses
+docs/rulings/box-6.md:17	85	freeze	read	not said	cheap to undo	one program's options	worked out	Without a time it runs until it is stopped. With Simulator:Seconds
+docs/rulings/box-6.md:18	85	freeze	read	not said	cheap to undo	six numbers	worked out	It plays 20 drivers and 25 customers unless told otherwise. Of
+docs/rulings/box-6.md:19	85	freeze	read	not said	cheap to undo	one filter	worked out	A request that only reads starts no trace, or the customers'
+docs/rulings/box-6.md:20	85	freeze	read	not said	cheap to undo	one test's host	worked out	Its test starts a company of its own, since it kills
+docs/rulings/box-6.md:21	85	freeze	read	not said	already answered	AGENTS.md:53	worked out	No pin moves, and none comes in. (Pass 1, 2026-12-27.)
+docs/rulings/box-6.md:22	85	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 1 picks its JasperFx AI skills by topic from those
+docs/rulings/box-6.md:28	87	freeze	read	not said	already answered	box-6.md:10	worked out	A driver's seven commands get a call each in terminal.proto, beside
+docs/rulings/box-6.md:29	87	freeze	read	not said	already answered	box-6.md:10	worked out	The charter's line on a terminal's stream says so too: what
+docs/rulings/box-6.md:30	87	freeze	read	not said	cheap to undo	where one check is called	worked out	Each call has a handler beside its endpoint, and runs that
+docs/rulings/box-6.md:31	87	freeze	read	not said	already answered	box-3.md:85	worked out	A refusal comes in the answer, in the words that HTTP
+docs/rulings/box-6.md:32	87	freeze	read	not said	already answered	box-6.md:14	worked out	The Event Model doesn't change. The commands, the events and the
+docs/rulings/box-6.md:33	87	freeze	read	not said	cheap to undo	one connection in the simulator	worked out	A terminal sends its commands over the connection that its stream
+docs/rulings/box-6.md:34	87	freeze	read	not said	already answered	box-6.md:10	worked out	The simulator's drivers send everything over gRPC from now on, with
+docs/rulings/box-6.md:35	87	freeze	read	not said	already answered	AGENTS.md:53	worked out	No pin moves, and none comes in. (Pass 2, 2026-12-28.)
+docs/rulings/box-6.md:36	87	freeze	read	not said	already answered	box-1.md:23	worked out	Pass 2 picks its JasperFx AI skills by topic from those
+docs/rulings/box-6.md:42	89	card	read	yes	only Erik	scope	worked out	Beside the posts, what is planned next is a spike: how
+docs/rulings/box-6.md:48	90	freeze	read	not said	already answered	box-4.md:74	worked out	The spike belongs to no box, so its handoff and its
+docs/rulings/box-6.md:49	90	freeze	read	not said	already answered	box-4.md:75	worked out	It gives findings only. Nothing under src/ changes for it, and
+docs/rulings/box-6.md:50	90	freeze	read	not said	cheap to undo	nothing was built for it	worked out	It leaves the leader's lock alone. That gap is Wolverine's, and
+docs/rulings/box-6.md:51	90	freeze	read	not said	already answered	box-4.md:76	worked out	It adds no pin and moves none. It runs on WolverineFx
+docs/rulings/box-6.md:52	90	freeze	read	not said	already answered	box-4.md:77	worked out	Its pass updates two records itself, README.md and one open item
+docs/rulings/box-6.md:53	90	freeze	read	not said	already answered	box-1.md:23	worked out	Its pass picks its JasperFx AI skills by topic from those
+docs/rulings/box-6.md:59	92	Erik's own words	read	not said	only Erik	taste: what a spike is	worked out	The assessment of our process runs as a spike, the ninth,
+docs/rulings/box-6.md:60	92	Erik's own words	read	not said	only Erik	scope	worked out	It is an assessment only. (2026-12-28; Erik's words: "100% agree on
+docs/rulings/box-6.md:61	92	card	read	yes	cheap to undo	a handoff not yet merged	worked out	Three of its measures are mended after a trial of the
+docs/rulings/box-6.md:62	92	card	read	yes	cheap to undo	one sentence	worked out	spikes/README.md says at its start that no spike has to be
+docs/rulings/box-6.md:63	92	freeze	read	not said	already answered	box-6.md:60	worked out	It proposes no skill, no script and no rule. What is
+docs/rulings/box-6.md:64	92	freeze	read	not said	already answered	box-4.md:74	worked out	The spike belongs to no box, so its handoff and its
+docs/rulings/box-6.md:65	92	freeze	read	not said	cheap to undo	what one spike leaves out	worked out	Its record is this repo and its merged pull requests. The
+docs/rulings/box-6.md:66	92	freeze	read	not said	cheap to undo	an order of work	worked out	It makes and commits its own counts before it opens the
+docs/rulings/box-6.md:67	92	freeze	read	not said	cheap to undo	what one spike leaves out	worked out	It runs no eval and no JasperFx AI skill, and brings

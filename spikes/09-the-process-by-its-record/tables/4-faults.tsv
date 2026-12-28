@@ -1,0 +1,147 @@
+faults	what it was	found by	found in pull	brought in by pull	checks it had passed before	kind	source	basis
+1	The text of a Wolverine issue said more than its check bore out	check of a drafted issue	5	3	Verified, PC	the record	pull 5 commit 2	read
+2	Spike 2's note was wrong on what deduplication costs and on why an inline call was lost	check of a drafted issue	7	6	Verified, PC	the record	pull 7 commit 2	read
+1	Two terms that spike 2's handoff uses were not in the glossary	look-over	9	4	none shown	the handoff's own text or hashes	pull 9 body	read
+1	Spike 5's console did not reference WolverineFx.Actors itself	look-over	16	16	trial	the handoff's own text or hashes	pull 16 commit 2	worked out
+5	Spike 5's note, corrected in five places	look-over	17	17	Verified, PC	the record	pull 17 commit 6	read
+5	The charter, corrected in five lines	look-over	19	19	none	the record	pull 19 commit 4	read
+1	Spike 6's note and report, corrected in their text	look-over	22	22	trial, Verified, PC	the record	docs/handoffs/box-1-pass-9-report.md:46	read
+1	On Windows a closed port takes 4 seconds to refuse, which hid an outage from every shape	run on Erik's PC	6	4	none shown	one machine against another	docs/handoffs/box-1-pass-3-report.md:35	read
+2	Two measures of spike 2 were not fair, and were changed	the pass's own reading	6	6	none	none of the six	docs/handoffs/box-1-pass-3-report.md:36	read
+4	Chapter 1's model: no refusal for a shift the cab never had, no order by sent times, a shift that ended could start again, a time too far ahead was taken	expert review of a model	23	23	Erik's cards	messages late, twice, lost or out of order	docs/rulings/box-1.md:119	worked out
+2	Chapter 1's model: two cabs or drivers could share a number, and the office could not end a shift	expert review of a model	23	23	Erik's cards	the trade	docs/rulings/box-1.md:119	worked out
+1	Chapter 1's model: no slice installs a terminal, so a terminal set up as the wrong cab is not caught	Erik	23	23	Erik's cards, expert review of a model	the trade	docs/rulings/box-1.md:121	read
+2	Chapter 1's model: a cab and a driver were taken as given, and were known by their number	Erik	23	23	none	the trade	docs/rulings/box-1.md:115	read
+1	Chapter 1's model: a terminal that was replaced could still start a shift	not said	23	23	expert review of a model, look-over	the trade	pull 23 commit 3	read
+1	Chapter 1's model: wording	look-over	23	23	expert review of a model	the record	pull 23 commit 2	read
+1	The HTTP specs need a package that was not pinned	the pass's own reading	27	26	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-1-pass-10-report.md:56	read
+1	A start could name one cab in its address and another in its body	the pass's own reading	30	28	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-1-pass-11-report.md:50	read
+1	The ruled 422 for a field left out has no spec	the pass's own reading	30	28	lint, trial, freeze, Verified, PC	a rule that no spec and no test holds	docs/handoffs/box-1-pass-11-report.md:51	read
+1	The handoff says a spec can't show two commissions at the same instant, and it can	the pass's own reading	32	31	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-1-pass-12-report.md:38	read
+2	Onboard a driver: two of 13 planted faults get past the specs	trial	33	33	none	a rule that no spec and no test holds	docs/handoffs/box-1-pass-13.md:224	read
+1	Enter a zone: one of 18 planted faults gets past the specs	trial	38	38	none	a rule that no spec and no test holds	docs/handoffs/box-2-pass-2.md:250	read
+1	A first position that is let through to the cab gets ahead of its start and is lost, 10 of 50	trial	38	23	expert review of a model	messages late, twice, lost or out of order	docs/handoffs/box-2-pass-2.md:241	read
+2	Sending a position again does not always help: a second start at the same instant loses its shift for good, and after a kill the wait is 54 seconds	look-over	38	23	expert review of a model, trial, lint	messages late, twice, lost or out of order	pull 38 commit 2	worked out
+1	Chapter 2's model: a cab that loses a ride also lost its place in the zone	expert review of a model	40	40	Erik's cards	the trade	docs/rulings/box-2.md:92	read
+1	Chapter 2's model: Dispatch let an offer lapse at the same second as the driver's 30, so a yes in time came too late	expert review of a model	40	40	Erik's cards	messages late, twice, lost or out of order	docs/rulings/box-2.md:93	read
+1	Chapter 2's model: a driver who never answered was ruled out for the ride	expert review of a model	40	40	Erik's cards	the trade	docs/rulings/box-2.md:94	read
+1	Chapter 2's model: a cab that can't come would have kept its place	expert review of a model	40	40	Erik's cards	the trade	docs/rulings/box-2.md:105	read
+1	Chapter 2's model: no spec refuses a cancel once no cab was found	look-over	40	40	expert review of a model	a rule that no spec and no test holds	pull 40 commit 3	read
+1	Chapter 2's model: a no that comes after the lapse is ignored, and the cab is asked again	look-over	40	40	expert review of a model	messages late, twice, lost or out of order	pull 40 commit 3	read
+2	Two corrections to the event model's notes	look-over	40	40	none	the record	pull 40 body	read
+1	The office's board got a ghost cab 0 when a release came after the end of a shift	trial	44	44	none	messages late, twice, lost or out of order	docs/handoffs/box-2-pass-4.md:315	read
+1	The specs passed with the board in the wrong order	trial	44	44	none	a rule that no spec and no test holds	docs/handoffs/box-2-pass-4.md:319	read
+2	See the cabs on shift: two of 22 planted faults get past the specs	trial	44	44	none	a rule that no spec and no test holds	docs/handoffs/box-2-pass-4.md:327	read
+1	The handoff says it has no new finding on a JasperFx product, and there is one	the pass's own reading	45	44	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-2-pass-4-report.md:40	read
+2	End a shift: two rules had no spec, a cab that keeps its ride after a release and an end's time	trial	46	23	expert review of a model	a rule that no spec and no test holds	docs/handoffs/box-2-pass-5.md:286	read
+1	The model's notes gave 3.75 seconds as the bound of a wait that is 5	trial	46	44	lint, trial, freeze, Verified, PC, CI	the record	docs/handoffs/box-2-pass-5.md:303	read
+1	End a shift: one of 21 planted faults gets past the specs	trial	46	46	none	a rule that no spec and no test holds	docs/handoffs/box-2-pass-5.md:307	read
+2	A yes after the end of a shift gives the ride to a driver who has gone home, and an offer outlives its shift	not said	46	40	expert review of a model, look-over	messages late, twice, lost or out of order	pull 46 commit 2	read
+3	Pass 6's handoff: the money stop looked at one run only, no tiny run first, no rerun of a run that broke off	look-over	47	47	lint	the handoff's own text or hashes	pull 47 body	read
+1	A no-show in another zone costs the driver the place in the line	a run of the expert-review evals	49	40	expert review of a model, look-over	the trade	docs/handoffs/box-2-pass-6-report.md:79	read
+1	A no to a ride in another zone costs the driver the place at home	a run of the expert-review evals	49	40	expert review of a model, look-over	the trade	docs/handoffs/box-2-pass-6-report.md:80	read
+1	A newer customer can get a cab before one who has waited longer	a run of the expert-review evals	49	40	expert review of a model, look-over	the trade	docs/handoffs/box-2-pass-6-report.md:81	read
+1	The command that plants faults could not edit on Windows	run on Erik's PC	49	51	trial on Linux, look-over	one machine against another	docs/handoffs/box-2-pass-8-report.md:261	read
+3	Pass 8's handoff: three sentences, one on when the cost is checked	look-over	51	51	lint	the handoff's own text or hashes	pull 51 body	read
+1	One driver could be on shift in two cabs, after two starts at the same instant	expert review of the decisions	50	23	expert review of a model, lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	docs/rulings/box-2.md:67	worked out
+2	A cab's number can't be corrected, and a driver can't leave the company	expert review of the decisions	50	23	expert review of a model	the trade	docs/rulings/box-2.md:68	read
+1	An older copy of Fleet drops the new index	the pass's own reading	52	50	lint, trial, freeze, Verified, PC	none of the six	docs/handoffs/box-2-pass-7-report.md:46	read
+1	The handoff's claim that a failed start changes nothing holds only when the index is the one change	the pass's own reading	52	50	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-2-pass-7-report.md:47	read
+1	A check of the handoff expected no output, and one line came, since Erik's checkout holds saved test files	run on Erik's PC	52	50	lint, trial	the handoff's own text or hashes	docs/handoffs/box-2-pass-7-report.md:320	read
+3	Find a free cab: code that ignores the ride's own zone, offers again to the driver who said no, or trusts the terminal's clock passes all 14 specs	not said	53	40	expert review of a model, look-over	a rule that no spec and no test holds	pull 53 commit 1	read
+1	A message that was answered 202 can be lost after a failed save, and nobody is told	expert review of a box	53	28	lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 53 commit 2	read
+3	No spec holds that a notice is sent until it arrives, the 6 extra seconds, or a yes in time that reaches the cab late	expert review of a box	53	40	expert review of a model, look-over	a rule that no spec and no test holds	pull 53 commit 2	read
+1	A cab that can't come ends the customer's ride, who still waits	expert review of a box	53	40	expert review of a model	the trade	pull 53 commit 2	read
+1	A terminal whose clock is hours behind has its positions answered 202 and ignored	expert review of a box	53	38	lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 53 commit 2	read
+3	Box 2's close: a trigger cut short, an offer's last second for every slice, pointers	look-over	53	53	none	the record	pull 53 body	read
+3	Request a ride: three of 26 planted faults get past the specs	trial	54	54	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-1.md:362	read
+1	A test passed on wrong code in three runs of five	trial	54	54	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-1.md:363	read
+1	A request that was sent twice got a plain 409	trial	54	54	none	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-1.md:373	read
+1	Dispatch does not turn on a setting that its first message handler needs	the pass's own reading	55	54	lint, trial, freeze, Verified, PC	none of the six	docs/handoffs/box-3-pass-1-report.md:52	read
+1	A second setting that Dispatch needs before its first message handler	look-over	55	54	lint, trial, freeze, Verified, PC, CI	none of the six	pull 55 commit 6	worked out
+5	Find a free cab: five of 36 planted faults get past the specs	trial	56	56	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-2.md:592	read
+1	Dispatch started without Fleet's address and lost each search	look-over	56	56	lint, trial	none of the six	docs/rulings/box-3.md:29	read
+6	Aspire and CritterWatch: six of 20 planted faults get past the tests	trial	58	58	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-3.md:359	read
+1	Aspire brings a package with a known security flaw	trial	58	58	none	none of the six	docs/handoffs/box-3-pass-3.md:358	read
+2	The README text was wrong on what Aspire sends to Microsoft, and a wait for the console was not said	look-over	58	58	lint, trial	the handoff's own text or hashes	pull 58 commit 2	read
+1	Aspire's dashboard and orchestrator on Erik's PC were 13.3.5 and not 17.0.2	run on Erik's PC	59	58	trial on Linux, look-over	one machine against another	docs/handoffs/box-3-pass-3-report.md:42	read
+1	The services save no correlation ids, so the console can't link a message to its events	the pass's own reading	59	58	lint, trial, freeze, Verified, PC	none of the six	docs/handoffs/box-3-pass-3-report.md:50	read
+1	The handoff does not mention a package that does most of what it writes by hand	the pass's own reading	59	58	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-3-pass-3-report.md:51	read
+2	The health check asks nothing of Wolverine or the database, and Marten's measurements don't reach the dashboard	the pass's own reading	59	58	lint, trial, freeze, Verified, PC	none of the six	docs/handoffs/box-3-pass-3-report.md:52	read
+4	Offer the ride: four faults got past the first draft of the specs	trial	60	60	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-4.md:1102	read
+5	Offer the ride: five of 52 planted faults get past the specs	trial	60	60	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-4.md:1102	read
+1	Up to 23 of 60 rides were forgotten when PostgreSQL stopped	look-over	60	60	lint, trial	messages late, twice, lost or out of order	docs/rulings/box-3.md:73	read
+1	The handoff says nine points and gives eleven	the pass's own reading	61	60	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-3-pass-4-report.md:42	read
+1	A ride that loses four times in a row loses its next step	the pass's own reading	61	60	lint, trial, freeze, Verified, PC	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-4-report.md:52	read
+1	Two failures in one save get past the rule for two messages at once	the pass's own reading	61	60	lint, trial, freeze, Verified, PC	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-4-report.md:53	read
+1	A skill that the handoff names is not on Erik's PC	run on Erik's PC	61	60	lint, trial	one machine against another	docs/handoffs/box-3-pass-4-report.md:65	read
+2	Accept an offer: two faults got past the first draft of the specs	trial	62	62	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-5.md:2358	read
+5	Accept an offer: five of 115 planted faults get past the specs	trial	62	62	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-5.md:2358	read
+3	Three rare ways to lose a yes or a confirmation for good	look-over	62	62	lint, trial	messages late, twice, lost or out of order	pull 62 commit 2	read
+3	Three sentences of the mended handoff	look-over	62	62	lint, trial, look-over	the handoff's own text or hashes	pull 62 commit 3	read
+1	A yes that Dispatch refuses leaves no trace after 10 days, and its cab stays claimed	the pass's own reading	63	62	lint, trial, freeze, Verified, PC, look-over twice	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-5-report.md:48	read
+1	A call that can never work is tried for ever, and nobody sees it	the pass's own reading	63	62	lint, trial, freeze, Verified, PC, look-over twice	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-5-report.md:49	read
+1	The plan's own number of new tests was wrong	the pass's own reading	63	63	none	the record	docs/handoffs/box-3-pass-5-report.md:1603	read
+2	See the terminal: two of 25 planted faults get past the specs, harmless today	trial	64	64	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-6.md:524	read
+1	A rebuild of the terminal's screen reads every event of Fleet	the pass's own reading	65	64	lint, trial, freeze, Verified, PC	none of the six	docs/handoffs/box-3-pass-6-report.md:50	read
+3	Three rules of the terminal's screen have no spec	look-over	65	64	lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 65 commit 6	worked out
+2	Pick the customer up: two of 31 planted faults get past the specs, harmless today	trial	67	67	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-7.md:907	read
+1	A pick-up with a time that can't be read would be sent again for ever	the pass's own reading	68	67	lint, trial, freeze, Verified, PC	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-7-report.md:48	read
+1	A drop-off that passes its pick-up leaves Dispatch without the time the ride began	the pass's own reading	68	40	expert review of a model, lint, trial, freeze, Verified, PC	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-7-report.md:49	read
+1	A pick-up sent again after the drop-off is refused	the pass's own reading	68	40	expert review of a model, lint, trial, freeze, Verified, PC	messages late, twice, lost or out of order	docs/handoffs/box-3-pass-7-report.md:50	read
+1	Record the drop-off: one of 36 planted faults gets past the specs, harmless today	trial	69	69	none	a rule that no spec and no test holds	docs/handoffs/box-3-pass-8.md:1128	read
+1	A line of the model's notes says more than its trials	the pass's own reading	70	69	lint, trial, freeze, Verified, PC	the record	docs/handoffs/box-3-pass-8-report.md:956	read
+1	A drop-off sent again after the shift's end has no spec	look-over	70	69	lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 70 commit 6	worked out
+1	A test leaves a search running	look-over	70	69	lint, trial, freeze, Verified, PC, CI	none of the six	pull 70 commit 6	worked out
+1	A driver who said no can be offered the same ride again, by an old answer of Fleet's	expert review of a box	71	60	look-over, lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 71 commit 1	read
+1	A driver who goes home does not say no, and the customer waits for the lapse	expert review of a box	71	46	lint, trial, freeze, Verified, PC, CI, expert review of a box	the trade	pull 71 commit 1	read
+4	Four rules about time have no spec that fails when they break	expert review of a box	71	40	expert review of a model, look-over, lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 71 commit 1	read
+1	A cancel that meets a yes, a pick-up or a lapse has no spec of the two at once	expert review of a box	71	40	expert review of a model	a rule that no spec and no test holds	pull 71 commit 1	read
+1	The wording of a reason decides a cab's place, and the contract does not say so	expert review of a box	71	62	lint, trial, freeze, Verified, PC, CI	none of the six	pull 71 commit 1	worked out
+1	With Fleet's clock half a minute ahead no ride gets a cab, and nothing says why	expert review of a box	71	60	look-over, lint, trial, freeze, Verified, PC, CI	one machine against another	pull 71 commit 1	worked out
+8	Box 3's close: eight corrections	look-over	71	71	none	the record	pull 71 commit 3	read
+1	A no that was given in time and came late cost the driver the place in the line	trial	72	60	look-over, lint, trial, freeze, Verified, PC, CI, expert review of a box	messages late, twice, lost or out of order	docs/handoffs/box-4-pass-1.md:1227	read
+1	A no can wait 72 seconds for its cab after a kill	look-over	72	72	lint, trial	messages late, twice, lost or out of order	pull 72 commit 2	read
+1	A no that is sent again before the first is recorded is refused	look-over	72	72	lint, trial	messages late, twice, lost or out of order	pull 72 commit 2	read
+3	Three rules about the end of a shift have no spec	look-over	72	72	lint, trial	a rule that no spec and no test holds	docs/handoffs/box-4-pass-1.md:1248	read
+1	A line of the model's notes was out of date	the pass's own reading	73	46	lint, trial, freeze, Verified, PC	the record	docs/handoffs/box-4-pass-1-report.md:47	read
+1	The new line on how long a no takes leaves out the longest waits	the pass's own reading	73	72	lint, trial, freeze, Verified, PC, look-over	the record	docs/handoffs/box-4-pass-1-report.md:48	read
+2	Two more lines of the model's notes were wrong	look-over	73	72	lint, trial, freeze, Verified, PC, CI	the record	pull 73 commit 6	worked out
+1	That an offer after the shift's end gets a no has no spec	look-over	73	72	lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 73 commit 6	worked out
+1	Cancel a ride: one of 34 planted faults gets past the specs, harmless	trial	74	74	none	a rule that no spec and no test holds	docs/handoffs/box-4-pass-2.md:1045	read
+2	Two halves of the rule that a no-show needs a cab have no spec	look-over	74	74	lint, trial	a rule that no spec and no test holds	pull 74 commit 2	read
+1	A comma	look-over	74	74	lint, trial	the handoff's own text or hashes	pull 74 commit 2	read
+1	No spec holds that a ride that gave up ignores a late answer	look-over	75	60	look-over, expert review of a box, lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 75 commit 6	read
+1	A cancel that loses four times is lost	look-over	75	74	lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 75 commit 6	worked out
+3	Two copies of Fleet: three of nine planted faults get past the tests	trial	76	76	none	a rule that no spec and no test holds	docs/handoffs/box-4-pass-3.md:622	read
+1	The new test passes when its kill hits nothing	the pass's own reading	77	76	lint, trial, freeze, Verified, PC, look-over	a rule that no spec and no test holds	docs/handoffs/box-4-pass-3-report.md:74	read
+1	No spec holds that an offer that is taken back leaves the cab its place	expert review of a box	78	46	lint, trial, freeze, Verified, PC, CI, expert review of a box twice	a rule that no spec and no test holds	docs/open-items.md:107	worked out
+1	A driver who drives into the ride's zone and then says no goes before one who waited there longer	expert review of a box	78	60	look-over, lint, trial, freeze, Verified, PC, CI, expert review of a box	the trade	docs/open-items.md:108	worked out
+2	Two rules about a driver's no have no spec that fails when they break	expert review of a box	78	72	look-over, lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	docs/open-items.md:109	read
+1	A cancelled ride's offer that still reaches a driver costs the cab its place	expert review of a box	78	74	look-over, lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	docs/open-items.md:35	worked out
+2	Box 4's close: two lines	look-over	78	78	none	the record	pull 78 commit 3	read
+1	The handoff's list of settings leaves out Fleet's own rule for a clash	the pass's own reading	81	80	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/spike-7-report.md:51	read
+1	Two sentences of the README, and lines of the state page and the open items, were out of date	look-over	81	80	lint, trial, freeze, Verified, PC	the record	pull 81 commit 6	read
+4	The live screen: four things that no test holds	trial	82	82	none	a rule that no spec and no test holds	docs/handoffs/box-5-pass-1.md:709	read
+2	Two tests read the real clock, and would fail from 2027-01-04 on	look-over	83	82	lint, trial, freeze, Verified, PC, CI	none of the six	pull 83 commit 6	read
+1	No test had a change of the screen during an offer	look-over	83	82	lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 83 commit 6	worked out
+1	The reason of a cancel can be gone from the screen after 0.025 seconds	expert review of a box	84	64	lint, trial, freeze, Verified, PC, CI, expert review of a box twice	the trade	docs/open-items.md:27	worked out
+1	Terminals that look at once use up PostgreSQL's connections	expert review of a box	84	82	lint, trial, freeze, Verified, PC, CI, look-over	none of the six	docs/open-items.md:28	read
+3	Three rules of the driver's stream have no test	expert review of a box	84	82	lint, trial, freeze, Verified, PC, CI, look-over	a rule that no spec and no test holds	docs/open-items.md:111	read
+1	The number of terminals that use up the connections was 75 and not 50	not said	84	84	expert review of a box	the record	pull 84 commit 3	read
+1	The simulator's 2-minute limit calls a healthy run not well	look-over	85	85	lint, trial	none of the six	pull 85 commit 2	read
+1	The new test doesn't check that its kill hit anything	the pass's own reading	86	85	lint, trial, freeze, Verified, PC, look-over	a rule that no spec and no test holds	docs/handoffs/box-6-pass-1-report.md:72	read
+1	A terminal's call leaves its connection open, about 1,700 in 100 seconds without PostgreSQL. The pass named it, and the look-over measured and mended it	the pass's own reading	86	85	lint, trial, freeze, Verified, PC, look-over	none of the six	docs/handoffs/box-6-pass-1-report.md:73	read
+1	A GET that fails starts no trace either	the pass's own reading	86	85	lint, trial, freeze, Verified, PC, look-over	none of the six	docs/handoffs/box-6-pass-1-report.md:74	read
+1	The open item is wrong on what an empty zone is answered over gRPC	the pass's own reading	88	87	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-6-pass-2-report.md:68	read
+1	That an answer means saved is tested for one of the seven calls	the pass's own reading	88	87	lint, trial, freeze, Verified, PC	a rule that no spec and no test holds	docs/handoffs/box-6-pass-2-report.md:69	read
+1	A yes can go out for an offer that is long over	the pass's own reading	88	87	lint, trial, freeze, Verified, PC	messages late, twice, lost or out of order	docs/handoffs/box-6-pass-2-report.md:70	read
+1	A frozen line of the README reads wrongly in its place	the pass's own reading	88	87	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-6-pass-2-report.md:278	read
+3	The simulator's verdict can be wrong in three ways	expert review of a box	89	85	lint, trial, freeze, Verified, PC, CI, look-over	a rule that no spec and no test holds	docs/open-items.md:112	read
+5	Five rules have no test that fails when they break	expert review of a box	89	85	lint, trial, freeze, Verified, PC, CI, look-over	a rule that no spec and no test holds	docs/open-items.md:113	read
+2	Spike 8's handoff: which copy stood still in the trial, and how the simulator is started	look-over	90	90	lint, trial	the handoff's own text or hashes	pull 90 commit 2	read
+2	The handoff was wrong on what makes up a customer's 34 seconds and on the rule that sends an offer	the pass's own reading	91	90	lint, trial, freeze, Verified, PC, look-over	the handoff's own text or hashes	docs/handoffs/spike-8-report.md:47	worked out
+1	The first run failed on Windows, which would not let a process into the job that ends it	run on Erik's PC	91	91	none	one machine against another	docs/handoffs/spike-8-report.md:32	read
+1	A call could fail when another gave up its connection at that instant	the pass's own reading	91	91	Verified	none of the six	docs/handoffs/spike-8-report.md:421	read
+1	A sentence of the README was out of date	the pass's own reading	91	90	lint, trial, freeze, Verified, PC	the record	docs/handoffs/spike-8-report.md:56	read
+3	Spike 8's findings and second draft, put right in three places	look-over	91	91	Verified, PC, CI	the record	pull 91 commit 6	read

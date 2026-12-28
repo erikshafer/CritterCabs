@@ -1,0 +1,4 @@
+name	what it is	row in the triage	EC	eval set	harness	results kept	last result	open items that name it	source	basis
+handoff-lint	skill	docs/skills/triage.md:7	in CritterCards	in CritterCards	in CritterCards	none in the repo		none	docs/skills/triage.md:7	read
+handoff-lint.cs	script of handoff-lint	docs/skills/triage.md:7	the skill's	the skill's	the skill's	none in the repo		none	.claude/skills/handoff-lint/scripts/handoff-lint.cs:1	read
+expert-review	skill	docs/skills/triage.md:8	docs/skills/expert-review/ec.md, 8 hard and 5 soft	4 cases, all of a chapter's model	none of its own, but the command claude plugin eval	15 folders, only in Erik's clone	2026-12-25	docs/open-items.md:123	docs/skills/triage.md:8	read

@@ -1,0 +1,169 @@
+pass	kind	deviation	what became of it	where	source	basis
+box-1-pass-1	one of its own	Pull request body. It is this Summary, with one …	the docs or the code only	docs/handoffs/template.md:48	docs/handoffs/box-1-pass-1-report.md:196	read
+box-1-pass-1	one of its own	NuGet check. The handoff's suggested index also includes unlisted …	nothing	-	docs/handoffs/box-1-pass-1-report.md:197	read
+box-1-pass-1	one of its own	Hash format. Git Bash's sha256sum prints * before each …	the docs or the code only	docs/handoffs/template.md:30	docs/handoffs/box-1-pass-1-report.md:198	read
+box-1-pass-1	one of its own	Line endings. dotnet new wrote .gitignore and CritterCabs.slnx with …	nothing	-	docs/handoffs/box-1-pass-1-report.md:199	read
+box-1-pass-2	more measured or run than asked	A fourth row in measure 2. Shape A was …	nothing	-	docs/handoffs/box-1-pass-2-report.md:254	read
+box-1-pass-2	one of its own	Measure 8 at two moments. The host was killed …	nothing	-	docs/handoffs/box-1-pass-2-report.md:255	read
+box-1-pass-2	drafted and run in one thread	One thread for both. AGENTS.md makes an implementing thread …	nothing	-	docs/handoffs/box-1-pass-2-report.md:256	read
+box-1-pass-3	more measured or run than asked	Two variants beside the four shapes. "C, key in …	nothing	-	docs/handoffs/box-1-pass-3-report.md:301	read
+box-1-pass-3	one of its own	Code changed after the skills were run. The first …	nothing	-	docs/handoffs/box-1-pass-3-report.md:302	read
+box-1-pass-3	one of its own	The repro for the drafted comment is the spike …	nothing	-	docs/handoffs/box-1-pass-3-report.md:303	read
+box-1-pass-3	drafted and run in one thread	One thread for both. This pass ran in the …	nothing	-	docs/handoffs/box-1-pass-3-report.md:304	read
+box-1-pass-4	one of its own	Check 5's output is cut. In full it is …	nothing	-	docs/handoffs/box-1-pass-4-report.md:269	read
+box-1-pass-4	more measured or run than asked	Measurements added. The recurring reminder a minute at a …	nothing	-	docs/handoffs/box-1-pass-4-report.md:270	read
+box-1-pass-4	one of its own	A host for each spec, and some specs one …	nothing	-	docs/handoffs/box-1-pass-4-report.md:271	read
+box-1-pass-4	one of its own	A hook that works around a bug. Without the …	an open item with a trigger	docs/open-items.md:125	docs/handoffs/box-1-pass-4-report.md:272	read
+box-1-pass-4	one of its own	One more clock in the repro. To show the …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-4-report.md:273	read
+box-1-pass-4	one of its own	Measure 9 is not a printed line. What Bobcat …	nothing	-	docs/handoffs/box-1-pass-4-report.md:274	read
+box-1-pass-6	one of its own	Git Bash ran the measured commands with MSYS_NO_PATHCONV=1, so …	nothing	-	docs/handoffs/box-1-pass-6-report.md:440	read
+box-1-pass-6	one of its own	Every dotnet command also ran with MSBUILDDISABLENODEREUSE=1 and UseSharedCompilation=false …	nothing	-	docs/handoffs/box-1-pass-6-report.md:441	read
+box-1-pass-6	one of its own	The repro prints its three lines among 700 others …	nothing	-	docs/handoffs/box-1-pass-6-report.md:442	read
+box-1-pass-6	more measured or run than asked	Five runs beyond the handoff's 23: four to try …	nothing	-	docs/handoffs/box-1-pass-6-report.md:443	read
+box-1-pass-7	one of its own	In measure 5 the cab sets one reminder in …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-1-pass-7-report.md:446	read
+box-1-pass-7	one of its own	The pages were looked at in two clean stops …	nothing	-	docs/handoffs/box-1-pass-7-report.md:447	read
+box-1-pass-7	a path of Erik's PC cut out of pasted output	In Verified, two folders on Erik's PC are written …	nothing	-	docs/handoffs/box-1-pass-7-report.md:448	read
+box-1-pass-8	one of its own	When the checks ran. A report cannot hold a …	nothing	-	docs/handoffs/box-1-pass-8-report.md:182	read
+box-1-pass-8	one of its own	The skill ran once, and its command more than …	nothing	-	docs/handoffs/box-1-pass-8-report.md:183	read
+box-1-pass-8	edits placed by a throwaway script	How the four files were edited. By a short …	nothing	-	docs/handoffs/box-1-pass-8-report.md:184	read
+box-1-pass-8	one of its own	Pasted output. The tool's CRLF line endings are LF …	nothing	-	docs/handoffs/box-1-pass-8-report.md:185	read
+box-1-pass-9	one of its own	The run that check 6 shows is the first …	nothing	-	docs/handoffs/box-1-pass-9-report.md:808	read
+box-1-pass-9	more measured or run than asked	Three runs were added after measure 10's six, with …	nothing	-	docs/handoffs/box-1-pass-9-report.md:809	read
+box-1-pass-9	one of its own	repro/pipeline.cs goes with no issue. It shows, on Microsoft's …	nothing	-	docs/handoffs/box-1-pass-9-report.md:810	read
+box-1-pass-9	a path of Erik's PC cut out of pasted output	In Verified, two folders on Erik's PC are written …	nothing	-	docs/handoffs/box-1-pass-9-report.md:811	read
+box-1-pass-9	specs' text left out of the pull request's body	The pull request's body is this Summary without the …	nothing	-	docs/handoffs/box-1-pass-9-report.md:812	read
+box-1-pass-10	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-1-pass-10-report.md:346	read
+box-1-pass-10	more measured or run than asked	critterstack ran 16 more times than the handoff asks …	a ruling	docs/rulings/box-1.md:159	docs/handoffs/box-1-pass-10-report.md:347	read
+box-1-pass-10	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-1-pass-10-report.md:348	read
+box-1-pass-11	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-1-pass-11-report.md:336	read
+box-1-pass-11	more measured or run than asked	A copy of the repo in a temporary folder …	nothing	-	docs/handoffs/box-1-pass-11-report.md:337	read
+box-1-pass-11	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-1-pass-11-report.md:338	read
+box-1-pass-12	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-1-pass-12-report.md:257	read
+box-1-pass-12	more measured or run than asked	A copy of the repo in a temporary folder …	nothing	-	docs/handoffs/box-1-pass-12-report.md:258	read
+box-1-pass-12	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-1-pass-12-report.md:259	read
+box-1-pass-13	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-1-pass-13-report.md:308	read
+box-1-pass-13	more measured or run than asked	A copy of the repo in a temporary folder …	nothing	-	docs/handoffs/box-1-pass-13-report.md:309	read
+box-1-pass-13	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-1-pass-13-report.md:310	read
+box-2-pass-1	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-2-pass-1-report.md:416	read
+box-2-pass-1	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-2-pass-1-report.md:417	read
+box-2-pass-1	more commands than the handoff names	For the review, the built Fleet was run twice …	nothing	-	docs/handoffs/box-2-pass-1-report.md:418	read
+box-2-pass-1	one of its own	wolverine-messaging-resiliency-policies was used in the review, though its name …	nothing	-	docs/handoffs/box-2-pass-1-report.md:419	read
+box-2-pass-2	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-2-pass-2-report.md:464	read
+box-2-pass-2	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-2-pass-2-report.md:465	read
+box-2-pass-2	more commands than the handoff names	For the review, the built Fleet was run twice …	nothing	-	docs/handoffs/box-2-pass-2-report.md:466	read
+box-2-pass-3	one of its own	critterstack 1.0.0 was already in the handoff's temporary folder …	nothing	-	docs/handoffs/box-2-pass-3-report.md:590	read
+box-2-pass-3	one of its own	The handoff's longer commands were taken out of its …	nothing	-	docs/handoffs/box-2-pass-3-report.md:591	read
+box-2-pass-3	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-2-pass-3-report.md:592	read
+box-2-pass-3	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-2-pass-3-report.md:593	read
+box-2-pass-3	one of its own	For the finding on the import, critterstack also ran …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-2-pass-3-report.md:594	read
+box-2-pass-4	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-2-pass-4-report.md:595	read
+box-2-pass-4	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-2-pass-4-report.md:596	read
+box-2-pass-4	more commands than the handoff names	For the review, the built Fleet was run from …	nothing	-	docs/handoffs/box-2-pass-4-report.md:597	read
+box-2-pass-4	one of its own	For the finding on WolverineFx.Bobcat, a small test project …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-2-pass-4-report.md:598	read
+box-2-pass-5	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-2-pass-5-report.md:619	read
+box-2-pass-5	edits placed by a throwaway script	The handoff doesn't say how to make the edits …	nothing	-	docs/handoffs/box-2-pass-5-report.md:620	read
+box-2-pass-5	more commands than the handoff names	For the review, the built Fleet was run from …	nothing	-	docs/handoffs/box-2-pass-5-report.md:621	read
+box-2-pass-6	one of its own	Erik had to sign in to Claude Code, which …	nothing	-	docs/handoffs/box-2-pass-6-report.md:444	read
+box-2-pass-6	one of its own	The skill's last changes were not tried in a …	nothing	-	docs/handoffs/box-2-pass-6-report.md:445	read
+box-2-pass-6	one of its own	The question lists hold more than the handoff's questions …	nothing	-	docs/handoffs/box-2-pass-6-report.md:446	read
+box-2-pass-6	one of its own	The agent that planted the faults got more than …	nothing	-	docs/handoffs/box-2-pass-6-report.md:447	read
+box-2-pass-6	one of its own	The rule's case has only the graders for H1 …	nothing	-	docs/handoffs/box-2-pass-6-report.md:448	read
+box-2-pass-6	one of its own	Small choices in the graders. H1 allows a line …	nothing	-	docs/handoffs/box-2-pass-6-report.md:449	read
+box-2-pass-6	one of its own	The S2 grader was left as it was, though …	a ruling	docs/rulings/box-2.md:138	docs/handoffs/box-2-pass-6-report.md:450	read
+box-2-pass-6	one of its own	evals/README.md was added. It says how to fill the …	nothing	-	docs/handoffs/box-2-pass-6-report.md:451	read
+box-2-pass-6	one of its own	The trade evidence is nearly all SmartMove's. TaxiCaller's manual …	nothing	-	docs/handoffs/box-2-pass-6-report.md:452	read
+box-2-pass-6	one of its own	The report names three things beyond the skeleton: the …	nothing	-	docs/handoffs/box-2-pass-6-report.md:453	read
+box-2-pass-7	one of its own	git status --porcelain prints one line, not nothing. Erik's …	nothing	-	docs/handoffs/box-2-pass-7-report.md:320	read
+box-2-pass-7	pull request opened before the review or the checks had ended	The branch was pushed and the pull request opened …	nothing	-	docs/handoffs/box-2-pass-7-report.md:321	read
+box-2-pass-7	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-2-pass-7-report.md:322	read
+box-2-pass-7	more commands than the handoff names	One command more than the handoff names. db-dump printed …	nothing	-	docs/handoffs/box-2-pass-7-report.md:323	read
+box-2-pass-8	one of its own	The planting agent needed one flag more. The handoff's …	nothing	-	docs/handoffs/box-2-pass-8-report.md:442	read
+box-2-pass-8	one of its own	The three runs of a case ran side by …	nothing	-	docs/handoffs/box-2-pass-8-report.md:443	read
+box-2-pass-8	one of its own	Some of pass 6's saved test files were deleted …	nothing	-	docs/handoffs/box-2-pass-8-report.md:444	read
+box-2-pass-8	one of its own	The skill's words were not corrected after the trial …	nothing	-	docs/handoffs/box-2-pass-8-report.md:445	read
+box-2-pass-8	one of its own	Case 4's S5 grader is now the same as …	nothing	-	docs/handoffs/box-2-pass-8-report.md:446	read
+box-2-pass-8	one of its own	The fault in the specs is counted as "asked …	an open item with a trigger	docs/open-items.md:123	docs/handoffs/box-2-pass-8-report.md:447	read
+box-2-pass-8	one of its own	The two faults in the trade and in messaging …	nothing	-	docs/handoffs/box-2-pass-8-report.md:448	read
+box-2-pass-8	one of its own	The report names five things beyond the skeleton: the …	nothing	-	docs/handoffs/box-2-pass-8-report.md:449	read
+box-3-pass-1	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-1-report.md:639	read
+box-3-pass-1	pull request opened before the review or the checks had ended	The pull request was opened before the skills' review …	nothing	-	docs/handoffs/box-3-pass-1-report.md:640	read
+box-3-pass-1	more commands than the handoff names	A few reads more than the handoff names. The …	nothing	-	docs/handoffs/box-3-pass-1-report.md:641	read
+box-3-pass-2	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-2-report.md:1229	read
+box-3-pass-2	pull request opened before the review or the checks had ended	The pull request was opened before the skills' review …	nothing	-	docs/handoffs/box-3-pass-2-report.md:1230	read
+box-3-pass-2	more commands than the handoff names	Two commands more than the handoff names. To check …	nothing	-	docs/handoffs/box-3-pass-2-report.md:1231	read
+box-3-pass-2	specs' text left out of the pull request's body	The pull request's body leaves out the text of …	nothing	-	docs/handoffs/box-3-pass-2-report.md:1232	read
+box-3-pass-3	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-3-report.md:359	read
+box-3-pass-3	checks run side by side or in another order	Some checks ran side by side. Checks 4 and …	nothing	-	docs/handoffs/box-3-pass-3-report.md:360	read
+box-3-pass-3	pull request opened before the review or the checks had ended	The pull request was opened before the skills' review …	nothing	-	docs/handoffs/box-3-pass-3-report.md:361	read
+box-3-pass-3	more commands than the handoff names	A few commands more than the handoff names, all …	nothing	-	docs/handoffs/box-3-pass-3-report.md:362	read
+box-3-pass-4	one of its own	Eleven points were placed where the handoff's table says …	nothing	-	docs/handoffs/box-3-pass-4-report.md:1286	read
+box-3-pass-4	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-4-report.md:1287	read
+box-3-pass-4	checks run side by side or in another order	Checks 1 to 3 and 6 to 8 ran …	nothing	-	docs/handoffs/box-3-pass-4-report.md:1288	read
+box-3-pass-4	pull request opened before the review or the checks had ended	The pull request was opened before the skills' review …	nothing	-	docs/handoffs/box-3-pass-4-report.md:1289	read
+box-3-pass-4	specs' text left out of the pull request's body	The pull request's body leaves out the text of …	nothing	-	docs/handoffs/box-3-pass-4-report.md:1290	read
+box-3-pass-4	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-3-pass-4-report.md:1291	read
+box-3-pass-5	one of its own	The plan was committed twice. Its first commit said …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1603	read
+box-3-pass-5	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1604	read
+box-3-pass-5	checks run side by side or in another order	Checks 1 to 3 and 6 to 8 ran …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1605	read
+box-3-pass-5	pull request opened before the review or the checks had ended	The pull request was opened before the skills' review …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1606	read
+box-3-pass-5	specs' text left out of the pull request's body	The pull request's body leaves out the text of …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1607	read
+box-3-pass-5	skills read in part	Of the longer skills, only the parts that bear …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1608	read
+box-3-pass-5	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-3-pass-5-report.md:1609	read
+box-3-pass-6	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-6-report.md:834	read
+box-3-pass-6	pull request opened before the review or the checks had ended	The pull request was opened before the tests had …	nothing	-	docs/handoffs/box-3-pass-6-report.md:835	read
+box-3-pass-6	one of its own	The first skill was opened two seconds after handoff-lint …	nothing	-	docs/handoffs/box-3-pass-6-report.md:836	read
+box-3-pass-6	skills read in part	Of the longer skills, only the parts that bear …	nothing	-	docs/handoffs/box-3-pass-6-report.md:837	read
+box-3-pass-6	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-3-pass-6-report.md:838	read
+box-3-pass-7	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-7-report.md:962	read
+box-3-pass-7	pull request opened before the review or the checks had ended	The pull request was opened before the tests had …	nothing	-	docs/handoffs/box-3-pass-7-report.md:963	read
+box-3-pass-7	more measured or run than asked	One trial that the handoff doesn't name. A test …	a ruling	docs/rulings/box-3.md:182	docs/handoffs/box-3-pass-7-report.md:964	read
+box-3-pass-7	specs' text left out of the pull request's body	The pull request's body leaves out the text of …	nothing	-	docs/handoffs/box-3-pass-7-report.md:965	read
+box-3-pass-7	skills read in part	Of the longer skills, only the parts that bear …	nothing	-	docs/handoffs/box-3-pass-7-report.md:966	read
+box-3-pass-7	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-3-pass-7-report.md:967	read
+box-3-pass-8	one of its own	A line placed as written says more than the …	the docs or the code only	docs/event-model/README.md:93	docs/handoffs/box-3-pass-8-report.md:956	read
+box-3-pass-8	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-3-pass-8-report.md:957	read
+box-3-pass-8	pull request opened before the review or the checks had ended	The pull request was opened before the tests had …	nothing	-	docs/handoffs/box-3-pass-8-report.md:958	read
+box-3-pass-8	specs' text left out of the pull request's body	The pull request's body leaves out the text of …	nothing	-	docs/handoffs/box-3-pass-8-report.md:959	read
+box-3-pass-8	skills read in part	Of the longer skills, only the parts that bear …	nothing	-	docs/handoffs/box-3-pass-8-report.md:960	read
+box-3-pass-8	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-3-pass-8-report.md:961	read
+box-4-pass-1	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-4-pass-1-report.md:820	read
+box-4-pass-1	pull request opened before the review or the checks had ended	The pull request was opened before the review with …	nothing	-	docs/handoffs/box-4-pass-1-report.md:821	read
+box-4-pass-1	skills read in part	Of the skills, only the parts that bear on …	nothing	-	docs/handoffs/box-4-pass-1-report.md:822	read
+box-4-pass-1	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-4-pass-1-report.md:823	read
+box-4-pass-2	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-4-pass-2-report.md:849	read
+box-4-pass-2	pull request opened before the review or the checks had ended	The pull request was opened before the review with …	nothing	-	docs/handoffs/box-4-pass-2-report.md:850	read
+box-4-pass-2	skills read in part	Of the skills, only the parts that bear on …	nothing	-	docs/handoffs/box-4-pass-2-report.md:851	read
+box-4-pass-2	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-4-pass-2-report.md:852	read
+box-4-pass-3	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-4-pass-3-report.md:506	read
+box-4-pass-3	pull request opened before the review or the checks had ended	The pull request was opened before the review with …	nothing	-	docs/handoffs/box-4-pass-3-report.md:507	read
+box-4-pass-3	more measured or run than asked	The kill was watched, which the handoff doesn't ask …	a spec or a test	tests/CritterCabs.EndToEnd.Specs/WholeCompany.cs:101	docs/handoffs/box-4-pass-3-report.md:508	read
+box-4-pass-3	skills read in part	Of the skills, only the parts that bear on …	nothing	-	docs/handoffs/box-4-pass-3-report.md:509	read
+box-4-pass-3	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-4-pass-3-report.md:510	read
+box-5-pass-1	edits placed by a throwaway script	The edits were made with a small throwaway script …	nothing	-	docs/handoffs/box-5-pass-1-report.md:511	read
+box-5-pass-1	pull request opened before the review or the checks had ended	The pull request was opened before the review with …	nothing	-	docs/handoffs/box-5-pass-1-report.md:512	read
+box-5-pass-1	more measured or run than asked	The kill was watched, which the handoff doesn't ask …	nothing	-	docs/handoffs/box-5-pass-1-report.md:513	read
+box-5-pass-1	skills read in part	Of the skills, only the parts that bear on …	nothing	-	docs/handoffs/box-5-pass-1-report.md:514	read
+box-5-pass-1	more commands than the handoff names	A few commands more than the handoff names, which …	nothing	-	docs/handoffs/box-5-pass-1-report.md:515	read
+box-6-pass-1	the company stopped or read by Aspire's command line	The AppHost was stopped with dotnet tool exec Aspire.Cli@17.0.2 …	nothing	-	docs/handoffs/box-6-pass-1-report.md:290	read
+box-6-pass-1	the company stopped or read by Aspire's command line	The simulator's log was read with Aspire's command line …	nothing	-	docs/handoffs/box-6-pass-1-report.md:291	read
+box-6-pass-1	one of its own	DATE is 2026-12-27, the day in US Central when …	nothing	-	docs/handoffs/box-6-pass-1-report.md:292	read
+box-6-pass-1	specs' steps sent to a file	The suite ran with BOBCAT_SPEC_CONSOLE_FILE set, as in the …	nothing	-	docs/handoffs/box-6-pass-1-report.md:293	read
+box-6-pass-1	pull request opened before the review or the checks had ended	handoff-lint, the push and check 8 ran at the …	nothing	-	docs/handoffs/box-6-pass-1-report.md:294	read
+box-6-pass-2	one of its own	One frozen line reads awkwardly, and was placed as …	nothing	-	docs/handoffs/box-6-pass-2-report.md:278	read
+box-6-pass-2	the company stopped or read by Aspire's command line	The AppHost was stopped with dotnet tool exec Aspire.Cli@17.0.2 …	nothing	-	docs/handoffs/box-6-pass-2-report.md:279	read
+box-6-pass-2	the company stopped or read by Aspire's command line	The simulator's log was read with Aspire's command line …	nothing	-	docs/handoffs/box-6-pass-2-report.md:280	read
+box-6-pass-2	specs' steps sent to a file	The suite ran with BOBCAT_SPEC_CONSOLE_FILE set, as in the …	nothing	-	docs/handoffs/box-6-pass-2-report.md:281	read
+box-6-pass-2	pull request opened before the review or the checks had ended	The pull request was opened before check 8 had …	nothing	-	docs/handoffs/box-6-pass-2-report.md:282	read
+spike-7	one of its own	One helper listens on every address. Testcontainers starts testcontainers/ryuk …	nothing	-	docs/handoffs/spike-7-report.md:780	read
+spike-7	more measured or run than asked	More was run than the table asks for, and …	nothing	-	docs/handoffs/spike-7-report.md:781	read
+spike-7	one of its own	Measure 8 runs apart, after the other measures and …	nothing	-	docs/handoffs/spike-7-report.md:782	read
+spike-7	a path of Erik's PC cut out of pasted output	The build's output has <repo> for the folder on …	nothing	-	docs/handoffs/spike-7-report.md:783	read
+spike-7	skills read in part	Of the third skill in the log only the …	nothing	-	docs/handoffs/spike-7-report.md:784	read
+spike-8	one of its own	Measure 4 ran all four of Today, Ping (1 …	nothing	-	docs/handoffs/spike-8-report.md:419	read
+spike-8	more measured or run than asked	More was run than the table asks for, and …	nothing	-	docs/handoffs/spike-8-report.md:420	read
+spike-8	one of its own	Run/Ways.cs changed once after the skills review had begun …	nothing	-	docs/handoffs/spike-8-report.md:421	read
+spike-8	one of its own	Choices in Redial and Beside that the handoff leaves …	nothing	-	docs/handoffs/spike-8-report.md:422	read
+spike-8	one of its own	Measure 5 runs in the company of Today's first …	nothing	-	docs/handoffs/spike-8-report.md:423	read
+spike-8	one of its own	Which copy stands still first changes with the repeat …	nothing	-	docs/handoffs/spike-8-report.md:424	read
+spike-8	one of its own	repro/hung-server.cs was written after the final run, which doesn't …	nothing	-	docs/handoffs/spike-8-report.md:425	read
+spike-8	a path of Erik's PC cut out of pasted output	The build's output has <repo> for the folder on …	nothing	-	docs/handoffs/spike-8-report.md:426	read
