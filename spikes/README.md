@@ -1,6 +1,6 @@
 # Spikes
 
-A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, except the sixth and the seventh, so that the model and the handoffs rest on what Wolverine does, not on what was read about it.
+A spike is a small experiment that answers one question by measuring. CritterCabs runs its spikes before it models anything, except the sixth, the seventh and the eighth, so that the model and the handoffs rest on what Wolverine does, not on what was read about it.
 
 ## Rules
 
@@ -38,3 +38,4 @@ What was read before them is in `docs/research/wolverine-7-actors-sagas-grpc.md`
 | No. | Question |
 |---|---|
 | 7 | Fleet pushes each new offer to a driver's terminal over an open gRPC stream. Does every offer arrive once and in order, also when the copy of Fleet that holds the cab is killed, and how late does it come? |
+| 8 | One of Fleet's two copies hangs: its process is there, and it doesn't answer. How can Dispatch's gRPC calls leave it and go to the other copy, how long does that take, and what does it cost when nothing hangs? |

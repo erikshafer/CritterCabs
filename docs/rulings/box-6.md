@@ -40,3 +40,14 @@ Proposed in the handoff, and ruled by its freeze:
 Ruled on a card on 2026-12-28:
 
 - Beside the posts, what is planned next is a spike: how Dispatch's gRPC calls can leave a copy of Fleet that hangs, and go to the other one. Erik reads its handoff first. This was no yes to run it, or to merge anything. (Box 6's close, 2026-12-28; the option Claude recommended.)
+
+## Spike 8, leaving a copy of Fleet that hangs
+
+After box 6, with no box open. Proposed in the spike's handoff, and ruled by its freeze:
+
+- The spike belongs to no box, so its handoff and its report are `docs/handoffs/spike-8.md` and `docs/handoffs/spike-8-report.md`. It spends no session of a box, and gets no row in the ledger. (Spike 8, 2026-12-28.)
+- It gives findings only. Nothing under `src/` changes for it, and whether Dispatch's calls ever change is a later ruling. For one measure it changes a throwaway copy of `src/` outside the repo. (Spike 8, 2026-12-28.)
+- It leaves the leader's lock alone. That gap is Wolverine's, and the draft of its issue waits for Erik. (Spike 8, 2026-12-28.)
+- It adds no pin and moves none. It runs on WolverineFx 7.4.3, and looks at Wolverine's `main` before it calls anything a bug. (Spike 8, 2026-12-28.)
+- Its pass updates two records itself, `README.md` and one open item on a copy that hangs, so that neither goes stale. (Spike 8, 2026-12-28.)
+- Its pass picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Spike 8, 2026-12-28.)
