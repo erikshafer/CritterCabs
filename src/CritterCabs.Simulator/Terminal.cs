@@ -34,7 +34,8 @@ public class Terminal(Uri fleet, Guid cabId, Tally tally)
         {
             using var channel = GrpcChannel.ForAddress(fleet, new()
             {
-                HttpHandler = new SocketsHttpHandler { KeepAlivePingDelay = TimeSpan.FromSeconds(5), KeepAlivePingTimeout = TimeSpan.FromSeconds(5) }
+                HttpHandler = new SocketsHttpHandler { KeepAlivePingDelay = TimeSpan.FromSeconds(5), KeepAlivePingTimeout = TimeSpan.FromSeconds(5) },
+                DisposeHttpClient = true // Without it each call that ends leaves its connection open
             });
             using var silent = CancellationTokenSource.CreateLinkedTokenSource(off);
             silent.CancelAfter(TimeSpan.FromSeconds(2));
