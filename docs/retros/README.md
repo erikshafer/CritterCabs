@@ -30,3 +30,4 @@ Erik's words are quoted only as he wrote them. Everything else is Claude's summa
 | [`box-2.md`](box-2.md) | Box 2, passes 1 to 8, and its close | 2026-12-24 |
 | [`box-3.md`](box-3.md) | Box 3, passes 1 to 8, and its close | 2026-12-27 |
 | [`box-4.md`](box-4.md) | Box 4, passes 1 to 3, its close, and v1 against its cap | 2026-12-27 |
+| [`box-5.md`](box-5.md) | Box 5, pass 1, and its close | 2026-12-27 |

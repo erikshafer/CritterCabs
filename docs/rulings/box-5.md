@@ -22,3 +22,9 @@ Proposed in the handoff, and ruled by its freeze:
 - The test that kills a copy of Fleet has its drivers see only the stream from now on, before the kill and after it. The endpoint stays under test in the other test of a whole shift. (Pass 1, 2026-12-27.)
 - The live screen is box 5's first session, by itself. (Pass 1, 2026-12-27.)
 - Pass 1 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 1, 2026-12-27.)
+
+## Box 5's close
+
+Ruled on a card on 2026-12-27:
+
+- Beside the posts, what runs next is a small program that shows a leader which hangs and keeps its lock, and a draft of an issue for Wolverine. Erik reads the draft before anything is opened. Nothing in this repo changes for it. (Box 5's close, 2026-12-27; the option Claude recommended.)
