@@ -22,7 +22,7 @@ Counted as in box 4: the clock runs from the part's first thread to its last mer
 
 - **Two green tests had a week to live.** They read the real clock, and their offer held until 4 January 2027. They had passed 20 times in the cloud, on Erik's PC and in CI. The look-over moved the clock nine days on, and both failed.
 - **The reason for a cancel can be gone in 25 milliseconds.** The next offer takes it off the screen. That was ruled in box 3, and nobody had measured it.
-- **About 50 terminals are enough to use up PostgreSQL's connections,** when they all look at once. Each look takes one, and PostgreSQL allows 100.
+- **About 75 terminals are enough to use up PostgreSQL's connections,** when they all look at once. Each look takes one, PostgreSQL allows 100, and the company holds almost 40 before the first terminal calls.
 - **A copy that hangs costs a terminal more than one that dies.** After a kill the terminals had a screen again within a second. After a freeze some waited up to 40 seconds, and 10 to 17 once a terminal gave up after 2 seconds without a first screen.
 
 ## The expert's review of the box
