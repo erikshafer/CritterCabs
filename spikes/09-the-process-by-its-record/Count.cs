@@ -180,6 +180,10 @@ foreach (var place in new[] { "a handoff's pull", "a pass's pull", "a freeze, be
     var quiet = gaps.Sum(g => Covered(parts.Select(p => (Max(p.Item1, g.First), Min(p.Item2, g.Second))).Where(p => p.Item2 > p.Item1)));
     Line($"hours of those stretches that fall in {place}: {Hours(quiet)}");
 }
+var anyWait = pulls.Values.Select(p => (p.Opened, p.Merged)).Concat(passes.Select(p => (p.Frozen, p.First))).Where(p => p.Item2 > p.Item1).ToList();
+Line($"hours of those stretches that fall in no pull request and no freeze: {Hours(gaps.Sum(g => g.H - Covered(anyWait.Select(p => (Max(p.Item1, g.First), Min(p.Item2, g.Second))).Where(p => p.Item2 > p.Item1))))}");
+Line($"hours from the first pull opened to the last merged that fall in no pull request and no freeze: {Hours(span - Covered(anyWait))}");
+Line($"the {waits.Count} waits by the calendar, with none counted twice: {Hours(Covered(spans.Where(s => s.Item2 > s.Item1)))} h");
 static DateTimeOffset Max(DateTimeOffset a, DateTimeOffset b) => a > b ? a : b;
 static DateTimeOffset Min(DateTimeOffset a, DateTimeOffset b) => a < b ? a : b;
 
@@ -190,6 +194,8 @@ int R(string column) => rulings.Column(column);
 Tally("made by", rulings.Rows, r => r[R("how made")]);
 Tally("marked as the option Claude recommended", rulings.Rows, r => r[R("recommended")]);
 Tally("kind", rulings.Rows, r => r[R("kind")]);
+foreach (var line in rulings.Rows.Where(r => r[R("kind")] == "already answered").GroupBy(r => r[6]).Where(g => g.Count() >= 10).OrderByDescending(g => g.Count()))
+    Line($"already answered, by the line {line.Key}: {line.Count()}");
 Tally("made by and kind", rulings.Rows, r => r[R("how made")] + ", " + r[R("kind")]);
 var plain = new[] { "already answered", "cheap to undo" };
 int? PullOf(string value) => Regex.Match(value, @"\d+") is { Success: true } m && pulls.ContainsKey(int.Parse(m.Value)) ? int.Parse(m.Value) : null;

@@ -49,7 +49,7 @@ faults	what it was	found by	found in pull	brought in by pull	checks it had passe
 1	The handoff's claim that a failed start changes nothing holds only when the index is the one change	the pass's own reading	52	50	lint, trial, freeze, Verified, PC	the handoff's own text or hashes	docs/handoffs/box-2-pass-7-report.md:47	read
 1	A check of the handoff expected no output, and one line came, since Erik's checkout holds saved test files	run on Erik's PC	52	50	lint, trial	the handoff's own text or hashes	docs/handoffs/box-2-pass-7-report.md:320	read
 3	Find a free cab: code that ignores the ride's own zone, offers again to the driver who said no, or trusts the terminal's clock passes all 14 specs	not said	53	40	expert review of a model, look-over	a rule that no spec and no test holds	pull 53 commit 1	read
-1	A message that was answered 202 can be lost after a failed save, and nobody is told	expert review of a box	53	28	expert review of a model, lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 53 commit 2	read
+1	A message that was answered 202 can be lost after a failed save, and nobody is told	expert review of a box	53	28	lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 53 commit 2	read
 3	No spec holds that a notice is sent until it arrives, the 6 extra seconds, or a yes in time that reaches the cab late	expert review of a box	53	40	expert review of a model, look-over	a rule that no spec and no test holds	pull 53 commit 2	read
 1	A cab that can't come ends the customer's ride, who still waits	expert review of a box	53	40	expert review of a model	the trade	pull 53 commit 2	read
 1	A terminal whose clock is hours behind has its positions answered 202 and ignored	expert review of a box	53	38	lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 53 commit 2	read
@@ -94,7 +94,7 @@ faults	what it was	found by	found in pull	brought in by pull	checks it had passe
 1	A drop-off sent again after the shift's end has no spec	look-over	70	69	lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 70 commit 6	worked out
 1	A test leaves a search running	look-over	70	69	lint, trial, freeze, Verified, PC, CI	none of the six	pull 70 commit 6	worked out
 1	A driver who said no can be offered the same ride again, by an old answer of Fleet's	expert review of a box	71	60	look-over, lint, trial, freeze, Verified, PC, CI	messages late, twice, lost or out of order	pull 71 commit 1	read
-1	A driver who goes home does not say no, and the customer waits for the lapse	expert review of a box	71	46	lint, trial, freeze, Verified, PC, CI	the trade	pull 71 commit 1	read
+1	A driver who goes home does not say no, and the customer waits for the lapse	expert review of a box	71	46	lint, trial, freeze, Verified, PC, CI, expert review of a box	the trade	pull 71 commit 1	read
 4	Four rules about time have no spec that fails when they break	expert review of a box	71	40	expert review of a model, look-over, lint, trial, freeze, Verified, PC, CI	a rule that no spec and no test holds	pull 71 commit 1	read
 1	A cancel that meets a yes, a pick-up or a lapse has no spec of the two at once	expert review of a box	71	40	expert review of a model	a rule that no spec and no test holds	pull 71 commit 1	read
 1	The wording of a reason decides a cab's place, and the contract does not say so	expert review of a box	71	62	lint, trial, freeze, Verified, PC, CI	none of the six	pull 71 commit 1	worked out

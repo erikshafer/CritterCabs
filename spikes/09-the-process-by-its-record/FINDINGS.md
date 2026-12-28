@@ -58,6 +58,18 @@ The tables of measures 1 to 5 were committed before `docs/retros/` was opened. W
 
 Two of their claims need a limit. Waiting didn't always stop the work: in 10 of 110 waits other work came in, the longest wait of all among them. And paper outweighs code in every box, but by how much hangs on what is counted: box 2 has 5.6 lines of paper for each line of code in its slices, and 1.48 as a whole, since the import wrote the ride's pending specs.
 
+**How far the numbers go.** The look-over of this spike added these limits, and mended four rows of the tables:
+
+- **An open pull request is not a wait for Erik's yes alone.** The look-over, its mends and CI fall in that time too. The time after a pass's last commit doesn't show the wait either, since a mend often comes just before the merge: pull 86 lay still for 8.9 hours, and merged 0.1 hours after its last commit.
+- **41% of the calendar is in none of these waits.** Of the 237.4 hours from the first pull request to the last merge, 96.9 had no pull request open and no freeze waiting for its pass. In 72.9 of them nothing happened on GitHub for hours, and three of those stretches are among the four longest of all. The record doesn't say whether they were a wait, a pause or drafting.
+- **The hours of the waits are a sum.** Some ran side by side: the 156.1 hours are 135.1 by the calendar.
+- **What a freeze rules is what no card had asked.** So few of its rulings could be only Erik's. A freeze is also the yes to a handoff's code and to its commits. The two longest, pulls 62 and 56 with 33.3 of the 56.8 hours, each held a card as well, and a mend of a fault that a look-over had found.
+- **"Cheap to undo" leans on where the project stands.** Nobody outside calls the company and it keeps no data, so nearly every ruling on one slice is cheap. And 49 of the 132 rulings that were already answered say one of two things again: which skills a pass picks, and which session of its box it is.
+- **The shares don't rank the checks.** One row can hold eight faults: look-overs have 39 rows and a pass's own reading 37. 49 of the look-overs' 78 faults are in texts, 13 are rules without a spec and 16 are in how something runs. 53 of the trials' 59 are gaps in the specs, most of them found with a fault put in on purpose. Each check also gets only what the ones before it let through.
+- **`handoff-lint` and CI are logged when they should be green:** the lint on a finished text, and CI after the same checks passed on Erik's PC. The lint did find something once, in runs that no log has: each of the seven handoffs written before it lacked a section (`docs/handoffs/box-1-pass-8-report.md:100`). They are not among the 245.
+- **A review that was held is not one that could have seen the fault.** "Passed an expert's review" says only that one came between.
+- **Three of the six lines that went nowhere are box 6's.** No retrospective has come after it.
+
 **Every line of the program's output:**
 
 ```text
@@ -190,6 +202,9 @@ stretch: 2026-12-28 06:01 to 2026-12-28 14:54, 8.9 h, pulls open: 86
 hours of those stretches that fall in a handoff's pull: 32.2
 hours of those stretches that fall in a pass's pull: 48.0
 hours of those stretches that fall in a freeze, before the pass's first commit: 17.5
+hours of those stretches that fall in no pull request and no freeze: 72.9
+hours from the first pull opened to the last merged that fall in no pull request and no freeze: 96.9
+the 110 waits by the calendar, with none counted twice: 135.1 h
 
 ## Measure 3, the rulings
 entries: 440
@@ -205,6 +220,8 @@ kind, cheap to undo: 229
 kind, already answered: 132
 kind, only Erik: 64
 kind, none: 15
+already answered, by the line box-1.md:23: 29
+already answered, by the line box-1.md:88: 20
 made by and kind, freeze, cheap to undo: 162
 made by and kind, freeze, already answered: 121
 made by and kind, card, only Erik: 40
@@ -276,7 +293,7 @@ found by and kind, not said, the trade: 1 in 1 rows
 found by and kind, run on Erik's PC, the handoff's own text or hashes: 1 in 1 rows
 found by and kind, trial, none of the six: 1 in 1 rows
 found by and kind, trial, the record: 1 in 1 rows
-the trade: 18, found with at least one pass merged in between: 9, of those with an expert review passed before: 8, with a look-over passed before: 4
+the trade: 18, found with at least one pass merged in between: 9, of those with an expert review passed before: 9, with a look-over passed before: 4
 the trade, of those found later: 6 had passed the review of a chapter's model
 late: 4 passes, pull 40 to pull 49, by a run of the expert-review evals: A no-show in another zone costs the driver the place in the line
 late: 4 passes, pull 40 to pull 49, by a run of the expert-review evals: A no to a ride in another zone costs the driver the place at home
@@ -286,8 +303,8 @@ late: 7 passes, pull 40 to pull 53, by expert review of a box: A cab that can't 
 late: 12 passes, pull 46 to pull 71, by expert review of a box: A driver who goes home does not say no, and the customer waits for the lapse
 late: 8 passes, pull 60 to pull 78, by expert review of a box: A driver who drives into the ride's zone and then says no goes before one who waited there longer
 late: 8 passes, pull 64 to pull 84, by expert review of a box: The reason of a cancel can be gone from the screen after 0.025 seconds
-messages late, twice, lost or out of order: 34, found with at least one pass merged in between: 13, of those with an expert review passed before: 10, with a look-over passed before: 5
-messages late, twice, lost or out of order, of those found later: 9 had passed the review of a chapter's model
+messages late, twice, lost or out of order: 34, found with at least one pass merged in between: 13, of those with an expert review passed before: 9, with a look-over passed before: 5
+messages late, twice, lost or out of order, of those found later: 8 had passed the review of a chapter's model
 late: 5 passes, pull 23 to pull 38, by trial: A first position that is let through to the cab gets ahead of its start and is lost, 10 of 50
 late: 5 passes, pull 23 to pull 38, by look-over: Sending a position again does not always help: a second start at the same instant loses its shift for good, and after a kill the wait is 54 seconds
 late: 3 passes, pull 40 to pull 46, by not said: A yes after the end of a shift gives the ride to a driver who has gone home, and an offer outlives its shift
@@ -497,8 +514,8 @@ numbered deviations, a spec or a test: 1
 points under Context in a report: 231
 points under Context in a report, nothing was left open: 129
 points under Context in a report, an open item with a trigger: 39
-points under Context in a report, nothing: 36
-points under Context in a report, a ruling: 15
+points under Context in a report, nothing: 34
+points under Context in a report, a ruling: 17
 points under Context in a report, the docs or the code only: 10
 points under Context in a report, a spec or a test: 2
 came back: box 1, What slipped: Waiting was about 3½ of the three slices' 5¼ hours: docs/retros/box-2.md:53
@@ -656,20 +673,20 @@ numbers held against these: 69, the same 48, different 21
 
 ## Finding
 
-**Where:** in pull requests. Handoffs' were open for 56.8 hours and passes' for 78.8, and freezes waited 20.5 for a first commit. From first commit to pull request the passes took 7.7. Ten waits make 113.2 of the 156.1 hours, and 63.9 fell at night.
+**Where:** in pull requests, as far as the record shows. Handoffs' were open for 56.8 hours and passes' for 78.8, with look-overs and mends in them, and freezes waited 20.5 for a first commit. Another 96.9 hours had neither. From first commit to pull request the passes took 7.7.
 
-**Which:** of 245 faults, look-overs found 78, trials 59, a pass's own reading 40 and the reviews of the boxes 33. 61 runs of `handoff-lint` and 218 of CI found none. Of the trade's faults 9 of 18, and of those of messages 13 of 34, came to light 2 to 13 passes later. 18 of these 22 had passed an expert's review.
+**Which:** of 245 faults, look-overs found 78, 49 of them in texts, trials 59, a pass's own reading 40 and the boxes' reviews 33. Logged runs of `handoff-lint` and CI found none. 9 of the trade's 18 and 13 of messages' 34 came to light 2 to 13 passes later, 18 of them past an expert's review.
 
-**What rests on nothing written:** a handoff's trial, placing its edits, a modelling session, a retrospective, a box's close and the canvas check. The look-over has two sentences in the glossary. No plan had an expert's check before its freeze.
+**What rests on nothing written:** how to try a handoff, place its edits, model a chapter, hold a retrospective, close a box and check the canvas. The look-over has two sentences in the glossary. No handoff had an expert's check before its freeze.
 
 ## For the model
 
-- **Five places.** A pass's pull before its merge: 78.8 hours, 23.6 of them after its last commit. A handoff's pull: 56.8, with 20.9 in pull 62 and 12.4 in pull 56. From the freeze to the first commit: 20.5, nearly all before two passes, 9.1 and 8.3. The review of a chapter's model, held twice: 15 faults of the trade and of messages passed it and came to light later. Verified and CI: 95 rules stood that no spec or test holds, and 22 of them waited for a box's review.
+- **Five places.** A pass's pull before its merge: 78.8 hours, and in 48.0 of them nothing happened on GitHub. A handoff's pull: 56.8, with 20.9 in pull 62 and 12.4 in pull 56. From the freeze to the first commit: 20.5, nearly all before two passes, 9.1 and 8.3. The review of a chapter's model, held twice: 14 faults of the trade and of messages passed it and came to light later. Verified and CI: 95 rules stood that no spec or test holds, and 22 of them waited for a box's review.
 - **The rulings.** Of 440, only Erik could say 64. An earlier ruling or rule had answered 132, 229 were cheap to undo, and 15 are neither. 35 of the 36 freezes that ruled anything ruled only the middle two kinds, and their pulls were open for 56.1 of the 56.8 hours. Of 95 rulings on cards, 40 were only Erik's, 39 cheap to undo and 4 already answered.
-- **Found late.** 9 faults of the trade, by 4 to 12 passes: 8 had passed an expert's review, and 4 a look-over. 13 of messages, by 2 to 13 passes: 10 and 5. Reviews of a box or of the decisions found most, after the code was built.
+- **Found late.** 9 faults of the trade, by 4 to 12 passes: all 9 had passed an expert's review, and 4 a look-over. 13 of messages, by 2 to 13 passes: 9 and 5. Reviews of a box or of the decisions found most, after the code was built.
 - **No skill and no script.** Cards (95 rulings), trials (38, 22 with faults put in), look-overs (36 pulls with a trace), edits placed by a new throwaway script (23), kills of a service (24 handoffs), closes and retrospectives (6 each), the canvas check (5), versions read on NuGet (3), modelling (2). What came out varied most in the bodies of handoffs' pulls, with 14 sets of headings in 16 and none in 22, and in a look-over's trace, which is a commit, a line in a body, a commit message or a ruling.
-- **Loose ends.** 19 of the retrospectives' 40 lines came back in a later one: waiting, paper, rules without a spec, and a handoff without the whole code, untried since box 2. Six went nowhere: projected times that ran high, that same handoff in box 6, specs that play in January 2027, and three runs on Erik's PC. 155 of 168 deviations changed nothing, and two of them came back in 24 and 23 of 37 passes. Of 231 points in reports 36 went nowhere. The moment of 33 of 86 open items has come, 30 of them with the simulator.
-- **Not shown.** When a card was put and answered, and what it offered. What 55 pulls' look-overs found, or whether there was one. The reviews' own reports, and for four of nine what the reviewer had read. What drafting took, and tokens. To show it next time, the repo would have to keep each card with its two times, each look-over's verdict and faults, also when there are none, and each review's report.
+- **Loose ends.** 19 of the retrospectives' 40 lines came back in a later one: waiting, paper, rules without a spec, and a handoff without the whole code, untried since box 2. Six went nowhere: projected times that ran high, that same handoff in box 6, specs that play in January 2027, and three runs on Erik's PC. 155 of 168 deviations changed nothing, and two of them came back in 24 and 23 of 37 passes. Of 231 points in reports 34 went nowhere. The moment of 33 of 86 open items has come, 30 of them with the simulator.
+- **Not shown.** When a card was put and answered, and what it offered. What 55 pulls' look-overs found, or whether there was one. The reviews' own reports, and for four of nine what the reviewer had read. What the JasperFx AI skills found in 231 runs, which is kept privately. What drafting took, and tokens. To show it next time, the repo would have to keep each card with its two times, each look-over's verdict and faults, also when there are none, and each review's report.
 
 ## For JasperFx
 

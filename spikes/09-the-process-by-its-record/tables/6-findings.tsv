@@ -66,7 +66,7 @@ box-1-pass-10	BOBCAT_LIFECYCLE=strict turns the 42 pending specs into failures. 
 box-1-pass-11	This handoff on Windows works as written. The specs ran in 6.9 …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:40	read
 box-1-pass-11	The CI workflow with Docker works. GitHub's runner took 54 seconds for …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:41	read
 box-1-pass-11	The save comes before the answer. Wolverine's generated code for the endpoint …	nothing was left open	-	docs/handoffs/box-1-pass-11-report.md:49	read
-box-1-pass-11	The body has to name the cab too. The address decides which …	nothing	-	docs/handoffs/box-1-pass-11-report.md:50	read
+box-1-pass-11	The body has to name the cab too. The address decides which …	a ruling	docs/rulings/box-1.md:168	docs/handoffs/box-1-pass-11-report.md:50	read
 box-1-pass-11	The ruled 422 has no spec. docs/rulings/box-1.md says that a command that …	a spec or a test	tests/CritterCabs.Fleet.Specs/EveryEndpoint.cs:75	docs/handoffs/box-1-pass-11-report.md:51	read
 box-1-pass-11	A spec's act has 5 seconds, Bobcat's default, and FleetSpec does not …	nothing	-	docs/handoffs/box-1-pass-11-report.md:52	read
 box-1-pass-11	Two of the endpoint's lookups have no index: the cab by its …	a ruling	docs/rulings/box-2.md:16	docs/handoffs/box-1-pass-11-report.md:53	read
@@ -163,7 +163,7 @@ box-3-pass-3	The versions line up. Every project here resolves WolverineFx 7.4.2
 box-3-pass-3	The services report over the batch route. Both addresses name it, the …	an open item with a trigger	docs/open-items.md:68	docs/handoffs/box-3-pass-3-report.md:55	read
 box-3-pass-3	The tests give the company 2 minutes to start. The image of …	nothing was left open	-	docs/handoffs/box-3-pass-3-report.md:56	read
 box-3-pass-3	No new bug or gap was found in the products, so there …	an open item with a trigger	docs/open-items.md:124	docs/handoffs/box-3-pass-3-report.md:60	read
-box-3-pass-4	A ride can still lose its next step, if it loses four …	nothing	-	docs/handoffs/box-3-pass-4-report.md:52	read
+box-3-pass-4	A ride can still lose its next step, if it loses four …	a ruling	docs/rulings/box-3.md:100	docs/handoffs/box-3-pass-4-report.md:52	read
 box-3-pass-4	Two failures in one save would get past that rule. A save …	an open item with a trigger	docs/open-items.md:105	docs/handoffs/box-3-pass-4-report.md:53	read
 box-3-pass-4	The last wait of that rule is long. It is 1 second …	nothing	-	docs/handoffs/box-3-pass-4-report.md:54	read
 box-3-pass-4	The timers are plain scheduled messages, not TimeoutMessage. A ride is never …	nothing was left open	-	docs/handoffs/box-3-pass-4-report.md:55	read
