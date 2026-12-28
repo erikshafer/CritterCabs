@@ -19,6 +19,15 @@ dispatch.WithEnvironment("Services__Fleet", fleet.GetEndpoint("grpc"));
 ReportsToConsole(fleet);
 ReportsToConsole(dispatch);
 
+// Drivers and customers that run the company by themselves, once someone starts them on the dashboard. They know of it what a
+// terminal and a customer's phone would. Simulator:Seconds, Simulator:Cabs and Simulator:Customers can be given to this program
+var simulator = builder.AddDotnetProject("simulator", "../CritterCabs.Simulator/CritterCabs.Simulator.csproj")
+    .WithEnvironment("Simulator__Fleet", fleet.GetEndpoint("http"))
+    .WithEnvironment("Simulator__Terminals", fleet.GetEndpoint("grpc"))
+    .WithEnvironment("Simulator__Dispatch", dispatch.GetEndpoint("http"))
+    .WithExplicitStart();
+foreach (var setting in builder.Configuration.GetSection("Simulator").GetChildren()) simulator.WithEnvironment($"Simulator__{setting.Key}", setting.Value);
+
 builder.Build().Run();
 
 // A project, with a database of its own. In Production it would need code that is written ahead, and CritterWatch's actions a licence key

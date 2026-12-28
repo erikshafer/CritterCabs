@@ -70,7 +70,13 @@ public static class Defaults
         public override SamplingResult ShouldSample(in SamplingParameters parameters) => new(
             parameters.Kind == ActivityKind.Server && !IsHousekeeping(parameters.Tags) ? SamplingDecision.RecordAndSample : SamplingDecision.Drop);
 
+        // Nothing comes of a look, such as the one a customer's phone takes every second. The dashboard would soon hold little else
         private static bool IsHousekeeping(IEnumerable<KeyValuePair<string, object?>>? tags) =>
-            tags?.FirstOrDefault(tag => tag.Key == "url.path").Value is string path && (path == "/health" || path.StartsWith("/_wolverine"));
+            tags is not null && tags.Any(tag => tag switch
+            {
+                { Key: "http.request.method", Value: "GET" } => true,
+                { Key: "url.path", Value: string path } => path.StartsWith("/_wolverine"),
+                _ => false
+            });
     }
 }

@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 6: three sessions at most, none spent. **Its goal: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard.** Its exit: in a run of 10 minutes, with a copy of Fleet killed on the way, every ride ends, with a drop-off, a cancel or no cab found, and a short version of that is a test.
+Box 6: three sessions at most, one spent. **Its goal: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard.** Its exit: in a run of 10 minutes, with a copy of Fleet killed on the way, every ride ends, with a drop-off, a cancel or no cab found, and a short version of that is a test.
 
 Box 5, the first after v1, closed on 2026-12-27 with its deliverable met and one of its two sessions spent: a driver's terminal shows each offer as soon as the cab has it, over an open gRPC stream, also after a copy of Fleet dies.
 
@@ -16,7 +16,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 ## Plan: box 6's good states
 
-1. The simulator, on the calls as they are: the drivers' screens over the gRPC stream, and all else over HTTP. A test starts it and kills a copy of Fleet.
+1. The simulator, on the calls as they are: the drivers' screens over the gRPC stream, and all else over HTTP. A test starts it and kills a copy of Fleet. Met on 2026-12-27.
 2. The drivers over gRPC alone: the seven calls of a driver get a second way in, beside HTTP, and the simulator uses it.
 3. Spare, for what the first two and the reviews find.
 
@@ -54,6 +54,7 @@ V1 is written up: the first posts come out of the retrospectives. Box 6 runs bes
 | 4 | 2 | 2026-12-27 | The last slice of the ride, Cancel a ride, built with its 13 specs green, and four more in three slices of Fleet, two of them in chapter 1. V1 meets its exit: good state 2 |
 | 4 | 3 | 2026-12-27 | Two copies of Fleet, started by the one command. When one is killed, the other goes on with its cabs and their rides after about 5 seconds, and a test shows it: good state 3 |
 | 5 | 1 | 2026-12-27 | The live screen: Fleet pushes the driver's screen to the terminal over an open gRPC stream, also after a copy of Fleet dies, with four more specs green in See the terminal: good state 1 |
+| 6 | 1 | 2026-12-27 | The simulator: 20 drivers and 25 customers run the company by themselves, started from the dashboard, and a test kills a copy of Fleet meanwhile: good state 1 |
 
 ## Slice stages
 

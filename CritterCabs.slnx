@@ -6,6 +6,7 @@
     <Project Path="src/CritterCabs.Dispatch/CritterCabs.Dispatch.csproj" />
     <Project Path="src/CritterCabs.Fleet/CritterCabs.Fleet.csproj" />
     <Project Path="src/CritterCabs.ServiceDefaults/CritterCabs.ServiceDefaults.csproj" />
+    <Project Path="src/CritterCabs.Simulator/CritterCabs.Simulator.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CritterCabs.Dispatch.Specs/CritterCabs.Dispatch.Specs.csproj" />

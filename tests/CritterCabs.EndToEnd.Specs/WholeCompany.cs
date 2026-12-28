@@ -194,10 +194,13 @@ public class Company : IAsyncInitializer, IAsyncDisposable
 
     public DistributedApplication App => _app!;
 
+    /// <summary>What the AppHost is started with</summary>
+    protected virtual string[] Settings => [];
+
     public async Task InitializeAsync()
     {
         using var patience = new CancellationTokenSource(TimeSpan.FromMinutes(2));
-        var builder = await DistributedApplicationTestingBuilder.CreateAsync<Projects.CritterCabs_AppHost>(patience.Token);
+        var builder = await DistributedApplicationTestingBuilder.CreateAsync<Projects.CritterCabs_AppHost>(Settings, patience.Token);
         _app = await builder.BuildAsync(patience.Token);
         await _app.StartAsync(patience.Token);
         await Task.WhenAll(new[] { "fleet", "dispatch" }.Select(service => _app.ResourceNotifications.WaitForResourceHealthyAsync(service, WaitBehavior.StopOnResourceUnavailable, patience.Token)));
