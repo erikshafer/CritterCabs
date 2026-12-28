@@ -98,8 +98,9 @@ public class WholeCompany(Company company)
     }
 
     /// <summary>
-    /// One of the two copies of Fleet dies while twelve cabs have a ride, and each ride goes on to its end. With twelve, both copies
-    /// hold some of the cabs, whichever dies. The last of the tests here, since a dead copy stays dead
+    /// One of the two copies of Fleet dies while twelve cabs have a ride, and each ride goes on to its end. Its driver sees only the
+    /// stream that the cab's terminal holds open, which breaks for some of them, and shows the next offer all the same. With twelve,
+    /// both copies hold some of the cabs, whichever dies. The last of the tests here, since a dead copy stays dead
     /// </summary>
     [Test]
     [DependsOn(nameof(A_shift_and_a_ride_run_from_end_to_end))]
@@ -109,8 +110,9 @@ public class WholeCompany(Company company)
         using var fleet = company.App.CreateHttpClient("fleet", "http");
         using var dispatch = company.App.CreateHttpClient("dispatch", "http");
         var cabs = await Task.WhenAll(Enumerable.Range(21, 12).Select(OnShiftAsync));
-        await Task.WhenAll(cabs.Select(_ => dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"))));
-        var rides = await Task.WhenAll(cabs.Select(WithARideAsync));
+        var terminals = cabs.Select(cab => new Terminal(company.App.GetEndpoint("fleet", "grpc"), cab)).ToArray();
+        await AskForRidesAsync();
+        var rides = await Task.WhenAll(cabs.Zip(terminals, WithARideAsync));
 
         await company.KillACopyOfFleetAsync();
 
@@ -121,6 +123,14 @@ public class WholeCompany(Company company)
             await SendAsync(HttpMethod.Post, $"/cabs/{cab}/rides/{ride}/drop-off", new DropOffCustomer(cab, ride, DateTimeOffset.UtcNow));
             await UntilAsync(ride, "Dropped off");
         }));
+
+        await AskForRidesAsync();
+        await Task.WhenAll(cabs.Zip(terminals, WithARideAsync));
+        await Assert.That(terminals.Sum(terminal => terminal.Streams)).IsGreaterThan(cabs.Length);
+        foreach (var terminal in terminals) await terminal.DisposeAsync();
+
+        Task AskForRidesAsync() =>
+            Task.WhenAll(cabs.Select(_ => dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"))));
 
         async Task<Guid> OnShiftAsync(int number)
         {
@@ -133,19 +143,11 @@ public class WholeCompany(Company company)
         }
 
         // Its driver says yes to the offer, and Dispatch confirms the ride
-        async Task<Guid> WithARideAsync(Guid cab)
+        async Task<Guid> WithARideAsync(Guid cab, Terminal terminal)
         {
-            var offer = (await ScreenAsync(cab, "Offer")).OfferId!.Value;
+            var offer = Guid.Parse((await terminal.UntilAsync("Offer", TimeSpan.FromSeconds(60))).OfferId);
             await SendAsync(HttpMethod.Post, $"/cabs/{cab}/offers/{offer}/accept", new AcceptOffer(cab, offer, DateTimeOffset.UtcNow));
-            return (await ScreenAsync(cab, "On the way")).RideId!.Value;
-        }
-
-        async Task<TerminalScreen> ScreenAsync(Guid cab, string status)
-        {
-            TerminalScreen? screen = null;
-            await Assert.That(async () => (screen = await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab}/screen"))!.Status)
-                .Eventually(now => now.IsEqualTo(status), TimeSpan.FromSeconds(60));
-            return screen!;
+            return Guid.Parse((await terminal.UntilAsync("On the way", TimeSpan.FromSeconds(60))).RideId);
         }
 
         // A terminal sends again until it has its 202: the cab can lag behind, and the copy that has the call can die with it

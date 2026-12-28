@@ -1,6 +1,7 @@
 using Alba;
 using Bobcat.Runtime;
 using CritterCabs.Contracts;
+using Grpc.Core;
 using Grpc.Net.Client;
 using Marten;
 using Microsoft.AspNetCore.Hosting;
@@ -30,7 +31,12 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
     public NextSave NextSave { get; } = new();
 
     /// <summary>Fleet's gRPC calls, as Dispatch makes them, but in memory</summary>
-    public FleetCalls.FleetCallsClient Calls() => new(GrpcChannel.ForAddress("http://fleet", new() { HttpHandler = Host.GetTestServer().CreateHandler() }));
+    public FleetCalls.FleetCallsClient Calls() => new(Channel());
+
+    /// <summary>The stream that a cab's terminal opens</summary>
+    public ScreenStream Watch(string cabId) => new(new TerminalCalls.TerminalCallsClient(Channel()).WatchScreen(new ScreenWanted { CabId = cabId }));
+
+    private GrpcChannel Channel() => GrpcChannel.ForAddress("http://fleet", new() { HttpHandler = Host.GetTestServer().CreateHandler() });
 
     public async Task InitializeAsync()
     {
@@ -75,4 +81,25 @@ public class NextSave : DocumentSessionListenerBase
         if (failure is null || More-- <= 0) (Fails, More) = (null, 0);
         return failure is null ? Task.CompletedTask : Task.FromException(failure);
     }
+}
+
+/// <summary>
+/// What one terminal gets from Fleet, screen by screen.
+/// </summary>
+public sealed class ScreenStream(AsyncServerStreamingCall<ScreenShown> call) : IDisposable
+{
+    private Task<bool>? _next;
+
+    /// <summary>The next screen, or null when none comes in time. Then the next call waits on</summary>
+    public async Task<ScreenShown?> NextAsync(TimeSpan patience)
+    {
+        _next ??= call.ResponseStream.MoveNext(CancellationToken.None);
+        if (await Task.WhenAny(_next, Task.Delay(patience)) != _next) return null;
+
+        var came = await _next;
+        _next = null;
+        return came ? call.ResponseStream.Current : throw new InvalidOperationException("The stream has ended");
+    }
+
+    public void Dispose() => call.Dispose();
 }

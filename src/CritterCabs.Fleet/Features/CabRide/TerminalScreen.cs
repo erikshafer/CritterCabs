@@ -22,6 +22,10 @@ public record TerminalScreen(
 {
     /// <summary>The offer goes at the very second at which a yes to it is refused</summary>
     public TerminalScreen At(DateTimeOffset now) => OfferTime.IsOver(HoldsUntil, now) ? new TerminalScreen(CabId, "Free") : this;
+
+    /// <summary>The screen of one cab as it stands now. A cab with no row is off shift</summary>
+    public static async Task<TerminalScreen> OfAsync(Guid cabId, IQuerySession session, DateTimeOffset now, CancellationToken token) =>
+        (await session.LoadAsync<TerminalScreen>(cabId, token))?.At(now) ?? new TerminalScreen(cabId, "Off shift");
 }
 
 /// <summary>
@@ -48,11 +52,18 @@ public class TerminalScreenProjection : SingleStreamProjection<TerminalScreen, G
         OfferDeclined or CustomerDroppedOff => new TerminalScreen(screen.CabId, "Free"),
         _ => screen
     };
+
+    /// <summary>Rings for the open streams, though not for a position, which changes nothing here</summary>
+    public override ValueTask RaiseSideEffects(IDocumentOperations operations, Guid cabId, IEventSlice<TerminalScreen> slice)
+    {
+        if (slice.Events().Any(e => e.Data is not ZoneEntered)) ScreenBell.Ring(operations, cabId);
+        return default;
+    }
 }
 
 /// <summary>
-/// What one cab's terminal shows, for whoever has the cab's id. The terminal asks again and again, since nothing tells it that an
-/// offer has come.
+/// What one cab's terminal shows, for whoever has the cab's id and asks once. The terminal itself holds a stream open, which is
+/// <see cref="ScreenWantedHandler" />.
 /// </summary>
 public static class TerminalScreenEndpoint
 {
@@ -62,9 +73,6 @@ public static class TerminalScreenEndpoint
             : new ProblemDetails { Status = 404, Detail = "There is no such cab" };
 
     [WolverineGet("/cabs/{cabId}/screen")]
-    public static async Task<TerminalScreen> Get(Guid cabId, IQuerySession session, TimeProvider time, CancellationToken token)
-    {
-        var screen = await session.LoadAsync<TerminalScreen>(cabId, token);
-        return screen?.At(time.GetUtcNow()) ?? new TerminalScreen(cabId, "Off shift");
-    }
+    public static Task<TerminalScreen> Get(Guid cabId, IQuerySession session, TimeProvider time, CancellationToken token) =>
+        TerminalScreen.OfAsync(cabId, session, time.GetUtcNow(), token);
 }

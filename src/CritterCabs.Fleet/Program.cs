@@ -97,6 +97,13 @@ builder.Services.AddGrpc();
 builder.Services.AddWolverineGrpc();
 builder.AddCallsTo<DispatchCalls.DispatchCallsClient>("Dispatch");
 
+// A terminal holds a stream open for as long as it is on. Without the pings, one that lost its network would keep its stream here
+// for ever, since nothing says that it is gone
+builder.Services.AddSingleton<ScreenBell>();
+builder.Services.AddHostedService(services => services.GetRequiredService<ScreenBell>());
+builder.WebHost.ConfigureKestrel(kestrel =>
+    (kestrel.Limits.Http2.KeepAlivePingDelay, kestrel.Limits.Http2.KeepAlivePingTimeout) = (TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5)));
+
 // A command that leaves a field out is refused, and not read as an empty id or the year 1
 builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);
 
