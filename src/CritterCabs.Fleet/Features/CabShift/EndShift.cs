@@ -1,3 +1,5 @@
+using CritterCabs.Contracts;
+using CritterCabs.ServiceDefaults;
 using Marten;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -40,4 +42,22 @@ public static class EndShiftEndpoint
     public static (Accepted, EndShift) Post(EndShift command) => (TypedResults.Accepted((string?)null), command);
 
     private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
+}
+
+/// <summary>
+/// The same end over gRPC, with the same check.
+/// </summary>
+public static class ShiftEndHandler
+{
+    public static void Validate(ShiftEnd end)
+    {
+        Calls.CheckIds(end.CabId, end.ShiftId);
+        Calls.CheckTime(end.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, EndShift?)> Handle(ShiftEnd end, IQuerySession session, CancellationToken token)
+    {
+        var command = new EndShift(Guid.Parse(end.CabId), Guid.Parse(end.ShiftId), end.SentAt.ToDateTimeOffset());
+        return (await EndShiftEndpoint.ValidateAsync(command.CabId, command.ShiftId, command, session, token)).AnswerTo(command);
+    }
 }

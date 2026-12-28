@@ -36,6 +36,23 @@ public class FleetHost : IAsyncInitializer, IAsyncDisposable
     /// <summary>The stream that a cab's terminal opens</summary>
     public ScreenStream Watch(string cabId) => new(new TerminalCalls.TerminalCallsClient(Channel()).WatchScreen(new ScreenWanted { CabId = cabId }));
 
+    /// <summary>What a driver does, sent from the cab's terminal</summary>
+    public async Task<DriverAnswer> SendAsync(Google.Protobuf.IMessage command)
+    {
+        var terminal = new TerminalCalls.TerminalCallsClient(Channel());
+        return await (command switch
+        {
+            ShiftStart start => terminal.StartShiftAsync(start),
+            ShiftEnd end => terminal.EndShiftAsync(end),
+            CabPosition position => terminal.EnterZoneAsync(position),
+            DriverYes yes => terminal.AcceptOfferAsync(yes),
+            DriverNo no => terminal.DeclineOfferAsync(no),
+            DriverPickUp pickUp => terminal.PickUpCustomerAsync(pickUp),
+            DriverDropOff dropOff => terminal.DropOffCustomerAsync(dropOff),
+            _ => throw new ArgumentOutOfRangeException(nameof(command))
+        });
+    }
+
     private GrpcChannel Channel() => GrpcChannel.ForAddress("http://fleet", new() { HttpHandler = Host.GetTestServer().CreateHandler() });
 
     public async Task InitializeAsync()

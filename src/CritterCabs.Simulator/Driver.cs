@@ -1,10 +1,12 @@
 using CritterCabs.Contracts;
+using Google.Protobuf.WellKnownTypes;
+using Grpc.Core;
 
 namespace CritterCabs.Simulator;
 
 /// <summary>
-/// One driver, who drives one cab. The driver goes by the terminal's screen alone, and does what it asks for. A 202 says only that a
-/// message is saved, so what doesn't show on the screen within 2 seconds is sent again.
+/// One driver, who drives one cab. The driver goes by the terminal's screen alone, and does what it asks for. An answer says only
+/// that a command is saved, so what doesn't show on the screen within 2 seconds is sent again.
 /// </summary>
 public class Driver(Company company, Tally tally, int number)
 {
@@ -73,14 +75,19 @@ public class Driver(Company company, Tally tally, int number)
                 if (home && !_starting) break;
 
                 _starting = true;
-                await SendAsync("shifts", new { cabId = _cabId, shiftId = _shiftId, driverId = _driverId, terminalId = _terminalId, zone = Chance.Zone(), sentAt = Now });
+                await SendAsync(new ShiftStart
+                {
+                    CabId = $"{_cabId}", ShiftId = $"{_shiftId}", DriverId = $"{_driverId}", TerminalId = $"{_terminalId}", Zone = Chance.Zone(), SentAt = Now.ToTimestamp()
+                }, (fleet, start, options) => fleet.StartShiftAsync(start, options));
                 break;
 
             case "Free":
                 _starting = false;
                 if (isNew && screen.HasNotice) tally.LostRide(number, screen);
-                if (leaves) await SendAsync($"shifts/{_shiftId}/end", new { cabId = _cabId, shiftId = _shiftId, sentAt = Now });
-                else if (isNew) await SendAsync($"shifts/{_shiftId}/zones", new { cabId = _cabId, shiftId = _shiftId, zone = Chance.Zone(), sentAt = Now });
+                if (leaves)
+                    await SendAsync(new ShiftEnd { CabId = $"{_cabId}", ShiftId = $"{_shiftId}", SentAt = Now.ToTimestamp() }, (fleet, end, options) => fleet.EndShiftAsync(end, options));
+                else if (isNew)
+                    await SendAsync(new CabPosition { CabId = $"{_cabId}", ShiftId = $"{_shiftId}", Zone = Chance.Zone(), SentAt = Now.ToTimestamp() }, (fleet, position, options) => fleet.EnterZoneAsync(position, options));
                 break;
 
             case "Offer":
@@ -91,8 +98,10 @@ public class Driver(Company company, Tally tally, int number)
                     if (!_terminal.Shows(screen)) break;
                     tally.Answered(number, screen, _mind);
                 }
-                if (_mind < 2)
-                    await SendAsync($"offers/{screen.OfferId}/{(_mind == 0 ? "accept" : "decline")}", new { cabId = _cabId, offerId = screen.OfferId, sentAt = Now });
+                if (_mind == 0)
+                    await SendAsync(new DriverYes { CabId = $"{_cabId}", OfferId = screen.OfferId, SentAt = Now.ToTimestamp() }, (fleet, yes, options) => fleet.AcceptOfferAsync(yes, options));
+                else if (_mind == 1)
+                    await SendAsync(new DriverNo { CabId = $"{_cabId}", OfferId = screen.OfferId, SentAt = Now.ToTimestamp() }, (fleet, no, options) => fleet.DeclineOfferAsync(no, options));
                 break;
 
             case "On the way":
@@ -103,7 +112,8 @@ public class Driver(Company company, Tally tally, int number)
                     await _terminal.NextAsync(screen, Chance.Seconds(2, 8), stop);
                     if (!_terminal.Shows(screen)) break; // The customer has cancelled
                 }
-                if (_mind == 0) await SendAsync($"rides/{screen.RideId}/pick-up", new { cabId = _cabId, rideId = screen.RideId, sentAt = Now });
+                if (_mind == 0)
+                    await SendAsync(new DriverPickUp { CabId = $"{_cabId}", RideId = screen.RideId, SentAt = Now.ToTimestamp() }, (fleet, pickUp, options) => fleet.PickUpCustomerAsync(pickUp, options));
                 else await CancelAsync(_mind == 1 ? CancelReasons.NoShow : CancelReasons.CabCantCome); // The driver calls the office
                 break;
 
@@ -114,14 +124,14 @@ public class Driver(Company company, Tally tally, int number)
                     await Task.Delay(Chance.Seconds(3, 12), stop);
                     _ridesLeft--;
                 }
-                await SendAsync($"rides/{screen.RideId}/drop-off", new { cabId = _cabId, rideId = screen.RideId, sentAt = Now });
+                await SendAsync(new DriverDropOff { CabId = $"{_cabId}", RideId = screen.RideId, SentAt = Now.ToTimestamp() }, (fleet, dropOff, options) => fleet.DropOffCustomerAsync(dropOff, options));
                 break;
         }
 
-        async Task SendAsync(string path, object command)
+        async Task SendAsync<TCommand>(TCommand command, Func<TerminalCalls.TerminalCallsClient, TCommand, CallOptions, AsyncUnaryCall<DriverAnswer>> call)
         {
-            var answer = await company.FleetAsync(HttpMethod.Post, $"/cabs/{_cabId}/{path}", command, stop);
-            if (!answer.IsYes) tally.Refused(answer.Reason);
+            var answer = await _terminal.SendAsync(command, call, stop);
+            if (answer.HasRefusal) tally.Refused(answer.Refusal);
         }
 
         async Task CancelAsync(string reason)

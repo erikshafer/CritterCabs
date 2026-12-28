@@ -46,6 +46,24 @@ public static class AcceptOfferEndpoint
 }
 
 /// <summary>
+/// The same yes over gRPC, with the same check.
+/// </summary>
+public static class DriverYesHandler
+{
+    public static void Validate(DriverYes yes)
+    {
+        Calls.CheckIds(yes.CabId, yes.OfferId);
+        Calls.CheckTime(yes.SentAt, "The sent time");
+    }
+
+    public static async Task<(DriverAnswer, AcceptOffer?)> Handle(DriverYes yes, IQuerySession session, TimeProvider time, CancellationToken token)
+    {
+        var command = new AcceptOffer(Guid.Parse(yes.CabId), Guid.Parse(yes.OfferId), yes.SentAt.ToDateTimeOffset());
+        return (await AcceptOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+    }
+}
+
+/// <summary>
 /// Tells Dispatch that a driver said yes. The cab hands it to an ordinary handler, so nothing waits for Dispatch with the cab in
 /// its hands.
 /// </summary>
