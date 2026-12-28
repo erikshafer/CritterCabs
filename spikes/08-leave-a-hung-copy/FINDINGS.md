@@ -99,7 +99,7 @@ dotnet run --project spikes/08-leave-a-hung-copy/Run
 
 - **With the leader standing still, no way helped.** Of 115 offers 90 went to cabs in the copy that stood still, up to ten to one cab. In Beside's first repeat it was 15 of 15, and no cab recorded an offer for 26.9 seconds, though Dispatch had an answer to every question.
 - **The slots of a copy that isn't the leader** went to the other after 5 or 6 seconds. The leader's stayed.
-- **Beside's 32.5 seconds** are a ride that heard "no cab" and looked again. No question of that time went without an answer.
+- **Beside's 32.5 seconds** are one ride. No question of that time went without an answer, so it most likely heard "no cab" and looked again. I didn't trace it.
 - **Over each whole run** no cab recorded an offer twice, there was no dead letter, and the simulator said "All is well". A "never" in a line is a ride that got no offer at all; the simulator's customers sometimes cancel, but I didn't look into each.
 - Today never had its connection at the leader, in either repeat, so that pair is not measured.
 
