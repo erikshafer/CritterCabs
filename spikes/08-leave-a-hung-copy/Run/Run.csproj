@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Spike08.Run</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Contracts/Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WolverineFx" />
+    <PackageReference Include="WolverineFx.Grpc" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" />
+    <!-- For Npgsql, which it brings with it, to read the company's databases. No project here has a pin for Npgsql itself -->
+    <PackageReference Include="Marten" />
+  </ItemGroup>
+
+</Project>
