@@ -74,9 +74,11 @@
 - **Handed off.** The third stage of a slice: it is in a frozen handoff.
 - **Handoff.** The frozen instructions one pass works from, kept in `docs/handoffs/`.
 - **handoff-lint.** The skill, carried over from CritterCards, that checks a handoff against the template, and the files a pass placed against the handoff's hash list. Its tool is `.claude/skills/handoff-lint/scripts/handoff-lint.cs`. It reports, and changes nothing.
+- **Hang.** What a copy of a service does when its process is there and it doesn't answer, as at a breakpoint or behind a lock that never opens. Whoever calls it can't tell it from a slow one. Its opposite is a kill, after which nobody takes the connection.
 - **Harness.** The script that runs a skill's EC over a set of cases and says which pass. `handoff-lint`'s is in CritterCards.
 - **Hash list.** The Done when check that lists a sha256 for each file a pass places.
 - **Health check.** The address `/health` of a service, which Aspire asks to know that the service has started and still answers.
+- **Hedging.** gRPC's own way to make a call again before the first try has an answer. The first answer counts, so the call can run twice.
 - **HTTP endpoint.** An address of a service that takes an HTTP request and answers it. In Wolverine.HTTP it is one method of a class.
 - **HTTP transport.** Wolverine's way to send messages from one app to another as HTTP requests. The services report to CritterWatch with it. It saves nothing, so a message is lost when the other end is down.
 - **Idempotency key.** A value sent with a call, so that the service can tell a repeat of it from a new one.
@@ -128,7 +130,7 @@
 - **Proto stub.** The abstract class, usually empty and written by hand over the base class that Grpc.Tools generates, from which Wolverine generates the shim. Wolverine's docs call it a stub.
 - **Question list.** The questions an expert review asks about one subject, such as messaging. It is a file of the skill.
 - **Rails.** The goal, the charter and the session budget. Work that conflicts with one of the first two is off the rails.
-- **Relay.** In spike 7, the part that stands between a terminal and Fleet, passes bytes on, and can go silent without closing the connection.
+- **Relay.** In a spike, the part that stands between a caller and Fleet and passes bytes on. In spike 7 it can go silent without closing the connection. In spike 8 it stands where Aspire's proxy does, and picks a copy for each new connection.
 - **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Refusal.** An answer that turns a command down in the same call, with the reason in words.
