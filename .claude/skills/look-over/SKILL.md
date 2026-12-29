@@ -41,7 +41,7 @@ A handoff argues for itself in sentences, and a pass and later handoffs build on
 
 - **A claim about the code** needs the line that does it. Open the file and follow the case from its start to its end: what reads this value, when, and what happens when it isn't there? Code that throws doesn't handle a case, unless whoever waits gets to know.
 - **A claim that a spec holds a rule** needs that spec, by its name. Think of the simplest code that breaks only this rule, and work the spec's example through it, value by value. If its expected answer still comes out, the spec doesn't hold the rule.
-- **A message that comes twice** needs the field or the check by which the second one is known for a repeat. Follow it from its sender: is it sent again after a lost answer, a retry or a restart, and with the same id?
+- **A message that comes twice** needs the field or the check by which the second one is known for a repeat. Follow it from its sender: is it sent again after a lost answer, a retry or a restart, and with the same id? Then see whether the text tells its sender to keep every field that the check looks at, such as a time. Where it doesn't say, follow the repeat that does harm, and not the one that today's code sends.
 - **A claim about a package** needs a run, its documentation or its source.
 - **Two places that say the same thing,** such as a sentence, a table and the code, have to agree.
 - **Pages that the change makes out of date** are part of it. Search the repo for the old name, number or rule.
