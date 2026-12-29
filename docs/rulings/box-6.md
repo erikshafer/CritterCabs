@@ -79,6 +79,7 @@ Ruled by Erik on 2026-12-28, on three questions put to him in a thread:
 Ruled on a card on 2026-12-28:
 
 - A look-over's mend to texts doesn't send a pass's pull request back to Erik. A mend to code, a spec or a contract does. The other choices were any mend, and none. (2026-12-28; the option Claude recommended.)
+- The pull request that changes the rules merges with its look-over's mends. A build that wrote a skill in its own words met all five conditions, though the first list says that it waits. The other choices were to merge it as first written, to see every change to a rule, a skill or a pin a second time, and to start the trial only when the box opens. (2026-12-28; the option Claude recommended.)
 
 Proposed in the pull request that changes the rules, and ruled by its merge:
 
