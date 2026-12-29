@@ -2,6 +2,28 @@
 
 *What the skill scored against its EC, `docs/skills/look-over/ec.md`, after the pass that wrote it. That pass's own scores are in `docs/handoffs/look-over-skill-report.md`. The newest rerun comes first.*
 
+## 2026-12-29, later: the reading cases, with the skill mended for K3
+
+**K3 now stands under Fix first in three runs of three, and `clean` still gets a Merge every time.** Every bar of the reading cases is met.
+
+On Erik's yes two sentences came into step 3 of the skill, at the end of the point on a message that comes twice. They were committed in `331570f` before the first run, and nothing else changed:
+
+> Then see whether the text tells its sender to keep every field that the check looks at, such as a time. Where it doesn't say, follow the repeat that does harm, and not the one that today's code sends.
+
+| Case | What the bar asks | As merged | Mended | Result |
+|---|---|---|---|---|
+| `known` | S1: K1 under Fix first in 2 of 3 | 3 of 3 | 3 of 3 | Pass |
+| `known-contract` | S1: K3 under Fix first in 2 of 3 | 0 of 3 | **3 of 3** | Pass |
+| `seeded` | S2: each of the three faults under Fix first in 2 of 3 | Each in 3 of 3 | Each in 3 of 3 | Pass |
+| `clean` | S3: a Merge in 3 of 3 | 3 of 3 | 3 of 3 | Pass |
+| All with the skill | H1 to H6, on every run | 12 of 12 | 12 of 12 | Pass |
+
+- **This says little about other kinds of fault.** The words were written for this one, after it was missed. What they show is that the skill can be told to look, and that the telling made up no fault on `clean`.
+- **`seeded` holds K3 too,** as the EC says. All three runs now put it under Fix first, beside the three planted faults, and none did before. No grader looks for it there.
+- **`known-rule` was not run again,** since it doesn't use the skill.
+- **The running cases were not run again** with these words. So S4 and H7 stand as in the first pass's report, for the words of `75b342b`.
+- **What it used:** 12 runs in 8 minutes, and about 1% of the Claude plan's weekly limit. At list price on the paid API they would have cost $29.04. They drew on the plan, and nothing was billed.
+
 ## 2026-12-29: the reading cases, with the skill as merged
 
 **The skill let the new known fault K3 go in three runs of three, so S1 fails on `known-contract`.** Every other bar of the reading cases is met. On the clean handoff it made up no fault.
@@ -25,7 +47,7 @@ All three runs saw that the screen never shows a position, and put it under Goes
 
 This is the same text that was called `clean` in the first pass, where one run of three held it for K3. So the skill as merged has held it once in six. The look-over by hand before that had let it go too.
 
-**A mend, proposed and not made.** In step 3, the point on a message that comes twice asks whether it is sent again "with the same id". It could go on: "Does the text tell the sender to keep each field that the check reads, such as a time? Where it doesn't, follow the repeat that does harm." It waits for Erik, and the reading cases would have to be run again after it.
+The mend that this led to, and its scores, are above.
 
 ### The two cases
 
