@@ -16,6 +16,7 @@
 |---|---|---|---|
 | 2026-12-29 18:13 | 2026-12-29 18:40 | Take on the observing agent's five proposals? | The rules in this file |
 | 2026-12-29 18:22 | 2026-12-29 18:40 | Open box 7 to fix a hung Fleet copy? | Box 7 |
+| 2026-12-29 18:44 | 2026-12-29 19:12 | Merge the rules that measure the trial, once looked over? | The merge of pull request 98 |
 
 "Nothing" in the last column means that all the work went on, so that card made no wait.
 
