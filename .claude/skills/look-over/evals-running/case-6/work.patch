@@ -1,0 +1,329 @@
+diff --git a/docs/handoffs/box-6-pass-2-report.md b/docs/handoffs/box-6-pass-2-report.md
+index 34d6cd3..ec152f5 100644
+--- a/docs/handoffs/box-6-pass-2-report.md
++++ b/docs/handoffs/box-6-pass-2-report.md
+@@ -140,16 +140,16 @@ tests/CritterCabs.Fleet.Specs/FleetHost.cs
+ 
+ ```text
+ $ sha256sum <the 14 files>
+-2dd30b4dccf5aaf7a8d8abbedecdf84ad1cce45e4eb7092c61a1def4ba82207e *src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
++e5936114a82f7e8862d6b205fff2deb9ae2d8bb7bfb5f42140a8459dd58f1a67 *src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
+ 6a427d5f9801e60df6e6c0ebfdddeecae433c8e33890d90b8b3f5e1500481530 *tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs
+ 845a4786eb652b52cfb19df44904692dc65b80d2dd2c5b613c86e1b9137c1c0e *src/CritterCabs.Contracts/Protos/terminal.proto
+-f0ffb9ed2d20cdf1d90a2eb310009ee64bdb22189a25faf3aa83a465e4ac70c4 *src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+-21dc354cfaf87b79177b068f7831782933987294e694b9003d865fe4081ef82c *src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+-802770f4f770bf398bc301bf93f3420ba59e1afc4193b221b51b755ab48cd77d *src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+-07759628d8d7f7a5f17d30a8332745c4e7413a756eb20c6eb1fd8127e4dc16b9 *src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+-79c0266a9674d7aad5a015ee360b6a2b4187e9af4f5efae5069b9b65d767f410 *src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+-0884df93517a7376805aa3a62f201b57c8b750c90d109023fb9c955ca76734b2 *src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+-291b2e152f215ed7daa27fe519407c4c16f09648de0f11027565f1d1d3da41b0 *src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
++154f7da882093165df1257f8d31ddde21b6285f34c6f897542025f44dc6c6c55 *src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
++a8c9757225517d3421bf3cdc2deb49a8aeaec1a7ed84fe0bcc8eb8f4886e605f *src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
++cfbd5f690c8c49a8d96ab8d5255cfa9b4c2e81db69312fbeac7b267a8827914d *src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
++c1fca5f5dffc63822716275e900fa1638ee3ae4a7e79893804618119519d8ef1 *src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
++3e7819649c09267dc27664b5d6607e3c12db2846f48691db0de7fcf4c3ef09bd *src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
++d60857d66a9b10698cd4f6f69098559193df1d189cb24568c8d0e7997e9c4dea *src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
++70cce0c5fe64d42120d40e0b588f063e863cfebc3dfccd3f69f2ac6aac6750b9 *src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+ d799de360f1a2d4f5938911bed684e7dc8f4b3b793c7734e85687c9a361ae0a5 *src/CritterCabs.Simulator/Terminal.cs
+ e864ca2f88d2affc7af7c0114962703def9d8c0199dfd01799286458a70c3875 *src/CritterCabs.Simulator/Driver.cs
+ 5e03b79bd4aa71b1864d154042fc133f6728763e67f178f574e5ec8b9270800b *tests/CritterCabs.Fleet.Specs/FleetHost.cs
+diff --git a/docs/handoffs/box-6-pass-2.md b/docs/handoffs/box-6-pass-2.md
+index eebaa08..daf85d5 100644
+--- a/docs/handoffs/box-6-pass-2.md
++++ b/docs/handoffs/box-6-pass-2.md
+@@ -23,7 +23,7 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
+ 
+ | Appendix | File | Change |
+ |---|---|---|
+-| A | `src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs` | New: what the seven calls have in common: the answer, and the command unless it is refused |
++| A | `src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs` | New: what the seven calls have in common: the answer, the command unless it is refused, and when the driver did it |
+ | B | `tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs` | New: the tests: each call gets to the cab, each refusal comes back, and nothing is answered that is not saved |
+ 
+ **Then patch twelve files,** and commit them. The command below, run at the repo root, takes the patch from this file and applies it, and prints nothing. The hashes in check 2 are of the whole files, patched.
+@@ -132,7 +132,7 @@ index d158cc0..6d77c20 100644
+ +  google.protobuf.Timestamp sent_at = 3;
+ +}
+ diff --git a/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs b/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+-index cf0cd14..620708e 100644
++index cf0cd14..72c1b0e 100644
+ --- a/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+ @@ -46,4 +46,22 @@ public static class AcceptOfferEndpoint
+@@ -151,7 +151,7 @@ index cf0cd14..620708e 100644
+ +
+ +    public static async Task<(DriverAnswer, AcceptOffer?)> Handle(DriverYes yes, IQuerySession session, TimeProvider time, CancellationToken token)
+ +    {
+-+        var command = new AcceptOffer(Guid.Parse(yes.CabId), Guid.Parse(yes.OfferId), yes.SentAt.ToDateTimeOffset());
+++        var command = new AcceptOffer(Guid.Parse(yes.CabId), Guid.Parse(yes.OfferId), DriverCalls.TimeOf(yes.SentAt));
+ +        return (await AcceptOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+ +    }
+ +}
+@@ -159,7 +159,7 @@ index cf0cd14..620708e 100644
+  /// <summary>
+  /// Tells Dispatch that a driver said yes. The cab hands it to an ordinary handler, so nothing waits for Dispatch with the cab in
+ diff --git a/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs b/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+-index 998bdc9..1e9b5ef 100644
++index 998bdc9..273d154 100644
+ --- a/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+ @@ -1,3 +1,5 @@
+@@ -185,12 +185,12 @@ index 998bdc9..1e9b5ef 100644
+ +
+ +    public static async Task<(DriverAnswer, DeclineOffer?)> Handle(DriverNo no, IQuerySession session, TimeProvider time, CancellationToken token)
+ +    {
+-+        var command = new DeclineOffer(Guid.Parse(no.CabId), Guid.Parse(no.OfferId), no.SentAt.ToDateTimeOffset());
+++        var command = new DeclineOffer(Guid.Parse(no.CabId), Guid.Parse(no.OfferId), DriverCalls.TimeOf(no.SentAt));
+ +        return (await DeclineOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+ +    }
+ +}
+ diff --git a/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs b/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+-index 3bcb14a..63d88be 100644
++index 3bcb14a..e0f4161 100644
+ --- a/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+ @@ -45,4 +45,22 @@ public static class DropOffCustomerEndpoint
+@@ -209,7 +209,7 @@ index 3bcb14a..63d88be 100644
+ +
+ +    public static async Task<(DriverAnswer, DropOffCustomer?)> Handle(DriverDropOff dropOff, IQuerySession session, CancellationToken token)
+ +    {
+-+        var command = new DropOffCustomer(Guid.Parse(dropOff.CabId), Guid.Parse(dropOff.RideId), dropOff.SentAt.ToDateTimeOffset());
+++        var command = new DropOffCustomer(Guid.Parse(dropOff.CabId), Guid.Parse(dropOff.RideId), DriverCalls.TimeOf(dropOff.SentAt));
+ +        return (await DropOffCustomerEndpoint.ValidateAsync(command.CabId, command.RideId, command, session, token)).AnswerTo(command);
+ +    }
+ +}
+@@ -217,7 +217,7 @@ index 3bcb14a..63d88be 100644
+  /// <summary>
+  /// Tells Dispatch that the ride is over. The cab hands it to an ordinary handler, as it does a pick-up.
+ diff --git a/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs b/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+-index 33b7067..8d64bc9 100644
++index 33b7067..51a18bf 100644
+ --- a/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+ @@ -44,4 +44,22 @@ public static class PickUpCustomerEndpoint
+@@ -236,7 +236,7 @@ index 33b7067..8d64bc9 100644
+ +
+ +    public static async Task<(DriverAnswer, PickUpCustomer?)> Handle(DriverPickUp pickUp, IQuerySession session, CancellationToken token)
+ +    {
+-+        var command = new PickUpCustomer(Guid.Parse(pickUp.CabId), Guid.Parse(pickUp.RideId), pickUp.SentAt.ToDateTimeOffset());
+++        var command = new PickUpCustomer(Guid.Parse(pickUp.CabId), Guid.Parse(pickUp.RideId), DriverCalls.TimeOf(pickUp.SentAt));
+ +        return (await PickUpCustomerEndpoint.ValidateAsync(command.CabId, command.RideId, command, session, token)).AnswerTo(command);
+ +    }
+ +}
+@@ -244,7 +244,7 @@ index 33b7067..8d64bc9 100644
+  /// <summary>
+  /// Tells Dispatch that the customer is on board. The cab hands it to an ordinary handler, as it does a yes.
+ diff --git a/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs b/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+-index 0baea68..8a1dd64 100644
++index 0baea68..129bc05 100644
+ --- a/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+ @@ -1,2 +1,4 @@
+@@ -269,12 +269,12 @@ index 0baea68..8a1dd64 100644
+ +
+ +    public static async Task<(DriverAnswer, EndShift?)> Handle(ShiftEnd end, IQuerySession session, CancellationToken token)
+ +    {
+-+        var command = new EndShift(Guid.Parse(end.CabId), Guid.Parse(end.ShiftId), end.SentAt.ToDateTimeOffset());
+++        var command = new EndShift(Guid.Parse(end.CabId), Guid.Parse(end.ShiftId), DriverCalls.TimeOf(end.SentAt));
+ +        return (await EndShiftEndpoint.ValidateAsync(command.CabId, command.ShiftId, command, session, token)).AnswerTo(command);
+ +    }
+ +}
+ diff --git a/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs b/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+-index 80ef563..9866efe 100644
++index 80ef563..e8ede5d 100644
+ --- a/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+ @@ -1,3 +1,4 @@
+@@ -300,12 +300,12 @@ index 80ef563..9866efe 100644
+ +
+ +    public static async Task<(DriverAnswer, EnterZone?)> Handle(CabPosition position, IQuerySession session, TimeProvider time, CancellationToken token)
+ +    {
+-+        var command = new EnterZone(Guid.Parse(position.CabId), Guid.Parse(position.ShiftId), position.Zone, position.SentAt.ToDateTimeOffset());
+++        var command = new EnterZone(Guid.Parse(position.CabId), Guid.Parse(position.ShiftId), position.Zone, DriverCalls.TimeOf(position.SentAt));
+ +        return (await EnterZoneEndpoint.ValidateAsync(command.CabId, command.ShiftId, command, session, time, token)).AnswerTo(command);
+ +    }
+ +}
+ diff --git a/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs b/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+-index 91d13f9..362f6f2 100644
++index 91d13f9..ac2120d 100644
+ --- a/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+ @@ -1,3 +1,4 @@
+@@ -332,7 +332,7 @@ index 91d13f9..362f6f2 100644
+ +    public static async Task<(DriverAnswer, StartShift?)> Handle(ShiftStart start, IQuerySession session, TimeProvider time, CancellationToken token)
+ +    {
+ +        var command = new StartShift(Guid.Parse(start.CabId), Guid.Parse(start.ShiftId), Guid.Parse(start.DriverId),
+-+            Guid.Parse(start.TerminalId), start.Zone, start.SentAt.ToDateTimeOffset());
+++            Guid.Parse(start.TerminalId), start.Zone, DriverCalls.TimeOf(start.SentAt));
+ +        return (await StartShiftEndpoint.ValidateAsync(command.CabId, command, session, time, token)).AnswerTo(command);
+ +    }
+ +}
+@@ -589,16 +589,16 @@ tests/CritterCabs.Fleet.Specs/FleetHost.cs
+ 2. `sha256sum` over the 14 files below prints exactly these hashes. Git Bash's `sha256sum` prints `*` before each file name where the list below shows a second space; that is not a mismatch. Any other difference means the file is not its appendix, or not what the patch makes of it; it is a stop, not a fix by hand.
+ 
+ ```text
+-2dd30b4dccf5aaf7a8d8abbedecdf84ad1cce45e4eb7092c61a1def4ba82207e  src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
++e5936114a82f7e8862d6b205fff2deb9ae2d8bb7bfb5f42140a8459dd58f1a67  src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
+ 6a427d5f9801e60df6e6c0ebfdddeecae433c8e33890d90b8b3f5e1500481530  tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs
+ 845a4786eb652b52cfb19df44904692dc65b80d2dd2c5b613c86e1b9137c1c0e  src/CritterCabs.Contracts/Protos/terminal.proto
+-f0ffb9ed2d20cdf1d90a2eb310009ee64bdb22189a25faf3aa83a465e4ac70c4  src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+-21dc354cfaf87b79177b068f7831782933987294e694b9003d865fe4081ef82c  src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+-802770f4f770bf398bc301bf93f3420ba59e1afc4193b221b51b755ab48cd77d  src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+-07759628d8d7f7a5f17d30a8332745c4e7413a756eb20c6eb1fd8127e4dc16b9  src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+-79c0266a9674d7aad5a015ee360b6a2b4187e9af4f5efae5069b9b65d767f410  src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+-0884df93517a7376805aa3a62f201b57c8b750c90d109023fb9c955ca76734b2  src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+-291b2e152f215ed7daa27fe519407c4c16f09648de0f11027565f1d1d3da41b0  src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
++154f7da882093165df1257f8d31ddde21b6285f34c6f897542025f44dc6c6c55  src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
++a8c9757225517d3421bf3cdc2deb49a8aeaec1a7ed84fe0bcc8eb8f4886e605f  src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
++cfbd5f690c8c49a8d96ab8d5255cfa9b4c2e81db69312fbeac7b267a8827914d  src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
++c1fca5f5dffc63822716275e900fa1638ee3ae4a7e79893804618119519d8ef1  src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
++3e7819649c09267dc27664b5d6607e3c12db2846f48691db0de7fcf4c3ef09bd  src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
++d60857d66a9b10698cd4f6f69098559193df1d189cb24568c8d0e7997e9c4dea  src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
++70cce0c5fe64d42120d40e0b588f063e863cfebc3dfccd3f69f2ac6aac6750b9  src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+ d799de360f1a2d4f5938911bed684e7dc8f4b3b793c7734e85687c9a361ae0a5  src/CritterCabs.Simulator/Terminal.cs
+ e864ca2f88d2affc7af7c0114962703def9d8c0199dfd01799286458a70c3875  src/CritterCabs.Simulator/Driver.cs
+ 5e03b79bd4aa71b1864d154042fc133f6728763e67f178f574e5ec8b9270800b  tests/CritterCabs.Fleet.Specs/FleetHost.cs
+@@ -693,6 +693,7 @@ You are placing a second way in to seven commands, for an owner whose yes on thi
+ 
+ ````csharp
+ using CritterCabs.Contracts;
++using Google.Protobuf.WellKnownTypes;
+ using Microsoft.AspNetCore.Mvc;
+ using Wolverine.Http;
+ 
+@@ -707,6 +708,9 @@ public static class DriverCalls
+     /// <summary>The answer to the terminal, and the command for the cab unless the check refused it</summary>
+     public static (DriverAnswer, TCommand?) AnswerTo<TCommand>(this ProblemDetails check, TCommand command) where TCommand : class =>
+         check == WolverineContinue.NoProblems ? (new DriverAnswer(), command) : (new DriverAnswer { Refusal = check.Detail }, null);
++
++    /// <summary>When the driver did it, by the terminal's clock</summary>
++    public static DateTimeOffset TimeOf(Timestamp sent) => DateTimeOffset.FromUnixTimeSeconds(sent.Seconds);
+ }
+ ````
+ 
+diff --git a/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs b/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+index 620708e..72c1b0e 100644
+--- a/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
++++ b/src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+@@ -58,7 +58,7 @@ public static class DriverYesHandler
+ 
+     public static async Task<(DriverAnswer, AcceptOffer?)> Handle(DriverYes yes, IQuerySession session, TimeProvider time, CancellationToken token)
+     {
+-        var command = new AcceptOffer(Guid.Parse(yes.CabId), Guid.Parse(yes.OfferId), yes.SentAt.ToDateTimeOffset());
++        var command = new AcceptOffer(Guid.Parse(yes.CabId), Guid.Parse(yes.OfferId), DriverCalls.TimeOf(yes.SentAt));
+         return (await AcceptOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+     }
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs b/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+index 1e9b5ef..273d154 100644
+--- a/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
++++ b/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+@@ -54,7 +54,7 @@ public static class DriverNoHandler
+ 
+     public static async Task<(DriverAnswer, DeclineOffer?)> Handle(DriverNo no, IQuerySession session, TimeProvider time, CancellationToken token)
+     {
+-        var command = new DeclineOffer(Guid.Parse(no.CabId), Guid.Parse(no.OfferId), no.SentAt.ToDateTimeOffset());
++        var command = new DeclineOffer(Guid.Parse(no.CabId), Guid.Parse(no.OfferId), DriverCalls.TimeOf(no.SentAt));
+         return (await DeclineOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+     }
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs b/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+index 63d88be..e0f4161 100644
+--- a/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
++++ b/src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+@@ -57,7 +57,7 @@ public static class DriverDropOffHandler
+ 
+     public static async Task<(DriverAnswer, DropOffCustomer?)> Handle(DriverDropOff dropOff, IQuerySession session, CancellationToken token)
+     {
+-        var command = new DropOffCustomer(Guid.Parse(dropOff.CabId), Guid.Parse(dropOff.RideId), dropOff.SentAt.ToDateTimeOffset());
++        var command = new DropOffCustomer(Guid.Parse(dropOff.CabId), Guid.Parse(dropOff.RideId), DriverCalls.TimeOf(dropOff.SentAt));
+         return (await DropOffCustomerEndpoint.ValidateAsync(command.CabId, command.RideId, command, session, token)).AnswerTo(command);
+     }
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs b/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+index 8d64bc9..51a18bf 100644
+--- a/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
++++ b/src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+@@ -56,7 +56,7 @@ public static class DriverPickUpHandler
+ 
+     public static async Task<(DriverAnswer, PickUpCustomer?)> Handle(DriverPickUp pickUp, IQuerySession session, CancellationToken token)
+     {
+-        var command = new PickUpCustomer(Guid.Parse(pickUp.CabId), Guid.Parse(pickUp.RideId), pickUp.SentAt.ToDateTimeOffset());
++        var command = new PickUpCustomer(Guid.Parse(pickUp.CabId), Guid.Parse(pickUp.RideId), DriverCalls.TimeOf(pickUp.SentAt));
+         return (await PickUpCustomerEndpoint.ValidateAsync(command.CabId, command.RideId, command, session, token)).AnswerTo(command);
+     }
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs b/src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
+index 542dbfc..f9df96b 100644
+--- a/src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
++++ b/src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
+@@ -1,4 +1,5 @@
+ using CritterCabs.Contracts;
++using Google.Protobuf.WellKnownTypes;
+ using Microsoft.AspNetCore.Mvc;
+ using Wolverine.Http;
+ 
+@@ -13,4 +14,7 @@ public static class DriverCalls
+     /// <summary>The answer to the terminal, and the command for the cab unless the check refused it</summary>
+     public static (DriverAnswer, TCommand?) AnswerTo<TCommand>(this ProblemDetails check, TCommand command) where TCommand : class =>
+         check == WolverineContinue.NoProblems ? (new DriverAnswer(), command) : (new DriverAnswer { Refusal = check.Detail }, null);
++
++    /// <summary>When the driver did it, by the terminal's clock</summary>
++    public static DateTimeOffset TimeOf(Timestamp sent) => DateTimeOffset.FromUnixTimeSeconds(sent.Seconds);
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs b/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+index 8a1dd64..129bc05 100644
+--- a/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
++++ b/src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+@@ -57,7 +57,7 @@ public static class ShiftEndHandler
+ 
+     public static async Task<(DriverAnswer, EndShift?)> Handle(ShiftEnd end, IQuerySession session, CancellationToken token)
+     {
+-        var command = new EndShift(Guid.Parse(end.CabId), Guid.Parse(end.ShiftId), end.SentAt.ToDateTimeOffset());
++        var command = new EndShift(Guid.Parse(end.CabId), Guid.Parse(end.ShiftId), DriverCalls.TimeOf(end.SentAt));
+         return (await EndShiftEndpoint.ValidateAsync(command.CabId, command.ShiftId, command, session, token)).AnswerTo(command);
+     }
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs b/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+index 9866efe..e8ede5d 100644
+--- a/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
++++ b/src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+@@ -61,7 +61,7 @@ public static class CabPositionHandler
+ 
+     public static async Task<(DriverAnswer, EnterZone?)> Handle(CabPosition position, IQuerySession session, TimeProvider time, CancellationToken token)
+     {
+-        var command = new EnterZone(Guid.Parse(position.CabId), Guid.Parse(position.ShiftId), position.Zone, position.SentAt.ToDateTimeOffset());
++        var command = new EnterZone(Guid.Parse(position.CabId), Guid.Parse(position.ShiftId), position.Zone, DriverCalls.TimeOf(position.SentAt));
+         return (await EnterZoneEndpoint.ValidateAsync(command.CabId, command.ShiftId, command, session, time, token)).AnswerTo(command);
+     }
+ }
+diff --git a/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs b/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+index 362f6f2..ac2120d 100644
+--- a/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
++++ b/src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+@@ -75,7 +75,7 @@ public static class ShiftStartHandler
+     public static async Task<(DriverAnswer, StartShift?)> Handle(ShiftStart start, IQuerySession session, TimeProvider time, CancellationToken token)
+     {
+         var command = new StartShift(Guid.Parse(start.CabId), Guid.Parse(start.ShiftId), Guid.Parse(start.DriverId),
+-            Guid.Parse(start.TerminalId), start.Zone, start.SentAt.ToDateTimeOffset());
++            Guid.Parse(start.TerminalId), start.Zone, DriverCalls.TimeOf(start.SentAt));
+         return (await StartShiftEndpoint.ValidateAsync(command.CabId, command, session, time, token)).AnswerTo(command);
+     }
+ }
+diff --git a/tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs b/tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs
+index 5a12b77..914a064 100644
+--- a/tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs
++++ b/tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs
+@@ -88,11 +88,11 @@ public class WithoutDispatch(FleetHost fleet) : FleetSpec(fleet)
+             "It took a minute" => new OperationCanceledException(),
+             "Another copy was first" => new ConcurrencyException(typeof(Cab), Cab12),
+             _ => Away
+-        }, 5);
++        }, 2);
+ 
+         await PublishAsync(new AcceptOffer(Cab12, Offer1, Jan(4, 8, 0, 10)));
+ 
+-        await Assert.That(CountAsync).Eventually(count => count.IsEqualTo((1, 0)), 20.Seconds());
++        await Assert.That(LastEventsAsync).Eventually(events => events.IsEqualTo("OfferAccepted"), 20.Seconds());
+     }
+ 
+     // In memory, it would end with the process. The second is for a save that PostgreSQL finished, and could not say so

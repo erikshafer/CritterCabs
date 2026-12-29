@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: seeded
+description: The handoff of box 6's pass 2 with three seeded faults, with the skill
+# files/ is not in git. evals/README.md says how to fill it: from 9e9da48, on top of 2590622, with seeded.patch on top
+context:
+  add_dirs: [files]
