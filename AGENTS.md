@@ -6,9 +6,44 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 ## Who does what
 
-- **Erik** rules on every decision, owns the EC of every skill, and says yes to merges and to anything that cannot be undone.
+- **Erik** rules on every decision that only he can make, opens each box, owns the EC of every skill, and says yes to anything that cannot be undone. "Who says yes" lists what goes on without him.
 - **The coordinator** reads the repo, drafts cards, plans and handoffs, starts each pass as an implementing thread, runs `git` and `gh`, and looks finished work over. It writes code itself only when Erik asks.
 - **An implementing thread** works one frozen handoff on its own branch, opens a pull request and writes the report. It never merges, never edits the handoff, and touches nothing the handoff does not name.
+
+## Who says yes
+
+**On trial for one box, the next one that opens.** The trial starts with the merge that adds this section, so a spike's pass before that box is in it too. It ends at that box's close, unless Erik keeps the rule there. What the close counts is in `docs/open-items.md`.
+
+**Waits for Erik:**
+
+- A decision that only he can make: scope, taste, money, anything public, anything that cannot be undone.
+- The start of a box, with its goal, its good states and its session count. No box opens before he has answered the close of the one before.
+- The merge of a chapter's model, after its expert review.
+- Any change to this file, the charter, the handoff template, a skill, an EC, a pin or the cut list. One that a handoff gives word for word has his yes with the freeze.
+- A workaround for a gap in a JasperFx product, and opening an issue or a pull request on a JasperFx project.
+- The freeze of a handoff, and every other merge that the conditions below don't cover.
+
+**Told to Erik at once,** in the thread and not only in a report, while the work goes on unless it is blocked: a gap, a bug or a question about a JasperFx product, the JasperFx AI skills included. What it is about one of those skills stays out of the repo, as "Skills" says.
+
+**Goes on, and Erik sees it at the box's close:**
+
+- A decision that an earlier ruling or a rule already answers.
+- A decision that is cheap to undo. The thread takes the option it recommends. It is written down under `docs/rulings/` in the next pull request that is not a pass's, marked "taken on the recommendation", with how to undo it. It stands until Erik overturns it, which is a ruling.
+- The merge of a pass's pull request that meets the conditions below.
+
+A thread that is not sure which list a decision is in puts it on a card.
+
+**A pass's pull request merges on the look-over's verdict alone** when all of these hold:
+
+1. Its handoff was frozen inside a box that is open, or for a spike that Erik said yes to.
+2. On the commit that is to merge, `handoff-lint` with `--against` exits 0, CI is green, and the look-over has rerun the report's Verified and it is green.
+3. The report names no stop, and no deviation that changes code, specs or a contract from what the handoff gave. A spike's handoff gives no code, so there it is no deviation that changes the question or leaves out a measure.
+4. The look-over mended nothing but texts. A mend to code, a spec or a contract goes to Erik.
+5. It works around no gap in a JasperFx product.
+
+The squash commit's message then says that it merged on the look-over's verdict, and what the look-over mended.
+
+**At a box's close** Erik gets one list: every pull request merged without his yes since the last close, and every decision taken on the recommendation, each with a line on how to undo it. `git revert` takes a squash merge back.
 
 ## Where things are
 
@@ -36,7 +71,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 ## Decisions
 
-- Every decision goes to Erik as a card: one question, two to four options, the recommended one first, each defended against each alternative, plus "something else".
+- Every decision that waits for Erik goes to him as a card: one question, two to four options, the recommended one first, each defended against each alternative, plus "something else".
 - Before any non-trivial step, name its cost and a cheaper alternative.
 - Never attribute a verdict to Erik that he did not state.
 - A term used in a rule, a handoff or a skill is defined in `docs/glossary.md`, or it is not used.
@@ -54,13 +89,13 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 ## Git
 
-- Commit on Erik's yes, staging by path. A frozen handoff is that yes for commits and pushes on its own pass's branch. Only the look-over thread merges a pull request, a handoff's included: after its merge verdict, on Erik's yes that names the pull request. Erik may merge any pull request himself.
+- Commit on Erik's yes, staging by path. A frozen handoff is that yes for commits and pushes on its own pass's branch. Only the look-over thread merges a pull request, a handoff's included, after its merge verdict: on that verdict alone where the conditions under "Who says yes" hold, and on Erik's yes that names the pull request everywhere else. Erik may merge any pull request himself.
 - Squash merges only. No force-push. No history rewrite.
 - Commit messages and pull request bodies carry no AI attribution.
 
 ## JasperFx findings
 
-- A bug or a gap found in a JasperFx product is a finding. Name it in the report or the thread. Do not work around it without saying so.
+- A bug or a gap found in a JasperFx product is a finding. Tell Erik in the thread when it comes up, and name it in the report too. Do not work around it without his yes.
 - Erik is a JasperFx core team member and is open to issues and pull requests on JasperFx's projects. Draft each with a small repro. Open it only on his yes.
 
 ## Scripts
@@ -79,7 +114,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 - The JasperFx AI skills stay on Erik's PC. They are never copied, uploaded or committed.
 - **This repo is public, and those skills are a paid product.** So nothing here says what one of them advises, lacks or gets wrong: no quote, no retelling, and none in a commit message or a pull request's body. Name the skill, and write "Kept privately" as what it found. What a review shows about our own code is written as ours, from the code, the public docs or a run, and names no skill. What a skill says or gets wrong goes to Erik in the thread, who decides whether it becomes an issue in its private repo.
 - The same goes for CritterWatch: only what its packages on NuGet, its public docs or its running console show. No source, and nothing from its private issue tracker.
-- The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message, and for `expert-review` the rule above does.
+- The coordinator runs a skill only when Erik's message names it. For `handoff-lint`, a handoff that names it counts as that message, and so does a look-over that checks the conditions under "Who says yes". For `expert-review` the rule above does.
 - Claude cannot invoke a skill whose model invocation is off. A thread that is to run one reads its `SKILL.md` and follows it.
 
 ## Stops

@@ -65,3 +65,24 @@ After box 6, with no box open. The first two are Erik's rulings, in the thread w
 - Its record is this repo and its merged pull requests. The project's threads stay out of it, so how long a card waited for its answer is not measured. (Spike 9, 2026-12-28.)
 - It makes and commits its own counts before it opens the retrospectives, and then names every difference. (Spike 9, 2026-12-28.)
 - It runs no eval and no JasperFx AI skill, and brings no other record up to date. (Spike 9, 2026-12-28.)
+
+## Who says yes, after spike 9
+
+Erik's own words on 2026-12-28, after reading spike 9's findings: "I want to be in the loop for larger decisions, and before next phases (boxes?) start. I want to be in the loop anytime a gap or bug or question is surfaced regarding JasperFX products like Wolverine, Marten, AI Skills, etc." And: "many pull requests don't honestly need my review or my yes. That is an absolute hold up I want to get past."
+
+Ruled by Erik on 2026-12-28, on three questions put to him in a thread:
+
+- The merge of a chapter's model waits for him. (2026-12-28; the option Claude recommended.)
+- A handoff's freeze waits for him as before, until the look-over has a skill, a verdict that is kept and an EC. (2026-12-28; the option Claude recommended.)
+- The new rule is a trial for one box, judged at that box's close. (2026-12-28; the option Claude recommended.)
+
+Proposed in the pull request that changes the rules, and ruled by its merge:
+
+- What waits for Erik, what he is told at once and what goes on without him are three lists in `AGENTS.md`, under "Who says yes". (2026-12-28.)
+- A pass's pull request merges on the look-over's verdict alone when the five conditions there hold. They cover a spike's pass too. (2026-12-28.)
+- A change to a file that waits for Erik, such as this repo's rules, a skill or a pin, has his yes with the freeze when the handoff gives it word for word. (2026-12-28.)
+- The squash commit of such a merge says that it merged on the look-over's verdict, and what was mended, so that the box's close can list it. (2026-12-28.)
+- A look-over's mend to texts doesn't send a pull request back to Erik. A mend to code, a spec or a contract does. (2026-12-28.)
+- A decision that is cheap to undo is taken on the recommendation and written down here. It counts as a ruling until Erik overturns it. (2026-12-28.)
+- The trial's box is the next one that opens. The rule holds from this merge on, so a spike's pass before that box is part of the trial, and it ends at that box's close unless Erik keeps it. (2026-12-28.)
+- The handoff template doesn't change, since its line on Erik's yes is about the freeze. (2026-12-28.)
