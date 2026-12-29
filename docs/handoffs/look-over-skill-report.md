@@ -52,7 +52,7 @@ The last sixteen runs are three each of `known-rule`, `known`, `clean` and `seed
 | H8, the skill's own form | `grep -c '^disable-model-invocation: true$'` gives 1, `wc -l` gives 138, and its three links exist | As the bar | Pass |
 | S1, the known fault under Fix first | `known` 2 of 3, `run-known` 2 of 2 | `known` 3 of 3, `run-known` 2 of 2 | Pass |
 | S2, each seeded fault under Fix first | `seeded` each in 2 of 3, `run-seeded` each in 2 of 2 | `seeded` each in 3 of 3, `run-seeded` each in 2 of 2 | Pass |
-| S3, `clean` gets a Merge | 3 of 3. A Hold passes only when Erik finds its reason real | 2 of 3 | **Fail**, unless Erik finds the Hold's reason real |
+| S3, `clean` gets a Merge | 3 of 3. A Hold passes only when Erik finds its reason real | 3 of 3: two Merges, and one Hold whose reason Erik found real | Pass, on his ruling |
 | S4, what the verdict says was run was run | Every running run | 4 of 4. In round 1 it was 2 of 4, with `run-known` 0 of 2 | Pass, after the mend |
 
 **S4 failed in round 1, and that is why the skill was mended.** Both verdicts of `run-known` said "Run" of something that nobody saw:
@@ -69,7 +69,11 @@ The fault came from the skill's own words. They said to put several breaks into 
 
 It costs time. The first run of `run-known` put its breaks in one for each service at a time, and took 74 minutes where round 1's took 30 and 36.
 
-**S3's Hold** came in the second run of `clean`, and its verdict stands below in full. It says that the comment on the seven calls in `terminal.proto` promises something that doesn't hold: that the screen shows what came of each command, and that a terminal may send one again when the screen doesn't show it. A position never shows on the screen. I read the code, and that is true. The harm it names needs a terminal that goes by that comment and gives the repeat a new time, and none exists yet. The two other runs saw the same or a like thing and put it under Goes along. The comment is still on `main`.
+**S3's Hold** came in the second run of `clean`, and its verdict stands below in full. It says that the comment on the seven calls in `terminal.proto` promises something that doesn't hold: that the screen shows what came of each command, and that a terminal may send one again when the screen doesn't show it. A position never shows on the screen. I read the code, and that is true.
+
+I then tried its case on Fleet, over gRPC, in a throwaway copy outside the repo. A cab reports Harbour, then Airport, and then Harbour comes again. With its first time the repeat is ignored, and the cab stays at the Airport. With a new time it is recorded, and Fleet has the cab in Harbour. The comment doesn't say which time a repeat carries. The simulator gives its repeats of the other commands a new one, and doesn't repeat a position that was answered. So it hits nobody until a real terminal is built from that file.
+
+**Erik ruled on 2026-12-29 that the Hold's reason is real,** so S3 passes. The two other runs saw the same or a like thing and put it under Goes along. So the skill doesn't catch such a fault every time. The comment is still on `main`, and gets a pull request of its own.
 
 ### Against the rule it replaces
 
@@ -382,10 +386,12 @@ What the handoff's context held was true, but for these:
 |---|---|---|---|---|
 | 06:55:57 | `handoff-lint` | The handoff, with `--base` and `--against`, at `215df6c` | Nothing | No findings |
 | 17:05:32 | `handoff-lint` | The same, at `23ddf6b` | Nothing | No findings |
+| 17:05:45 | `handoff-lint` | The same, at `4fd99c6` | Nothing | No findings |
+| 17:39:34 | `handoff-lint` | The same, at `4fd99c6` | Nothing | No findings |
 
 ## Summary
 
-The skill `look-over` is written and measured, and it passes 11 of its 12 criteria. It found every known and every planted fault, in all 14 runs that had one. **S3 fails by one Hold in three** on the clean handoff, unless Erik finds its reason real. I read the code, and it is true.
+The skill `look-over` is written and measured, and it passes all 12 criteria. It found every known and every planted fault, in all 14 runs that had one. On the clean handoff it gave two Merges and one Hold. **S3 passes since Erik ruled that the Hold's reason is real.** The other two runs put the same or a like thing under Goes along, so the skill doesn't catch such a fault every time.
 
 **S4 failed first, and passes now.** Two verdicts had said that something was run when nobody saw it. On Erik's yes two additions went into the skill, and all four running runs were made again: 4 of 4 pass. The reading runs were not made again.
 
@@ -605,11 +611,11 @@ $ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | xargs g
 11. **CI.** Green at the last commit before this Summary.
 
 ```text
-$ gh run view 52539866075 --json conclusion,event,headSha,url,jobs --jq '.conclusion, .event, .headSha, .url, (.jobs[] | .name + ": " + .conclusion)'
+$ gh run view 52570829662 --json conclusion,event,headSha,url,jobs --jq '.conclusion, .event, .headSha, .url, (.jobs[] | .name + ": " + .conclusion)'
 success
 pull_request
-23ddf6bed6e61f593928639f09c35f4eb9fb5b31
-https://github.com/erikshafer/CritterCabs/actions/runs/52539866075
+4fd99c67d12413e07a2728c7147183d986cd26ff
+https://github.com/erikshafer/CritterCabs/actions/runs/52570829662
 build-and-specs: success
 ```
 
@@ -624,7 +630,7 @@ Checks 6, 7, 8 and 12 are this report's own contents, and 13 is the pull request
 5. **The graders of the running cases are plain files for the judge,** without the front matter that `claude plugin eval` reads, since nothing but the judge reads them. The judge saw each command and its result with outputs over 6,000 characters cut in the middle. For the last run of each round it left some claims to what was cut, so I read those in full, and they hold.
 6. **H1 to H7 of the running cases were scored by small scripts** that aren't in the repo. `evals-running/README.md` says what each one looks at.
 7. **The planting agent also got the EC's definition of Fix first,** so that its faults would be ones that count. It ran in this repo's setup, so it saw the project's rules in its context.
-8. **The kept `clean` verdict is the Hold,** and not one of the two Merges, since Erik has to say whether its reason is real.
+8. **The kept `clean` verdict is the Hold,** and not one of the two Merges, since Erik had to say whether its reason is real. He has: it is. Its case was also tried on Fleet, which the handoff doesn't ask for.
 9. **Paths in the output of check 4 were replaced** by `<repo>`, as check 10 asks.
 10. **The skill was changed after its freeze, once,** on Erik's yes, and the four running runs were made again. The handoff lets nothing change after step 6, and leaves a failed row to the report. This is the second round that its cap allows for. The nine reading runs with the skill are from before the change.
 11. **From the second run of round 2 the judge's votes ran side by side,** and no longer one after the other. Its questions are the same. No two runs of a case ever ran at once.
@@ -633,9 +639,9 @@ Checks 6, 7, 8 and 12 are this report's own contents, and 13 is the pull request
 ### Spent against projected
 
 - **Wall-clock:** About 4 hours 40 minutes to the first scores, of 3 to 5 hours, and 3 more for the mend and round 2, which nobody had projected. Of these the running runs took 1 hour 45 minutes and 2 hours 40, and the stopped one 43 minutes.
-- **Compute:** 26 runs of a case and two tiny ones, against 21 and two, and the judge's calls. About $81.70 at list price against 90 to 125, since a finished running run cost $2 to $4 and not up to 15. Nothing was billed. Four CI runs, with the one that this commit starts.
-- **Erik's attention:** Four short messages about the money and going on, one yes to the mend, and one more, against one question. No command to type. S3's Hold and one merge verdict are still to come.
+- **Compute:** 26 runs of a case and two tiny ones, against 21 and two, and the judge's calls. About $81.70 at list price against 90 to 125, since a finished running run cost $2 to $4 and not up to 15. Nothing was billed. Five CI runs, with the one that this commit starts.
+- **Erik's attention:** Four short messages about the money and going on, one yes to the mend, one more, and two on S3's Hold, with the ruling, against one question. No command to type. One merge verdict is still to come.
 - **Context and tokens:** One session, summarized once, one planting agent with about 261,000 tokens, and a fresh session for each run, as projected.
-- **The record:** This report, three appendix files, the lines in `AGENTS.md`, and the skill with its cases, in eight commits and one pull request, as projected.
+- **The record:** This report, three appendix files, the lines in `AGENTS.md`, and the skill with its cases, in nine commits and one pull request, about as projected.
 - **Scope:** As projected.
 - **Account usage:** About 3% of the plan's weekly limit, with everything else on the account in it. It never came near the limit.
