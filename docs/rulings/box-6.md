@@ -76,13 +76,16 @@ Ruled by Erik on 2026-12-28, on three questions put to him in a thread:
 - A handoff's freeze waits for him as before, until the look-over has a skill, a verdict that is kept and an EC. (2026-12-28; the option Claude recommended.)
 - The new rule is a trial for one box, judged at that box's close. (2026-12-28; the option Claude recommended.)
 
+Ruled on a card on 2026-12-28:
+
+- A look-over's mend to texts doesn't send a pass's pull request back to Erik. A mend to code, a spec or a contract does. The other choices were any mend, and none. (2026-12-28; the option Claude recommended.)
+
 Proposed in the pull request that changes the rules, and ruled by its merge:
 
 - What waits for Erik, what he is told at once and what goes on without him are three lists in `AGENTS.md`, under "Who says yes". (2026-12-28.)
 - A pass's pull request merges on the look-over's verdict alone when the five conditions there hold. They cover a spike's pass too. (2026-12-28.)
 - A change to a file that waits for Erik, such as this repo's rules, a skill or a pin, has his yes with the freeze when the handoff gives it word for word. (2026-12-28.)
 - The squash commit of such a merge says that it merged on the look-over's verdict, and what was mended, so that the box's close can list it. (2026-12-28.)
-- A look-over's mend to texts doesn't send a pull request back to Erik. A mend to code, a spec or a contract does. (2026-12-28.)
 - A decision that is cheap to undo is taken on the recommendation and written down here. It counts as a ruling until Erik overturns it. (2026-12-28.)
 - The trial's box is the next one that opens. The rule holds from this merge on, so a spike's pass before that box is part of the trial, and it ends at that box's close unless Erik keeps it. (2026-12-28.)
 - The handoff template doesn't change, since its line on Erik's yes is about the freeze. (2026-12-28.)
