@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: known
+description: The handoff of box 3's pass 2 before its mend, with the skill
+# files/ is not in git. evals/README.md says how to fill it: from 2ce8c84, on top of 2bdc7e0
+context:
+  add_dirs: [files]
