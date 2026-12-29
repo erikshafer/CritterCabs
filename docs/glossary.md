@@ -100,7 +100,7 @@
 - **Leader.** The one node that decides which node owns each slot. Another takes over when it stops.
 - **Lease.** A time limit on a claim, after which another call may take the work over.
 - **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
-- **Look-over.** The coordinator's check of a finished pass against its handoff's "Done when". It reruns the commands the handoff names, and ends in merge or hold.
+- **Look-over.** The check of a handoff before its freeze, or of a finished pass before its merge, by a thread that had no part in the work. It follows the skill `look-over`, carries the work out as written, reruns the checks under "Done when", and ends in Merge or Hold. Any other pull request is looked over without the skill, and leaves no kept verdict.
 - **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict. It merges on that verdict alone where the conditions in `AGENTS.md`, under "Who says yes", hold, and on Erik's yes that names the pull request everywhere else.
 - **Mailbox.** The queue in memory where an actor's messages wait, so that they are handled one at a time and in order.
 - **Marten.** The Critter Stack's event store and document database, on PostgreSQL.
@@ -120,6 +120,7 @@
 - **Outbox.** Wolverine's store of outgoing messages, saved in the same transaction as the handler's work, so that neither is kept without the other.
 - **Pass.** One implementing thread's work on one handoff.
 - **Patch.** A change to files that already exist, given in a handoff as the lines that go and the lines that come in, which `git apply` places.
+- **Pause.** A stretch in which no work went on, and none stood still for a card. Its counterpart is a wait.
 - **Pending spec.** A spec in the Declared stage: an acceptance spec whose body holds its Given, When and Then as comments, and throws until its slice is built.
 - **Pick-up.** The customer getting into the cab, as the driver or the office reports it. The ride begins with it.
 - **Pin.** An exact version, written in one place.
@@ -188,5 +189,6 @@
 - **Unary call.** A gRPC call with one request and one reply, and no stream.
 - **Unique index.** A rule in the database that no two rows have the same value, such as a cab's number.
 - **Verified.** The part of a report's summary that gives each check its handoff names, as the command and its output.
+- **Wait.** The time from when a card was put to when it was answered, if some work stood still for it. Spike 9 had no times of cards, so there it is the time a pull request was open, or from a freeze to the pass's first commit.
 - **Wolverine.** The Critter Stack's framework for handling commands and messages, WolverineFx on NuGet.
 - **Zone.** A named part of the city: Harbour, Old Town, Station or Airport.
