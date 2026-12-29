@@ -1,6 +1,6 @@
 # look-over: its EC
 
-*The EC for the skill `look-over`, owned by Erik. An EC changes only on his ruling. The reading cases are in `.claude/skills/look-over/evals/`, and `claude plugin eval` runs them. The running cases are in `.claude/skills/look-over/evals-running/`, and `claude -p` runs them.*
+*The EC for the skill `look-over`, owned by Erik. An EC changes only on his ruling. The scores are in the first pass's report, `docs/handoffs/look-over-skill-report.md`, and in `docs/skills/look-over/scores.md` since then. The reading cases are in `.claude/skills/look-over/evals/`, and `claude plugin eval` runs them. The running cases are in `.claude/skills/look-over/evals-running/`, and `claude -p` runs them.*
 
 **What the skill is for.** It looks a handoff over before its freeze, or a pass before its merge, in a thread that had no part in the work. It carries the work out as written, tries what the trial didn't, and keeps its verdict in the repo, also when it found nothing.
 
