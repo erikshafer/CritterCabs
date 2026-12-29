@@ -4,7 +4,7 @@
 
 ## Box
 
-Box 7: two sessions at most, none spent. **Its goal: the company goes on when a copy of Fleet hangs.** Its exit: a run of the simulator for 10 minutes, in which the copy that hands out the cabs stands still for 25 seconds. No call goes unanswered, its cabs are back within 15 seconds, and every ride ends. A short version of that is a test. The trial of "Who says yes" in `AGENTS.md` runs in this box.
+Box 7: two sessions at most, one spent. **Its goal: the company goes on when a copy of Fleet hangs.** Its exit: a run of the simulator for 10 minutes, in which the copy that hands out the cabs stands still for 25 seconds. No call goes unanswered, its cabs are back within 15 seconds, and every ride ends. A short version of that is a test. The trial of "Who says yes" in `AGENTS.md` runs in this box.
 
 Box 6 closed on 2026-12-28 with its deliverable met and two of its three sessions spent: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard, and what a driver does can come in over gRPC too. The third session was spare, and the expert's review found nothing that needs it.
 
@@ -20,7 +20,7 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 ## Plan: box 7's good states
 
-1. The calls: no question from Dispatch goes without an answer while a copy hangs.
+1. The calls: no question from Dispatch goes without an answer while a copy hangs. Met on 2026-12-29.
 2. The leader: the cabs of a copy that hangs take messages again within 15 seconds, also when it is the one that hands out the cabs. How is ruled when this session starts, by a mend in Wolverine or by a workaround in Fleet.
 
 There is no spare session, and the work can stop after the first. The run of 10 minutes comes at the box's close, with an expert review and a retrospective.
@@ -61,6 +61,7 @@ The look-over is a skill since 2026-12-29, built outside any box, and [its repor
 | 5 | 1 | 2026-12-27 | The live screen: Fleet pushes the driver's screen to the terminal over an open gRPC stream, also after a copy of Fleet dies, with four more specs green in See the terminal: good state 1 |
 | 6 | 1 | 2026-12-27 | The simulator: 20 drivers and 25 customers run the company by themselves, started from the dashboard, and a test kills a copy of Fleet meanwhile: good state 1 |
 | 6 | 2 | 2026-12-28 | The drivers over gRPC alone: each of a driver's seven commands has a call beside its endpoint, with the same check, and the simulator's drivers use them: good state 2 |
+| 7 | 1 | 2026-12-29 | The calls: a call from Dispatch that has no answer after a second goes out again over a new connection, and so leaves a copy of Fleet that hangs: good state 1 |
 
 ## Slice stages
 

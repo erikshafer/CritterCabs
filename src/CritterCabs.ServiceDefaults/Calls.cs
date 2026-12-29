@@ -23,16 +23,17 @@ public static class Calls
     /// A client of the other service. Its address is read here and not with the first call, or this service would start without
     /// one and lose each message for the other to the dead letters.
     /// </summary>
-    public static void AddCallsTo<TClient>(this IHostApplicationBuilder builder, string service) where TClient : ClientBase
+    /// <param name="inCopies">Whether the other service runs in several copies. Then a call leaves one that hangs</param>
+    public static void AddCallsTo<TClient>(this IHostApplicationBuilder builder, string service, bool inCopies = false) where TClient : ClientBase
     {
         var address = new Uri(builder.Configuration[$"Services:{service}"]
                               ?? throw new InvalidOperationException($"{service}'s address is missing. It is the setting Services:{service}"));
 
         // With the handler that Grpc.Net.Client takes by itself, two first calls at the same instant can leave this service with a
-        // client that never connects, until it starts again (grpc/grpc-dotnet issue 2777). An HttpClientHandler has nothing that the
-        // two could share
+        // client that never connects, until it starts again (grpc/grpc-dotnet issue 2777). Neither of these two has anything that
+        // both calls would change
         builder.Services.AddWolverineGrpcClient<TClient>(client => client.Address = address)
-            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler());
+            .HttpClientBuilder!.ConfigurePrimaryHttpMessageHandler(() => inCopies ? new AsksAgain() : new HttpClientHandler());
 
         // WolverineFx.Grpc 7.4.2 makes a .proto client's interceptor once, so every call would carry the correlation id of the
         // first. This one is made for each handler. It goes once Wolverine does that itself (spikes/06-proto-contracts/FINDINGS.md)

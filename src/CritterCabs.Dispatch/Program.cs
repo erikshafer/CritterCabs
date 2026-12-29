@@ -63,10 +63,10 @@ builder.Host.UseWolverine(opts =>
 
 builder.Services.AddWolverineHttp();
 
-// Dispatch and Fleet call each other by gRPC
+// Dispatch and Fleet call each other by gRPC. Fleet runs in two copies, and one can hang
 builder.Services.AddGrpc();
 builder.Services.AddWolverineGrpc();
-builder.AddCallsTo<FleetCalls.FleetCallsClient>("Fleet");
+builder.AddCallsTo<FleetCalls.FleetCallsClient>("Fleet", inCopies: true);
 
 // A command that leaves a field out is refused, and not read as an empty id
 builder.Services.ConfigureSystemTextJsonForWolverineOrMinimalApi(json => json.SerializerOptions.RespectRequiredConstructorParameters = true);
