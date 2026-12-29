@@ -169,6 +169,7 @@
 - **Stage.** How far one slice has got: Modelled, Declared, Handed off or Green.
 - **Step.** One Given, When or Then line of a Bobcat spec, which Bobcat renders as a sentence of the specification.
 - **Stop.** A result that halts a pass: it finishes its report and opens its pull request instead of working around it.
+- **Taken on the recommendation.** Said of a decision that is cheap to undo, for which a thread took the option it recommends without asking Erik. Its entry under `docs/rulings/` says so. He sees it at the box's close, and can overturn it.
 - **Telemetry.** What a watched service sends to CritterWatch about itself: its nodes, its messages and its health.
 - **Template.** The form that every handoff follows, `docs/handoffs/template.md`.
 - **Terminal.** The device in a cab that sends its messages. It has an id of its own and is installed in one cab.
@@ -176,7 +177,6 @@
 - **Testcontainers.** The library that starts PostgreSQL in Docker for a spec run, and removes it when the run ends.
 - **Trace.** The record of all the work that one request causes, across services, with how long each part took. The dashboard shows it. It is OpenTelemetry's, the common standard for this.
 - **Trace id.** The value that ties together the work of one trace.
-- **Taken on the recommendation.** Said of a decision that is cheap to undo, for which a thread took the option it recommends without asking Erik. Its entry under `docs/rulings/` says so. He sees it at the box's close, and can overturn it.
 - **Tracked session.** Wolverine's testing tool that runs an act and waits until every message it caused has been handled, recording what happened.
 - **Transcript.** The record of all that a run did and said.
 - **Triage.** One row per skill, saying what it is for and Erik's verdict on it, written before any EC. The rows are in `docs/skills/triage.md`.
