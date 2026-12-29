@@ -12,7 +12,7 @@ This file holds only what is always true. Everything else is under `docs/`. Read
 
 ## Who says yes
 
-**On trial for one box, the next one that opens.** The trial starts with the merge that adds this section, so a spike's pass before that box is in it too. It ends at that box's close, unless Erik keeps the rule there. What the close counts is in `docs/open-items.md`.
+**On trial for one box, box 7.** The trial started with the merge that added this section, so a spike's pass before that box is in it too. It ends at that box's close, unless Erik keeps the rule there. What the close counts, and who notes it, is in `docs/who-says-yes-trial.md`.
 
 **Waits for Erik:**
 
@@ -54,6 +54,7 @@ The squash commit's message then says that it merged on the look-over's verdict,
 | `docs/charter.md` | Why, scope and exit |
 | `docs/event-model/` | The board file of each chapter, and the link to the canvas |
 | `docs/rulings/` | Every ruling, one entry each, one file for each box |
+| `docs/who-says-yes-trial.md` | What the trial of "Who says yes" is judged by: each card's times, and what Erik's own read of a handoff found |
 | `docs/cut-list.md` | Parked items and their triggers |
 | `docs/glossary.md` | Every term a rule, a handoff or a skill uses |
 | `docs/tooling-triggers.md` | Tools not yet built or adopted, each with its trigger |
@@ -73,6 +74,7 @@ The squash commit's message then says that it merged on the look-over's verdict,
 ## Decisions
 
 - Every decision that waits for Erik goes to him as a card: one question, two to four options, the recommended one first, each defended against each alternative, plus "something else".
+- During the trial, when each card was put and answered is noted in `docs/who-says-yes-trial.md`. The card for a freeze then has two ways to say yes, so that the trial can count them apart: he read the handoff himself, or he goes by the look-over's verdict.
 - Before any non-trivial step, name its cost and a cheaper alternative.
 - Never attribute a verdict to Erik that he did not state.
 - A term used in a rule, a handoff or a skill is defined in `docs/glossary.md`, or it is not used.

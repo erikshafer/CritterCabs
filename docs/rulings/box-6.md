@@ -112,3 +112,18 @@ Proposed in the handoff, and ruled by its freeze:
 - The pass and a second one, if the scores call for it, may spend 130 dollars at list price together. (The look-over's skill, 2026-12-28.)
 - The pass's own pull request waits for Erik, who reads the scores first. The new lines in `AGENTS.md` hold from its merge on. (The look-over's skill, 2026-12-28.)
 - That a handoff's freeze may merge on a look-over's verdict stays a ruling of its own, after the scores. (The look-over's skill, 2026-12-28.)
+
+## What the trial is judged by
+
+After box 6, a moment before box 7 opened. Another agent of Erik's, which observes the process, had made five proposals, and he ruled on them on one card on 2026-12-29. The other choices were all but the tests, and only the state page:
+
+- Each card has it noted when it was put and when it was answered, so that the trial's retrospective can tell a wait from a pause. (2026-12-29; the option Claude recommended.)
+- Before stage 2 is put to him, the reading cases of the skill `look-over` are run again on its words as merged. The case `clean` becomes one with a known fault, the one in `terminal.proto`, and a case that is truly clean comes in. (2026-12-29; the option Claude recommended.)
+- In the trial's box it is noted at each freeze whether Erik's own read found something that the kept verdict had not. The close counts them. (2026-12-29; the option Claude recommended.)
+- Stage 2, a handoff's freeze without Erik's yes, comes to him as a card at that close, with those counts, and not before. (2026-12-29; the option Claude recommended.)
+- `docs/state.md` says that the look-over is a skill, and no longer that it becomes one. (2026-12-29; the option Claude recommended.)
+
+Proposed in the pull request that puts them in place, and ruled by its merge:
+
+- The notes are kept in one file, `docs/who-says-yes-trial.md`, with a row for each card and one for each freeze. The next pull request that is not a pass's adds the rows, from the threads' own record. (2026-12-29.)
+- The card for a freeze has two ways to say yes: Erik read the handoff himself, or he goes by the verdict. Otherwise a freeze that he didn't read would count as one in which the verdict missed nothing. (2026-12-29.)
