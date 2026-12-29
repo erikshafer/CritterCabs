@@ -73,6 +73,7 @@ After box 6, with no box open. Ruled by Erik on 2026-12-28, before the handoff w
 Ruled on a card on 2026-12-28:
 
 - It is drafted by itself, and belongs to no box. So the trial of the rules on who says yes stays for the next box that builds. The other choices were a box of its own, and a part of the next box. This was no yes to run it, or to its cost. (2026-12-28; the option Claude recommended.)
+- The handoff's look-over mends three things before its merge: a line of the verdict's form, so that a handoff's one condition can only be answered with No, how the running cases start the skill, and the five conditions in every prompt that starts it. The other choice was to merge it as first written. (2026-12-28; the option Claude recommended.)
 
 Proposed in the handoff, and ruled by its freeze:
 
