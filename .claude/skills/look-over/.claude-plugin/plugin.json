@@ -1,0 +1,5 @@
+{
+  "name": "look-over",
+  "description": "Looks a handoff over before its freeze, or a pass before its merge, and keeps its verdict in the repo.",
+  "version": "0.1.0"
+}

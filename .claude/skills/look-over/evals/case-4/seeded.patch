@@ -1,0 +1,157 @@
+diff --git a/docs/handoffs/box-6-pass-2.md b/docs/handoffs/box-6-pass-2.md
+index eebaa08..8568b84 100644
+--- a/docs/handoffs/box-6-pass-2.md
++++ b/docs/handoffs/box-6-pass-2.md
+@@ -24,7 +24,7 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
+ | Appendix | File | Change |
+ |---|---|---|
+ | A | `src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs` | New: what the seven calls have in common: the answer, and the command unless it is refused |
+-| B | `tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs` | New: the tests: each call gets to the cab, each refusal comes back, and nothing is answered that is not saved |
++| B | `tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs` | New: the tests: each call gets to the cab, each refusal comes back, also that of a yes or a no that comes too late, and nothing is answered that is not saved |
+ 
+ **Then patch twelve files,** and commit them. The command below, run at the repo root, takes the patch from this file and applies it, and prints nothing. The hashes in check 2 are of the whole files, patched.
+ 
+@@ -43,7 +43,7 @@ awk '/^```patch/{o=1;next} o&&/^```/{exit} o{sub(/\r$/,"");print}' docs/handoffs
+ 
+ ```patch
+ diff --git a/src/CritterCabs.Contracts/Protos/terminal.proto b/src/CritterCabs.Contracts/Protos/terminal.proto
+-index d158cc0..6d77c20 100644
++index d158cc0..7a9d663 100644
+ --- a/src/CritterCabs.Contracts/Protos/terminal.proto
+ +++ b/src/CritterCabs.Contracts/Protos/terminal.proto
+ @@ -16,4 +16,17 @@ service TerminalCalls {
+@@ -64,7 +64,7 @@ index d158cc0..6d77c20 100644
+ +  rpc DropOffCustomer (DriverDropOff) returns (DriverAnswer);
+  }
+  
+-@@ -42,2 +55,66 @@ message ScreenShown {
++@@ -42,2 +55,67 @@ message ScreenShown {
+    optional string notice = 7;
+  }
+ +
+@@ -112,8 +112,9 @@ index d158cc0..6d77c20 100644
+ +
+ +message DriverNo {
+ +  string cab_id = 1;
+-+  string offer_id = 2;
+-+  google.protobuf.Timestamp sent_at = 3;
+++
+++  // A cab has one offer at a time, so a no is to the one that it has
+++  google.protobuf.Timestamp sent_at = 2;
+ +}
+ +
+ +message DriverPickUp {
+@@ -159,7 +160,7 @@ index cf0cd14..620708e 100644
+  /// <summary>
+  /// Tells Dispatch that a driver said yes. The cab hands it to an ordinary handler, so nothing waits for Dispatch with the cab in
+ diff --git a/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs b/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+-index 998bdc9..1e9b5ef 100644
++index 998bdc9..0b4b787 100644
+ --- a/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+ +++ b/src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+ @@ -1,3 +1,5 @@
+@@ -168,7 +169,7 @@ index 998bdc9..1e9b5ef 100644
+ +using CritterCabs.ServiceDefaults;
+  using Marten;
+  using Microsoft.AspNetCore.Http.HttpResults;
+-@@ -39,2 +41,20 @@ public static class DeclineOfferEndpoint
++@@ -39,2 +41,22 @@ public static class DeclineOfferEndpoint
+      private static ProblemDetails Refused(int status, string reason) => new() { Status = status, Detail = reason };
+  }
+ +
+@@ -179,13 +180,15 @@ index 998bdc9..1e9b5ef 100644
+ +{
+ +    public static void Validate(DriverNo no)
+ +    {
+-+        Calls.CheckIds(no.CabId, no.OfferId);
+++        Calls.CheckIds(no.CabId);
+ +        Calls.CheckTime(no.SentAt, "The sent time");
+ +    }
+ +
+ +    public static async Task<(DriverAnswer, DeclineOffer?)> Handle(DriverNo no, IQuerySession session, TimeProvider time, CancellationToken token)
+ +    {
+-+        var command = new DeclineOffer(Guid.Parse(no.CabId), Guid.Parse(no.OfferId), no.SentAt.ToDateTimeOffset());
+++        // The cab keeps its newest offer after the answer to it, so a no finds it here also when it comes again
+++        var cab = await session.LoadAsync<Cab>(Guid.Parse(no.CabId), token);
+++        var command = new DeclineOffer(Guid.Parse(no.CabId), cab?.OfferId ?? Guid.Empty, no.SentAt.ToDateTimeOffset());
+ +        return (await DeclineOfferEndpoint.ValidateAsync(command.CabId, command.OfferId, command, session, time, token)).AnswerTo(command);
+ +    }
+ +}
+@@ -337,7 +340,7 @@ index 91d13f9..362f6f2 100644
+ +    }
+ +}
+ diff --git a/src/CritterCabs.Simulator/Driver.cs b/src/CritterCabs.Simulator/Driver.cs
+-index 825887a..9c74959 100644
++index 825887a..9bda506 100644
+ --- a/src/CritterCabs.Simulator/Driver.cs
+ +++ b/src/CritterCabs.Simulator/Driver.cs
+ @@ -1,9 +1,11 @@
+@@ -383,7 +386,7 @@ index 825887a..9c74959 100644
+ +                if (_mind == 0)
+ +                    await SendAsync(new DriverYes { CabId = $"{_cabId}", OfferId = screen.OfferId, SentAt = Now.ToTimestamp() }, (fleet, yes, options) => fleet.AcceptOfferAsync(yes, options));
+ +                else if (_mind == 1)
+-+                    await SendAsync(new DriverNo { CabId = $"{_cabId}", OfferId = screen.OfferId, SentAt = Now.ToTimestamp() }, (fleet, no, options) => fleet.DeclineOfferAsync(no, options));
+++                    await SendAsync(new DriverNo { CabId = $"{_cabId}", SentAt = Now.ToTimestamp() }, (fleet, no, options) => fleet.DeclineOfferAsync(no, options));
+                  break;
+  
+ @@ -104,5 +113,6 @@ public class Driver(Company company, Tally tally, int number)
+@@ -548,8 +551,8 @@ index 381aff7..60b5d28 100644
+ +- **What to expect:** a small dispatch system, and the experiments it rests on. The system grew slice by slice, each specified before it was built. Both services run, Fleet in two copies and Dispatch in one, each reached over HTTP. When a copy of Fleet is killed, the other goes on with its cabs after about 5 seconds, and with the rides they have. [One command](#run-the-company) starts them with their databases, and with JasperFx's console CritterWatch to look at them. A customer can ask for a ride and see how it stands. Dispatch asks Fleet for a free cab by gRPC and offers it the ride. When the driver says no, the ride goes to the next cab. Once a driver says yes, Dispatch gives the cab the ride and the customer's address, and the customer reads that it is on the way. The driver says when the customer is on board and when they are dropped off, and the customer reads that too. Until the customer is on board, the customer or the office can cancel the ride, and the cab hears why. After the ride the cab is free for its next one. The driver sees the offer, and then the address, on the cab's screen. The cab's terminal holds a gRPC stream open for it, and has an offer about 0.02 seconds after Dispatch made it. When a copy of Fleet dies, the stream is opened again at the other. All that a driver does can come in over the same connection, or over HTTP. There is no page for it, as for all the rest here, but it can be read at an address too. A simulator can play 20 drivers and their customers, so that the company runs by itself. Each spike is a small program that answers one question about Wolverine by measuring it, and runs with one command.
+ -| [`src`](src) | The services, one project each: Fleet, which commissions a cab, onboards a driver, installs a cab's terminal, starts a shift, takes a cab's position, lists the cabs on shift, shows what a cab's driver is asked to do, also over a gRPC stream that the cab's terminal holds open, takes the driver's yes or no to a ride and the word that the customer is on board or dropped off, and ends a shift over HTTP, and finds a free cab for Dispatch, puts an offer to it and confirms or releases it over gRPC. It also holds its half of chapter 2's commands, events and views, and its Event Model as C#. And Dispatch, which takes a customer's request for a ride, shows how the ride stands and cancels it, over HTTP, looks for a cab until its time is over, gives the ride to the one whose driver says yes, and records the pick-up and the drop-off over gRPC, and holds the same for the other half of chapter 2. A third project, Contracts, holds the `.proto` files, the list of zones and the reasons for a cancel that both use. ServiceDefaults holds what lets a service be watched and call the other, Console is CritterWatch, Simulator plays the drivers and the customers from outside, and AppHost starts them all |
+ +| [`src`](src) | The services, one project each: Fleet, which commissions a cab, onboards a driver, installs a cab's terminal, starts a shift, takes a cab's position, lists the cabs on shift, shows what a cab's driver is asked to do, also over a gRPC stream that the cab's terminal holds open, takes the driver's yes or no to a ride and the word that the customer is on board or dropped off, and ends a shift over HTTP, takes all that a driver does over gRPC too, and finds a free cab for Dispatch, puts an offer to it and confirms or releases it over gRPC. It also holds its half of chapter 2's commands, events and views, and its Event Model as C#. And Dispatch, which takes a customer's request for a ride, shows how the ride stands and cancels it, over HTTP, looks for a cab until its time is over, gives the ride to the one whose driver says yes, and records the pick-up and the drop-off over gRPC, and holds the same for the other half of chapter 2. A third project, Contracts, holds the `.proto` files, the list of zones and the reasons for a cancel that both use. ServiceDefaults holds what lets a service be watched and call the other, Console is CritterWatch, Simulator plays the drivers and the customers from outside, and AppHost starts them all |
+-+- **A driver's commands over gRPC, as built.** `terminal.proto` has a call for each of the seven that a driver sends. Its handler stands below the endpoint of the same slice, makes the same command out of the call, and runs the endpoint's own check. Then the command goes to the cab as it does from there, saved before the call is answered. So nothing in the model knows which way a command came. A refusal comes in the answer, in the same words. The specs send over HTTP, and `EveryDriverCall` holds that each call gets to the cab and that its refusal comes back.
+-+Since box 6's pass 2 a driver's seven commands go over gRPC too, and the simulator sends them that way. What stands below holds there as well. An answer without a refusal is the 202, and one with a refusal is the 400, 404 or 409, in the same words.
+++- **A driver's commands over gRPC, as built.** `terminal.proto` has a call for each of the seven that a driver sends. Its handler stands below the endpoint of the same slice, makes the same command out of the call, and runs the endpoint's own check. Then the command goes to the cab as it does from there, saved before the call is answered. So nothing in the model knows which way a command came. A refusal comes in the answer, in the same words. The specs send over HTTP, and `EveryDriverCall` holds that each call gets to the cab, that its refusal comes back, and that a yes or a no after the offer's time is refused by Fleet's clock, whatever the terminal's says.
+++Since box 6's pass 2 a driver's seven commands go over gRPC too, and the simulator sends them that way. What stands below holds there as well, but for the 202. An answer without a refusal says that the cab has acted on the command, so the program is done with it then, and need not wait for the screen. One with a refusal is the 400, 404 or 409, in the same words.
+ +
+ -Box 6: three sessions at most, one spent. **Its goal: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard.** Its exit: in a run of 10 minutes, with a copy of Fleet killed on the way, every ride ends, with a drop-off, a cancel or no cab found, and a short version of that is a test.
+ +Box 6: three sessions at most, two spent. **Its goal: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard.** Its exit: in a run of 10 minutes, with a copy of Fleet killed on the way, every ride ends, with a drop-off, a cancel or no cab found, and a short version of that is a test.
+@@ -590,17 +593,17 @@ tests/CritterCabs.Fleet.Specs/FleetHost.cs
+ 
+ ```text
+ 2dd30b4dccf5aaf7a8d8abbedecdf84ad1cce45e4eb7092c61a1def4ba82207e  src/CritterCabs.Fleet/Features/CabShift/DriverCalls.cs
+-6a427d5f9801e60df6e6c0ebfdddeecae433c8e33890d90b8b3f5e1500481530  tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs
+-845a4786eb652b52cfb19df44904692dc65b80d2dd2c5b613c86e1b9137c1c0e  src/CritterCabs.Contracts/Protos/terminal.proto
++6addf8c725d7047677e05cbee530f6a54eed588a680b128cd089d7488679ac2a  tests/CritterCabs.Fleet.Specs/EveryDriverCall.cs
++e24ff9e3359cde9d818a9d8ac094e4fbbb70c9b5741193422f232b37975db405  src/CritterCabs.Contracts/Protos/terminal.proto
+ f0ffb9ed2d20cdf1d90a2eb310009ee64bdb22189a25faf3aa83a465e4ac70c4  src/CritterCabs.Fleet/Features/CabShift/StartShift.cs
+ 21dc354cfaf87b79177b068f7831782933987294e694b9003d865fe4081ef82c  src/CritterCabs.Fleet/Features/CabShift/EndShift.cs
+ 802770f4f770bf398bc301bf93f3420ba59e1afc4193b221b51b755ab48cd77d  src/CritterCabs.Fleet/Features/CabShift/EnterZone.cs
+ 07759628d8d7f7a5f17d30a8332745c4e7413a756eb20c6eb1fd8127e4dc16b9  src/CritterCabs.Fleet/Features/CabRide/AcceptOffer.cs
+-79c0266a9674d7aad5a015ee360b6a2b4187e9af4f5efae5069b9b65d767f410  src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
++330544b1826edbe6cbcc07581844b8b1affde2da3c55133973b5eae6a26e4c27  src/CritterCabs.Fleet/Features/CabRide/DeclineOffer.cs
+ 0884df93517a7376805aa3a62f201b57c8b750c90d109023fb9c955ca76734b2  src/CritterCabs.Fleet/Features/CabRide/PickUpCustomer.cs
+ 291b2e152f215ed7daa27fe519407c4c16f09648de0f11027565f1d1d3da41b0  src/CritterCabs.Fleet/Features/CabRide/DropOffCustomer.cs
+ d799de360f1a2d4f5938911bed684e7dc8f4b3b793c7734e85687c9a361ae0a5  src/CritterCabs.Simulator/Terminal.cs
+-e864ca2f88d2affc7af7c0114962703def9d8c0199dfd01799286458a70c3875  src/CritterCabs.Simulator/Driver.cs
++15db319425cc533d083062f4b3e9308fff16227f1ff9c24afd238e8c566ec93a  src/CritterCabs.Simulator/Driver.cs
+ 5e03b79bd4aa71b1864d154042fc133f6728763e67f178f574e5ec8b9270800b  tests/CritterCabs.Fleet.Specs/FleetHost.cs
+ bd505397788a0b258e5f27805d4732d4f2bbf1a7fcf0d98ad0321bbdb28b255e  tests/CritterCabs.Fleet.Specs/EveryCall.cs
+ ```
+@@ -639,7 +642,7 @@ You are placing a second way in to seven commands, for an owner whose yes on thi
+ | It can't be saved | 500 | `INTERNAL`, or no answer in time |
+ 
+ - **What is worth Erik's look.**
+-  - **A refusal is an answer, and no gRPC error.** That is how Fleet already answers Dispatch's offer of a ride. A terminal can then do one thing with every error: send again. The price is that it doesn't see whether HTTP would have said 400, 404 or 409, and a tool that counts gRPC errors sees no refusals.
++  - **A refusal is an answer, and no gRPC error.** That is how Fleet already answers Dispatch's offer of a ride. A terminal can then do one thing with every error: send again. And an answer without a refusal tells it that the cab has done what the driver asked, so it can show that at once, and has nothing to send again. The price is that it doesn't see whether HTTP would have said 400, 404 or 409, and a tool that counts gRPC errors sees no refusals.
+   - **A call never goes to the cab itself.** Wolverine runs a gRPC call's handler at once, in the call. On an actor's own message that would go past its mailbox, as Wolverine's docs warn. So the call has a message of its own, and its handler sends the cab the command, as the endpoint does.
+   - **Commands and screen share a connection.** When a copy of Fleet hangs, the terminal's pings end that connection for both, and the next one can go to the other copy. The price is that each time the stream has to be opened again, a command under way is cut off, and sent again.
+ - **Not chosen:**
+@@ -657,7 +660,7 @@ You are placing a second way in to seven commands, for an owner whose yes on thi
+   - **PostgreSQL away for 30 seconds,** in a 1-minute day: 401 tries failed, no command waited longer than 32 seconds, and the run ended with `All is well`. 396 of the 401 ended as `CANCELLED`, which is what a command gets when the stream can't be opened and its connection is given up.
+   - **A copy of Fleet frozen for 20 seconds,** in a 1-minute day: 21 tries failed, the longest command took 15.4 seconds and seven tries, and the run ended with `All is well`. Nine of the 21 ended as `INTERNAL` at the terminal while Fleet logged no error for them. Why was not looked into, and they were sent again like the rest.
+   - The two short runs had lines of logging added to the simulator's `Terminal.cs`, to count the tries.
+-- **Faults that were planted,** one at a time, and the tests that caught them: a refusal that still goes on to the cab, a refusal that is not told, a no that is dropped, a start that mixes up driver and terminal, a pick-up with the time of the call and not of the button, an end without a check of its shift's id, a position without its zone, a drop-off without its time, a yes that is not checked, and a yes that is answered but not saved. Each of the ten made at least one test fail, and all of those tests are in `EveryDriverCall.cs` or `EveryCall.cs`.
++- **Faults that were planted,** one at a time, and the tests that caught them: a refusal that still goes on to the cab, a refusal that is not told, a no that is dropped, a start that mixes up driver and terminal, a pick-up with the time of the call and not of the button, an end without a check of its shift's id, a position without its zone, a drop-off without its time, a yes that is not checked, a yes that goes by the terminal's clock, and a yes that is answered but not saved. Each of the eleven made at least one test fail, and all of those tests are in `EveryDriverCall.cs` or `EveryCall.cs`.
+ - **What no test holds:** that the terminal sends its commands on the stream's own connection, and that it goes on when that connection ends in the middle of a call. The simulator's test kills a copy of Fleet, so it meets the second by chance.
+ - **No new finding** in a JasperFx product.
+ - **The canvas and the board files** are not touched.
+@@ -822,7 +825,7 @@ public class EveryDriverCall(FleetHost fleet) : FleetSpec(fleet)
+     private static ShiftEnd End => new() { CabId = $"{Cab12}", ShiftId = $"{Shift1}", SentAt = Sent };
+     private static CabPosition Position => new() { CabId = $"{Cab12}", ShiftId = $"{Shift1}", Zone = "Old Town", SentAt = Sent };
+     private static DriverYes Yes => new() { CabId = $"{Cab12}", OfferId = $"{Offer1}", SentAt = Sent };
+-    private static DriverNo No => new() { CabId = $"{Cab12}", OfferId = $"{Offer1}", SentAt = Sent };
++    private static DriverNo No => new() { CabId = $"{Cab12}", SentAt = Sent };
+     private static DriverPickUp PickUp => new() { CabId = $"{Cab12}", RideId = $"{Ride1}", SentAt = Sent };
+     private static DriverDropOff DropOff => new() { CabId = $"{Cab12}", RideId = $"{Ride1}", SentAt = Sent };
+ 
