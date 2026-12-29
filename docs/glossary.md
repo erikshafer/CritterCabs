@@ -62,6 +62,7 @@
 - **Expert review.** A check of a chapter's model, or of a box at its close, by a new thread that plays a cab-trade expert and an adversary. It ends in a verdict, and changes nothing. A look-over checks a pass against its handoff; this checks the work against the trade and the goal.
 - **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report, and one about a JasperFx product is told to Erik in the thread when it comes up. Also, one line that `handoff-lint` prints for a rule that a handoff breaks; that kind can be a stop.
 - **Findings note.** The file `FINDINGS.md` that ends a spike, in the form `spikes/README.md` gives.
+- **Fix first, Goes along.** The two grades of a find in a look-over that follows the skill `look-over`. Its verdict on the work is Merge or Hold. The skill's EC defines all four.
 - **Fleet.** The service that holds the company's cabs and their shifts.
 - **Floor.** The lowest version of another package that a package declares it needs.
 - **Footing.** The first pass: the rules file, the governing docs, the state page, the pins, the spikes folder and an empty solution.
@@ -90,6 +91,7 @@
 - **JasperFx AI skills.** JasperFx's paid skills for the Critter Stack, which Erik holds as a JasperFx core team member. They stay on his PC: never uploaded or committed.
 - **Judge.** A model that grades one soft EC, by two votes of three.
 - **Keep-alive ping.** A small message that one end of an HTTP/2 connection sends to learn whether the other is still there. Without it a dead connection can look like a quiet one.
+- **Kept verdict.** What a look-over found, in a file under `docs/look-overs/` that merges with the work it is about. It is there also when nothing was found.
 - **Kestrel.** ASP.NET Core's web server, which listens on a real port.
 - **Kill.** Ending a process from outside, so that it cannot finish anything, as when a machine fails.
 - **Known finding.** A finding on a frozen handoff that Erik has ruled stays. The list changes only by his ruling.

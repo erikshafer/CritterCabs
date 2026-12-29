@@ -20,6 +20,8 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. Beside that ran one spike, the eighth: [how can Dispatch's gRPC calls leave a copy of Fleet that hangs](../spikes/08-leave-a-hung-copy/FINDINGS.md)? It is measured, and nothing under `src/` changes for it before a ruling of its own. A ninth spike measured this repo's own record: [where did the work wait, which check found which fault, and which work that repeats rests on nothing written](../spikes/09-the-process-by-its-record/FINDINGS.md)? It changed nothing by itself. The first thing built from it is a trial, for the next box that opens: a pass's pull request that does just what its handoff says merges without Erik's yes, and a decision that is cheap to undo goes on without him (`AGENTS.md`, "Who says yes"). A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik. When building goes on, the first handoff reads its group in `docs/open-items.md` first.
 
+The look-over becomes a skill, with a verdict that is kept. [Its handoff](handoffs/look-over-skill.md) belongs to no box.
+
 ## Ledger
 
 | Box | Session | Date | Outcome |
