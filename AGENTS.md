@@ -59,6 +59,7 @@ The squash commit's message then says that it merged on the look-over's verdict,
 | `docs/tooling-triggers.md` | Tools not yet built or adopted, each with its trigger |
 | `docs/handoffs/` | Frozen handoffs and their reports |
 | `docs/retros/` | One file for each retrospective |
+| `docs/look-overs/` | The verdict of each look-over, one file for each |
 | `docs/research/` | What was read about the tools, with its date and sources |
 | `docs/brief/` | The experience brief: what the archived CritterCab knew and chose |
 | `docs/skills/` | The triage of the repo's own skills |
@@ -81,6 +82,12 @@ The squash commit's message then says that it merged on the look-over's verdict,
 - A chapter's model is reviewed before its pull request merges, and a box when it closes.
 - The reviewer is a new thread that had no part in the work. It follows `.claude/skills/expert-review/SKILL.md`, changes nothing, and brings Erik one verdict and at most one card.
 - Until the skill is mended, its reviewer also gets the points on it in `docs/open-items.md`.
+
+## Look-over
+
+- A handoff and a pass, a spike's too, are looked over before their pull request merges, by a new thread that had no part in the work. It follows `.claude/skills/look-over/SKILL.md`, and needs no message of Erik's to run it.
+- Its verdict is kept as `docs/look-overs/<pull request>.md`, on the pull request's own branch, also when it found nothing. A second look-over of the same pull request keeps its own as `<pull request>-2.md`.
+- Any other pull request is looked over as before, and leaves no such file.
 
 ## Versions
 
