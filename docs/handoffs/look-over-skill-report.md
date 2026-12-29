@@ -360,10 +360,10 @@ None.
 ## Role
 
 - The skill was written, frozen and then measured. When S3 and S4 failed, the scores were reported as they were, and the mend was proposed and not made. It went in only on Erik's yes, and no grader, no case and no word of the form was changed for it.
-- Nothing that the runs found in the old handoffs was acted on. Three things they found are still on `main`, and are named here for Erik only:
+- Nothing that the runs found in the old handoffs was acted on. Two things they found are still on `main`, and are named here for Erik only:
   - The comment on the seven calls in `terminal.proto`, as S3's Hold says.
   - Only the yes is tested for "nothing is answered that is not saved". The other six calls share its policy. Six of the verdicts say so. The last run of `run-seeded` tried the other six, and they held.
-  - `docs/open-items.md` says that a refusal over gRPC comes "in the same words" as over HTTP. For an empty zone it doesn't. Three of the four runs of `run-seeded` say so, from reading. I didn't check it.
+- A third thing is mended already. Three of the four runs of `run-seeded` say that an empty zone is not refused over gRPC "in the same words" as over HTTP, as `docs/open-items.md` said at their commit. The look-over of pull request 88 added there what happens to such a call, so `main` has it right. (Corrected in this pull request's look-over: this stood here as a third thing still on `main`.)
 
 ## Context
 
