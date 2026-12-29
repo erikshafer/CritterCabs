@@ -27,7 +27,7 @@ Work in a second checkout outside the repo, such as `git worktree add <folder> <
 - **`handoff-lint`:** follow [its page](../handoff-lint/SKILL.md), which in the repo is `.claude/skills/handoff-lint/SKILL.md`. A draft is checked by itself, a pass with `--base` and `--against`.
 - **Every check under "Done when" gets its own row,** by its number, none left out and none lumped together: "Run: " with what it gave, or "Not run: " with why. For a pass, rerun what stands under its report's Verified, and compare the output with what the report shows. A check that can't exist yet, such as a pass's report while you look at its handoff, is "Not run", and that is no fault.
 
-"Run" means that you ran it in this look-over and saw the result. Something that the handoff, the report or CI says was run is not. Write that as what it is: "Not run: the report shows 414 green".
+"Run" means that you ran it in this look-over and saw the result. Something that the handoff, the report or CI says was run is not. Write that as what it is: "Not run: the report shows 414 green". A total needs a command that printed it. What you work out from several runs is Inferred.
 
 ## 3. Hold every claim against a source
 
@@ -65,7 +65,7 @@ The form has a fixed list of eight tries, and each gets its row, so that none is
 - **Stops found the gravest faults here.** With PostgreSQL killed for 3 to 10 seconds, up to 23 of 60 rides were forgotten. With one copy of Fleet frozen for 85 seconds, a driver's yes was lost. Every spec was green each time.
 - **Stop things while work is under way,** with many rides or cabs at once and not with one, and stop them more than once, for some seconds and for over a minute. Then count: how many went in, how many came to an end, and what stands in the dead letters. One that is missing is the find.
 - **Ask what each failure leaves behind.** When this step fails or its save is lost, what makes the next step come? If the answer is a message in memory, a retry that gives up, or nothing, somebody waits for ever.
-- **Break each new rule once.** Put several wrong changes, each to a rule of its own, into one copy, and run the suite once. A rule whose break lets everything stay green has no spec. Take the changes out again.
+- **Break each new rule once.** Put several wrong changes, each to a rule of its own, into one copy, and run the suite once. A rule whose break lets everything stay green has no spec. When a batch turns the suite red, only a rule whose own spec failed by name was caught. Put the others in again one at a time, or call them Not tried. Take the changes out again.
 - **A spike or a change to texts** has little to try, and its rows say so in a few words.
 
 Stop only what you started, and leave no process and no container behind.
