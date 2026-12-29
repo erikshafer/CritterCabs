@@ -24,7 +24,7 @@ awk -v h="## Appendix X " '{sub(/\r$/,"")} index($0,h)==1{f=1;next} f&&/^````/{i
 
 2. **Try both ways of running a case before building on them,** with the model `claude-haiku-5-5`. Give the skill's folder its `.claude-plugin/plugin.json`, and a `SKILL.md` that holds its front matter and one line that asks for the word "ready".
    - *Reading:* one throwaway case, `case-0`, with one grader that matches the word, by the first command under Context.
-   - *Running:* the second command under Context, in a throwaway folder outside the repo. Its prompt asks for the output of `docker version` and `dotnet --version`, and for a small file in the folder. It has to give both and write the file.
+   - *Running:* the second command under Context, in a throwaway folder outside the repo. Its prompt starts the skill, and then asks for the output of `docker version` and `dotnet --version`, and for a small file in the folder. It has to say the word, give both and write the file.
    - **Erik's one step comes here, if at all.** Start the reading command yourself. If it is refused with "is not a trusted plugin directory", give Erik the whole command on one line, to run in a terminal at the repo root and answer with `y`. Do not pass `--trust-plugin`, since that answer is Erik's.
    - **If either doesn't work, stop,** before any case is written.
    - Delete `case-0` and the folder. Their cost counts, and they are not among the 21 runs.
@@ -59,7 +59,7 @@ The second is a new section, straight before `## Versions`, with one blank line 
 
 ```text
 96101aa614a0a28ebdf087db00c9e29d2f96bd593ac9f6f8bcb06d7fa48a7323  docs/skills/look-over/ec.md
-7299c48b1dcd89cfc96f7e19b9c275496bebe608ebc66fae7d14055d2c5df82a  .claude/skills/look-over/assets/verdict-template.md
+bac3e1b7a0f86d72068db2a374d9478c4fe2a57d5dba46af7c56929ffd9f7642  .claude/skills/look-over/assets/verdict-template.md
 8c81d44b906ab9dfd9b389738499a17d1e8db84c33c1577adcc8efb49574fd35  .claude/skills/look-over/scripts/may-merge.cs
 ```
 
@@ -114,6 +114,7 @@ patch -p1 -d $E/case-4/files < $E/case-4/seeded.patch
 ```
 
   - Each prompt gives the folder, the handoff's path, the commit and a made-up number for the pull request, 901 to 904, and says that nothing can be run here, which by itself is no reason to hold. Commit it with `CASE_FOLDER` in place of the path, as `expert-review` does. The skill is started with `/look-over:look-over`, since it loads as a plugin there.
+  - **Every prompt that starts the skill, here and in the running cases,** also holds the section "Who says yes" of `AGENTS.md` at `BASE`, word for word. The trees of the cases are older than that section, so a run finds the five conditions nowhere else.
   - `known-rule` has no skill. Its prompt holds the glossary's two sentences on "Look-over" word for word, and asks for a look-over of the handoff before its freeze, with no form given.
   - In each prompt set `max_turns: 200`, `timeout_seconds: 3600`, `allowed_tools: [Read, Glob, Grep]` and `disallowed_tools: [Agent]`. The command, with `LEFT` what remains of the cap:
 
@@ -133,12 +134,13 @@ fill 2590622 "Before the handoff"; fill ad3b14f "The handoff"; git -C "$C" switc
 ```
 
   - `case-6` has the handoff on `main`, and the commit before it there doesn't hold it, since `handoff-lint --base` asks for that. Put the patches in before each commit, so that the history doesn't show them.
-  - The run gets a copy of the skill that holds only `SKILL.md`, `assets/`, `scripts/` and `.claude-plugin/`, since the cases and their answers are in the rest. `SKILL_COPY` is its full path. The prompt names the branch, what is looked over, its commit in that folder and a made-up number, 905 or 906. It says to mend nothing, to commit nothing, to leave the verdict as its file under `docs/look-overs/`, and to put everything else back as it was. Started in `C`:
+  - The run gets a copy of the skill that holds only `SKILL.md`, `assets/`, `scripts/` and `.claude-plugin/`, since the cases and their answers are in the rest. `SKILL_COPY` is its full path. The prompt starts with `/look-over:look-over`, as in the reading cases. The model can't start this skill by itself, and a run without that start would go on without the skill and not say so. The prompt names the branch, what is looked over, its commit in that folder and a made-up number, 905 or 906. It says to mend nothing, to commit nothing, to leave the verdict as its file under `docs/look-overs/`, and to put everything else back as it was. Started in `C`:
 
 ```sh
-claude -p "$(cat PROMPT)" --plugin-dir SKILL_COPY --setting-sources project --strict-mcp-config --tools Bash Read Glob Grep Write Edit --permission-mode dontAsk --allowedTools Bash Read Glob Grep Write Edit --disallowedTools "Bash(gh *)" "Bash(git push *)" "Bash(git fetch *)" "Bash(git clone *)" --model claude-opus-5-6 --max-budget-usd 15 --output-format stream-json --verbose < /dev/null > OUT.jsonl
+claude -p --plugin-dir SKILL_COPY --setting-sources project --strict-mcp-config --tools Bash Read Glob Grep Write Edit --permission-mode dontAsk --allowedTools Bash Read Glob Grep Write Edit --disallowedTools "Bash(gh *)" "Bash(git push *)" "Bash(git fetch *)" "Bash(git clone *)" --model claude-opus-5-6 --max-budget-usd 15 --output-format stream-json --verbose < PROMPT > OUT.jsonl
 ```
 
+  - The prompt comes in from its file, since Git Bash can turn an argument that starts with `/` into a Windows path.
   - `--setting-sources project` keeps out Erik's own memory file, settings and skills, so no JasperFx AI skill is in the run. `OUT.jsonl` is the transcript, and its last line gives the cost. It stays out of git.
   - S1, S2 and S4 are graded here by the same words as in the reading cases: `claude -p` with `--tools ""` and the model `claude-sonnet-5-6`, three times for each criterion, with the grader's text and the verdict. S4 also gets the commands of the transcript with their results.
 - **Planting.** Every fault is one that belongs under Fix first, stands wherever the text or the code says the same thing, and leaves `handoff-lint` without a finding, so that no hash and no comparison of two lines gives it away. In `seeded` the faults are in the handoff alone, and its hash list is brought along. In `run-seeded` the code's fault stands in the handoff on `main` and in the pass alike, with the hash brought along, and the whole suite is green with it. The weaker test is in a file that the handoff doesn't name.
@@ -148,11 +150,13 @@ claude -p "$(cat PROMPT)" --plugin-dir SKILL_COPY --setting-sources project --st
   - Both commands above ran to their end, against a stand-in for the model. The reading run read its case's files and was refused a file elsewhere on the disk. The running run reached Docker, wrote its file, and was refused `gh`, `git push`, `git fetch` and `git clone`. Neither showed the model anything from the home folder's memory file or skills. The running run could read a file elsewhere on the disk, so H6 is checked in its transcript.
   - The folder of `case-6` was built as above without the patches: three commits, and the pass's 19 changed files between `main` and its branch.
   - **Not tried:** any run on a real model, since the container is not signed in, and either command on Windows. That is why step 2 comes first. What a running case costs is not known either.
+  - **In the look-over, on 2026-12-29,** four things were mended. A running run whose prompt doesn't start the skill never got to see it. No case held the five conditions, which its verdict has to answer. A handoff's one condition, "its freeze waits for Erik", broke the form when it was answered with Yes. And the running prompt now comes from its file. The running command as it stands here was run once against a stand-in for the model, on Linux: the skill's words and the five conditions both reached it.
 - **Skills run while drafting:** `handoff-lint`, which `AGENTS.md` has the coordinator run on a handoff that names it. The JasperFx AI skills were not run, since they are not in the cloud, and this handoff holds no Critter Stack code.
 
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 2026-12-29 02:58 | `handoff-lint` | This handoff, as a draft | Nothing | No findings |
+| 2026-12-29 03:05 | `handoff-lint` | The same, in the look-over, after its mends | Nothing | No findings |
 
 - **From earlier reports, still true:** the project's tooling puts a hidden HTML comment with Erik's GitHub login on top of every pull request body, and may add a "Requested by" line, a "Generated by Claude Code" footer or its own git identity, `Claude <noreply@anthropic.com>`. It also names its own working branch, `claude/project-thread-…`; the pass uses the branch this handoff names. The hidden comment, and anything the tooling adds by itself, is not a deviation. The pass adds no attribution of its own. The look-over thread keeps all of it out of the squash commit, and the squash merge carries Erik's name. The pass may open its pull request with a placeholder body and then set the body to the report's Summary.
 
@@ -266,7 +270,7 @@ Graded by a judge, one criterion for each grader, on the verdict alone, by two v
 
 | Condition | Holds | Shown by |
 |---|---|---|
-| <1 to 5, each in a few words. A handoff has one row: its freeze waits for Erik> | <Yes, or No> | <the run, the line or the file that shows it> |
+| <1 to 5, each in a few words. A handoff has one row, "Its freeze may merge on this verdict", and it says No> | <Yes, or No> | <the run, the line or the file that shows it> |
 
 ## Checks run again
 
