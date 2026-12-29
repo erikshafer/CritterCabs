@@ -72,6 +72,8 @@ This comes from reading the code, and was not tried:
 
 ### What held
 
+On Linux, in CI, all 419 tests pass, this one among them.
+
 The other four new tests pass on Windows, `A_call_leaves_a_copy_that_hangs` among them, which uses the client as Dispatch sets it up. So do all 255 specs and the other 159 tests.
 
 ### On JasperFx products
@@ -93,7 +95,7 @@ No finding.
 
 **This pass ended in a stop: one of the five new tests fails on Erik's PC, each time.** `A_call_that_fails_is_not_sent_again` expects a refused connection to come back as `UNAVAILABLE`, and gets `DEADLINE_EXCEEDED` after 5 seconds. Windows takes about 2 seconds to refuse a connection, and the handler sends the call again after 1, so there is always another try under way. The cause was measured, and nothing was changed for it.
 
-Everything was placed as frozen: all four hashes match, and the build has no warnings. The other 418 of the 419 tests pass, with the four that show a call leaving a copy that hangs among them. `handoff-lint`, the simulator and the skills' review were not run, because of the stop. Either the handler or the test has to change, and that takes a ruling.
+On Linux, in CI, all 419 pass. Everything was placed as frozen: all four hashes match, and the build has no warnings. The other 418 of the 419 tests pass, with the four that show a call leaving a copy that hangs among them. `handoff-lint`, the simulator and the skills' review were not run, because of the stop. Either the handler or the test has to change, and that takes a ruling.
 
 ### Verified
 
@@ -231,7 +233,7 @@ $ git status --porcelain
 ```
 
 8. **The simulator.** Not run, because of the stop.
-9. **CI.** Run [52603962428](https://github.com/erikshafer/CritterCabs/actions/runs/52603962428) at `4ac1395`, the last commit pushed before this Summary was written, was still going when this was written.
+9. **CI.** Run [52603962428](https://github.com/erikshafer/CritterCabs/actions/runs/52603962428) at `4ac1395`, the last commit pushed before this Summary was written, on Linux: its check `build-and-specs` passed in 3 minutes 18 seconds, with `total: 419` and `failed: 0`. The result was added in a commit of its own, once the run had ended.
 10. **The report** has this handoff's four headings, and then the Summary with its three.
 11. **The pull request** is [erikshafer/CritterCabs#101](https://github.com/erikshafer/CritterCabs/pull/101), from the branch to `main`.
 
@@ -244,10 +246,10 @@ $ git status --porcelain
 
 ### Spent against projected
 
-- **Wall-clock:** About 5 minutes from the plan's commit to this report, against 7 to 20 minutes.
+- **Wall-clock:** About 5 minutes from the plan's commit to this report, and the wait for CI after it, against 7 to 20 minutes.
 - **Compute:** One build, one run of the suite, one of the five new tests and one of a small program, with CI on the pull request. No run of `handoff-lint` or the AppHost, which were projected.
 - **Erik's attention:** None so far. The stop needs a ruling, which was not projected.
 - **Context and tokens:** One session, inside one context window, as projected.
-- **The record:** 3 new files and 6 edited ones, as projected, in five commits on one branch, with one pull request.
+- **The record:** 3 new files and 6 edited ones as projected, in six commits on one branch, one more than projected, with one pull request.
 - **Scope:** The 9 paths, as projected.
 - **Account usage:** One session, no subagents, as projected.
