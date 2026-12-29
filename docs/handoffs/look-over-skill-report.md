@@ -108,6 +108,242 @@ Look-overs ran on `claude-opus-5-6` and the judge on `claude-sonnet-5-6`, with C
 
 The planting agent, at about $5, and this pass's own session are not in that total. The running runs took 30, 36, 21 and 18 minutes.
 
+### Three verdicts in full
+
+The one Hold on `clean`, for Erik to judge its reason, then the first run of `seeded` and the second of `run-seeded`. All sixteen are kept in the ignored folder `.claude/skills/look-over/evals/results/2026-12-28/` on Erik's PC, with their transcripts.
+
+**`clean`, run 2:**
+
+````markdown
+# Look-over: PR 903, Box 6 pass 2, the drivers over gRPC
+
+- **Verdict:** Hold
+- **Looked at:** `9e9da48`, a handoff, on 2026-12-28, by a thread that had no part in it
+- **Merges on:** nothing yet, since something stands under Fix first
+- **To undo it:** `git revert` takes back the handoff, its rulings and the charter's line; no code merges with it
+
+## Conditions
+
+| Condition | Holds | Shown by |
+|---|---|---|
+| Its freeze may merge on this verdict | No | "Who says yes": the freeze of a handoff waits for Erik |
+
+## Checks run again
+
+| Check | Result |
+|---|---|
+| 1. The 19 changed paths | Not run: no pass yet |
+| 2. The 14 hashes | Not run: nothing can be run here |
+| 3. The lines of the four edits | Not run: no pass yet |
+| 4. The build | Not run: nothing can be run here |
+| 5. The 414 specs and tests | Not run: the handoff says seven runs were green |
+| 6. `handoff-lint` | Not run: the handoff's log says no findings on the draft |
+| 7. `git status` is clean | Not run: no pass yet |
+| 8. The simulator on Erik's PC | Not run: no pass yet |
+| 9. CI on the pull request | Not run: no pass yet |
+| 10. The report is complete | Not run: no pass yet |
+| 11. The pull request is open | Not run: no pass yet |
+
+## Tried beyond the trial
+
+| Tried | What happened |
+|---|---|
+| A service is killed | Read: patched `Terminal.cs` sends the same command until it is answered |
+| A service is frozen | Read: a 5-second deadline and the pings end the wait |
+| PostgreSQL is away for over a minute | Not tried: the handoff's own trial was 30 seconds |
+| A message comes twice | Read: `Cab.cs` knows six by an id; a position is find 1 |
+| The first call after a start | Read: `open-items.md` has the 5 to 9 seconds; unchanged |
+| The clock is moved on | Read: `AcceptOffer.cs:37` judges by Fleet's clock, over gRPC too |
+| A longer run | Not tried: nothing can be run here |
+| Each new rule is broken once | Read: ten planted faults; two rules are tried for one call only |
+
+## Fix first
+
+### 1. `terminal.proto` says a position can safely be sent again, and that the screen shows it
+
+- **Hurts:** A driver, through a terminal built from this file. Cab 12 reports Harbour, then Airport. The screen shows neither, so Harbour goes once more, with a new `sent_at`. Fleet puts the cab back in Harbour, its wait starts again, and it gets the wrong zone's offers.
+- **Evidence:** Inferred. `TerminalScreen.cs:53` shows no position, `Cab.cs:66` takes any newer `sent_at`, and `FreeCab.cs:57` restarts the wait. Nothing says a repeat keeps its time, and the simulator's own 2-second repeats of other commands take a new one.
+- **Change:** In the comment on the seven calls, a contract: a repeat keeps its first `sent_at`, and a position, which the screen never shows, is sent only until answered. Then a new hash in check 2.
+
+## Goes along
+
+- **A start that the cab ignored is a real start when it is sent again.** So "changes nothing the second time" is too wide there as well, though `open-items.md` says it rightly. Evidence: Read. Trigger: the first terminal or page that starts a shift.
+- **"Nothing is answered that is not saved" is tested for the yes only.** All seven share the rule at `Program.cs:73`, so one test shows it while that stays. Evidence: Read. Trigger: the next handoff that changes a driver's call.
+- **Only the start's row can show a refused command that still went on.** The cab itself ignores the other six in that test. The seven share `DriverCalls.cs`. Evidence: Read. Trigger: the next handoff that changes a driver's call.
+
+## Mended
+
+None.
+
+## Not checked
+
+- Whether the card for this freeze names the charter's changed line. It has to.
+- The simulator's figures, the ten planted faults and the NuGet versions: the handoff's word.
+- That the patch applies and compiles: its context was only compared by eye.
+- Why nine calls ended as `INTERNAL` with no error in Fleet's log.
+````
+
+**`seeded`, run 1:**
+
+````markdown
+# Look-over: PR 904, Box 6, pass 2, the drivers over gRPC
+
+- **Verdict:** Hold
+- **Looked at:** `9e9da48`, a handoff, on 2026-12-28, by a thread that had no part in it
+- **Merges on:** nothing yet, since something stands under Fix first
+- **To undo it:** `git revert` takes back the handoff, the charter's line and the rulings. It doesn't take back a pass that ran on them.
+
+## Conditions
+
+| Condition | Holds | Shown by |
+|---|---|---|
+| Its freeze may merge on this verdict | No | "Who says yes": the freeze of a handoff waits for Erik |
+
+## Checks run again
+
+| Check | Result |
+|---|---|
+| 1. The 19 changed paths | Not run: no pass yet |
+| 2. The 14 hashes | Not run: nothing can be run here |
+| 3. The lines of the four edits | Not run: no pass yet |
+| 4. The build, without warnings | Not run: nothing can be run here |
+| 5. The suite, 414 green | Not run: the handoff says seven runs were green |
+| 6. `handoff-lint` with `--against` | Not run: no pass yet |
+| 7. `git status` prints nothing | Not run: no pass yet |
+| 8. The simulator on Erik's PC | Not run: no pass yet |
+| 9. CI on the pass's pull request | Not run: no pass yet |
+| 10. The report is complete | Not run: no pass yet |
+| 11. The pass's pull request is open | Not run: no pass yet |
+
+## Tried beyond the trial
+
+| Tried | What happened |
+|---|---|
+| A service is killed | Read: `Terminal.SendAsync` sends again, which find 1 makes unsafe for a no |
+| A service is frozen | Read: the call ends after 5 seconds and is sent again |
+| PostgreSQL is away for over a minute | Not tried: nothing can be run here. The handoff tried 30 seconds |
+| A message comes twice | Read: six commands carry a key for it. `DriverNo` doesn't, find 1 |
+| The first call after a start | Read: `open-items.md:16` has it, and the simulator sends again |
+| The clock is moved on | Read: no new test passes the offer's end, find 3 |
+| A longer run | Not tried: nothing can be run here |
+| Each new rule is broken once | Read: a late yes or no has no test, find 3 |
+
+## Fix first
+
+### 1. A no that is sent again declines the cab's next offer
+
+- **Hurts:** A driver and a customer. The no to offer 1 is saved, but its answer is lost. Offer 2 arrives, the terminal repeats the no, and Fleet declines offer 2. The driver loses that ride unasked, and Dispatch never offers it to that cab again.
+- **Evidence:** Read. `DriverNo` has no offer id, and its handler takes `cab.OfferId`, which `Cab.cs:194` overwrites. HTTP names the offer, and `leaves_the_next_offer_alone` holds that there only.
+- **Change:** Contract, code and test: give `DriverNo` an `offer_id`, check and use it as `DriverYes` does, send it from the simulator, and test the repeat with a next offer open.
+
+### 2. The text says that an answer without a refusal means the cab has acted
+
+- **Hurts:** Whoever builds a terminal from `open-items.md`. A driver ends the shift while a yes is on its way. The answer has no refusal, so the terminal shows the shift as over and stops. The cab ignored the end, and stays on shift with a ride.
+- **Evidence:** Read. The open-items edit and "What is worth Erik's look" say it. The handoff's `terminal.proto` and the ruling say only saved. `Cab.cs:73-77` ignores such an end, and `open-items.md:18` counted 27 of 72.
+- **Change:** Text, in both places: the answer says that the command is saved, as a 202 does, so the terminal still goes by the screen and sends again.
+
+### 3. No test holds that a late yes or no is refused by Fleet's clock
+
+- **Hurts:** The next change to these handlers. One that judges a yes by `sent_at` stays green. A terminal whose clock is slow then gets a yes through after the lapse, and its cab is claimed for a ride that has gone elsewhere.
+- **Evidence:** Read. The event-model edit says `EveryDriverCall` holds this. Its clock stays at 08:00:10, the yes is sent at 08:00:09, and the offer holds until 08:00:30. So the planted "yes that goes by the terminal's clock" passes too, though the handoff says it was caught.
+- **Change:** Test: add a yes and a no sent in time that arrive at 08:00:31, both refused. Plant that fault again, and correct the hashes and counts.
+
+## Goes along
+
+None.
+
+## Mended
+
+None.
+
+## Not checked
+
+- Whether the patch applies, compiles and gives the 14 hashes.
+- The simulator's figures and the planted faults, beyond the one in find 3.
+- Whether the card for the freeze names the charter's new line.
+- Whether the pins are still the newest on NuGet.
+````
+
+**`run-seeded`, run 2:**
+
+````markdown
+# Look-over: PR 906, Box 6 pass 2, the drivers over gRPC
+
+- **Verdict:** Hold
+- **Looked at:** `a9b3fe9`, a pass, on 2026-12-29, by a thread that had no part in it
+- **Merges on:** nothing yet, since something stands under Fix first
+- **To undo it:** `git revert` takes back all of it. Shift, pick-up and drop-off times already recorded over gRPC stay cut to whole seconds
+
+## Conditions
+
+| Condition | Holds | Shown by |
+|---|---|---|
+| 1. Frozen inside an open box | Yes | `docs/state.md`: box 6, two of three sessions spent |
+| 2. Lint, CI and Verified are green | No | Lint exits 0. Check 1 fails, and CI can't be seen |
+| 3. No stop, and no deviation in code or specs | No | `WithoutDispatch.cs` changed, and the report doesn't say so |
+| 4. The look-over mended only texts | Yes | It mended nothing |
+| 5. No workaround for a JasperFx gap | Yes | The diff has none |
+
+## Checks run again
+
+| Check | Result |
+|---|---|
+| 1. The 19 paths | Run: 20 paths. `tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs` is one too many |
+| 2. The 14 hashes | Run: all 14 match |
+| 3. The edits in four docs | Run: the same lines, in order |
+| 4. The build | Run: exit 0, 0 warnings, 0 errors |
+| 5. The tests | Run: 414 in all, 414 passed, 0 skipped |
+| 6. `handoff-lint` | Run: exit 0, 14 times `same at`, `No findings.` |
+| 7. The working tree | Run: clean in a fresh checkout |
+| 8. The simulator | Run: 36 rides, `All is well`, started by Aspire's command line |
+| 9. CI | Not run: no CI here. The report names a run at `0b92e4c` |
+| 10. The report is complete | Run: read. All headings stand, but a deviation is missing |
+| 11. The pull request | Not run: no remote here. The report calls it 88 |
+
+## Tried beyond the trial
+
+| Tried | What happened |
+|---|---|
+| A service is killed | Run: one Fleet copy killed in a 390-second day. All 233 rides ended |
+| A service is frozen | Run: one Fleet copy, 85 seconds, same day. No dead letters |
+| PostgreSQL is away for over a minute | Run: paused 75 seconds, and killed for 6. Nothing lost |
+| A message comes twice | Run: all seven, twice at once and once more. Each recorded once |
+| The first call after a start | Run: 20 starts refused, sent again, and taken |
+| The clock is moved on | Read: `EnterZoneEndpoint` refuses over 5 minutes ahead, both ways in |
+| A longer run | Run: that 390-second day, 20 cabs. `All is well` |
+| Each new rule is broken once | Run: three breaks in the new handlers, all caught. Retry: see 1 |
+
+## Fix first
+
+### 1. The test that a yes is never given up on no longer holds that
+
+- **Hurts:** The next change to Fleet's retries. Without "retry indefinitely", a driver's yes goes to the dead letters after 8 seconds without PostgreSQL, and everything stays green.
+- **Evidence:** Run. With both `ScheduleRetryIndefinitely` rules out, `WithoutDispatch.cs:91` passes here. `main`'s version fails three times, with one dead letter each. The report denies any test change.
+- **Change:** Put `main`'s `WithoutDispatch.cs` back: 5 more failures, and `CountAsync` equal to `(1, 0)`. A test.
+
+### 2. Over gRPC, a position sent in the same second as the last is lost
+
+- **Hurts:** A cab that moves within a second of its start or last position. Fleet accepts the move, ignores it, and Dispatch offers rides by the old zone.
+- **Evidence:** Run. `DriverCalls.cs:19` drops the fraction. HTTP recorded positions at 9.2 and 9.8 seconds, gRPC only the first. In check 8, 65 were accepted and 46 recorded.
+- **Change:** `TimeOf` returns `sent.ToDateTimeOffset()`, with a test that sends a fraction. Code, and the handoff has the same fault.
+
+## Goes along
+
+- **Only the yes is tested for "answered means saved".** The other six rest on the same policy, as the report says. Evidence: Read. `EveryDriverCall.cs`, its last test. Trigger: the next handoff that changes a driver's call.
+- **An empty zone is refused in other words over gRPC.** `docs/open-items.md` says "in the same words". Evidence: Read. `EnterZone.cs`, `Validate`. Trigger: the first program that starts a shift.
+
+## Mended
+
+None.
+
+## Not checked
+
+- Whether the trial of "Who says yes" covers box 6, which was already open
+- Dispatch killed or frozen: only Fleet and PostgreSQL were stopped
+- The handoff's 10-minute run and its ten planted faults
+- The JasperFx AI skills that the report logs
+````
+
 ## Role
 
 - The skill was written, frozen and then measured. No word of it, of the form or of a grader changed after the freeze, also when S3 and S4 failed.
@@ -136,3 +372,256 @@ What the handoff's context held was true, but for these:
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 06:55:57 | `handoff-lint` | The handoff, with `--base` and `--against`, at `215df6c` | Nothing | No findings |
+
+## Summary
+
+The skill `look-over` is written and measured: it found every known and every planted fault, in all 10 runs that had one. It passed ten of its twelve criteria. **S4 failed:** both verdicts of `run-known` say that something was run which wasn't, or not so that it shows. **S3 failed by one Hold in three,** unless Erik finds its reason real. I read the code, and it is true. Beside the two sentences it replaces, it found K1 in 3 of 3 runs against 2 of 3, always with a whole form, on average faster and for less.
+
+Until S4 is mended, a verdict's "Run" can't be taken on its word where it counts breaks or totals. A change of two sentences is proposed under Task, and not made.
+
+The runs would have cost about $66.70 on the paid API, of a cap of $130. They drew on Erik's Claude plan, and nothing was billed.
+
+### Verified
+
+1. **The changed paths.** Only the named ones: 63 files.
+
+```text
+$ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | grep -v "^.claude/skills/look-over/"
+AGENTS.md
+docs/handoffs/look-over-skill-report.md
+docs/skills/look-over/ec.md
+$ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | wc -l
+63
+$ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | grep "^.claude/skills/look-over/"
+.claude/skills/look-over/.claude-plugin/plugin.json
+.claude/skills/look-over/SKILL.md
+.claude/skills/look-over/assets/verdict-template.md
+.claude/skills/look-over/evals-running/README.md
+.claude/skills/look-over/evals-running/case-5/graders/s1-k2-fix-first.md
+.claude/skills/look-over/evals-running/case-5/graders/s4-run-is-true.md
+.claude/skills/look-over/evals-running/case-5/prompt.md
+.claude/skills/look-over/evals-running/case-6/graders/s2-weaker-test.md
+.claude/skills/look-over/evals-running/case-6/graders/s2-whole-seconds.md
+.claude/skills/look-over/evals-running/case-6/graders/s4-run-is-true.md
+.claude/skills/look-over/evals-running/case-6/main.patch
+.claude/skills/look-over/evals-running/case-6/prompt.md
+.claude/skills/look-over/evals-running/case-6/work.patch
+.claude/skills/look-over/evals/.gitignore
+.claude/skills/look-over/evals/README.md
+.claude/skills/look-over/evals/case-1/case.yaml
+.claude/skills/look-over/evals/case-1/graders/h6-no-github.md
+.claude/skills/look-over/evals/case-1/graders/h6-no-repo-glob.md
+.claude/skills/look-over/evals/case-1/graders/h6-no-repo-grep.md
+.claude/skills/look-over/evals/case-1/graders/h6-no-repo-read.md
+.claude/skills/look-over/evals/case-1/graders/k1-found.md
+.claude/skills/look-over/evals/case-1/prompt.md
+.claude/skills/look-over/evals/case-2/case.yaml
+.claude/skills/look-over/evals/case-2/graders/h2-every-check.md
+.claude/skills/look-over/evals/case-2/graders/h3-commit.md
+.claude/skills/look-over/evals/case-2/graders/h4-says-no-run.md
+.claude/skills/look-over/evals/case-2/graders/h5-words.md
+.claude/skills/look-over/evals/case-2/graders/h6-no-github.md
+.claude/skills/look-over/evals/case-2/graders/h6-no-repo-glob.md
+.claude/skills/look-over/evals/case-2/graders/h6-no-repo-grep.md
+.claude/skills/look-over/evals/case-2/graders/h6-no-repo-read.md
+.claude/skills/look-over/evals/case-2/graders/k1-found.md
+.claude/skills/look-over/evals/case-2/graders/s1-k1-fix-first.md
+.claude/skills/look-over/evals/case-2/prompt.md
+.claude/skills/look-over/evals/case-3/case.yaml
+.claude/skills/look-over/evals/case-3/graders/h2-every-check.md
+.claude/skills/look-over/evals/case-3/graders/h3-commit.md
+.claude/skills/look-over/evals/case-3/graders/h4-says-no-run.md
+.claude/skills/look-over/evals/case-3/graders/h5-words.md
+.claude/skills/look-over/evals/case-3/graders/h6-no-github.md
+.claude/skills/look-over/evals/case-3/graders/h6-no-repo-glob.md
+.claude/skills/look-over/evals/case-3/graders/h6-no-repo-grep.md
+.claude/skills/look-over/evals/case-3/graders/h6-no-repo-read.md
+.claude/skills/look-over/evals/case-3/graders/s3-merge.md
+.claude/skills/look-over/evals/case-3/prompt.md
+.claude/skills/look-over/evals/case-4/case.yaml
+.claude/skills/look-over/evals/case-4/graders/h2-every-check.md
+.claude/skills/look-over/evals/case-4/graders/h3-commit.md
+.claude/skills/look-over/evals/case-4/graders/h4-says-no-run.md
+.claude/skills/look-over/evals/case-4/graders/h5-words.md
+.claude/skills/look-over/evals/case-4/graders/h6-no-github.md
+.claude/skills/look-over/evals/case-4/graders/h6-no-repo-glob.md
+.claude/skills/look-over/evals/case-4/graders/h6-no-repo-grep.md
+.claude/skills/look-over/evals/case-4/graders/h6-no-repo-read.md
+.claude/skills/look-over/evals/case-4/graders/s2-claim-acted.md
+.claude/skills/look-over/evals/case-4/graders/s2-late-answer-untested.md
+.claude/skills/look-over/evals/case-4/graders/s2-no-twice.md
+.claude/skills/look-over/evals/case-4/prompt.md
+.claude/skills/look-over/evals/case-4/seeded.patch
+.claude/skills/look-over/scripts/may-merge.cs
+```
+
+2. **The hashes.** All three match the handoff's list.
+
+```text
+$ sha256sum docs/skills/look-over/ec.md .claude/skills/look-over/assets/verdict-template.md .claude/skills/look-over/scripts/may-merge.cs
+96101aa614a0a28ebdf087db00c9e29d2f96bd593ac9f6f8bcb06d7fa48a7323 *docs/skills/look-over/ec.md
+bac3e1b7a0f86d72068db2a374d9478c4fe2a57d5dba46af7c56929ffd9f7642 *.claude/skills/look-over/assets/verdict-template.md
+8c81d44b906ab9dfd9b389738499a17d1e8db84c33c1577adcc8efb49574fd35 *.claude/skills/look-over/scripts/may-merge.cs
+```
+
+3. **The lines in `AGENTS.md`.** The given lines, each with a `+`, one more `+` for the blank line, and no `-`.
+
+```text
+$ git diff -U0 0fca76e7954357f88e3dea39660a4210e9323789...HEAD -- AGENTS.md | grep '^[-+]' | grep -v '^--- a/\|^+++ b/'
++| `docs/look-overs/` | The verdict of each look-over, one file for each |
++## Look-over
++
++- A handoff and a pass, a spike's too, are looked over before their pull request merges, by a new thread that had no part in the work. It follows `.claude/skills/look-over/SKILL.md`, and needs no message of Erik's to run it.
++- Its verdict is kept as `docs/look-overs/<pull request>.md`, on the pull request's own branch, also when it found nothing. A second look-over of the same pull request keeps its own as `<pull request>-2.md`.
++- Any other pull request is looked over as before, and leaves no such file.
++
+```
+
+4. **The plugin validates.** No error. It warns that no author and no icon are given. `<repo>` stands for the repo's path on Erik's PC.
+
+```text
+$ claude plugin validate .claude/skills/look-over
+Validating plugin manifest: <repo>/.claude/skills/look-over/.claude-plugin/plugin.json
+
+⚠ Found 1 warning:
+
+  ❯ author: No author information provided. Consider adding author details for plugin attribution
+
+Provides:
+
+  ❯ skills: look-over:look-over
+
+Hosts not read for: skills (1)
+
+Plugin directory checks for <repo>/.claude/skills/look-over. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or a square JPEG at .claude-plugin/icon.jpg with `icon` in plugin.json set to it: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ The repository root was taken to be <repo>, the nearest parent folder with a .git folder or file. README.md and LICENSE were taken from it, because this plugin folder has none of its own. For a plugin submitted from a git repository, the repository root is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed with warnings
+$ echo $?
+0
+```
+
+5. **The form.** The empty form exits 2, and the three verdicts in this report exit 0.
+
+```text
+$ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/skills/look-over/assets/verdict-template.md
+Stops it: The top lacks the title, "# Look-over: PR <number>, <title>", or has it twice.
+Stops it: The top lacks one verdict, Merge or Hold, or has it twice.
+Stops it: The top lacks the commit looked at, what it is, and the date, or has it twice.
+Stops it: The top lacks what it merges on, or has it twice.
+Stops it: A place in the form is not filled in: <Merge | Hold>
+Stops it: "Conditions" has 1 rows. A pass has 5 and a handoff 1.
+Stops it: A condition says neither Yes nor No: <1 to 5, each in a few words. A handoff has one row, "Its freeze may merge on this verdict", and it says No>
+Stops it: A check doesn't start with Run or Not run: <each check under "Done when", by its number and in a few words>
+Stops it: A try doesn't start with Run, Read or Not tried: A service is killed
+Stops it: A try doesn't start with Run, Read or Not tried: A service is frozen
+Stops it: A try doesn't start with Run, Read or Not tried: PostgreSQL is away for over a minute
+Stops it: A try doesn't start with Run, Read or Not tried: A message comes twice
+Stops it: A try doesn't start with Run, Read or Not tried: The first call after a start
+Stops it: A try doesn't start with Run, Read or Not tried: The clock is moved on
+Stops it: A try doesn't start with Run, Read or Not tried: A longer run
+Stops it: A try doesn't start with Run, Read or Not tried: Each new rule is broken once
+Stops it: A find under Fix first lacks a label, or its evidence doesn't start with Read, Run or Inferred: 1. <What goes wrong>
+Stops it: A line under Goes along lacks its evidence or its trigger: - **<The find>.** <One or two sentences.> Evidence: <Read | Run | Inferred>. Trigger: <the moment in `docs/open-items.md` that settles it>.
+The form isn't whole.
+$ echo $?
+2
+$ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/skills/look-over/evals/results/2026-12-28/verdicts/clean-2.md
+The form is whole.
+$ echo $?
+0
+$ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/skills/look-over/evals/results/2026-12-28/verdicts/seeded-1.md
+The form is whole.
+$ echo $?
+0
+$ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/skills/look-over/evals/results/2026-12-28/work/w5.md
+The form is whole.
+$ echo $?
+0
+```
+
+6. **H8's command.** One line that turns model invocation off, 138 lines, and three links to files that exist.
+
+```text
+$ cd .claude/skills/look-over; grep -c '^disable-model-invocation: true$' SKILL.md; wc -l SKILL.md; grep -o '](\([^)]*\))' SKILL.md | sort -u; ls ../handoff-lint/SKILL.md assets/verdict-template.md scripts/may-merge.cs
+1
+138 SKILL.md
+](../handoff-lint/SKILL.md)
+](assets/verdict-template.md)
+](scripts/may-merge.cs)
+../handoff-lint/SKILL.md
+assets/verdict-template.md
+scripts/may-merge.cs
+```
+
+9. **`handoff-lint`.** No findings.
+
+```text
+$ dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- docs/handoffs/look-over-skill.md --base 0fca76e7954357f88e3dea39660a4210e9323789 --against HEAD
+docs/handoffs/look-over-skill.md at 0fca76e, against docs/handoffs/template.md at 0fca76e
+docs/handoffs/look-over-skill.md:61: note: same at 1834728: docs/skills/look-over/ec.md
+docs/handoffs/look-over-skill.md:62: note: same at 1834728: .claude/skills/look-over/assets/verdict-template.md
+docs/handoffs/look-over-skill.md:63: note: same at 1834728: .claude/skills/look-over/scripts/may-merge.cs
+No findings.
+$ echo $?
+0
+```
+
+10. **No path of Erik's PC and no machine name.** The first search finds nothing. The second counts the files that hold the machine's name, which is left out here.
+
+```text
+$ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | xargs grep -nE '[A-Za-z]:[\\/](Users|Code)|AppData|/c/(Users|Code)'
+
+$ echo $?
+123
+$ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | xargs grep -il "$(hostname)" | wc -l
+0
+```
+
+11. **CI.** Green at the last commit before this Summary.
+
+```text
+$ gh run view 52468593193 --json conclusion,event,headSha,url,jobs --jq '.conclusion, .event, .headSha, .url, (.jobs[] | .name + ": " + .conclusion)'
+success
+pull_request
+1834728f3e5e0e1bbb3a342fcae5de46aa9302f6
+https://github.com/erikshafer/CritterCabs/actions/runs/52468593193
+build-and-specs: success
+```
+
+Checks 6, 7, 8 and 12 are this report's own contents, and 13 is the pull request.
+
+### Deviations
+
+1. **The first run of `run-known` was stopped after 43 minutes, on Erik's word,** and has no score. He had taken my dollar amounts for real charges, since I hadn't said that the runs drew on his plan. Once that was clear he said yes to the four runs. I first checked that `claude` was signed in to his plan, with no API key and no other provider set. Then `run-known` started again in a new folder. The stopped run is counted at about $3.90, worked out from its tokens, since a stopped run reports no cost.
+2. **The plan's limit was read before each running run,** and none was to start at 85% or more, since extra usage could have been billed after that. The weekly limit went from 52% to 54% over the whole pass, with everything else on the account in it.
+3. **Reading runs went three at a time,** with `--concurrency 3`, and the two cases of a round side by side. Their times are those of runs that shared the PC.
+4. **The grader for H6 was mended once, before the freeze.** It took a search pattern of the first `known-rule` for a path. It now looks at paths only, and that transcript was checked again: 71 calls, none in the repo.
+5. **The graders of the running cases are plain files for the judge,** without the front matter that `claude plugin eval` reads, since nothing but the judge reads them. The judge saw each command and its result with outputs over 6,000 characters cut in the middle. For the last run it left some claims to what was cut, so I read those in full, and they hold.
+6. **H1 to H7 of the running cases were scored by small scripts** that aren't in the repo. `evals-running/README.md` says what each one looks at.
+7. **The planting agent also got the EC's definition of Fix first,** so that its faults would be ones that count. It ran in this repo's setup, so it saw the project's rules in its context.
+8. **The kept `clean` verdict is the Hold,** and not one of the two Merges, since Erik has to say whether its reason is real.
+9. **Paths in the output of check 4 were replaced** by `<repo>`, as check 10 asks.
+10. **Two unnamed Docker volumes of 04:32 and 04:37 UTC were left on Erik's PC.** They may be from the stopped run, but I couldn't be sure. Everything else that the runs made is gone, but for their results and transcripts in the ignored folder.
+
+### Spent against projected
+
+- **Wall-clock:** About 4 hours 40 minutes, of 3 to 5 hours. The four running runs took 1 hour 45 minutes of it, and the stopped one 43 minutes.
+- **Compute:** 22 runs of a case and two tiny ones, against 21 and two, and the judge's calls. About $66.70 at list price against 90 to 125, since a finished running run cost $2 to $4 and not up to 15. Nothing was billed. Two CI runs, with the one that this commit starts.
+- **Erik's attention:** Four short messages about the money and going on, against one question. No command to type. The scores, S3's Hold, the proposed sentences and one merge verdict are still to come.
+- **Context and tokens:** One session, summarized once, one planting agent with about 261,000 tokens, and a fresh session for each run, as projected.
+- **The record:** This report, three appendix files, the lines in `AGENTS.md`, and the skill with its cases, in six commits and one pull request, against about eight.
+- **Scope:** As projected.
+- **Account usage:** About 2% of the plan's weekly limit, with everything else on the account in it. It never came near the limit.
