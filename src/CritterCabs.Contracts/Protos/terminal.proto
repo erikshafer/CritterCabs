@@ -17,10 +17,13 @@ service TerminalCalls {
   rpc WatchScreen (ScreenWanted) returns (stream ScreenShown);
 
   // What the driver does, and where the cab is. Each of these seven is answered once it is saved, and doesn't wait for the cab. So
-  // an answer without a refusal says only that the command is on its way, and the screen shows what came of it.
+  // an answer without a refusal says only that the command is on its way. The screen then shows what came of it, except for a
+  // position, which it never shows.
   //
   // Each changes nothing the second time. So a terminal sends it again until it is answered, and once more when the screen doesn't
-  // show it after a while. A call that can't be read is answered with INVALID_ARGUMENT, and never works
+  // show it after a while. A position needs no more than an answer without a refusal, and is sent again with its first sent_at.
+  // With a new one it is a new position, and can put the cab back in a zone that it has left. A call that can't be read is answered
+  // with INVALID_ARGUMENT, and never works
   rpc StartShift (ShiftStart) returns (DriverAnswer);
   rpc EndShift (ShiftEnd) returns (DriverAnswer);
   rpc EnterZone (CabPosition) returns (DriverAnswer);
@@ -85,7 +88,8 @@ message CabPosition {
   string shift_id = 2;
   string zone = 3;
 
-  // Positions can overtake each other. The cab ignores one that is older than its newest
+  // When the cab was there, by the terminal's clock. Positions can overtake each other, so the cab ignores one that is no newer than
+  // its newest. That is also how it knows a repeat, which therefore keeps this time
   google.protobuf.Timestamp sent_at = 4;
 }
 
