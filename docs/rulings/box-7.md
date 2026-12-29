@@ -25,6 +25,6 @@ Proposed in the handoff, and ruled by its freeze:
 Proposed in the revised handoff of the first session, and ruled by its freeze:
 
 - The first run stopped on Windows, where a refused connection takes 2 seconds to come back, and one test took for granted that it comes at once. Only the tests change, and the handler stays as it was frozen. (Pass 1, revised, 2026-12-29.)
-- A try that fails doesn't end a call while another try is open, also when nobody listens. So on Windows a call can take 5 seconds to fail where it took 2. The other choice was that a refusal ends the call. That fails calls which another try would have had answered. (Pass 1, revised, 2026-12-29.)
+- A try that fails doesn't end a call while another try is open, also when nobody listens. In the company as the AppHost starts it, a call with no copy of Fleet running fails after 5 seconds, as before. Only on Windows and without Aspire's proxy does it take longer than it did. The other choice was that a refusal ends the call. That fails calls which another try would have had answered. (Pass 1, revised, 2026-12-29.)
 - The run that stopped and the revised one are one session of the two. (Pass 1, revised, 2026-12-29.)
 - The report of the run that stopped is kept in the repo as it was written, and its pull request, 101, is closed without a merge. (Pass 1, revised, 2026-12-29.)
