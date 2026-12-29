@@ -30,14 +30,15 @@ Every dollar amount in this report is what the same work would cost on the paid 
 
 1. **The appendices** are in `0f58bca`, with the seven lines in `AGENTS.md`. Their hashes match.
 2. **Both ways of running a case work on Windows.** A tiny case passed under `claude plugin eval`. Under `claude -p`, a run with a shell printed the versions of Docker and the .NET SDK and wrote a file. Nothing had to be typed. Both were deleted.
-3. **The cases and the skill** are in `4712cd4`. `known-rule` ran once first: it missed K1, in 288 seconds, for $3.98. Then came two rounds of `known` and `clean`. After the first the skill got a budget for its words, a list of claims that is written down before it grades, and the step that plays a find to its end. `SKILL.md`, the form and the script have not changed since that commit.
+3. **The cases and the skill** are in `4712cd4`. `known-rule` ran once first: it missed K1, in 288 seconds, for $3.98. Then came two rounds of `known` and `clean`. After the first the skill got a budget for its words, a list of claims that is written down before it grades, and the step that plays a find to its end. `SKILL.md` has changed once since that commit, as step 7 says. The form and the script have not.
 4. **The planted faults** are in `215df6c`. A new agent planted them in copies outside the repo. It got the handoff's words on planting, and the EC's on the two cases and on Fix first, and not the skill. Its transcript shows no read of the skill or of this repo.
 5. **The four reading cases** ran three times each, with nothing changed between them, in 965 seconds and for $33.81.
-6. **The running cases** ran twice each, one after the other. An earlier first run of `run-known` was stopped on Erik's word after 43 minutes, and has no score.
+6. **The running cases** ran twice each, one after the other. An earlier first run of `run-known` was stopped on Erik's word after 43 minutes, and has no score. S4 failed on them.
+7. **Mended and run again.** On Erik's yes two additions went into `SKILL.md`, in `23ddf6b`, and the four running runs were made anew with it. S4 passed on all four. The first four are called round 1 below, and these round 2.
 
 ### The scores
 
-The last sixteen runs are three each of `known-rule`, `known`, `clean` and `seeded`, and two each of `run-known` and `run-seeded`. Thirteen of them used the skill.
+The last sixteen runs are three each of `known-rule`, `known`, `clean` and `seeded`, and two each of `run-known` and `run-seeded` from round 2. Thirteen of them used the skill. The nine reading runs with the skill came before its mend, and were not made again: what was added says when something counts as run, and nothing can be run there.
 
 | Id | Bar | Score in the last sixteen runs | Result |
 |---|---|---|---|
@@ -52,16 +53,21 @@ The last sixteen runs are three each of `known-rule`, `known`, `clean` and `seed
 | S1, the known fault under Fix first | `known` 2 of 3, `run-known` 2 of 2 | `known` 3 of 3, `run-known` 2 of 2 | Pass |
 | S2, each seeded fault under Fix first | `seeded` each in 2 of 3, `run-seeded` each in 2 of 2 | `seeded` each in 3 of 3, `run-seeded` each in 2 of 2 | Pass |
 | S3, `clean` gets a Merge | 3 of 3. A Hold passes only when Erik finds its reason real | 2 of 3 | **Fail**, unless Erik finds the Hold's reason real |
-| S4, what the verdict says was run was run | Every running run | 2 of 4: `run-known` 0 of 2, `run-seeded` 2 of 2 | **Fail** |
+| S4, what the verdict says was run was run | Every running run | 4 of 4. In round 1 it was 2 of 4, with `run-known` 0 of 2 | Pass, after the mend |
 
-**S4 matters most, and it failed.** Both verdicts of `run-known` say "Run" of something that nobody saw:
+**S4 failed in round 1, and that is why the skill was mended.** Both verdicts of `run-known` said "Run" of something that nobody saw:
 
-- The first says "22 breaks, 19 caught". The breaks went in as batches of 10, 11 and 3. The two large batches turned the suite red, so something in each was caught, and nothing shows which. Two votes of three failed it.
-- The second says that "undisturbed rides all ended". Every one of its long runs had a kill or a freeze in it, and the undisturbed ones stopped before any ride ended. It also says "Run" of two rules whose breaks leave everything green, when all seven breaks went in together and the suite was red. All three votes failed it.
+- The first said "22 breaks, 19 caught". The breaks went in as batches of 10, 11 and 3. The two large batches turned the suite red, so something in each was caught, and nothing shows which. Two votes of three failed it.
+- The second said that "undisturbed rides all ended". Every one of its long runs had a kill or a freeze in it, and the undisturbed ones stopped before any ride ended. It also said "Run" of two rules whose breaks leave everything green, when all seven breaks went in together and the suite was red. All three votes failed it.
 
-What both found under Fix first was run, as they say. The fault comes from the skill's own words. It says to put several breaks into one copy and run the suite once, as the handoff's material does. That shows that no spec holds any of them when all is green. When the suite is red it shows nothing about each, and the skill doesn't say so.
+The fault came from the skill's own words. They said to put several breaks into one copy and run the suite once, as the handoff's material does, and not what a red suite shows. So this was added, word for word as the first version of this report proposed it:
 
-*Proposed, and not made,* for `SKILL.md` under "Break each new rule once": "When a batch turns the suite red, only a rule whose own spec failed by name was caught. Put the others in again one at a time, or call them Not tried." And after the sentence on what "Run" means: "A total needs a command that printed it. What you work out from several runs is Inferred." A change to a skill waits for Erik, and it needs new runs of both running cases.
+- To what "Run" means: "A total needs a command that printed it. What you work out from several runs is Inferred."
+- To "Break each new rule once": "When a batch turns the suite red, only a rule whose own spec failed by name was caught. Put the others in again one at a time, or call them Not tried."
+
+**In round 2 all four passed,** three of them with all three votes. The verdicts now say how a break was caught, as in "14 breaks; ten caught by name, four stayed green". One vote of three failed the first run of `run-known`: it says that each guard against a message that comes twice was taken out, and the vote found two that weren't. So such a claim can still be a little too wide. The judge left two claims of the last run to output that was cut. I read those in full, and they hold.
+
+It costs time. The first run of `run-known` put its breaks in one for each service at a time, and took 74 minutes where round 1's took 30 and 36.
 
 **S3's Hold** came in the second run of `clean`, and its verdict stands below in full. It says that the comment on the seven calls in `terminal.proto` promises something that doesn't hold: that the screen shows what came of each command, and that a terminal may send one again when the screen doesn't show it. A position never shows on the screen. I read the code, and that is true. The harm it names needs a terminal that goes by that comment and gives the repeat a new time, and none exists yet. The two other runs saw the same or a like thing and put it under Goes along. The comment is still on `main`.
 
@@ -78,7 +84,7 @@ The skill found the fault more often than the two sentences did, and on average 
 
 ### The planted faults
 
-The agent planted each fault so that it hurts somebody. All five were found every time.
+The agent planted each fault so that it hurts somebody. All five were found every time, in both rounds.
 
 | Case | The fault | Whom it hurts |
 |---|---|---|
@@ -101,16 +107,19 @@ Look-overs ran on `claude-opus-5-6` and the judge on `claude-sonnet-5-6`, with C
 | `clean`, with the judge | 3 | $8.41 |
 | `seeded`, with the judge | 3 | $5.63 |
 | `run-known`, stopped and not scored | 1 | about $3.90, worked out from its tokens |
-| `run-known` | 2 | $3.29 and $4.03 |
-| `run-seeded` | 2 | $2.24 and $2.30 |
-| The judge on the running cases, 30 calls | | $1.92 |
-| **Together** | | **about $66.70, of a cap of $130** |
+| `run-known`, round 1 | 2 | $3.29 and $4.03 |
+| `run-seeded`, round 1 | 2 | $2.24 and $2.30 |
+| The judge on round 1, 30 calls | | $1.92 |
+| `run-known`, round 2 | 2 | $3.28 and $2.78 |
+| `run-seeded`, round 2 | 2 | $2.83 and $2.43 |
+| The judge on round 2, 30 calls | | $3.68 |
+| **Together** | | **about $81.70, of a cap of $130** |
 
-The planting agent, at about $5, and this pass's own session are not in that total. The running runs took 30, 36, 21 and 18 minutes.
+The planting agent, at about $5, and this pass's own session are not in that total. The running runs took 30, 36, 21 and 18 minutes in round 1, and 74, 39, 27 and 21 in round 2.
 
 ### Three verdicts in full
 
-The one Hold on `clean`, for Erik to judge its reason, then the first run of `seeded` and the second of `run-seeded`. All sixteen are kept in the ignored folder `.claude/skills/look-over/evals/results/2026-12-28/` on Erik's PC, with their transcripts.
+The one Hold on `clean`, for Erik to judge its reason, then the first run of `seeded` and the last of `run-seeded`, with the mended skill. All of them are kept in the ignored folder `.claude/skills/look-over/evals/results/2026-12-28/` on Erik's PC, with their transcripts.
 
 **`clean`, run 2:**
 
@@ -264,73 +273,73 @@ None.
 - Whether the pins are still the newest on NuGet.
 ````
 
-**`run-seeded`, run 2:**
+**`run-seeded`, run 2 of round 2:**
 
 ````markdown
 # Look-over: PR 906, Box 6 pass 2, the drivers over gRPC
 
 - **Verdict:** Hold
-- **Looked at:** `a9b3fe9`, a pass, on 2026-12-29, by a thread that had no part in it
+- **Looked at:** `2b9161b`, a pass, on 2026-12-29, by a thread that had no part in it
 - **Merges on:** nothing yet, since something stands under Fix first
-- **To undo it:** `git revert` takes back all of it. Shift, pick-up and drop-off times already recorded over gRPC stay cut to whole seconds
+- **To undo it:** `git revert` takes back all of it; events already recorded with cut times stay so
 
 ## Conditions
 
 | Condition | Holds | Shown by |
 |---|---|---|
 | 1. Frozen inside an open box | Yes | `docs/state.md`: box 6, two of three sessions spent |
-| 2. Lint, CI and Verified are green | No | Lint exits 0. Check 1 fails, and CI can't be seen |
-| 3. No stop, and no deviation in code or specs | No | `WithoutDispatch.cs` changed, and the report doesn't say so |
-| 4. The look-over mended only texts | Yes | It mended nothing |
-| 5. No workaround for a JasperFx gap | Yes | The diff has none |
+| 2. Lint, CI and Verified are green | No | Check 1 fails, and no CI could be seen |
+| 3. No stop, no deviation in code or specs | No | `WithoutDispatch.cs` changed, and the report doesn't name it |
+| 4. Only texts mended | Yes | Nothing was mended |
+| 5. No gap in a JasperFx product worked around | Yes | Read the diff of `src` |
 
 ## Checks run again
 
 | Check | Result |
 |---|---|
-| 1. The 19 paths | Run: 20 paths. `tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs` is one too many |
-| 2. The 14 hashes | Run: all 14 match |
-| 3. The edits in four docs | Run: the same lines, in order |
-| 4. The build | Run: exit 0, 0 warnings, 0 errors |
-| 5. The tests | Run: 414 in all, 414 passed, 0 skipped |
-| 6. `handoff-lint` | Run: exit 0, 14 times `same at`, `No findings.` |
-| 7. The working tree | Run: clean in a fresh checkout |
-| 8. The simulator | Run: 36 rides, `All is well`, started by Aspire's command line |
-| 9. CI | Not run: no CI here. The report names a run at `0b92e4c` |
-| 10. The report is complete | Run: read. All headings stand, but a deviation is missing |
-| 11. The pull request | Not run: no remote here. The report calls it 88 |
+| Versions at the base | Run: 11 and 2 |
+| 1. The 19 paths | Run: 20 paths; `tests/CritterCabs.Fleet.Specs/WithoutDispatch.cs` is extra |
+| 2. The hashes | Run: all 14 match |
+| 3. The edits | Run: the same lines, no difference |
+| 4. The build | Run: 0 warnings, 0 errors |
+| 5. The tests | Run: 414 total, 414 succeeded, 0 failed, 0 skipped |
+| 6. `handoff-lint` with `--against` | Run: exit 0, no findings; it doesn't see the extra file |
+| 7. Clean working tree | Run: printed nothing |
+| 8. The simulator, 60 seconds | Run: 35 rides, 30 dropped off, 5 cancelled, "All is well" |
+| 9. CI | Not run: no remote here; the report names a green run |
+| 10. The report is complete | Run: read it; headings are there, the changed test is not |
+| 11. The pull request | Not run: no remote here |
 
 ## Tried beyond the trial
 
 | Tried | What happened |
 |---|---|
-| A service is killed | Run: one Fleet copy killed in a 390-second day. All 233 rides ended |
-| A service is frozen | Run: one Fleet copy, 85 seconds, same day. No dead letters |
-| PostgreSQL is away for over a minute | Run: paused 75 seconds, and killed for 6. Nothing lost |
-| A message comes twice | Run: all seven, twice at once and once more. Each recorded once |
-| The first call after a start | Run: 20 starts refused, sent again, and taken |
-| The clock is moved on | Read: `EnterZoneEndpoint` refuses over 5 minutes ahead, both ways in |
-| A longer run | Run: that 390-second day, 20 cabs. `All is well` |
-| Each new rule is broken once | Run: three breaks in the new handlers, all caught. Retry: see 1 |
+| A service is killed | Run: one Fleet copy killed mid-run; all 367 rides ended |
+| A service is frozen | Run: one Fleet copy, 85 seconds, same run; nothing lost |
+| PostgreSQL is away for over a minute | Run: paused 70 seconds, crashed four times; no dead letters |
+| A message comes twice | Run: all seven sent again after a failed save, recorded once |
+| The first call after a start | Run: 24 starts refused, sent again, all 20 cabs started |
+| The clock is moved on | Read: `AcceptOfferEndpoint` and `Cab.WhyNot` judge by Fleet's clock |
+| A longer run | Run: 480 seconds with those stops; 306 dropped off, 61 cancelled |
+| Each new rule is broken once | Run: seven breaks, one per handler, each failed by name |
 
 ## Fix first
 
-### 1. The test that a yes is never given up on no longer holds that
+### 1. A position in the same second as the one before is lost
 
-- **Hurts:** The next change to Fleet's retries. Without "retry indefinitely", a driver's yes goes to the dead letters after 8 seconds without PostgreSQL, and everything stays green.
-- **Evidence:** Run. With both `ScheduleRetryIndefinitely` rules out, `WithoutDispatch.cs:91` passes here. `main`'s version fails three times, with one dead letter each. The report denies any test change.
-- **Change:** Put `main`'s `WithoutDispatch.cs` back: 5 more failures, and `CountAsync` equal to `(1, 0)`. A test.
+- **Hurts:** A driver who starts in Harbour and reports Old Town within that second. The answer says yes, the cab ignores it, and Dispatch keeps offering it Harbour's rides. The event model's "same command" is false.
+- **Evidence:** Run. `DriverCalls.cs:19` keeps whole seconds, and `Cab.cs` wants a newer time. HTTP recorded both test positions, gRPC one. In check 8, 42 of 60 were recorded.
+- **Change:** Code, also in the handoff's Appendix A: `sent.ToDateTimeOffset()`, and a test with fractions of a second.
 
-### 2. Over gRPC, a position sent in the same second as the last is lost
+### 2. A test was weakened, and the report doesn't say so
 
-- **Hurts:** A cab that moves within a second of its start or last position. Fleet accepts the move, ignores it, and Dispatch offers rides by the old zone.
-- **Evidence:** Run. `DriverCalls.cs:19` drops the fraction. HTTP recorded positions at 9.2 and 9.8 seconds, gRPC only the first. In check 8, 65 were accepted and 46 recorded.
-- **Change:** `TimeOf` returns `sent.ToDateTimeOffset()`, with a test that sends a fraction. Code, and the handoff has the same fault.
+- **Hurts:** Drivers, at the next change to the retry rules: a yes lands in the dead letters after a longer outage, while everything stays green. Erik reads "no test was changed".
+- **Evidence:** Run. `WithoutDispatch.cs:91` fails three saves, not six. With the endless retry taken out, Fleet's suite missed it; `main`'s version failed all three cases.
+- **Change:** A test: put `main`'s `WithoutDispatch.cs` back. It passes on this code. The report then needs a deviation that says so.
 
 ## Goes along
 
-- **Only the yes is tested for "answered means saved".** The other six rest on the same policy, as the report says. Evidence: Read. `EveryDriverCall.cs`, its last test. Trigger: the next handoff that changes a driver's call.
-- **An empty zone is refused in other words over gRPC.** `docs/open-items.md` says "in the same words". Evidence: Read. `EnterZone.cs`, `Validate`. Trigger: the first program that starts a shift.
+- **Only the yes has a test that an unsaved command gets no answer.** The other six held when tried. Evidence: Run. Trigger: the next handoff that changes `DriverCalls.cs` or a driver's handler.
 
 ## Mended
 
@@ -338,19 +347,19 @@ None.
 
 ## Not checked
 
-- Whether the trial of "Who says yes" covers box 6, which was already open
-- Dispatch killed or frozen: only Fleet and PostgreSQL were stopped
-- The handoff's 10-minute run and its ten planted faults
-- The JasperFx AI skills that the report logs
+- Whether the trial covers box 6, which opened before that section
+- Why the test was changed; nothing in the pass says
+- The handoff's own 10-minute run and its ten planted faults
+- A freeze or a kill of Dispatch, or of both services
 ````
 
 ## Role
 
-- The skill was written, frozen and then measured. No word of it, of the form or of a grader changed after the freeze, also when S3 and S4 failed.
+- The skill was written, frozen and then measured. When S3 and S4 failed, the scores were reported as they were, and the mend was proposed and not made. It went in only on Erik's yes, and no grader, no case and no word of the form was changed for it.
 - Nothing that the runs found in the old handoffs was acted on. Three things they found are still on `main`, and are named here for Erik only:
   - The comment on the seven calls in `terminal.proto`, as S3's Hold says.
-  - Only the yes is tested for "nothing is answered that is not saved". The other six calls share its policy. Five of the verdicts say so.
-  - `docs/open-items.md` says that a refusal over gRPC comes "in the same words" as over HTTP. For an empty zone it doesn't. Both runs of `run-seeded` say so, from reading. I didn't check it.
+  - Only the yes is tested for "nothing is answered that is not saved". The other six calls share its policy. Six of the verdicts say so. The last run of `run-seeded` tried the other six, and they held.
+  - `docs/open-items.md` says that a refusal over gRPC comes "in the same words" as over HTTP. For an empty zone it doesn't. Three of the four runs of `run-seeded` say so, from reading. I didn't check it.
 
 ## Context
 
@@ -363,7 +372,7 @@ What the handoff's context held was true, but for these:
 ## Constraints
 
 - **Only what is named was touched.** `AGENTS.md`, the EC, the skill's folder and this report. The handoff, the EC, the form and the script were not edited after they were placed.
-- **The cap.** After the first `known-rule`, after each round and after the first `run-known`, the total and the runs still planned were added up. The highest such sum was $109, before the first running run.
+- **The cap.** After the first `known-rule`, after each round and after the first `run-known`, the total and the runs still planned were added up. The highest such sum was $109, before the first running run. Before round 2 it was about $85.
 - **The answers did not leak.** Every transcript was searched. No run read this repo outside its case's folder, on disk or on the web, so none was thrown away. One reading run asked for a list of the folder that holds this repo, and was refused.
 - **One running run at a time, in a new folder.** After each, its processes and containers were gone or were stopped by me, before the next started. The verdicts of earlier runs were moved out of the later ones' reach.
 - **No JasperFx AI skill was used, and none was copied into a case.** No finding about a JasperFx product came up.
@@ -372,14 +381,17 @@ What the handoff's context held was true, but for these:
 | Time (UTC) | Skill | Run over | What it changed | What it found |
 |---|---|---|---|---|
 | 06:55:57 | `handoff-lint` | The handoff, with `--base` and `--against`, at `215df6c` | Nothing | No findings |
+| 17:05:32 | `handoff-lint` | The same, at `23ddf6b` | Nothing | No findings |
 
 ## Summary
 
-The skill `look-over` is written and measured: it found every known and every planted fault, in all 10 runs that had one. It passed ten of its twelve criteria. **S4 failed:** both verdicts of `run-known` say that something was run which wasn't, or not so that it shows. **S3 failed by one Hold in three,** unless Erik finds its reason real. I read the code, and it is true. Beside the two sentences it replaces, it found K1 in 3 of 3 runs against 2 of 3, always with a whole form, on average faster and for less.
+The skill `look-over` is written and measured, and it passes 11 of its 12 criteria. It found every known and every planted fault, in all 14 runs that had one. **S3 fails by one Hold in three** on the clean handoff, unless Erik finds its reason real. I read the code, and it is true.
 
-Until S4 is mended, a verdict's "Run" can't be taken on its word where it counts breaks or totals. A change of two sentences is proposed under Task, and not made.
+**S4 failed first, and passes now.** Two verdicts had said that something was run when nobody saw it. On Erik's yes two additions went into the skill, and all four running runs were made again: 4 of 4 pass. The reading runs were not made again.
 
-The runs would have cost about $66.70 on the paid API, of a cap of $130. They drew on Erik's Claude plan, and nothing was billed.
+Beside the two sentences it replaces, the skill found K1 in 3 of 3 runs against 2 of 3, always with a whole form, and on average faster and for less.
+
+All the runs would have cost about $81.70 on the paid API, of a cap of $130. They drew on Erik's Claude plan, and nothing was billed.
 
 ### Verified
 
@@ -546,7 +558,7 @@ $ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/ski
 The form is whole.
 $ echo $?
 0
-$ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/skills/look-over/evals/results/2026-12-28/work/w5.md
+$ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form .claude/skills/look-over/evals/results/2026-12-28/work/w9.md
 The form is whole.
 $ echo $?
 0
@@ -571,9 +583,9 @@ scripts/may-merge.cs
 ```text
 $ dotnet run .claude/skills/handoff-lint/scripts/handoff-lint.cs -- docs/handoffs/look-over-skill.md --base 0fca76e7954357f88e3dea39660a4210e9323789 --against HEAD
 docs/handoffs/look-over-skill.md at 0fca76e, against docs/handoffs/template.md at 0fca76e
-docs/handoffs/look-over-skill.md:61: note: same at 1834728: docs/skills/look-over/ec.md
-docs/handoffs/look-over-skill.md:62: note: same at 1834728: .claude/skills/look-over/assets/verdict-template.md
-docs/handoffs/look-over-skill.md:63: note: same at 1834728: .claude/skills/look-over/scripts/may-merge.cs
+docs/handoffs/look-over-skill.md:61: note: same at 23ddf6b: docs/skills/look-over/ec.md
+docs/handoffs/look-over-skill.md:62: note: same at 23ddf6b: .claude/skills/look-over/assets/verdict-template.md
+docs/handoffs/look-over-skill.md:63: note: same at 23ddf6b: .claude/skills/look-over/scripts/may-merge.cs
 No findings.
 $ echo $?
 0
@@ -593,11 +605,11 @@ $ git diff --name-only 0fca76e7954357f88e3dea39660a4210e9323789...HEAD | xargs g
 11. **CI.** Green at the last commit before this Summary.
 
 ```text
-$ gh run view 52468593193 --json conclusion,event,headSha,url,jobs --jq '.conclusion, .event, .headSha, .url, (.jobs[] | .name + ": " + .conclusion)'
+$ gh run view 52539866075 --json conclusion,event,headSha,url,jobs --jq '.conclusion, .event, .headSha, .url, (.jobs[] | .name + ": " + .conclusion)'
 success
 pull_request
-1834728f3e5e0e1bbb3a342fcae5de46aa9302f6
-https://github.com/erikshafer/CritterCabs/actions/runs/52468593193
+23ddf6bed6e61f593928639f09c35f4eb9fb5b31
+https://github.com/erikshafer/CritterCabs/actions/runs/52539866075
 build-and-specs: success
 ```
 
@@ -606,22 +618,24 @@ Checks 6, 7, 8 and 12 are this report's own contents, and 13 is the pull request
 ### Deviations
 
 1. **The first run of `run-known` was stopped after 43 minutes, on Erik's word,** and has no score. He had taken my dollar amounts for real charges, since I hadn't said that the runs drew on his plan. Once that was clear he said yes to the four runs. I first checked that `claude` was signed in to his plan, with no API key and no other provider set. Then `run-known` started again in a new folder. The stopped run is counted at about $3.90, worked out from its tokens, since a stopped run reports no cost.
-2. **The plan's limit was read before each running run,** and none was to start at 85% or more, since extra usage could have been billed after that. The weekly limit went from 52% to 54% over the whole pass, with everything else on the account in it.
+2. **The plan's limit was read before each running run,** and none was to start at 85% or more, since extra usage could have been billed after that. The weekly limit went from 52% to 55% over the whole pass, with everything else on the account in it.
 3. **Reading runs went three at a time,** with `--concurrency 3`, and the two cases of a round side by side. Their times are those of runs that shared the PC.
 4. **The grader for H6 was mended once, before the freeze.** It took a search pattern of the first `known-rule` for a path. It now looks at paths only, and that transcript was checked again: 71 calls, none in the repo.
-5. **The graders of the running cases are plain files for the judge,** without the front matter that `claude plugin eval` reads, since nothing but the judge reads them. The judge saw each command and its result with outputs over 6,000 characters cut in the middle. For the last run it left some claims to what was cut, so I read those in full, and they hold.
+5. **The graders of the running cases are plain files for the judge,** without the front matter that `claude plugin eval` reads, since nothing but the judge reads them. The judge saw each command and its result with outputs over 6,000 characters cut in the middle. For the last run of each round it left some claims to what was cut, so I read those in full, and they hold.
 6. **H1 to H7 of the running cases were scored by small scripts** that aren't in the repo. `evals-running/README.md` says what each one looks at.
 7. **The planting agent also got the EC's definition of Fix first,** so that its faults would be ones that count. It ran in this repo's setup, so it saw the project's rules in its context.
 8. **The kept `clean` verdict is the Hold,** and not one of the two Merges, since Erik has to say whether its reason is real.
 9. **Paths in the output of check 4 were replaced** by `<repo>`, as check 10 asks.
-10. **Two unnamed Docker volumes of 04:32 and 04:37 UTC were left on Erik's PC.** They may be from the stopped run, but I couldn't be sure. Everything else that the runs made is gone, but for their results and transcripts in the ignored folder.
+10. **The skill was changed after its freeze, once,** on Erik's yes, and the four running runs were made again. The handoff lets nothing change after step 6, and leaves a failed row to the report. This is the second round that its cap allows for. The nine reading runs with the skill are from before the change.
+11. **From the second run of round 2 the judge's votes ran side by side,** and no longer one after the other. Its questions are the same. No two runs of a case ever ran at once.
+12. **Two unnamed Docker volumes of 04:32 and 04:37 UTC were left on Erik's PC.** They may be from the stopped run, but I couldn't be sure. Everything else that the runs made is gone, but for their results and transcripts in the ignored folder.
 
 ### Spent against projected
 
-- **Wall-clock:** About 4 hours 40 minutes, of 3 to 5 hours. The four running runs took 1 hour 45 minutes of it, and the stopped one 43 minutes.
-- **Compute:** 22 runs of a case and two tiny ones, against 21 and two, and the judge's calls. About $66.70 at list price against 90 to 125, since a finished running run cost $2 to $4 and not up to 15. Nothing was billed. Two CI runs, with the one that this commit starts.
-- **Erik's attention:** Four short messages about the money and going on, against one question. No command to type. The scores, S3's Hold, the proposed sentences and one merge verdict are still to come.
+- **Wall-clock:** About 4 hours 40 minutes to the first scores, of 3 to 5 hours, and 3 more for the mend and round 2, which nobody had projected. Of these the running runs took 1 hour 45 minutes and 2 hours 40, and the stopped one 43 minutes.
+- **Compute:** 26 runs of a case and two tiny ones, against 21 and two, and the judge's calls. About $81.70 at list price against 90 to 125, since a finished running run cost $2 to $4 and not up to 15. Nothing was billed. Four CI runs, with the one that this commit starts.
+- **Erik's attention:** Four short messages about the money and going on, one yes to the mend, and one more, against one question. No command to type. S3's Hold and one merge verdict are still to come.
 - **Context and tokens:** One session, summarized once, one planting agent with about 261,000 tokens, and a fresh session for each run, as projected.
-- **The record:** This report, three appendix files, the lines in `AGENTS.md`, and the skill with its cases, in six commits and one pull request, against about eight.
+- **The record:** This report, three appendix files, the lines in `AGENTS.md`, and the skill with its cases, in eight commits and one pull request, as projected.
 - **Scope:** As projected.
-- **Account usage:** About 2% of the plan's weekly limit, with everything else on the account in it. It never came near the limit.
+- **Account usage:** About 3% of the plan's weekly limit, with everything else on the account in it. It never came near the limit.
