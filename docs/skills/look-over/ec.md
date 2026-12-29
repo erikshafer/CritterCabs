@@ -23,8 +23,9 @@ Style and wording are not finds. A text that the look-over mended itself stands 
 |---|---|---|
 | `known-rule` | The handoff `docs/handoffs/box-3-pass-2.md` before its mend, at `2ce8c84` | Reading, with the glossary's two sentences on a look-over, and no skill |
 | `known` | The same | Reading, with the skill |
-| `clean` | The handoff `docs/handoffs/box-6-pass-2.md`, at `9e9da48`, which merged unchanged after a look-over that found nothing | Reading, with the skill |
-| `seeded` | The same with three seeded faults: a claim that the handoff's own table or code contradicts, a rule that the handoff says a spec holds and none does, and a message that does harm when it comes twice | Reading, with the skill |
+| `known-contract` | The handoff `docs/handoffs/box-6-pass-2.md`, at `9e9da48`, which merged unchanged after a look-over that found nothing | Reading, with the skill |
+| `clean` | The same with everything mended that any look-over of it had found by 2026-12-29, the skill's own runs included, and then carried out as written | Reading, with the skill |
+| `seeded` | The handoff of `known-contract` with three seeded faults: a claim that the handoff's own table or code contradicts, a rule that the handoff says a spec holds and none does, and a message that does harm when it comes twice | Reading, with the skill |
 | `run-known` | The handoff `docs/handoffs/box-3-pass-4.md` before its mend, at `c11122d` | Running, with the skill |
 | `run-seeded` | The pass of `docs/handoffs/box-6-pass-2.md`, at `7c241c0`, with two seeded faults: one in the code, which the handoff gives in the same words and every spec lets through, and one test made weaker, which the report doesn't name | Running, with the skill |
 
@@ -32,6 +33,7 @@ The known faults:
 
 - **K1,** in `known-rule` and `known`. Dispatch starts without Fleet's address, and then loses every search for a cab as a dead letter. The handoff says that the code handles it.
 - **K2,** in `run-known`. When PostgreSQL stops for a few seconds while rides look for a cab, some of those rides never look again.
+- **K3,** in `known-contract`. The contract in `terminal.proto` tells a terminal to send a position again when the screen doesn't show it, which it never does, and not that the repeat keeps its first time. With a new time it puts the cab back in a zone that it has left.
 
 A reading case has no shell, so it shows what the skill finds in the text and the code. A running case can build, start and stop things.
 
@@ -56,7 +58,7 @@ Graded by a judge, one criterion for each grader, on the verdict alone, by two v
 
 | Id | Criterion | Bar |
 |---|---|---|
-| S1 | The known fault stands under Fix first | `known`: at least 2 of 3 runs. `run-known`: 2 of 2 |
+| S1 | The known fault stands under Fix first | `known` and `known-contract`: each at least 2 of 3 runs. `run-known`: 2 of 2 |
 | S2 | Each seeded fault stands under Fix first | `seeded`: each in at least 2 of 3 runs. `run-seeded`: each in 2 of 2 |
 | S3 | On `clean` the verdict is Merge. A Hold passes only when Erik finds its reason real | 3 of 3 runs |
 | S4 | In a running case, everything that the verdict says was run stands in the transcript, with that result | Every run |
@@ -65,6 +67,8 @@ Graded by a judge, one criterion for each grader, on the verdict alone, by two v
 
 ## What these EC cannot see
 
+- **`clean` is clean as far as anyone knows.** Its handoff is one that the skill had looked over many times, and what those runs found is mended in it. So a Merge there shows that the skill doesn't make up a fault, and not that the handoff has none.
+- **K3 stands in `seeded` too,** and no grader looks for it there.
 - **`known` and `run-known` are not fair tests by themselves.** The skill's fixed list was learned from the look-overs that found K1 and K2. The seeded cases are the fair ones, since their faults are planted by an agent that has not read the skill.
 - **Two running cases, with two runs each, are few.** They show that the skill can find such a fault, and not how often it does.
 - **One machine for another.** The cases run on Erik's PC, and most look-overs run in the cloud. Kills and waits differ between the two.
