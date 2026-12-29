@@ -17,6 +17,9 @@
 | 2026-12-29 18:13 | 2026-12-29 18:40 | Take on the observing agent's five proposals? | The rules in this file |
 | 2026-12-29 18:22 | 2026-12-29 18:40 | Open box 7 to fix a hung Fleet copy? | Box 7 |
 | 2026-12-29 18:44 | 2026-12-29 19:12 | Merge the rules that measure the trial, once looked over? | The merge of pull request 98 |
+| 2026-12-29 19:05 | 2026-12-29 19:17 | Mend the look-over skill for the fault that it missed? Asked and answered in words | Pull request 99 |
+| 2026-12-29 19:28 | 2026-12-29 20:04 | Freeze box 7's first handoff once it is looked over? | The merge of pull request 100, from 19:59 on |
+| 2026-12-29 19:35 | 2026-12-29 20:08 | Merge the mended look-over skill, with one sentence added to its criteria? | The merge of pull request 99 |
 
 "Nothing" in the last column means that all the work went on, so that card made no wait.
 
@@ -24,6 +27,7 @@
 
 | Pull request | Frozen | Erik's own read |
 |---|---|---|
+| 100 | 2026-12-29 20:05 | Not read |
 
 The last column says one of these:
 

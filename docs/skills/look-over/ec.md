@@ -70,6 +70,7 @@ Graded by a judge, one criterion for each grader, on the verdict alone, by two v
 - **`clean` is clean as far as anyone knows.** Its handoff is one that the skill had looked over many times, and what those runs found is mended in it. So a Merge there shows that the skill doesn't make up a fault, and not that the handoff has none.
 - **K3 stands in `seeded` too,** and no grader looks for it there.
 - **`known` and `run-known` are not fair tests by themselves.** The skill's fixed list was learned from the look-overs that found K1 and K2. The seeded cases are the fair ones, since their faults are planted by an agent that has not read the skill.
+- **`known-contract` is no fair test any more.** Two sentences of the skill were written for K3, after it had missed it. So a pass there shows that those sentences are followed, and not that the skill finds such a fault by itself.
 - **Two running cases, with two runs each, are few.** They show that the skill can find such a fault, and not how often it does.
 - **One machine for another.** The cases run on Erik's PC, and most look-overs run in the cloud. Kills and waits differ between the two.
 - **A mend, a commit and a merge.** No case lets the skill mend a text, commit its verdict or merge. Its first real uses show that.

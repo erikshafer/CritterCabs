@@ -136,3 +136,4 @@ Proposed in the pull request that brings it in, and ruled by its merge:
 
 - The words of that check, two sentences on a message that comes twice, in step 3 of the skill. (2026-12-29.)
 - The skill's EC gets the known fault K3 with its bar, the case `known-contract`, which is the old `clean`, and a new `clean`. (2026-12-29.)
+- The EC also says that `known-contract` is no fair test any more, since those two sentences were written for its fault. Its look-over proposed that. The other choices were to merge without it, and to run the running cases first. (2026-12-29; the option Claude recommended.)
