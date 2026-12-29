@@ -127,3 +127,12 @@ Proposed in the pull request that puts them in place, and ruled by its merge:
 
 - The notes are kept in one file, `docs/who-says-yes-trial.md`, with a row for each card and one for each freeze. The next pull request that is not a pass's adds the rows, from the threads' own record. (2026-12-29.)
 - The card for a freeze has two ways to say yes: Erik read the handoff himself, or he goes by the verdict. Otherwise a freeze that he didn't read would count as one in which the verdict missed nothing. (2026-12-29.)
+
+The rerun of the reading cases showed that the skill as merged lets the fault in `terminal.proto` go. Erik ruled on it on 2026-12-29, and the other choice was to leave the skill as it was:
+
+- The skill gets a check for such a fault, and its reading cases are run once more with it. (2026-12-29; the option Claude recommended.)
+
+Proposed in the pull request that brings it in, and ruled by its merge:
+
+- The words of that check, two sentences on a message that comes twice, in step 3 of the skill. (2026-12-29.)
+- The skill's EC gets the known fault K3 with its bar, the case `known-contract`, which is the old `clean`, and a new `clean`. (2026-12-29.)

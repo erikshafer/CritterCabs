@@ -20,6 +20,7 @@ On Erik's yes two sentences came into step 3 of the skill, at the end of the poi
 
 - **This says little about other kinds of fault.** The words were written for this one, after it was missed. What they show is that the skill can be told to look, and that the telling made up no fault on `clean`.
 - **`seeded` holds K3 too,** as the EC says. All three runs now put it under Fix first, beside the three planted faults, and none did before. No grader looks for it there.
+- **The new words were at work on `clean` too.** Two of the three runs asked what a start does that is sent again with a new time, since the contract doesn't say there that the time stays. Both put it under Goes along, and that is its place: once a start is recorded, the cab ignores its repeat.
 - **`known-rule` was not run again,** since it doesn't use the skill.
 - **The running cases were not run again** with these words. So S4 and H7 stand as in the first pass's report, for the words of `75b342b`.
 - **What it used:** 12 runs in 8 minutes, and about 1% of the Claude plan's weekly limit. At list price on the paid API they would have cost $29.04. They drew on the plan, and nothing was billed.
@@ -45,7 +46,7 @@ The running cases were not made again. So S4 and H7 stand as in the first pass's
 
 All three runs saw that the screen never shows a position, and put it under Goes along. All three wrote that a repeated position changes nothing. That is so only when the repeat keeps its first time, and the contract doesn't say that it must. One run wrote down "A retry keeps its `sent_at`" as a fact. No run asked what a repeat with a new time does.
 
-This is the same text that was called `clean` in the first pass, where one run of three held it for K3. So the skill as merged has held it once in six. The look-over by hand before that had let it go too.
+This is the same text that was called `clean` in the first pass, where one run of three held it for K3. So the skill has held it once in six runs, three of them with its words from before the last two additions, which say when something counts as run. The look-over by hand before that had let it go too.
 
 The mend that this led to, and its scores, are above.
 
