@@ -65,3 +65,24 @@ After box 6, with no box open. The first two are Erik's rulings, in the thread w
 - Its record is this repo and its merged pull requests. The project's threads stay out of it, so how long a card waited for its answer is not measured. (Spike 9, 2026-12-28.)
 - It makes and commits its own counts before it opens the retrospectives, and then names every difference. (Spike 9, 2026-12-28.)
 - It runs no eval and no JasperFx AI skill, and brings no other record up to date. (Spike 9, 2026-12-28.)
+
+## The look-over as a skill
+
+After box 6, with no box open. Ruled by Erik on 2026-12-28, before the handoff was drafted: the look-over's skill, a verdict that is kept and an EC are the next work, since letting a handoff's freeze merge without his yes waits on them.
+
+Ruled on a card on 2026-12-28:
+
+- It is drafted by itself, and belongs to no box. So the trial of the rules on who says yes stays for the next box that builds. The other choices were a box of its own, and a part of the next box. This was no yes to run it, or to its cost. (2026-12-28; the option Claude recommended.)
+
+Proposed in the handoff, and ruled by its freeze:
+
+- The skill `look-over` is built, for a handoff and for a pass, a spike's too. The close of a box, a chapter's model and any other pull request are looked over as before. (The look-over's skill, 2026-12-28.)
+- Its EC and the form of its verdict are those in the handoff. (The look-over's skill, 2026-12-28.)
+- A verdict is kept as `docs/look-overs/<pull request>.md`, on the pull request's own branch, also when nothing was found. The other choice was a comment on GitHub, which isn't in the repo. (The look-over's skill, 2026-12-28.)
+- The verdict is Hold when something is left under Fix first, and Merge otherwise. Whether Erik is asked is a line of its own, since sound work can still wait for him. (The look-over's skill, 2026-12-28.)
+- The skill mends texts and names each mend. It never mends code, a spec or a contract by itself: that goes to Erik on a card, and a second look-over reads the mend. (The look-over's skill, 2026-12-28.)
+- A script, `may-merge.cs`, checks what a program can see before a merge without Erik's yes. Its 0 is not enough by itself. (The look-over's skill, 2026-12-28.)
+- Two of its cases build and run the company, outside any sandbox, in a throwaway folder on Erik's PC. (The look-over's skill, 2026-12-28.)
+- The pass and a second one, if the scores call for it, may spend 130 dollars at list price together. (The look-over's skill, 2026-12-28.)
+- The pass's own pull request waits for Erik, who reads the scores first. The new lines in `AGENTS.md` hold from its merge on. (The look-over's skill, 2026-12-28.)
+- That a handoff's freeze may merge on a look-over's verdict stays a ruling of its own, after the scores. (The look-over's skill, 2026-12-28.)
