@@ -23,6 +23,7 @@
 - **Causation id.** The id of the message that caused another message or an event. With the correlation id, it tells how one request led to all that followed.
 - **Channel.** What a gRPC client keeps to reach one service: its address, its connection and its settings. Many calls share one.
 - **Chapter.** A run of slices that tells one part of the company's story in the Event Model.
+- **Cheap to undo.** Said of a decision when undoing it touches one slice, one file, one setting or a text, with nobody outside who calls it and no data that is kept. Once somebody outside calls the company, or it keeps data, a decision that touches either is no longer cheap.
 - **CI.** Continuous integration: the GitHub Actions workflow that builds the solution and runs the specs on each pull request.
 - **Claim.** The record that an idempotency key has been used, which Wolverine saves before the work it guards.
 - **Clean stop.** A node that is told to stop, finishes or gives back what it holds, and ends by itself, as in a deployment. Its opposite is a kill.
@@ -59,7 +60,7 @@
 - **Event stream.** The ordered events of one thing, such as a cab, kept in Marten. Its state is worked out from them.
 - **Experience brief.** One page per archive, in two parts: domain facts, then past design choices. CritterCab's was written for CritterCards and is carried into this repo, in `docs/brief/`.
 - **Expert review.** A check of a chapter's model, or of a box at its close, by a new thread that plays a cab-trade expert and an adversary. It ends in a verdict, and changes nothing. A look-over checks a pass against its handoff; this checks the work against the trade and the goal.
-- **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report or the thread. Also, one line that `handoff-lint` prints for a rule that a handoff breaks; that kind can be a stop.
+- **Finding.** Something a pass, a spike or a look-over notices that is worth Erik's eye but stops nothing, such as a bug or a gap in a JasperFx product. It is named in the report, and one about a JasperFx product is told to Erik in the thread when it comes up. Also, one line that `handoff-lint` prints for a rule that a handoff breaks; that kind can be a stop.
 - **Findings note.** The file `FINDINGS.md` that ends a spike, in the form `spikes/README.md` gives.
 - **Fix first, Goes along.** The two grades of a find in a look-over that follows the skill `look-over`. Its verdict on the work is Merge or Hold. The skill's EC defines all four.
 - **Fleet.** The service that holds the company's cabs and their shifts.
@@ -100,7 +101,7 @@
 - **Lease.** A time limit on a claim, after which another call may take the work over.
 - **Ledger.** The table on the state page of the sessions each box has spent, one row per session.
 - **Look-over.** The coordinator's check of a finished pass against its handoff's "Done when". It reruns the commands the handoff names, and ends in merge or hold.
-- **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict, on Erik's yes that names the pull request.
+- **Look-over thread.** A thread the coordinator starts to run a look-over and act for it. It is the only thread that merges: a pass's pull request or a handoff's, after its merge verdict. It merges on that verdict alone where the conditions in `AGENTS.md`, under "Who says yes", hold, and on Erik's yes that names the pull request everywhere else.
 - **Mailbox.** The queue in memory where an actor's messages wait, so that they are handled one at a time and in order.
 - **Marten.** The Critter Stack's event store and document database, on PostgreSQL.
 - **Message storage.** The tables where Wolverine keeps a service's incoming, outgoing, scheduled and dead-letter messages, for its outbox and its durable queues.
@@ -143,7 +144,7 @@
 - **Ride.** One trip a customer asks the company for, from the request to its end. In v1 a ride is a saga, held by Dispatch.
 - **Ring.** The word that PostgreSQL gives to every copy of Fleet when a cab's saved screen has changed. An open stream that hears it looks at the screen again.
 - **Ruled step.** A step taken only on a ruling, such as moving a pin.
-- **Ruling.** Erik's decision, recorded as one entry under `docs/rulings/`.
+- **Ruling.** Erik's decision, or one taken on the recommendation that he has not overturned, recorded as one entry under `docs/rulings/`.
 - **Saga.** In Wolverine, a handler type whose state is kept between messages, for a flow that waits and reacts over time.
 - **Screen.** What a cab's terminal shows its driver: what the cab is asked to do now, or why its ride is gone. It is no page: it can be read at `/cabs/{cabId}/screen`, and since box 5 a terminal can hold a server stream open for it.
 - **Script.** One file for mechanical work that is repeated: C# by default, and Python only on a named reason. One that a skill owns lives in that skill's folder, under `scripts/`, and any other in the repo's own `scripts/`.
@@ -170,6 +171,7 @@
 - **Stage.** How far one slice has got: Modelled, Declared, Handed off or Green.
 - **Step.** One Given, When or Then line of a Bobcat spec, which Bobcat renders as a sentence of the specification.
 - **Stop.** A result that halts a pass: it finishes its report and opens its pull request instead of working around it.
+- **Taken on the recommendation.** Said of a decision that is cheap to undo, for which a thread took the option it recommends without asking Erik. Its entry under `docs/rulings/` says so. He sees it at the box's close, and can overturn it.
 - **Telemetry.** What a watched service sends to CritterWatch about itself: its nodes, its messages and its health.
 - **Template.** The form that every handoff follows, `docs/handoffs/template.md`.
 - **Terminal.** The device in a cab that sends its messages. It has an id of its own and is installed in one cab.
