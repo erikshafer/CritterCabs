@@ -28,3 +28,19 @@ Proposed in the revised handoff of the first session, and ruled by its freeze:
 - A try that fails doesn't end a call while another try is open, also when nobody listens. In the company as the AppHost starts it, a call with no copy of Fleet running fails after 5 seconds, as before. Only on Windows and without Aspire's proxy does it take longer than it did. The other choice was that a refusal ends the call. That fails calls which another try would have had answered. (Pass 1, revised, 2026-12-29.)
 - The run that stopped and the revised one are one session of the two. (Pass 1, revised, 2026-12-29.)
 - The report of the run that stopped is kept in the repo as it was written, and its pull request, 101, is closed without a merge. (Pass 1, revised, 2026-12-29.)
+
+## The leader's lock
+
+Ruled on a card on 2026-12-29:
+
+- A small service in Fleet ends the lock of a leader that hangs. It works around a gap in Wolverine, and goes once Wolverine does that by itself. The other choices were to mend it in Wolverine first, with the box waiting for a release, and to stop after the first session. The draft of the issue stays on hold. (2026-12-29; the option Claude recommended.)
+
+Proposed in the handoff of the second session, and ruled by its freeze:
+
+- Each copy of Fleet looks every second. When the connection that holds the leader's lock has said nothing for as long as makes a copy count as dead, which is 5 seconds, it is ended. (Pass 2, 2026-12-29.)
+- The service knows that connection by the name that Wolverine gives it, and the box's test fails when the name changes. (Pass 2, 2026-12-29.)
+- A leader that is silent for that long after an outage of PostgreSQL is replaced too. No rule spares it. (Pass 2, 2026-12-29.)
+- The box's test lets the leader of the whole company stand still while twelve cabs have a ride. It doesn't use the simulator, and sends what a driver does straight to the other copy. The simulator's run of 10 minutes comes at the box's close. (Pass 2, 2026-12-29.)
+- The end-to-end tests start their AppHosts one after the other, so two builds can't clash. (Pass 2, 2026-12-29.)
+- The Event Model doesn't change, no pin moves, and none comes in. (Pass 2, 2026-12-29.)
+- Pass 2 picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Pass 2, 2026-12-29.)

@@ -20,6 +20,8 @@
 | 2026-12-29 19:05 | 2026-12-29 19:17 | Mend the look-over skill for the fault that it missed? Asked and answered in words | Pull request 99 |
 | 2026-12-29 19:28 | 2026-12-29 20:04 | Freeze box 7's first handoff once it is looked over? | The merge of pull request 100, from 19:59 on |
 | 2026-12-29 19:35 | 2026-12-29 20:08 | Merge the mended look-over skill, with one sentence added to its criteria? | The merge of pull request 99 |
+| 2026-12-29 20:32 | 2026-12-29 20:37 | Freeze the mended handoff once it is looked over? | Nothing |
+| 2026-12-29 22:02 | 2026-12-30 00:49 | How should a frozen leader of Fleet lose its cabs? | Box 7's second session |
 
 "Nothing" in the last column means that all the work went on, so that card made no wait.
 
@@ -28,6 +30,7 @@
 | Pull request | Frozen | Erik's own read |
 |---|---|---|
 | 100 | 2026-12-29 20:05 | Not read |
+| 102 | 2026-12-29 20:49 | Not read |
 
 The last column says one of these:
 
