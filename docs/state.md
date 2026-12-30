@@ -4,7 +4,9 @@
 
 ## Box
 
-Box 7: two sessions at most, both spent. **Its goal: the company goes on when a copy of Fleet hangs.** Its exit: a run of the simulator for 10 minutes, in which the copy that hands out the cabs stands still for 25 seconds. No call goes unanswered, its cabs are back within 15 seconds, and every ride ends. A short version of that is a test. The trial of "Who says yes" in `AGENTS.md` runs in this box.
+**No box is open.** Box 7 closed on 2026-12-29 with its goal met and both its sessions spent: the company goes on when a copy of Fleet hangs. A call from Dispatch leaves such a copy after a second, and its cabs go to the other copy after about 5, also when it is the one that hands out the cabs.
+
+**Box 7's exit was run at its close,** in the cloud: 10 minutes, in which the copy that hands out the cabs stood still three times for 25 seconds. All 530 rides ended, 455 with a drop-off and 75 with a cancel. No question and no offer from Dispatch went without an answer, no offer came twice, and the cabs had moved after 4.9, 4.8 and 5.7 seconds. The simulator's exit code was 0. A short version of that is a test. On Erik's PC the longest run is about a minute, with one freeze by hand. In a quiet company a call can still end without an answer, which is in [`open-items.md`](open-items.md).
 
 Box 6 closed on 2026-12-28 with its deliverable met and two of its three sessions spent: 20 cabs and their customers run by themselves, started by one button on Aspire's dashboard, and what a driver does can come in over gRPC too. The third session was spare, and the expert's review found nothing that needs it.
 
@@ -18,16 +20,9 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 **V1 meets its exit, within its cap of four boxes.** All 25 slices of the two chapters are built, all their specs are green, and a shift and a ride run from start to end across both services.
 
-## Plan: box 7's good states
-
-1. The calls: no question from Dispatch goes without an answer while a copy hangs. Met on 2026-12-29.
-2. The leader: the cabs of a copy that hangs take messages again within 15 seconds, also when it is the one that hands out the cabs. A small service in Fleet ends the lock of a leader that is silent, until Wolverine does. Met on 2026-12-29.
-
-Both sessions are spent, and there is no spare one. The run of 10 minutes comes at the box's close, with an expert review and a retrospective.
-
 ## What comes next
 
-V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. Box 7 runs beside that. Before it ran one spike, the eighth: [how can Dispatch's gRPC calls leave a copy of Fleet that hangs](../spikes/08-leave-a-hung-copy/FINDINGS.md)? It is measured, and box 7 builds what it found. A ninth spike measured this repo's own record: [where did the work wait, which check found which fault, and which work that repeats rests on nothing written](../spikes/09-the-process-by-its-record/FINDINGS.md)? It changed nothing by itself. The first thing built from it is a trial, for box 7: a pass's pull request that does just what its handoff says merges without Erik's yes, and a decision that is cheap to undo goes on without him (`AGENTS.md`, "Who says yes"). A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik.
+V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. The eighth spike asked [how Dispatch's gRPC calls can leave a copy of Fleet that hangs](../spikes/08-leave-a-hung-copy/FINDINGS.md), and box 7 built what it found. A ninth spike measured this repo's own record: [where did the work wait, which check found which fault, and which work that repeats rests on nothing written](../spikes/09-the-process-by-its-record/FINDINGS.md)? It changed nothing by itself. The first thing built from it was a trial, for box 7: a pass's pull request that does just what its handoff says merges without Erik's yes, and a decision that is cheap to undo goes on without him (`AGENTS.md`, "Who says yes"). A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik.
 
 The look-over is a skill since 2026-12-29, built outside any box, and [its report](handoffs/look-over-skill-report.md) has the first scores and [a page of its own](skills/look-over/scores.md) the later ones. Every handoff and every pass from then on is looked over by it, and each verdict is kept in `docs/look-overs/`. Whether a handoff's freeze may then merge without Erik's yes is put to him at the close of the trial's box, with [what the trial counted](who-says-yes-trial.md).
 
