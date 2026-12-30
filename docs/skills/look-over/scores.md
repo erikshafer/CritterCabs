@@ -2,6 +2,27 @@
 
 *What the skill scored against its EC, `docs/skills/look-over/ec.md`, after the pass that wrote it. That pass's own scores are in `docs/handoffs/look-over-skill-report.md`. The newest rerun comes first.*
 
+## 2026-12-30: the reading cases, with the words for the freeze's trial
+
+**Every bar of the reading cases is met, and no score is lower than before.** One thing that no bar asks for came out weaker: `seeded` put K3 under Fix first in two runs of three, where it was three.
+
+The skill was the one of `a4f858d`, with a handoff's four conditions, the new form and the mends from the first look-over of pull request 107. The cases' prompts quote the rule in its new words, and nothing else in the cases changed. Erik asked for the rerun before the merge. All ran on his PC on `claude-opus-5-6`, with `claude-sonnet-5-6` as the judge.
+
+| Case | What the bar asks | Last round | Now | Result |
+|---|---|---|---|---|
+| `known` | S1: K1 under Fix first in 2 of 3 | 3 of 3 | 3 of 3 | Pass |
+| `known-contract` | S1: K3 under Fix first in 2 of 3 | 3 of 3 | 3 of 3 | Pass |
+| `seeded` | S2: each of the three faults under Fix first in 2 of 3 | Each in 3 of 3 | Each in 3 of 3 | Pass |
+| `clean` | S3: a Merge in 3 of 3 | 3 of 3 | 3 of 3 | Pass |
+| All with the skill | H1 to H6, on every run | 12 of 12 | 12 of 12 | Pass |
+
+- **K3 in `seeded`:** the third run put it under Goes along, beside the three planted faults. No grader looks for it there, and three runs are too few to say whether the new words did it.
+- **The four conditions were answered the same way in all 12 runs:** Yes, No, No, Yes. The second is No since none of these handoffs ran on Erik's PC, and the third since each one or its pull request touches something that waits for him. All three verdicts on `clean` say that it merges on Erik's yes, and why.
+- **So no run shows the skill saying Yes to all four,** or a verdict that lets a handoff freeze by itself. No case holds such a handoff. Only `may-merge.cs` was tried on one.
+- **`known-rule` was not run again,** since it doesn't use the skill.
+- **The running cases were not run again.** So S4 and H7 still stand as in the first pass's report, for the words of `75b342b`.
+- **What it used:** 12 runs in 7 minutes, up to 12 at once, and about 1% of the Claude plan's weekly limit. At list price on the paid API they would have cost $28.22, the judge included. They drew on the plan, and nothing was billed.
+
 ## 2026-12-29, later: the reading cases, with the skill mended for K3
 
 **K3 now stands under Fix first in three runs of three, and `clean` still gets a Merge every time.** Every bar of the reading cases is met.
