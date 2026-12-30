@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
+using System.Text;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
@@ -9,6 +10,8 @@ using CritterCabs.Dispatch.CabRide;
 using CritterCabs.Fleet.CabRide;
 using CritterCabs.Fleet.CabShift;
 using Grpc.Net.Client;
+using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 using TUnit.Core.Interfaces;
 
 namespace CritterCabs.EndToEnd.Specs;
@@ -98,72 +101,143 @@ public class WholeCompany(Company company)
     }
 
     /// <summary>
+    /// The copy of Fleet that hands out the cabs, the leader, stands still while twelve cabs have a ride. The other copy takes all of
+    /// the cabs over, so each driver gets on with the ride, and Dispatch finds them for twelve more. With twelve, some of the cabs live
+    /// in the copy that stands still. What a driver does goes straight to the other one here, since Aspire goes on sending calls to both
+    /// </summary>
+    [Test]
+    [DependsOn(nameof(A_shift_and_a_ride_run_from_end_to_end))]
+    [DependsOn(nameof(CritterWatch_and_both_services_hear_each_other))]
+    public async Task The_cabs_go_on_within_15_seconds_when_the_leader_hangs()
+    {
+        using var fleet = company.App.CreateHttpClient("fleet", "http");
+        var cabs = await Task.WhenAll(Enumerable.Range(41, 12).Select(number => OnShiftAsync(fleet, number)));
+        await AskForRidesAsync(cabs.Length);
+        var rides = await Task.WhenAll(cabs.Select(cab => WithARideAsync(fleet, cab)));
+
+        using (var hung = await company.StopTheLeaderAsync())
+        {
+            await Task.WhenAll(cabs.Zip(rides, (cab, ride) => PickUpAsync(hung.TheOther, cab, ride))).WaitAsync(TimeSpan.FromSeconds(15));
+            await Task.WhenAll(cabs.Zip(rides, (cab, ride) => DropOffAsync(hung.TheOther, cab, ride)));
+
+            await AskForRidesAsync(cabs.Length);
+            rides = await Task.WhenAll(cabs.Select(cab => WithARideAsync(hung.TheOther, cab)));
+        }
+
+        // The copy that stood still goes on, and these rides end too
+        await Task.WhenAll(cabs.Zip(rides, async (cab, ride) =>
+        {
+            await PickUpAsync(fleet, cab, ride);
+            await DropOffAsync(fleet, cab, ride);
+            await SendAsync(fleet, HttpMethod.Post, $"/cabs/{cab.Id}/shifts/{cab.ShiftId}/end", new EndShift(cab.Id, cab.ShiftId, DateTimeOffset.UtcNow));
+        }));
+
+        // Dispatch notes each question and each offer that got no answer
+        var log = (await company.CopiesOfAsync("dispatch", 1)).Single().Log;
+        await Assert.That(log).Contains("Now listening on").And.DoesNotContain("Fleet did not say").And.DoesNotContain("did not reach Fleet");
+    }
+
+    /// <summary>
     /// One of the two copies of Fleet dies while twelve cabs have a ride, and each ride goes on to its end. Its driver sees only the
     /// stream that the cab's terminal holds open, which breaks for some of them, and shows the next offer all the same. With twelve,
     /// both copies hold some of the cabs, whichever dies. The last of the tests here, since a dead copy stays dead
     /// </summary>
     [Test]
-    [DependsOn(nameof(A_shift_and_a_ride_run_from_end_to_end))]
-    [DependsOn(nameof(CritterWatch_and_both_services_hear_each_other))]
+    [DependsOn(nameof(The_cabs_go_on_within_15_seconds_when_the_leader_hangs))]
     public async Task A_ride_goes_on_when_the_copy_of_Fleet_that_holds_its_cab_dies()
     {
         using var fleet = company.App.CreateHttpClient("fleet", "http");
-        using var dispatch = company.App.CreateHttpClient("dispatch", "http");
-        var cabs = await Task.WhenAll(Enumerable.Range(21, 12).Select(OnShiftAsync));
-        var terminals = cabs.Select(cab => new Terminal(company.App.GetEndpoint("fleet", "grpc"), cab)).ToArray();
-        await AskForRidesAsync();
-        var rides = await Task.WhenAll(cabs.Zip(terminals, WithARideAsync));
+        var cabs = await Task.WhenAll(Enumerable.Range(21, 12).Select(number => OnShiftAsync(fleet, number)));
+        var terminals = cabs.Select(cab => new Terminal(company.App.GetEndpoint("fleet", "grpc"), cab.Id)).ToArray();
+        await AskForRidesAsync(cabs.Length);
+        var rides = await Task.WhenAll(cabs.Zip(terminals, SeesARideAsync));
 
         await company.KillACopyOfFleetAsync();
 
         await Task.WhenAll(cabs.Zip(rides, async (cab, ride) =>
         {
-            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/rides/{ride}/pick-up", new PickUpCustomer(cab, ride, DateTimeOffset.UtcNow));
-            await UntilAsync(ride, "On board");
-            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/rides/{ride}/drop-off", new DropOffCustomer(cab, ride, DateTimeOffset.UtcNow));
-            await UntilAsync(ride, "Dropped off");
+            await PickUpAsync(fleet, cab, ride);
+            await DropOffAsync(fleet, cab, ride);
         }));
 
-        await AskForRidesAsync();
-        await Task.WhenAll(cabs.Zip(terminals, WithARideAsync));
+        await AskForRidesAsync(cabs.Length);
+        await Task.WhenAll(cabs.Zip(terminals, SeesARideAsync));
         await Assert.That(terminals.Sum(terminal => terminal.Streams)).IsGreaterThan(cabs.Length);
         foreach (var terminal in terminals) await terminal.DisposeAsync();
 
-        Task AskForRidesAsync() =>
-            Task.WhenAll(cabs.Select(_ => dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"))));
-
-        async Task<Guid> OnShiftAsync(int number)
-        {
-            var (now, terminal) = (DateTimeOffset.UtcNow, Guid.CreateVersion7());
-            var cab = await IdOf(fleet.PostAsJsonAsync("/cabs", new CommissionCab(number, now)));
-            var driver = await IdOf(fleet.PostAsJsonAsync("/drivers", new OnboardDriver(number, now)));
-            await SendAsync(HttpMethod.Put, $"/cabs/{cab}/terminal", new InstallTerminal(cab, terminal, now));
-            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/shifts", new StartShift(cab, Guid.CreateVersion7(), driver, terminal, "Harbour", now));
-            return cab;
-        }
-
         // Its driver says yes to the offer, and Dispatch confirms the ride
-        async Task<Guid> WithARideAsync(Guid cab, Terminal terminal)
+        async Task<Guid> SeesARideAsync(CabAtWork cab, Terminal terminal)
         {
-            var offer = Guid.Parse((await terminal.UntilAsync("Offer", TimeSpan.FromSeconds(60))).OfferId);
-            await SendAsync(HttpMethod.Post, $"/cabs/{cab}/offers/{offer}/accept", new AcceptOffer(cab, offer, DateTimeOffset.UtcNow));
+            await SayYesAsync(fleet, cab, Guid.Parse((await terminal.UntilAsync("Offer", TimeSpan.FromSeconds(60))).OfferId));
             return Guid.Parse((await terminal.UntilAsync("On the way", TimeSpan.FromSeconds(60))).RideId);
         }
+    }
 
-        // A terminal sends again until it has its 202: the cab can lag behind, and the copy that has the call can die with it
-        async Task SendAsync(HttpMethod method, string address, object command) => await Assert.That(async () =>
+    private record CabAtWork(Guid Id, Guid ShiftId);
+
+    private static async Task<CabAtWork> OnShiftAsync(HttpClient fleet, int number)
+    {
+        var (now, terminal, shift) = (DateTimeOffset.UtcNow, Guid.CreateVersion7(), Guid.CreateVersion7());
+        var cab = await IdOf(fleet.PostAsJsonAsync("/cabs", new CommissionCab(number, now)));
+        var driver = await IdOf(fleet.PostAsJsonAsync("/drivers", new OnboardDriver(number, now)));
+        await SendAsync(fleet, HttpMethod.Put, $"/cabs/{cab}/terminal", new InstallTerminal(cab, terminal, now));
+        await SendAsync(fleet, HttpMethod.Post, $"/cabs/{cab}/shifts", new StartShift(cab, shift, driver, terminal, "Harbour", now));
+        return new CabAtWork(cab, shift);
+    }
+
+    private async Task AskForRidesAsync(int count)
+    {
+        using var dispatch = company.App.CreateHttpClient("dispatch", "http");
+        await Task.WhenAll(Enumerable.Range(1, count).Select(_ => dispatch.PostAsJsonAsync("/rides", new RequestRide(Guid.CreateVersion7(), "Harbour", "1 Quay Street"))));
+    }
+
+    /// <summary>The driver says yes to the next offer, and Dispatch confirms the ride. The screen is read, and no stream brings it</summary>
+    private static async Task<Guid> WithARideAsync(HttpClient fleet, CabAtWork cab)
+    {
+        await SayYesAsync(fleet, cab, (await ScreenAsync("Offer")).OfferId!.Value);
+        return (await ScreenAsync("On the way")).RideId!.Value;
+
+        async Task<TerminalScreen> ScreenAsync(string status)
         {
-            try
-            {
-                return (await fleet.SendAsync(new HttpRequestMessage(method, address) { Content = JsonContent.Create(command, command.GetType()) })).StatusCode;
-            }
-            catch (HttpRequestException)
-            {
-                return HttpStatusCode.ServiceUnavailable;
-            }
-        }).Eventually(status => status.IsEqualTo(HttpStatusCode.Accepted), TimeSpan.FromSeconds(30));
+            TerminalScreen screen = null!;
+            await Assert.That(async () => (screen = (await fleet.GetFromJsonAsync<TerminalScreen>($"/cabs/{cab.Id}/screen"))!).Status)
+                .Eventually(now => now.IsEqualTo(status), TimeSpan.FromSeconds(60));
+            return screen;
+        }
+    }
 
-        async Task UntilAsync(Guid ride, string status) => await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
+    private static Task SayYesAsync(HttpClient fleet, CabAtWork cab, Guid offer) =>
+        SendAsync(fleet, HttpMethod.Post, $"/cabs/{cab.Id}/offers/{offer}/accept", new AcceptOffer(cab.Id, offer, DateTimeOffset.UtcNow));
+
+    private async Task PickUpAsync(HttpClient fleet, CabAtWork cab, Guid ride)
+    {
+        await SendAsync(fleet, HttpMethod.Post, $"/cabs/{cab.Id}/rides/{ride}/pick-up", new PickUpCustomer(cab.Id, ride, DateTimeOffset.UtcNow));
+        await UntilAsync(ride, "On board");
+    }
+
+    private async Task DropOffAsync(HttpClient fleet, CabAtWork cab, Guid ride)
+    {
+        await SendAsync(fleet, HttpMethod.Post, $"/cabs/{cab.Id}/rides/{ride}/drop-off", new DropOffCustomer(cab.Id, ride, DateTimeOffset.UtcNow));
+        await UntilAsync(ride, "Dropped off");
+    }
+
+    /// <summary>A terminal sends again until it has its 202: the cab can lag behind, and the copy that has the call can die with it</summary>
+    private static async Task SendAsync(HttpClient fleet, HttpMethod method, string address, object command) => await Assert.That(async () =>
+    {
+        try
+        {
+            return (await fleet.SendAsync(new HttpRequestMessage(method, address) { Content = JsonContent.Create(command, command.GetType()) })).StatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return HttpStatusCode.ServiceUnavailable;
+        }
+    }).Eventually(status => status.IsEqualTo(HttpStatusCode.Accepted), TimeSpan.FromSeconds(30));
+
+    private async Task UntilAsync(Guid ride, string status)
+    {
+        using var dispatch = company.App.CreateHttpClient("dispatch", "http");
+        await Assert.That(async () => (await dispatch.GetFromJsonAsync<RideStatus>($"/rides/{ride}"))!.Status)
             .Eventually(now => now.IsEqualTo(status), TimeSpan.FromSeconds(30));
     }
 
@@ -194,16 +268,45 @@ public class Company : IAsyncInitializer, IAsyncDisposable
 
     public DistributedApplication App => _app!;
 
+    // Aspire builds the company at each start, and two builds at the same time can clash over one file
+    private static readonly SemaphoreSlim OneStartAtATime = new(1);
+
     /// <summary>What the AppHost is started with</summary>
     protected virtual string[] Settings => [];
 
     public async Task InitializeAsync()
     {
-        using var patience = new CancellationTokenSource(TimeSpan.FromMinutes(2));
-        var builder = await DistributedApplicationTestingBuilder.CreateAsync<Projects.CritterCabs_AppHost>(Settings, patience.Token);
-        _app = await builder.BuildAsync(patience.Token);
-        await _app.StartAsync(patience.Token);
-        await Task.WhenAll(new[] { "fleet", "dispatch" }.Select(service => _app.ResourceNotifications.WaitForResourceHealthyAsync(service, WaitBehavior.StopOnResourceUnavailable, patience.Token)));
+        await OneStartAtATime.WaitAsync();
+        try
+        {
+            using var patience = new CancellationTokenSource(TimeSpan.FromMinutes(2));
+            var builder = await DistributedApplicationTestingBuilder.CreateAsync<Projects.CritterCabs_AppHost>(Settings, patience.Token);
+            _app = await builder.BuildAsync(patience.Token);
+            await _app.StartAsync(patience.Token);
+            await Task.WhenAll(new[] { "fleet", "dispatch" }.Select(service => _app.ResourceNotifications.WaitForResourceHealthyAsync(service, WaitBehavior.StopOnResourceUnavailable, patience.Token)));
+        }
+        finally
+        {
+            OneStartAtATime.Release();
+        }
+    }
+
+    /// <summary>The copies of a service that run, and all that each has said</summary>
+    public async Task<(ResourceEvent Copy, string Log)[]> CopiesOfAsync(string service, int count)
+    {
+        Dictionary<string, ResourceEvent> copies = [];
+        await foreach (var copy in App.ResourceNotifications.WatchAsync())
+        {
+            if (copy.Resource.Name == service) copies[copy.ResourceId] = copy;
+            if (copies.Count == count) break;
+        }
+        return await Task.WhenAll(copies.Values.Select(async copy =>
+        {
+            var log = new StringBuilder();
+            await foreach (var lines in App.Services.GetRequiredService<ResourceLoggerService>().GetAllAsync(copy.ResourceId))
+                foreach (var line in lines) log.AppendLine(line.Content);
+            return (copy, $"{log}");
+        }));
     }
 
     /// <summary>Ends one copy's process at once, as a crash does. It has no time to hand its cabs over. Aspire has to see it end, or the kill hit something else</summary>
@@ -213,10 +316,24 @@ public class Company : IAsyncInitializer, IAsyncDisposable
         Process.GetProcessById(ProcessOf(copy)!.Value).Kill();
         await App.ResourceNotifications.WaitForResourceAsync("fleet", now => now.ResourceId == copy.ResourceId && now.Snapshot.State?.Text == KnownResourceStates.Finished)
             .WaitAsync(TimeSpan.FromSeconds(15));
-
-        static int? ProcessOf(ResourceEvent copy) =>
-            copy.Snapshot.Properties.FirstOrDefault(property => property.Name == "executable.pid")?.Value is { } id ? Convert.ToInt32(id) : null;
     }
+
+    /// <summary>Lets the copy that hands out the cabs stand still, until what this gives back is disposed. A copy says at its start which of Wolverine's nodes it is</summary>
+    public async Task<HungCopy> StopTheLeaderAsync()
+    {
+        await using var fleet = new NpgsqlConnection(await App.GetConnectionStringAsync("fleet-db"));
+        await fleet.OpenAsync();
+        await using var asking = new NpgsqlCommand("select node_id from fleet.wolverine_node_assignments where id like 'wolverine://leader%'", fleet);
+        var node = await asking.ExecuteScalarAsync();
+
+        var copies = await CopiesOfAsync("fleet", 2);
+        var leader = copies.Single(copy => copy.Log.Contains($"Starting agents for Node {node}")).Copy;
+        var other = copies.Single(copy => copy.Copy != leader).Copy;
+        return new HungCopy(ProcessOf(leader)!.Value, new Uri(other.Snapshot.EnvironmentVariables.Single(setting => setting.Name == "Kestrel__Endpoints__Http__Url").Value!));
+    }
+
+    private static int? ProcessOf(ResourceEvent copy) =>
+        copy.Snapshot.Properties.FirstOrDefault(property => property.Name == "executable.pid")?.Value is { } id ? Convert.ToInt32(id) : null;
 
     public async ValueTask DisposeAsync()
     {
