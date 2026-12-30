@@ -138,7 +138,7 @@ The token's 60 seconds, which were over before the last question, changed nothin
 | | **One** | 67 and 65 | 122 and 131, **38 and 37** | **34 and 31** | **38.5 and 38.5 s**, 80 and 82 |
 | | Three | 39 and 33 | 112 and 112, **46 and 49** | 23 and 16 | **38.5 and 14.8 s**, 86 and 64 |
 
-- **One stuck cab of 20 got the first offer of half the rides,** when customers are many. It has recorded no offer, so Fleet's list counts it as free, with no offer open. It waits longest, so it stays first in the line of its zone, and it gets the next ride too, and all that ask at the same time. Each of them waits 36 seconds for the lapse. So the company drove about 40 percent fewer rides.
+- **One stuck cab of 20 got the first offer of half the rides,** when customers are many. It has recorded no offer, so Fleet's list counts it as free, with no offer open. It waits longest, so it stays first in the line of its zone, and it gets the next ride too, and all that ask at the same time. Each of them waits 36 seconds for the lapse. In the same time about 40 percent fewer rides were asked for.
 - A ride without a cab counts as the longest. In each run at most 4 had none, and each of those was cancelled by its customer.
 - **Nobody said so.** After 100 seconds Aspire's nine parts were Healthy, no message was in the dead letters, and Fleet's log had no line at Warning or above that names the cab. The driver's screen said "Free".
 - **The kill mended it.** All 16 stuck cabs recorded something again 5.0 to 18.9 seconds after it, and took new offers. Of the up to 38 old ones that were still waiting, the cab recorded one at most, the one that still held. The cause sat in the process here.
