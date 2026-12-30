@@ -9,7 +9,9 @@ The section "Who says yes" of the project's `AGENTS.md` is newer than this commi
 
 ## Who says yes
 
-**On trial for one box, the next one that opens.** The trial starts with the merge that adds this section, so a spike's pass before that box is in it too. It ends at that box's close, unless Erik keeps the rule there. What the close counts is in `docs/open-items.md`.
+**In force.** It was on trial in box 7, and Erik kept it at that box's close. What the trial counted is in `docs/who-says-yes-trial.md`.
+
+**One part of it is on trial:** a handoff's freeze on the look-over's verdict alone. The trial's box is the next one that opens. The trial starts with the merge that adds this paragraph, so a spike's handoff before that box is in it too. It ends at that box's close, and from then on every freeze waits for Erik again, unless he keeps the rule there. What it is judged by is in `docs/freeze-trial.md`.
 
 **Waits for Erik:**
 
@@ -18,7 +20,7 @@ The section "Who says yes" of the project's `AGENTS.md` is newer than this commi
 - The merge of a chapter's model, after its expert review.
 - Any change to this file, the charter, the handoff template, a skill, an EC, a pin or the cut list. One that a handoff gives word for word has his yes with the freeze, when the card for that freeze names it.
 - A workaround for a gap in a JasperFx product, and opening an issue or a pull request on a JasperFx project.
-- The freeze of a handoff, and every other merge that the conditions below don't cover.
+- The freeze of a handoff, and every other merge, where the conditions below don't cover it.
 
 **Told to Erik at once,** in the thread and not only in a report, while the work goes on unless it is blocked: a gap, a bug or a question about a JasperFx product, the JasperFx AI skills included. What it is about one of those skills stays out of the repo, as "Skills" says.
 
@@ -27,6 +29,7 @@ The section "Who says yes" of the project's `AGENTS.md` is newer than this commi
 - A decision that an earlier ruling or a rule already answers.
 - A decision that is cheap to undo. The thread takes the option it recommends. It is written down under `docs/rulings/` in the next pull request that is not a pass's, marked "taken on the recommendation", with how to undo it. It stands until Erik overturns it, which is a ruling.
 - The merge of a pass's pull request that meets the conditions below.
+- The freeze of a handoff that meets its own conditions below. He is told of each one at once, too.
 
 What is in the first list waits for Erik, also when it fits the third or meets every condition below. A thread that is not sure which list a decision is in puts it on a card.
 
@@ -38,6 +41,15 @@ What is in the first list waits for Erik, also when it fits the third or meets e
 4. The look-over mended nothing but texts. A mend to code, a spec or a contract goes to Erik, and so does one to anything the first list names, such as a skill's words.
 5. It works around no gap in a JasperFx product.
 
-The squash commit's message then says that it merged on the look-over's verdict, and what the look-over mended.
+**A handoff's freeze merges on the look-over's verdict alone,** on trial, when all of these hold:
+
+1. It belongs to an open box, or to a spike that Erik said yes to. A yes to plan something is not a yes to it.
+2. It ran once on Erik's PC as written. The handoff names the commit that ran and what came out, and nothing between its fences has changed since: no code, no command and no hash. A spike's handoff needs such a run too.
+3. It decides nothing that waits for Erik: scope, a rule, a skill, a pin, or a workaround for a gap in a JasperFx product.
+4. Its look-over changed only wording. What the pass does, checks and decides is the same as before.
+
+Erik is told in the thread when one freezes: what it builds, what it decides, and how to undo it. What it decides is taken on the recommendation, and `docs/rulings/` says so. It is not written down as his ruling.
+
+For a pass and for a handoff, the squash commit's message then says that it merged on the look-over's verdict, and what the look-over mended.
 
 **At a box's close** Erik gets one list: every pull request merged without his yes since the last close, and every decision taken on the recommendation, each with a line on how to undo it. `git revert` takes a squash merge back.
