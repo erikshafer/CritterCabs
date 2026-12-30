@@ -70,3 +70,14 @@ After box 7, with no box open. Proposed in the pull request that puts the ruling
 Ruled on a card on 2026-12-30:
 
 - The pull request that puts this trial in place merges with three mends of its look-over, once a new look-over finds nothing in them. "As written" had looked only between the handoff's fences, and most checks and all of a spike's measures stand outside them. A decision that isn't cheap to undo could have gone on without him. And a fault that would have been Fix first could still have ended in "It stays". (2026-12-30; the option Claude recommended.)
+
+## Spike 10, a cab whose code never returns
+
+After box 7, with no box open. Proposed in the spike's handoff, and ruled by its freeze:
+
+- The spike belongs to no box, so its handoff and its report are `docs/handoffs/spike-10.md` and `docs/handoffs/spike-10-report.md`. It spends no session of a box, and gets no row in the ledger. (Spike 10, 2026-12-30.)
+- It gives findings only. Nothing under `src/` changes for it, and whether anything ever watches for a stuck cab is a later ruling. For one measure it changes a throwaway copy of `src/` outside the repo. (Spike 10, 2026-12-30.)
+- It asks a third thing beside the two on the card, how many hold up the rest and who notices: what gets a stuck cab going again. The trial showed that the obvious ways differ by a minute. (Spike 10, 2026-12-30.)
+- It adds no pin and moves none. It runs on WolverineFx 7.4.3, and runs its main case on Wolverine's `main` too, before it calls anything a bug. (Spike 10, 2026-12-30.)
+- Its pass updates two records itself, `README.md` and the open item on stuck cabs, so that neither goes stale. (Spike 10, 2026-12-30.)
+- Its pass picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Spike 10, 2026-12-30.)
