@@ -1,0 +1,40 @@
+diff --git a/src/CritterCabs.Fleet/Features/CabShift/Cab.cs b/src/CritterCabs.Fleet/Features/CabShift/Cab.cs
+index 4b82143..dfbe260 100644
+--- a/src/CritterCabs.Fleet/Features/CabShift/Cab.cs
++++ b/src/CritterCabs.Fleet/Features/CabShift/Cab.cs
+@@ -78,8 +78,9 @@ public class Cab : EventSourcedActor
+ 
+     // Two offers can both pass the check while the first waits for the cab. So the cab looks again, and says no to the second.
+     // Without that no, its ride would wait 36 seconds for the lapse
+-    public (OfferReceived?, OutgoingMessages) Handle(ReceiveOffer command, TimeProvider time)
++    public async Task<(OfferReceived?, OutgoingMessages)> Handle(ReceiveOffer command, TimeProvider time)
+     {
++        await Trouble.WaitAsync(CabNumber);
+         var now = time.GetUtcNow();
+         return Ignores(command, now) ? (null, [])
+             : WhyNot(command, now) is not null ? (null, [new SendNo(command.RideId, command.OfferId, Id)])
+diff --git a/src/CritterCabs.Fleet/Features/CabShift/Trouble.cs b/src/CritterCabs.Fleet/Features/CabShift/Trouble.cs
+new file mode 100644
+index 0000000..5236f1c
+--- /dev/null
++++ b/src/CritterCabs.Fleet/Features/CabShift/Trouble.cs
+@@ -0,0 +1,19 @@
++namespace CritterCabs.Fleet.CabShift;
++
++/// <summary>
++/// Gets a cab stuck, for spike 10. The file with the cab's number holds the id of the process in which it gets stuck, so another copy
++/// handles the same offer at once. The cab goes on when the file is gone.
++/// </summary>
++public static class Trouble
++{
++    private static readonly string Folder = Path.Combine(AppContext.BaseDirectory, "trouble");
++
++    public static async Task WaitAsync(int cabNumber)
++    {
++        var file = Path.Combine(Folder, $"{cabNumber}");
++        if (!File.Exists(file) || await File.ReadAllTextAsync(file) != $"{Environment.ProcessId}") return;
++
++        await File.WriteAllTextAsync($"{file}.stuck", $"{DateTimeOffset.UtcNow:O}");
++        while (File.Exists(file)) await Task.Delay(200);
++    }
++}
