@@ -97,6 +97,9 @@ builder.Services.AddGrpc();
 builder.Services.AddWolverineGrpc();
 builder.AddCallsTo<DispatchCalls.DispatchCallsClient>("Dispatch");
 
+// When the copy that hands out the cabs hangs, the other one takes that over
+builder.Services.AddHostedService<LeaderWatch>();
+
 // A terminal holds a stream open for as long as it is on. Without the pings, one that lost its network would keep its stream here
 // for ever, since nothing says that it is gone
 builder.Services.AddSingleton<ScreenBell>();
