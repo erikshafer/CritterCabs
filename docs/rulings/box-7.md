@@ -52,3 +52,14 @@ Ruled on cards on 2026-12-29:
 - The rule "Who says yes" stays, and is no longer on trial: a pass's pull request that meets its conditions merges on the look-over's verdict alone. When each card was put and answered is no longer noted. The other choices were one more box on trial, only for tests and docs, and to drop it. (Box 7's close, 2026-12-29; the option Claude recommended.)
 - A handoff's freeze may merge on the look-over's verdict alone, on trial for one box. It has to meet four conditions. It belongs to an open box, or to a spike that Erik said yes to. It ran once on Erik's PC as written. It decides nothing that waits for him: scope, a rule, a skill, a pin or a workaround for a JasperFx product. And its look-over changed only wording. He is told in the thread when one freezes. The trial starts once he has approved the matching change to `AGENTS.md` and the skill `look-over`, in a pull request of its own, and until then every freeze waits for him. The other choices were to repeat the skill's running cases first, and to keep his yes. (Box 7's close, 2026-12-29; the option Claude recommended.)
 - Beside the posts, what is planned next is a spike: what happens when one cab's code never returns, to the other cabs and to who notices. Erik reads its plan first. This was no yes to run it, or to merge anything. The other choices were a box that brings a driver's screen back faster when a copy of Fleet freezes, and only the posts. (Box 7's close, 2026-12-29; the option Claude recommended.)
+
+## Spike 10, a cab whose code never returns
+
+After box 7, with no box open. Proposed in the spike's handoff, and ruled by its freeze:
+
+- The spike belongs to no box, so its handoff and its report are `docs/handoffs/spike-10.md` and `docs/handoffs/spike-10-report.md`. It spends no session of a box, and gets no row in the ledger. (Spike 10, 2026-12-30.)
+- It gives findings only. Nothing under `src/` changes for it, and whether anything ever watches for a stuck cab is a later ruling. For one measure it changes a throwaway copy of `src/` outside the repo. (Spike 10, 2026-12-30.)
+- It asks a third thing beside the two on the card, how many hold up the rest and who notices: what gets a stuck cab going again. The trial showed that the obvious ways differ by a minute. (Spike 10, 2026-12-30.)
+- It adds no pin and moves none. It runs on WolverineFx 7.4.3, and runs its main case on Wolverine's `main` too, before it calls anything a bug. (Spike 10, 2026-12-30.)
+- Its pass updates two records itself, `README.md` and the open item on stuck cabs, so that neither goes stale. (Spike 10, 2026-12-30.)
+- Its pass picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Spike 10, 2026-12-30.)
