@@ -9,7 +9,7 @@
 
 | Condition | Holds | Shown by |
 |---|---|---|
-| <1 to 5, each in a few words. A handoff has one row, "Its freeze may merge on this verdict", and it says No> | <Yes, or No> | <the run, the line or the file that shows it> |
+| <1 to 5 for a pass, 1 to 4 for a handoff, each in a few words> | <Yes, or No> | <the run, the line or the file that shows it. For a handoff's 2, the commit that ran on Erik's PC, in backticks> |
 
 ## Checks run again
 
@@ -44,7 +44,7 @@
 
 ## Mended
 
-- `<path>`: <what the look-over changed in this text after the commit above, and why>
+- `<path>`: <what the look-over changed in this text after the commit above, why, and who the fault would have hurt>
 
 ## Not checked
 

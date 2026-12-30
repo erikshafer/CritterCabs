@@ -8,7 +8,10 @@
 //   dotnet run .claude/skills/look-over/scripts/may-merge.cs -- --form <file>                             the form alone, of a file on disk
 // Exit code: 0 when nothing it can see stands in the way, 1 when the merge waits for Erik, 2 when it must not merge as it
 // stands or can't be read. 2 wins. With --form it is 0 or 2.
-// It doesn't see whether CI is green, whether a box is open, or what a deviation in the report means. The look-over does.
+// It doesn't see whether CI is green, whether a box is open, what a deviation in the report means, or what a handoff decides
+// beyond the files it names. The look-over does.
+// A handoff's verdict has four conditions since its freeze may merge without Erik's yes. Those kept before that have one row,
+// and break today's form.
 // It changes nothing: it calls git only to read.
 
 using System.Diagnostics;
@@ -76,18 +79,26 @@ try
             stops.Add($"The verdict names {mended} under Mended, and it didn't change after {looked[..7]}.");
     }
 
-    // A handoff waits for Erik. A pass does when it changes a file on his list in words that its handoff doesn't give.
+    // A handoff waits for Erik when it, or the pull request that brings it, changes a file on his list, and when what ran on his
+    // PC isn't what freezes. A pass does when it changes a file on his list in words that its handoff doesn't give.
     void WhatItIs()
     {
         var changes = Git.Changes(from, head).Where(c => !c.Path.StartsWith("docs/look-overs/")).ToList();
         var reports = changes.Where(c => c.Kind == 'A' && Regex.IsMatch(c.Path, "^docs/handoffs/.+-report\\.md$")).ToList();
         var handoffs = changes.Where(c => Regex.IsMatch(c.Path, "^docs/handoffs/.+\\.md$") && !reports.Contains(c)).ToList();
-        if (handoffs.Any(h => h.Kind == 'A')) waits.Add($"It adds a handoff, {handoffs.First(h => h.Kind == 'A').Path}, and a freeze waits for Erik.");
+        var added = handoffs.Where(h => h.Kind == 'A').ToList();
         if (verdict.Kind == "a handoff")
         {
-            if (handoffs.All(h => h.Kind != 'A')) stops.Add("The verdict says it is a handoff, and it adds none.");
+            if (added.Count == 0) stops.Add("The verdict says it is a handoff, and it adds none.");
+            else if (added.Count > 1) waits.Add($"It adds {added.Count} handoffs, and the conditions are those of one.");
+            else Freeze(added[0].Path);
+            foreach (var h in handoffs.Where(h => h.Kind != 'A' && !Regex.IsMatch(h.Path, ForErik))) waits.Add($"It changes {h.Path}, which is frozen.");
+            foreach (var c in changes.Where(c => Regex.IsMatch(c.Path, ForErik))) waits.Add($"It changes {c.Path}, which waits for Erik.");
+            foreach (var c in changes.Where(c => !c.Path.EndsWith(".md") && !Regex.IsMatch(c.Path, ForErik)))
+                waits.Add($"It changes {c.Path}, which is no text, and the conditions are those of a handoff.");
             return;
         }
+        if (added.Count > 0) waits.Add($"It adds a handoff, {added[0].Path}, and the verdict is about a pass.");
         if (reports.Count != 1)
         {
             stops.Add($"The verdict says it is a pass, and it adds {reports.Count} reports, not one.");
@@ -115,6 +126,26 @@ try
                 || Git.Lines(from, head, c.Path, '+').All(l => Given(l, "+")) && Git.Lines(from, head, c.Path, '-').All(l => Given(l, "-")));
         bool Given(string line, string sign) => line.Trim() is var l && (l == "" || given.Contains(l) || given.Contains(sign + l));
     }
+
+    // The files that the handoff's pass is to change, and the run on Erik's PC.
+    void Freeze(string handoff)
+    {
+        var text = Git.Text(head, handoff)!;
+        var paths = Paths(text);
+        if (!Regex.IsMatch(text, PathsCheck, RegexOptions.Multiline)) waits.Add($"{handoff} has no check with git diff --name-only, which says what its pass changes.");
+        foreach (var p in paths.Where(p => Regex.IsMatch(p, ForErik))) waits.Add($"Its pass changes {p}, which waits for Erik.");
+
+        if (verdict.Conditions.ElementAtOrDefault(1) is not [_, "Yes", var shown, ..]) return;
+        if (Regex.Match(shown, "`([0-9a-f]{7,40})`") is not { Success: true } named)
+        {
+            stops.Add("Condition 2 says Yes, and its row doesn't name the commit that ran on Erik's PC, in backticks.");
+            return;
+        }
+        var ran = Git.Commit(named.Groups[1].Value);
+        if (Git.Line("merge-base", ran, head) != ran) waits.Add($"{ran[..7]}, the commit that ran on Erik's PC, isn't on this branch.");
+        else if (Git.Text(ran, handoff) is not { } before) waits.Add($"{handoff} isn't there at {ran[..7]}, the commit that ran on Erik's PC.");
+        else if (Fixed(before) != Fixed(text)) waits.Add($"{handoff} has changed since {ran[..7]}, the commit that ran on Erik's PC, in more than the sentences of its Context.");
+    }
 }
 catch (Exception e) when (e is Unreadable or IOException or UnauthorizedAccessException)
 {
@@ -133,6 +164,28 @@ int End()
     return code;
 }
 
+// The files that a handoff's pass is to change, wherever a program can read them: the check that lists them, in its line or in
+// the block after it, the hash list, the patches and the appendices.
+static HashSet<string> Paths(string text)
+{
+    var paths = new HashSet<string>();
+    var list = false;
+    foreach (var line in text.Split('\n').Select(l => l.TrimEnd()))
+    {
+        if (Regex.IsMatch(line, PathsCheck))
+        {
+            list = true;
+            foreach (Match m in Regex.Matches(line, "`([^` ]*[./][^` ]*)`")) paths.Add(m.Groups[1].Value);
+        }
+        else if (Regex.IsMatch(line, "^([0-9]+\\. |## )")) list = false;
+        else if (list && Regex.IsMatch(line, "^ *[^ `|]*[./][^ `|]*$")) paths.Add(line.Trim());
+        else if (list) foreach (Match m in Regex.Matches(line, "`([^` ]*[./][^` ]*)`")) paths.Add(m.Groups[1].Value);
+        if (Regex.Match(line, "^(?:[0-9a-f]{64}  |(?:---|\\+\\+\\+) [ab]/|## Appendix [A-Z]+ — `)([^ `]+)`?$") is { Success: true } named)
+            paths.Add(named.Groups[1].Value);
+    }
+    return paths;
+}
+
 // What stands between fences: a handoff's code, its commands and its hashes.
 static string Code(string text)
 {
@@ -145,8 +198,28 @@ static string Code(string text)
     return code.ToString();
 }
 
+// What a handoff's pass goes by: all of it but the sentences under Context. Code under Context counts too.
+static string Fixed(string text)
+{
+    var kept = new StringBuilder();
+    string? fence = null;
+    var context = false;
+    foreach (var line in text.Split('\n').Select(l => l.TrimEnd()))
+    {
+        if (fence is null && line.StartsWith("## ")) context = line == "## Context";
+        var opens = fence is null && Regex.Match(line, "^ {0,3}(`{3,})[^`]*$") is { Success: true } m ? m.Groups[1].Value : null;
+        if (!context || fence is not null || opens is not null) kept.Append(line).Append('\n');
+        if (opens is not null) fence = opens;
+        else if (fence is not null && Regex.IsMatch(line, $"^ {{0,3}}{fence}`*\\s*$")) fence = null;
+    }
+    return kept.ToString();
+}
+
 partial class Program
 {
+    // The check in a handoff that lists every file its pass changes.
+    const string PathsCheck = @"^[0-9]+\. .*git diff --name-only";
+
     // The files that wait for Erik, by AGENTS.md: the rules, the charter, the template, the skills and their EC, the pins,
     // the cut list, and a chapter's model.
     const string ForErik = @"^(AGENTS\.md|CLAUDE\.md|global\.json|Directory\.Packages\.props|docs/(charter|cut-list|handoffs/template)\.md|docs/skills/.*|\.claude/.*|docs/event-model/.*\.json)$";
@@ -161,6 +234,7 @@ class Verdict
 
     public string? Title, Word, LookedAt, Kind, MergesOn;
     public List<string> Mended = [];
+    public List<string[]> Conditions = [];
 
     public static Verdict Read(string text, List<string> faults)
     {
@@ -188,8 +262,8 @@ class Verdict
         if (Regex.Match(Regex.Replace(text, "`[^`\n]*`", ""), "<[a-zA-Z0-9][^>\n]* [^>\n]*>") is { Success: true } open)
             faults.Add($"A place in the form is not filled in: {open.Value}");
 
-        var conditions = Rows("Conditions", 3);
-        if (conditions.Count != (v.Kind == "a handoff" ? 1 : 5)) faults.Add($"\"Conditions\" has {conditions.Count} rows. A pass has 5 and a handoff 1.");
+        var conditions = v.Conditions = Rows("Conditions", 3);
+        if (conditions.Count != (v.Kind == "a handoff" ? 4 : 5)) faults.Add($"\"Conditions\" has {conditions.Count} rows. A pass has 5 and a handoff 4.");
         foreach (var c in conditions.Where(c => c[1] is not ("Yes" or "No"))) faults.Add($"A condition says neither Yes nor No: {c[0]}");
         if (Rows("Checks run again", 2) is var checks && checks.Count == 0) faults.Add("\"Checks run again\" has no row.");
         foreach (var c in checks.Where(c => !Regex.IsMatch(c[1], "^(Run|Not run): \\S"))) faults.Add($"A check doesn't start with Run or Not run: {c[0]}");

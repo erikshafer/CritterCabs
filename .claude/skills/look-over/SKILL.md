@@ -46,7 +46,7 @@ A handoff argues for itself in sentences, and a pass and later handoffs build on
 - **Two places that say the same thing,** such as a sentence, a table and the code, have to agree.
 - **Pages that the change makes out of date** are part of it. Search the repo for the old name, number or rule.
 
-**Write the list out in a message of its own, before you grade:** one line for each claim, with its source, and whether it holds. A claim that is only thought about gets skipped, and nobody sees it. Put a tool call into that same message, such as the first read of the verdict's form, since a message without one ends the look-over.
+**Write the list out in a message of its own, before you grade:** one line for each claim, with its source, and whether it holds. A claim that is only thought about gets skipped, and nobody sees it. Put a tool call into that same message, such as the first read of the verdict's form, since a message without one ends the look-over. The list is for your own check. The verdict keeps only what came of it.
 
 ## 4. For a pass: compare it with its handoff by hand
 
@@ -89,7 +89,8 @@ The verdict follows. **Merge** when nothing is left under Fix first: that is a g
 
 ## 7. After a find
 
-- **A text you mend yourself,** in a commit of its own, and name it under Mended. It then leaves Fix first.
+- **A text you mend yourself,** in a commit of its own, and name it under Mended, with who the fault would have hurt. It then leaves Fix first.
+- **After a mend to a handoff,** run `handoff-lint` on it again, and each check that the mend touches. If a card for its freeze is already open, tell Erik there what you mended, before you merge on his answer.
 - **You never mend code, a spec or a contract by yourself,** nor anything that waits for Erik under "Who says yes" in `AGENTS.md`, such as a rule or a skill's words. The code in a handoff counts as code. The find stays under Fix first, the verdict is Hold, and Erik gets one card with the smallest change.
 - **Once he has said yes and it is mended,** a second look-over, by a new thread, reads the mend and what it touches.
 
@@ -97,7 +98,9 @@ The verdict follows. **Merge** when nothing is left under Fix first: that is a g
 
 Copy the form in [assets/verdict-template.md](assets/verdict-template.md): every heading, label and row in its order, and no other heading. [scripts/may-merge.cs](scripts/may-merge.cs) reads it, so the fixed words have to stand as they are. An empty section says "None."
 
-- **The conditions** are those of "Who says yes" in `AGENTS.md`. A pass has five rows, in their order. One that you couldn't see hold is a No. A handoff has the one row that the form gives, with No.
+- **The conditions** are those of "Who says yes" in `AGENTS.md`, in their order: five rows for a pass, and four for a handoff. One that you couldn't see hold is a No.
+- **A handoff's second condition,** its run on Erik's PC, isn't met by your own run elsewhere. It is a Yes only when the handoff names the commit that ran and what came out, and nothing in it has changed since but sentences under its Context. The row names that commit, in backticks, and the script compares the two.
+- **Its fourth** is a No when a mend, yours or an earlier look-over's of the same handoff, changes what the pass does, checks or decides, also when it is one to a text.
 - **"Merges on"** has one of the form's three wordings, and nothing after it. On a Merge it is "this verdict" only when every condition says Yes, and otherwise "Erik's yes, since" with the condition that doesn't hold. On a Hold it is the third.
 - **Each label of a find is one line,** and so is each line under Goes along, with its evidence and its trigger. The evidence starts with one word and a full stop, as in "Evidence: Inferred. The line in `Cab.cs:66` lets it through." *Read:* a line, a spec or a source shows it. *Run:* you ran something that shows it. *Inferred:* you worked it out, and it could be wrong.
 - **At most 1,200 words,** counted over the whole file, tables, labels and links too. Verdicts run longer than they feel. So write to this budget, which comes to about 850, and count with `wc -w` where you can:
@@ -129,10 +132,12 @@ dotnet run .claude/skills/look-over/scripts/may-merge.cs -- <pull request>
 
 | Exit code | Then |
 |---|---|
-| 0 | A program sees nothing in the way. Merge on the verdict only when all five conditions hold too |
+| 0 | A program sees nothing in the way. Merge on the verdict only when every condition holds too |
 | 1 | Ask Erik, in a card that names the pull request |
 | 2 | It doesn't merge. The lines say why |
 
-The script can't see CI, whether a box is open, what a deviation means, or whether the card for the freeze named a rule, a skill or a pin that the handoff changes. You check those. So a 0 is not enough by itself. When you look over a handoff that changes such a thing, the card for its freeze has to name it.
+The script can't see CI, whether a box is open, what a deviation means, what a handoff decides, whether its run on Erik's PC went well, or whether the card for the freeze named a rule, a skill or a pin that the handoff changes. You check those. So a 0 is not enough by itself. A handoff that changes such a thing waits for Erik, and the card for its freeze has to name it.
 
 Squash, and say in the commit's message that it merged on the look-over's verdict, or on Erik's yes, and what the look-over mended.
+
+**When a handoff freezes on your verdict alone,** tell Erik in the thread at once: the pull request, what it builds, each decision in it, what you mended, and how to undo it.
