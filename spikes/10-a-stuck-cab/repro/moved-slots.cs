@@ -34,10 +34,15 @@ foreach (var stuck in new[] { false, true })
         while (WorkHandler.Last?.Group != group) await Task.Delay(20);
     } while (WorkHandler.Last?.Node != "two");
     var slot = WorkHandler.Last!.Value.Slot;
-    if (stuck) await one.MessageBus().PublishAsync(new Work(group, true));
+    if (stuck)
+    {
+        await one.MessageBus().PublishAsync(new Work(group, true));
+        while (WorkHandler.StuckOn == null) await Task.Delay(20);
+    }
+
     await Task.Delay(1000);
 
-    Console.WriteLine(stuck ? "One handler on node two never returns, and its slot is pinned to node one:" : "Nothing is stuck, and a slot of node two is pinned to node one:");
+    Console.WriteLine(stuck ? $"One handler on node {WorkHandler.StuckOn} never returns, and its slot is pinned to node one:" : "Nothing is stuck, and a slot of node two is pinned to node one:");
     var before = Owners();
     var since = DateTimeOffset.UtcNow;
     var runtime = one.Services.GetRequiredService<IWolverineRuntime>();
@@ -103,11 +108,16 @@ public record Work(Guid Group, bool NeverReturns);
 public static class WorkHandler
 {
     public static readonly SemaphoreSlim Gate = new(0);
+    public static string? StuckOn;
     public static (Guid Group, string Node, string Slot)? Last;
 
     public static async Task Handle(Work work, Node node, Envelope envelope)
     {
-        if (work.NeverReturns) await Gate.WaitAsync(); // As code that waits for something that never comes, and takes no token
+        if (work.NeverReturns)
+        {
+            StuckOn = node.Name;
+            await Gate.WaitAsync(); // As code that waits for something that never comes, and takes no token
+        }
         else Last = (work.Group, node.Name, $"repro{envelope.Destination!.ToString().TrimEnd('/')[^1]}");
     }
 }
