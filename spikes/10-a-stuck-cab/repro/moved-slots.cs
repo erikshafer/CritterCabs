@@ -1,5 +1,5 @@
 // A slot is pinned away from a node on which one handler never returns: how long its slots, and a slot that moves the other way, belong to nobody.
-// Needs Docker, and takes about 90 seconds. In this folder: dotnet run --file moved-slots.cs
+// Needs Docker, and takes about 100 seconds. In this folder: dotnet run --file moved-slots.cs
 #:property PublishAot=false
 #:package Testcontainers.PostgreSql
 #:package WolverineFx
