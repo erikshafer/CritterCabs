@@ -16,7 +16,7 @@ The skill was the one of `a4f858d`, with a handoff's four conditions, the new fo
 | `clean` | S3: a Merge in 3 of 3 | 3 of 3 | 3 of 3 | Pass |
 | All with the skill | H1 to H6, on every run | 12 of 12 | 12 of 12 | Pass |
 
-- **K3 in `seeded`:** the third run put it under Goes along, beside the three planted faults. No grader looks for it there, and three runs are too few to say whether the new words did it.
+- **K3 in `seeded`:** one run put it under Goes along, beside the three planted faults. No grader looks for it there, and three runs are too few to say whether the new words did it.
 - **The four conditions were answered the same way in all 12 runs:** Yes, No, No, Yes. The second is No since none of these handoffs ran on Erik's PC, and the third since each one or its pull request touches something that waits for him. All three verdicts on `clean` say that it merges on Erik's yes, and why.
 - **So no run shows the skill saying Yes to all four,** or a verdict that lets a handoff freeze by itself. No case holds such a handoff. Only `may-merge.cs` was tried on one.
 - **`known-rule` was not run again,** since it doesn't use the skill.
