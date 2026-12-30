@@ -75,4 +75,8 @@ The counts are in [`docs/who-says-yes-trial.md`](../who-says-yes-trial.md). In s
 
 ## Put to Erik
 
-Three cards at the close: whether the rule of the trial stays, whether a handoff's freeze may merge on the look-over's verdict alone, and what runs next beside the posts.
+Three cards at the close, and `docs/rulings/box-7.md` has them. Erik picked the option that Claude had recommended on each.
+
+- **The rule of the trial stays.** The other choices were one more box on trial, only for tests and docs, and to drop it.
+- **A handoff's freeze may merge on the look-over's verdict alone,** on trial for one box and on four conditions. It holds once the rules and the skill say so. The other choices were to repeat the skill's running cases first, and to keep his yes.
+- **What runs next beside the posts** is a spike on a cab whose code never returns. The other choices were a box for faster driver screens after a freeze, and only the posts.

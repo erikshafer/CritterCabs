@@ -1,6 +1,6 @@
 # The trial of "Who says yes"
 
-*What the trial in `AGENTS.md` is judged by. Its box is box 7, which Erik opened on 2026-12-29. The box's close counts the rows below and brings Erik the numbers. After that this file is a record, and gets no new rows unless he keeps the rule.*
+*What the trial of the rule in `AGENTS.md` was judged by. Its box was box 7, which Erik opened on 2026-12-29. At the box's close he kept the rule, with the numbers at the end of this page before him, and the notes on each card's times ended with the trial. So this file is a record, and gets no new rows for the rule.*
 
 ## Who writes a row, and when
 
