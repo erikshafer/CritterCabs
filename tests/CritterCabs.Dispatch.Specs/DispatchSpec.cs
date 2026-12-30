@@ -88,11 +88,4 @@ public abstract class DispatchSpec(DispatchHost dispatch) : WolverineHttpSpec(di
 
     protected static void Check<T>(string name, T expected, object? actual) => ScenarioRecorder.RecordCell(
         new CellResult(name, Equals(expected, actual) ? ResultStatus.success : ResultStatus.failed) { Expected = $"{expected}", Actual = $"{actual}" });
-
-    // Bobcat.TUnit 1.5.2 does not fail a test whose steps found a wrong, so the spec does (JasperFx/bobcat#991)
-    [After(Test)]
-    public void FailOnAWrongStep()
-    {
-        if (ScenarioRecorder.Current?.GatheredFailures() is { Length: > 0 } failures) throw new SpecAssertionException(failures);
-    }
 }

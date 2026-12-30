@@ -81,3 +81,10 @@ After box 7, with no box open. Proposed in the spike's handoff, and ruled by its
 - It adds no pin and moves none. It runs on WolverineFx 7.4.3, and runs its main case on Wolverine's `main` too, before it calls anything a bug. (Spike 10, 2026-12-30.)
 - Its pass updates two records itself, `README.md` and the open item on stuck cabs, so that neither goes stale. (Spike 10, 2026-12-30.)
 - Its pass picks its JasperFx AI skills by topic from those listed on Erik's PC, and logs them by name only. (Spike 10, 2026-12-30.)
+
+## WolverineFx 7.4.4, Bobcat 1.7.0 and TUnit 1.96.0
+
+After spike 10, with no box open. The first is Erik's ruling. The other was proposed in the pull request that made the move, and is ruled by its merge:
+
+- The eleven WolverineFx packages move from 7.4.3 to 7.4.4, the three Bobcat packages from 1.5.2 to 1.7.0, and TUnit from 1.95.10 to 1.96.0, in one pull request. Bobcat 1.7.0 fails a test whose steps found a wrong, so the hook that did it in the specs of Fleet and Dispatch comes out, and so does its open item. All other pins were the newest on NuGet already. (2026-12-30; the option Claude recommended.)
+- What the code and the docs say of 7.4.2 and 7.4.3 holds for 7.4.4 too, so those lines stay as they are. Between 7.4.3 and 7.4.4 Wolverine's source changes in one place: with eager idempotency on Marten, a failed concurrency check no longer goes unseen, and no service here turns that on. The mend of JasperFx/wolverine#7016 is not in 7.4.4, so the interceptor in `Calls.cs` stays. The spikes keep their own hooks, as records, and were built on the new versions and not run again. (2026-12-30.)
