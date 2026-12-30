@@ -79,7 +79,7 @@ The token's 60 seconds, which were over before the last question, changed nothin
 
 - **Blocked cabs do it at once and for a while.** Each holds a thread of the pool, and .NET adds about one or two a second, so a copy comes back when it has enough. By then its cabs have moved, with the messages that got them stuck, and the other copy goes the same way. Both were back 26 to 41 seconds after the start, with 80 and with 100, and all of those cabs were stuck still.
 - **100 cabs that hold a connection each used up Npgsql's pool of 100.** The copy could say nothing to the database any more, so it was dead to the others for as long as it lasted. A new message to it got no answer in 50 seconds. `/health` said Healthy throughout. The log was full of "The connection pool has been exhausted", at Error.
-- **Cabs that spin need the whole PC to be busy.** In the trials they had never silenced a copy, and in the full run they did, so I ran them again: the 8 one run at a time, and the others three at a time. Then no copy fell silent, but for the few seconds in which 8 of them began on 4 processors that both copies shared. In the full run up to six cases went side by side, and those that spin could use up all 32 processors between them. That is the likely cause, and I didn't measure the processors. `DOTNET_PROCESSOR_COUNT` doesn't prevent it: on Windows it tells .NET how many threads to begin with, and keeps no process off the other processors.
+- **Cabs that spin need the whole PC to be busy.** In the trials they had never silenced a copy, and in the full run they did, so I ran them again: the 8 one run at a time, and the others three at a time. Then no copy fell silent, but for the few seconds in which 8 of them began on 4 processors that both copies shared. In the full run up to six cases went side by side, and those that spin could use up all 32 processors between them. That is the likely cause, and I didn't measure the processors. `DOTNET_PROCESSOR_COUNT` doesn't prevent it: on Windows it tells .NET how many threads to begin with, and keeps no process off the other processors. The look-over ran them once each on a machine with 4 processors in all, PostgreSQL's too, one case at a time. 2 silenced nobody, 4 their own copy on and off for up to 9 seconds each, and 8 for 12 seconds. From 4 on their slots went to the other copy, after 5 to 6 seconds.
 
 **A long mailbox (4).** With 900 messages waiting for one Deaf cab nobody else waits. With 1,000 and with 1,100 the listener of its slot stops, and the slot's other cabs get nothing until the cab is let go, whichever copy the messages come from. That is within 0 to 2 seconds of the first of them. The log then says "Marked listener at postgresql://cabs1/ as too busy", at Information, and after 60 seconds "still latched by back pressure", at Warning. Both name the queue, and no cab. The copy's other slot went on.
 
@@ -117,7 +117,7 @@ The token's 60 seconds, which were over before the last question, changed nothin
 
 - **When the cause comes along with the message,** a stop and a kill take it along: the cab was stuck again at the other copy after 10 to 11 seconds. `PinAgent` doesn't, since the message stays where it is until its handler returns. So the cab's later messages were handled, and that one was not.
 - **When the handler did return after a move,** its save was refused, the message ran again, and it was recorded after the three that came later. Nothing was saved twice.
-- **Why 40 and 60 seconds.** A slot is given up only when its listener has drained, and that waits 30 seconds for the stuck handler, `DrainTimeout`. The leader sees at its next look, 10 seconds later, that it is gone. A slot of the other copy moves the other way to keep the shares even. It was stopped at once, and was started again only 60 seconds later: `AgentCommandDispatcher` gives each node its orders one after the other. That much is from reading. Why it took 60 seconds and not 40 I didn't find out.
+- **Why 40 and 60 seconds.** A slot is given up only when its listener has drained, and that waits 30 seconds for the stuck handler, `DrainTimeout`. The leader sees at its next look, 10 seconds later, that it is gone. A slot of the other copy moves the other way to keep the shares even. It was stopped at once, and the order to start it went out at once too. But a node handles such orders one after the other, and the stuck cab's copy was still at the first, waiting for the stuck handler. An order is good for 10 seconds, so when its turn came it was thrown away, with one line at Information. The leader waits 60 seconds for an answer, and then sends another. The look-over found this in the log and the code, and tried it: with `DrainTimeout` at 5 seconds the healthy slot was back after 9, and with 15 again after 62.
 - **Why the stop takes 60 seconds.** `EndpointCollection.DrainAsync` drains the slot's local queue twice, 30 seconds each, and logs a Warning each time that names the slot and the number of messages. Its other cabs come back sooner only because a stopping copy gives no sign of life, so the other one takes them after 5.
 - **With an `ActorStep`** `DefaultExecutionTimeout` doesn't apply, and 5 seconds of it changed nothing. `CancelStepAsync` answered Accepted. A step that heeds its token and returns ended, and the cab went on. One that throws was run again by Fleet's rule, and got stuck again. One that takes no notice stayed stuck. `ExpectProgressWithin` said nothing by itself: no log and no event when the time was over. It is a number that an `IActorProgressObserver` is given, and someone has to compare it.
 
@@ -125,7 +125,7 @@ The token's 60 seconds, which were over before the last question, changed nothin
 
 - 10 and 50 stuck cabs in one slot did what they do on 7.4.3. **With 40 in each of its two slots the whole copy stopped:** none of its cabs handled a message at 3, 30 or 100 seconds. On 7.4.3 the same 80 hold up nobody. `main` lets 80 messages run at once on a whole node, for a pool of 100 connections, and a handler that never returns keeps its place there too.
 - `PinAgent` cost the same as on 7.4.3.
-- **A clean stop got worse for the other cabs: 61 seconds of silence instead of 6,** in all six runs and for both slots. A stopping node now goes on giving signs of life while it drains, so nobody takes its cabs before the process has ended. In return the message no longer runs in both copies. With `HandOverAgentsOnShutdown`, which is off by default, it was 48 to 50 seconds. The slot without a stuck cab was given up after 1.4 to 2.3 seconds, and was started at the other copy only after the 50.
+- **A clean stop got worse for the other cabs: 61 seconds of silence instead of 6,** in all six runs and for both slots. On 7.4.3 it is 6 for a leader only because of the `LeaderWatch`. A stopping node now goes on giving signs of life while it drains, so nobody takes its cabs before the process has ended. In return the message no longer runs in both copies. With `HandOverAgentsOnShutdown`, which is off by default, it was 48 to 50 seconds. The slot without a stuck cab was given up after 1.4 to 2.3 seconds, and was started at the other copy only after the 50.
 
 **The whole company (7).** 20 cabs. The cabs were stuck for 2 minutes, and then their copy was killed. Two repeats each, the second with the leader as that copy.
 
@@ -138,12 +138,12 @@ The token's 60 seconds, which were over before the last question, changed nothin
 | | **One** | 67 and 65 | 122 and 131, **38 and 37** | **34 and 31** | **38.5 and 38.5 s**, 80 and 82 |
 | | Three | 39 and 33 | 112 and 112, **46 and 49** | 23 and 16 | **38.5 and 14.8 s**, 86 and 64 |
 
-- **One stuck cab of 20 got the first offer of half the rides,** when customers are many. It has recorded no offer, so Fleet's list counts it as free, with no offer open. It waits longest, so it stays first in the line of its zone, and it gets the next ride too, and all that ask at the same time. Each of them waits 36 seconds for the lapse. In the same time about 40 percent fewer rides were asked for.
+- **One stuck cab of 20 got the first offer of four to five rides in ten,** when customers are many. It has recorded no offer, so Fleet's list counts it as free, with no offer open. It waits longest, so it stays first in the line of its zone, and it gets the next ride too, and all that ask at the same time. Each of them waits 36 seconds for the lapse. In the same time about 40 percent fewer rides were asked for.
 - A ride without a cab counts as the longest. In each run at most 4 had none, and each of those was cancelled by its customer.
 - **Nobody said so.** After 100 seconds Aspire's nine parts were Healthy, no message was in the dead letters, and Fleet's log had no line at Warning or above that names the cab. The driver's screen said "Free".
 - **The kill mended it.** All 16 stuck cabs recorded something again 5.0 to 18.9 seconds after it, and took new offers. Of the up to 38 old ones that were still waiting, the cab recorded one at most, the one that still held. The cause sat in the process here.
 
-**Where repeats disagree:** in measure 3, Blocks with 20 and 40, by how fast .NET added threads, and Spins, as above. In measure 6, `PinAgent`, by whether the copy is the leader. In measure 7, the median with three stuck cabs and 25 customers, by where the cabs and the customers happened to be.
+**Where repeats disagree:** in measure 3, Blocks with 20 and 40, by how fast .NET added threads, and Spins, as above. In measure 6, `PinAgent`, by whether the copy is the leader. In measure 7, the median with three stuck cabs and 25 customers, by where the cabs and the customers happened to be. With one stuck cab the pass's two runs agreed, and the look-over's three did not, as the Finding says.
 
 **The lines of the final run:**
 
@@ -497,7 +497,7 @@ Measure 6, without the lines of the log. The last six ran with `HandOverAgentsOn
 
 - *Cabs that hold a thread.* With .NET told of 4 processors, 20 of them silenced their copy in two of three runs, and 40 in all three, after a second or two. From 40 on they went on to silence the other copy, in 8 of 9 runs.
 - *A cab with 1,000 messages waiting.* One is enough to stop its slot.
-- *In the company, one is enough too.* With 25 customers one stuck cab of 20 got 37 and 38 offers in two minutes, and the median wait for a cab went from 2 seconds to 38.5. With 10 customers it was three stuck cabs that did so, and one hardly did. They hold up no other cab, but they hold up the customers.
+- *In the company, one is enough too.* With 25 customers one stuck cab of 20 got 37 and 38 offers in two minutes, and half of the rides waited 36 seconds longer. The median went from 2 seconds to 38.5. That number stands on an edge, since it jumps when a few rides more or fewer than half are held up: the look-over's three runs gave 3.0, 3.7 and 23.1 seconds, with 32, 36 and 40 offers to the stuck cab, and 39 to 45 percent of the rides held up. With 10 customers it was three stuck cabs that did so, and one hardly did. They hold up no other cab, but they hold up the customers.
 
 And 100 cabs that each hold a connection end their copy, since Npgsql's pool has no more.
 
@@ -511,7 +511,7 @@ And 100 cabs that each hold a connection end their copy, since Npgsql's pool has
 - `docs/guide/handlers/timeout.md` offers the timeout against handlers "that accidentally run in an infinite loop". It ended none of those.
 - The item in `docs/open-items.md`, on line 78, is right that nobody notices. It said that the 60 seconds help code that heeds its token. With Fleet's rule they help after 6 minutes.
 - The handoff's trial read 9 seconds of silence for a moved slot. Here it was 40 when the copy wasn't the leader, in 6 of 6 runs, with the slot that moves the other way at 60. The trial didn't say which copy it was, so I can't tell whether that is all of the difference.
-- In the trial a clean stop silenced both slots for 60 seconds in three of five runs. Here it was 6 seconds at most in 6 of 6. The small Fleet has the `LeaderWatch` that the trial had not. I didn't run it without one.
+- In the trial a clean stop silenced both slots for 60 seconds in three of five runs. Here it was 6 seconds at most in 6 of 6. Both times are the silence of the other cabs, and the likely difference is the `LeaderWatch`, which the small Fleet has and the trial had not. The trial stopped the copy it had started first, which most often leads. The look-over stopped the leader in a copy of `repro/clean-stop.cs`, once with such a watch and once without. A leader that stops keeps its lock until its process ends, so without the watch nobody had its slots for 60.9 seconds, and with it the other node had them after 6.7. A node that isn't the leader needs no watch: 5.2. The process took 60 seconds to end each time.
 - Spike 5 found nothing lost or saved twice when a node stops. That held here as well.
 
 ## For the model
@@ -546,7 +546,7 @@ Nothing changes until Erik rules on it.
 
 ## For JasperFx
 
-Drafts. None is opened: that waits for Erik. I looked on 2026-12-30 through the open and closed issues and pull requests of JasperFx/wolverine for an actor that never returns, a handler that hangs, a drain, `PinAgent`, `ReassignAgent` and a moved slot, and found none of these four. The nearest are [#7021](https://github.com/JasperFx/wolverine/issues/7021), which is mended on `main`, [#6942](https://github.com/JasperFx/wolverine/issues/6942) and [#7061](https://github.com/JasperFx/wolverine/issues/7061).
+Drafts. None is opened: that waits for Erik. I looked on 2026-12-30 through the open and closed issues and pull requests of JasperFx/wolverine for an actor that never returns, a handler that hangs, a drain, `PinAgent`, `ReassignAgent` and a moved slot, and found none of these four. The nearest are [#7021](https://github.com/JasperFx/wolverine/issues/7021), which is mended on `main`, [#6942](https://github.com/JasperFx/wolverine/issues/6942) and [#7061](https://github.com/JasperFx/wolverine/issues/7061), and for the first draft [#3748](https://github.com/JasperFx/wolverine/issues/3748), which is closed.
 
 ### 1. JasperFx/wolverine: moving a slot while one handler never returns leaves its actors, and those of a healthy slot, without an owner for 40 to 60 seconds
 
@@ -557,9 +557,13 @@ Drafts. None is opened: that waits for Erik. I looked on 2026-12-30 through the 
 >
 > It happens when the node with the hung handler is not the leader. When it is the leader, both are back within 1 to 6 seconds.
 >
-> From reading, and not proven: `AgentCommandDispatcher` runs the orders for one node one after the other, so the start of the healthy slot waits behind the stop of the hung one. And the leader sees that a slot is free only at its next `AgentProgressPollInterval`.
+> Why 60 seconds, from the log at Debug and the code: the leader sends `StartAgent` for the healthy slot to node two at once. Node two's control queue handles one message at a time (`DatabaseControlEndpoint`), and it is still at the `StopAgent` of the hung slot, which waits for the drain inside the handler. `DatabaseControlSender` gives each message 10 seconds to live, so node two then logs "Discarding Wolverine.Runtime.Agents.StartAgent". The leader waits its 60 seconds for the acknowledgement, logs "Unable to confirm that agent … started", and sends it again. With `DrainTimeout` at 5 seconds the healthy slot is back after 9, and with 15 again after 62.
 >
-> Suggested: don't let the start of one slot wait for the stop of another on the same node, or stop the healthy slot only once the other node can take it.
+> #3748 took `StartAgents` and `StopAgents`, the batches, off that queue. A `StopAgent` for a single slot still runs on it.
+>
+> The hung slot's own 40 seconds are the drain, and then the leader's next look, by `AgentProgressPollInterval`.
+>
+> Suggested: run a single `StopAgent` off the control queue too, as #3748 did for the batches. I haven't tried that.
 >
 > 7.4.3, and the same on `main` at `00116c5`. Repro: `moved-slots.cs`. It needs PostgreSQL in Docker and takes about 100 seconds.
 
@@ -580,11 +584,11 @@ One handler on node two never returns, and its slot is pinned to node one:
 
 > One handler of a durable listener never returns, and its node is stopped cleanly. The process takes 60 seconds to end, twice `DrainTimeout`. The log says "Drain at local://global-cabs1/ timed out after 00:00:30" two times, 30 seconds apart. `EndpointCollection.DrainAsync` first stops each listener, which drains its companion local queue, and then drains every local queue again, the same one too.
 >
-> On 7.4.3 the other node takes the slots after 5 seconds, since a stopping node gives no sign of life. #7021 rightly ended that on `main`. But there the actors of all of the node's slots now handle nothing for 61 seconds, also those of a slot without a hung handler. With `HandOverAgentsOnShutdown` it is 48 to 50 seconds. That slot is given up after 1.4 to 2.3 seconds, and is started at the other node only when the process has ended.
+> On 7.4.3 the other node takes the slots after 5 seconds, since a stopping node gives no sign of life. That is so only when the node that stops isn't the leader. A leader keeps its lock until its process has ended, so its slots wait for 61 seconds there too. #7021 rightly ended the missing sign of life on `main`. But there the actors of all of the node's slots now handle nothing for 61 seconds, also those of a slot without a hung handler. With `HandOverAgentsOnShutdown` it is 48 to 50 seconds. That slot is given up after 1.4 to 2.3 seconds, and is started at the other node only when the process has ended.
 >
 > Suggested: don't drain a local queue a second time when its first drain has timed out. And start a slot that a stopping node has given up at once, without waiting for the others.
 >
-> Repro: `clean-stop.cs`. It needs PostgreSQL in Docker and takes about 90 seconds. It doesn't turn `HandOverAgentsOnShutdown` on; those numbers are from the spike's own program.
+> Repro: `clean-stop.cs`. It needs PostgreSQL in Docker and takes about 90 seconds. It stops the node that isn't the leader, and doesn't turn `HandOverAgentsOnShutdown` on. The numbers for those two are from other runs.
 
 ```text
 On 7.4.3:
