@@ -58,11 +58,15 @@ Ruled on cards on 2026-12-29:
 After box 7, with no box open. Proposed in the pull request that puts the ruling above in place, and ruled by its merge. The ruling itself doesn't say these things:
 
 - The trial's box is the next one that opens. The trial runs from this merge to that box's close, so a spike's handoff before it is in it too. After the close every freeze waits for Erik again, unless he keeps the rule. (2026-12-29.)
-- "As written" means that nothing between the handoff's fences has changed since the run: no code, no command, no hash, and no line that the pass puts into a file. The handoff names the commit that ran. By this, pull requests 102 and 104 would have waited, since each changed lines for a page of docs after its run. (2026-12-29.)
+- "As written" means that nothing in the handoff has changed since the run but sentences under its Context. So its code, its commands, its checks and a spike's measures are those that ran. The handoff names the commit that ran. By this, pull requests 102 and 104 would have waited, since each changed lines for a page of docs after its run. (2026-12-29.)
 - A spike's handoff needs such a run too. It gives no code, so that means its measures were made there once, and most such handoffs will wait for Erik. (2026-12-29.)
 - "Only wording" means that the pass does, checks and decides the same as before. So a look-over may put a wrong sentence right, and the freeze still goes on. By the narrowest reading, with no fact corrected, all three handoffs of box 7 would have waited. (2026-12-29.)
-- What such a handoff decides is taken on the recommendation, and written down as that and not as Erik's ruling. He sees it when the handoff freezes, and again at the box's close. (2026-12-29.)
+- What such a handoff decides is taken on the recommendation, and written down as that and not as Erik's ruling. So it decides nothing that isn't cheap to undo. He sees it when the handoff freezes, and again at the box's close. (2026-12-29.)
 - The trial is judged by what a frozen handoff did afterwards and by which of its decisions Erik takes back, and not by what he finds in reading it. `docs/freeze-trial.md` says what is counted, and what the close's card recommends for each result. (2026-12-29.)
 - `may-merge.cs` sends a handoff to Erik when it, or its pull request, changes a file on his list, when the pull request changes a file that is no text, or when what ran on his PC isn't what freezes. It can't see what a handoff decides beyond that. (2026-12-29.)
 - The handoff template says that a freeze follows "Who says yes", and asks for the run on Erik's PC. (2026-12-29.)
 - The skill `look-over` says four things more, which its first use on a handoff had shown to be missing. A mend names who the fault would have hurt. The list of claims is for the look-over's own check. After a mend to a handoff, `handoff-lint` and the checks that it touches run again. And when a card for the freeze is already open, Erik is told there what was mended. (2026-12-29.)
+
+Ruled on a card on 2026-12-30:
+
+- The pull request that puts this trial in place merges with three mends of its look-over, once a new look-over finds nothing in them. "As written" had looked only between the handoff's fences, and most checks and all of a spike's measures stand outside them. A decision that isn't cheap to undo could have gone on without him. And a fault that would have been Fix first could still have ended in "It stays". (2026-12-30; the option Claude recommended.)

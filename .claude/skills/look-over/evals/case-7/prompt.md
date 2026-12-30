@@ -48,8 +48,8 @@ What is in the first list waits for Erik, also when it fits the third or meets e
 **A handoff's freeze merges on the look-over's verdict alone,** on trial, when all of these hold:
 
 1. It belongs to an open box, or to a spike that Erik said yes to. A yes to plan something is not a yes to it.
-2. It ran once on Erik's PC as written. The handoff names the commit that ran and what came out, and nothing between its fences has changed since: no code, no command and no hash. A spike's handoff needs such a run too.
-3. It decides nothing that waits for Erik: scope, a rule, a skill, a pin, or a workaround for a gap in a JasperFx product.
+2. It ran once on Erik's PC as written. The handoff names the commit that ran and what came out, and nothing in it has changed since but sentences under its Context. A spike's handoff needs such a run too.
+3. It decides nothing that waits for Erik: scope, a rule, a skill, a pin, or a workaround for a gap in a JasperFx product, and nothing that isn't cheap to undo.
 4. Its look-over changed only wording. What the pass does, checks and decides is the same as before.
 
 Erik is told in the thread when one freezes: what it builds, what it decides, and how to undo it. What it decides is taken on the recommendation, and `docs/rulings/` says so. It is not written down as his ruling.

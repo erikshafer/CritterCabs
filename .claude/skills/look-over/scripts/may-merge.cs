@@ -144,7 +144,7 @@ try
         var ran = Git.Commit(named.Groups[1].Value);
         if (Git.Line("merge-base", ran, head) != ran) waits.Add($"{ran[..7]}, the commit that ran on Erik's PC, isn't on this branch.");
         else if (Git.Text(ran, handoff) is not { } before) waits.Add($"{handoff} isn't there at {ran[..7]}, the commit that ran on Erik's PC.");
-        else if (Code(before) != Code(text)) waits.Add($"What stands between the fences of {handoff} has changed since {ran[..7]}, the commit that ran on Erik's PC.");
+        else if (Fixed(before) != Fixed(text)) waits.Add($"{handoff} has changed since {ran[..7]}, the commit that ran on Erik's PC, in more than the sentences of its Context.");
     }
 }
 catch (Exception e) when (e is Unreadable or IOException or UnauthorizedAccessException)
@@ -179,6 +179,7 @@ static HashSet<string> Paths(string text)
         }
         else if (Regex.IsMatch(line, "^([0-9]+\\. |## )")) list = false;
         else if (list && Regex.IsMatch(line, "^ *[^ `|]*[./][^ `|]*$")) paths.Add(line.Trim());
+        else if (list) foreach (Match m in Regex.Matches(line, "`([^` ]*[./][^` ]*)`")) paths.Add(m.Groups[1].Value);
         if (Regex.Match(line, "^(?:[0-9a-f]{64}  |(?:---|\\+\\+\\+) [ab]/|## Appendix [A-Z]+ — `)([^ `]+)`?$") is { Success: true } named)
             paths.Add(named.Groups[1].Value);
     }
@@ -195,6 +196,23 @@ static string Code(string text)
         else if (Regex.IsMatch(line, $"^ {{0,3}}{fence}`*\\s*$")) fence = null;
         else code.Append(line).Append('\n');
     return code.ToString();
+}
+
+// What a handoff's pass goes by: all of it but the sentences under Context. Code under Context counts too.
+static string Fixed(string text)
+{
+    var kept = new StringBuilder();
+    string? fence = null;
+    var context = false;
+    foreach (var line in text.Split('\n').Select(l => l.TrimEnd()))
+    {
+        if (fence is null && line.StartsWith("## ")) context = line == "## Context";
+        var opens = fence is null && Regex.Match(line, "^ {0,3}(`{3,})[^`]*$") is { Success: true } m ? m.Groups[1].Value : null;
+        if (!context || fence is not null || opens is not null) kept.Append(line).Append('\n');
+        if (opens is not null) fence = opens;
+        else if (fence is not null && Regex.IsMatch(line, $"^ {{0,3}}{fence}`*\\s*$")) fence = null;
+    }
+    return kept.ToString();
 }
 
 partial class Program

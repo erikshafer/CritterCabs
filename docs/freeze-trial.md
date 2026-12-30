@@ -27,7 +27,7 @@ Then Erik gets a card: does the rule stay, get narrower, or go? What the card re
 | What the counts show | What the card recommends |
 |---|---|
 | No handoff froze on the verdict | One more box on trial, or none: nothing was tried |
-| No pass stopped and nothing had to be reverted because of such a handoff, and Erik overturned none of its decisions | It stays |
+| No pass stopped and nothing had to be reverted because of such a handoff, Erik overturned none of its decisions, and no fault from such a handoff would have been Fix first | It stays |
 | One of these happened, and a narrower condition would have sent that handoff to him | It stays, with that condition |
 | One of these happened, and no condition would have caught it | It goes, and every freeze waits for him again |
 
