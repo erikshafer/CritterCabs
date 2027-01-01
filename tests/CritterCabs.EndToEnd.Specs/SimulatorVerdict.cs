@@ -1,3 +1,4 @@
+using CritterCabs.Contracts;
 using CritterCabs.Simulator;
 
 namespace CritterCabs.EndToEnd.Specs;
@@ -18,6 +19,19 @@ public class SimulatorVerdict
             tally.Saw(rideId, end);
         }
         await Assert.That(tally.Verdict()).IsEqualTo(isWell);
+    }
+
+    [Test]
+    public async Task A_ride_in_two_cabs_is_said_at_once_and_when_the_day_is_stopped()
+    {
+        var tally = new Tally();
+        var screen = new ScreenShown { RideId = $"{Guid.NewGuid()}" };
+        tally.OnBoard(1, screen);
+        await Assert.That(tally.Stopped()).IsTrue();
+
+        tally.OnBoard(2, screen);
+        await Assert.That(TestContext.Current!.GetStandardOutput()).Contains($"WRONG: Ride {screen.RideId} is in cab 1 and in cab 2");
+        await Assert.That(tally.Stopped()).IsFalse();
     }
 
     [Test]

@@ -14,10 +14,10 @@ public partial class Tally
     private readonly ConcurrentDictionary<int, TimeSpan> _saidYes = new();
     private readonly ConcurrentQueue<TimeSpan> _untilConfirmed = new();
     private readonly ConcurrentDictionary<string, int> _refusals = new();
-    private readonly ConcurrentQueue<string> _wrong = new();
     private readonly ConcurrentDictionary<string, byte> _droppedOff = new();
     private readonly int[] _answers = new int[3];
     private int _streams;
+    private int _wrong;
 
     /// <summary>A ride as its customer sees it, and how long they waited until a cab was on its way</summary>
     private record Ride(string Status, TimeSpan AskedAt, TimeSpan? Waited = null);
@@ -30,7 +30,12 @@ public partial class Tally
 
     public void Say(string line) => Console.WriteLine($"{_clock.Elapsed:hh\\:mm\\:ss}  {line}");
 
-    public void IsWrong(string what) => _wrong.Enqueue(what);
+    /// <summary>Said at once, since a day without a time has no verdict</summary>
+    public void IsWrong(string what)
+    {
+        Interlocked.Increment(ref _wrong);
+        Say($"WRONG: {what}");
+    }
 
     public void StreamOpened() => Interlocked.Increment(ref _streams);
 
@@ -90,14 +95,25 @@ public partial class Tally
         Say($"== From the request to a cab: {Times(_rides.Values.Select(ride => ride.Waited).OfType<TimeSpan>())}");
         Say($"== From the yes to the address: {Times(_untilConfirmed)}");
         foreach (var (reason, times) in _refusals) Say($"== Refused {times} times: {reason}");
-        foreach (var wrong in _wrong) Say($"WRONG: {wrong}");
-        Say(_wrong.IsEmpty ? "All is well: every ride has ended, and every driver is home" : "Not all is well");
-        return _wrong.IsEmpty;
+        return Ends("All is well: every ride has ended, and every driver is home");
 
         static string Times(IEnumerable<TimeSpan> all) =>
             all.Select(time => time.TotalSeconds).Order().ToArray() is { Length: > 0 } sorted
                 ? $"{sorted[sorted.Length / 2]:0.0} seconds as the median, {sorted[^1]:0.0} at most"
                 : "never";
+    }
+
+    /// <summary>The last lines of a day that someone stopped, and whether nothing wrong was seen until then</summary>
+    public bool Stopped()
+    {
+        SayHowItGoes();
+        return Ends("Stopped. Nothing wrong was seen, and the open rides stay open");
+    }
+
+    private bool Ends(string well)
+    {
+        Say(_wrong == 0 ? well : $"Not all is well. Lines above that say WRONG: {_wrong}");
+        return _wrong == 0;
     }
 
     [GeneratedRegex(@"\d+")]

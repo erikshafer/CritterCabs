@@ -97,8 +97,10 @@ After the move to WolverineFx 7.4.4, with no box open. Erik asked for a release 
 
 ## The fixes for v1.0.1
 
-After v1.0.0, with no box open. The first is Erik's ruling on a card. The other two are taken on the recommendation:
+After v1.0.0, with no box open. The first is Erik's ruling on a card, and the second his words in the thread. The others are taken on the recommendation:
 
 - Three known faults are fixed now, for a v1.0.1 of their own, and don't wait for Wolverine 7.5: the simulator's "All is well" when no customer was driven, the README's line on a Bobcat bug that is fixed, and the state page's line on spike 10. This was no yes to publish v1.0.1. (2027-01-01; the option Claude recommended.)
-- A day on which no customer was dropped off is not well, and the simulator ends with exit code 1. That holds for a day so short that nobody asked for a ride too. To undo it, take the line out of `Tally.Verdict`. (2027-01-01; taken on the recommendation.)
-- The other two ways in which that verdict can be wrong stay open, with their trigger, since the card names only the first. (2027-01-01; taken on the recommendation.)
+- The other two faults of the simulator's verdict go into v1.0.1 too: without a time it never said that something was wrong, and with very few cabs it could call a good day bad. Erik's words: "Add them to v1.0.1, yes." (2027-01-01.)
+- A day on which no customer was dropped off is not well, and the simulator ends with exit code 1. That holds for a day so short that nobody asked for a ride too. To undo it, take the line out of `Tally.Verdict`, and the cases that hold it out of `SimulatorVerdict.cs`. (2027-01-01; taken on the recommendation.)
+- What goes wrong is said at once, and no longer listed at the end, where a count says how many such lines there are. A run that is stopped ends with exit code 1 if it has seen something wrong, and with 0 otherwise. Rides that are still open then, or a stop before the first drop-off, are nothing wrong. To undo it, let `Program.cs` return 0 after a stop. (2027-01-01; taken on the recommendation.)
+- At the end of a day the open rides have 13 minutes, and then the drivers 5. Both had 5. Dispatch can start its last offer just before its 10 minutes are over, and the offer, the drive and a dead copy of Fleet come on top. To undo it, change `ForTheRides` in `Day.cs`, and the limit of `SimulatedDay` with it. (2027-01-01; taken on the recommendation.)
