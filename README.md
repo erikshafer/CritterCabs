@@ -69,7 +69,7 @@ While the simulator runs, kill one of the two processes called `CritterCabs.Flee
 ### Look inside
 
 - **The dashboard** has the logs of each service, and the trace of all that a request caused, across both of them.
-- **CritterWatch** shows both services, their messages and the cabs, and the Event Model as the code has it. Its address is on the dashboard. It is a commercial product of JasperFx, and needs no licence key as it runs here, in Development.
+- **CritterWatch** shows both services, their messages and the cabs, and the Event Model as the code has it. Its address is on the dashboard. It is a commercial product of JasperFx. Looking is free, and its actions need a licence, though not here, in Development.
 - **Aspire sends usage data to Microsoft,** from its command line, which the first build runs once, and from its dashboard at each start. Set `ASPIRE_CLI_TELEMETRY_OPTOUT=true` and `ASPIRE_DASHBOARD_TELEMETRY_OPTOUT=true` before the first build to turn both off.
 
 ## How it works
