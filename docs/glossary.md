@@ -136,7 +136,8 @@
 - **Question list.** The questions an expert review asks about one subject, such as messaging. It is a file of the skill.
 - **Rails.** The goal, the charter and the session budget. Work that conflicts with one of the first two is off the rails.
 - **Relay.** In a spike, the part that stands between a caller and Fleet and passes bytes on. In spike 7 it can go silent without closing the connection. In spike 8 it stands where Aspire's proxy does, and picks a copy for each new connection.
-- **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled.
+- **Release.** Dispatch telling a cab that a ride is not its own, or no longer: its yes came too late, or the ride was cancelled. A release of the repo is another thing.
+- **Release, of the repo.** A commit of `main` published on GitHub with a version as its tag, such as `v1.0.1`, and notes on what it holds. `AGENTS.md` says which number goes up. It has nothing to do with a cab.
 - **Reminder.** A message an actor sets for itself, once or on a schedule, which its slot delivers to its mailbox when it comes due on the app's clock.
 - **Refusal.** An answer that turns a command down in the same call, with the reason in words.
 - **Report.** What a pass writes back: its plan and projected spend, written before the work; then what was done under each of the handoff's headings; then a summary of what was verified, what deviated and what was spent.

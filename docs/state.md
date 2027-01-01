@@ -20,6 +20,10 @@ Box 1 closed on 2026-12-23, box 2 on 2026-12-24 and box 3 on 2026-12-27. Each bo
 
 **V1 meets its exit, within its cap of four boxes.** All 25 slices of the two chapters are built, all their specs are green, and a shift and a ride run from start to end across both services.
 
+## Releases
+
+The repo is released on GitHub from v1.0.0 on, which marks `bc87e1f`, with all that boxes 1 to 7 built. Fixes, moved pins and new things come out as later versions, numbered as `AGENTS.md` says, on [the releases page](https://github.com/erikshafer/CritterCabs/releases).
+
 ## What comes next
 
 V1 is written up: the first posts come out of the retrospectives. Drafts stay out of this repo. Beside that runs one spike, the tenth: [how many cabs whose code never returns hold up the others, who notices, and what gets one going again](handoffs/spike-10.md)? It ends in findings, and mends nothing under `src/`. When building goes on, the first handoff reads its group in [`open-items.md`](open-items.md) first. The eighth spike asked [how Dispatch's gRPC calls can leave a copy of Fleet that hangs](../spikes/08-leave-a-hung-copy/FINDINGS.md), and box 7 built what it found. A ninth spike measured this repo's own record: [where did the work wait, which check found which fault, and which work that repeats rests on nothing written](../spikes/09-the-process-by-its-record/FINDINGS.md)? It changed nothing by itself. The first thing built from it is a rule, on trial in box 7 and kept at its close: a pass's pull request that does just what its handoff says merges without Erik's yes, and a decision that is cheap to undo goes on without him (`AGENTS.md`, "Who says yes"). A small program shows the gap in Wolverine that box 4 found, when the copy of Fleet that hands out the cabs hangs and keeps its lock. It is in the [public repo of repros](https://github.com/erikshafer/critter-stack-repros-2026-dec), and the draft of its issue waits for Erik.

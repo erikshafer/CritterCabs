@@ -88,3 +88,9 @@ After spike 10, with no box open. The first is Erik's ruling. The other was prop
 
 - The eleven WolverineFx packages move from 7.4.3 to 7.4.4, the three Bobcat packages from 1.5.2 to 1.7.0, and TUnit from 1.95.10 to 1.96.0, in one pull request. Bobcat 1.7.0 fails a test whose steps found a wrong, so the hook that did it in the specs of Fleet and Dispatch comes out, and so does its open item. All other pins were the newest on NuGet already. (2026-12-30; the option Claude recommended.)
 - What the code and the docs say of 7.4.2 and 7.4.3 holds for 7.4.4 too, so those lines stay as they are. Between 7.4.3 and 7.4.4 Wolverine's source changes in one place: with eager idempotency on Marten, a failed concurrency check no longer goes unseen, and no service here turns that on. The mend of JasperFx/wolverine#7016 is not in 7.4.4, so the interceptor in `Calls.cs` stays. The spikes keep their own hooks, as records, and were built on the new versions and not run again. (2026-12-30.)
+
+## Releases
+
+After the move to WolverineFx 7.4.4, with no box open. Erik asked for a release v1.0.0, and for patch and minor releases from there. Ruled on a card:
+
+- `AGENTS.md` says what a release is and which number goes up. The last one is for a fix, a moved pin or a change to the docs, the middle one for something new that the company can do, and the first for a new scope. Erik says yes to each release and its notes, and not only to those with something new. (2027-01-01; the option Claude recommended.)
