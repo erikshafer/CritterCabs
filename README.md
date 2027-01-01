@@ -46,7 +46,9 @@ On the dashboard, press Start at `simulator` and open its log. 20 drivers start 
 00:00:35  Cab 16 has dropped its customer off
 ```
 
-For a day that ends by itself and says whether all was well, start the company with `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, and then press Start as before. `Simulator:Cabs` and `Simulator:Customers` change how many there are. With very few cabs the end can take more than 10 minutes, since Dispatch looks that long for a cab.
+When it sees something wrong, such as one ride in two cabs, the log says WRONG at once. It doesn't notice a ride that never ends, since it has no end itself.
+
+For a day that ends by itself, sees every ride to its end and says whether all was well, start the company with `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, and then press Start as before. `Simulator:Cabs` and `Simulator:Customers` change how many there are. With very few cabs the end can take more than 10 minutes, since Dispatch looks that long for a cab.
 
 ### Ask for a ride yourself
 
@@ -169,7 +171,12 @@ The process is being written up for [AppendOnly.net](https://www.appendonly.net/
 
 ## Where it stands
 
-The first version is finished: a shift and a ride run from start to end across both services. Three things came after it: the driver's live screen, the simulator, and going on when a copy of Fleet hangs. [The releases page](https://github.com/erikshafer/CritterCabs/releases) has each version, and [the state page](docs/state.md) what comes next.
+**The newest release is [v1.0.1](https://github.com/erikshafer/CritterCabs/releases/tag/v1.0.1), from 2027-01-01.**
+
+- **[v1.0.0](https://github.com/erikshafer/CritterCabs/releases/tag/v1.0.0)** has the whole system: a shift and a ride run from start to end across both services, with the driver's live screen, the simulator, and going on when a copy of Fleet dies or hangs.
+- **v1.0.1** mends what the simulator says of a day. Fleet and Dispatch are the same as in v1.0.0.
+
+More fixes, newer packages and new things come out as later versions, and [`AGENTS.md`](AGENTS.md#releases) says what their numbers mean. [The state page](docs/state.md) says what comes next.
 
 Is something wrong here, or hard to follow? [Open an issue](https://github.com/erikshafer/CritterCabs/issues).
 
