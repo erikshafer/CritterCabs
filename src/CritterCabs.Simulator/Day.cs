@@ -6,10 +6,13 @@ namespace CritterCabs.Simulator;
 public class Day(Company company, int cabs, int customers)
 {
     /// <summary>
-    /// How long the open rides have at the end, and then the drivers. A ride can need more than 2 minutes with nothing wrong, since
-    /// each offer that gets no answer costs it up to 40 seconds. What takes longer than this is stuck
+    /// How long the open rides have at the end. Dispatch looks for a cab for 10 minutes, and with few cabs a ride needs them all. An
+    /// offer, a drive and a copy of Fleet that dies can still come after that. What takes longer than this is stuck
     /// </summary>
-    private static readonly TimeSpan Patience = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan ForTheRides = TimeSpan.FromMinutes(13);
+
+    /// <summary>How long the drivers then have to get home</summary>
+    private static readonly TimeSpan ForTheShifts = TimeSpan.FromMinutes(5);
 
     private readonly Tally _tally = new();
 
@@ -31,9 +34,9 @@ public class Day(Company company, int cabs, int customers)
 
         _tally.Say("Nobody asks for a ride any more. The open ones go on to their end");
         await closed.CancelAsync();
-        await EndsInTimeAsync(asking, "A ride");
+        await EndsInTimeAsync(asking, "A ride", ForTheRides);
         await home.CancelAsync();
-        await EndsInTimeAsync(drivers, "A shift");
+        await EndsInTimeAsync(drivers, "A shift", ForTheShifts);
         await CompareAsync(stop);
 
         await over.CancelAsync();
@@ -53,10 +56,13 @@ public class Day(Company company, int cabs, int customers)
         }));
     }
 
-    private async Task EndsInTimeAsync(Task work, string what)
+    /// <summary>For a day that was stopped. Whether nothing wrong was seen until then</summary>
+    public bool Stopped() => _tally.Stopped();
+
+    private async Task EndsInTimeAsync(Task work, string what, TimeSpan patience)
     {
-        try { await work.WaitAsync(Patience); }
-        catch (TimeoutException) { _tally.IsWrong($"{what} had not ended after {Patience.TotalMinutes} minutes"); }
+        try { await work.WaitAsync(patience); }
+        catch (TimeoutException) { _tally.IsWrong($"{what} had not ended after {patience.TotalMinutes} minutes"); }
     }
 
     /// <summary>

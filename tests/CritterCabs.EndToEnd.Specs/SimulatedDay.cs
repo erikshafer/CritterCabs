@@ -21,7 +21,7 @@ public class SimulatedDay(ShortDay company)
         await company.KillACopyOfFleetAsync();
 
         var end = await company.App.ResourceNotifications.WaitForResourceAsync("simulator", now => now.Snapshot.ExitCode is not null)
-            .WaitAsync(TimeSpan.FromMinutes(12)); // Longer than the simulator itself waits, so that it can say what is wrong
+            .WaitAsync(TimeSpan.FromMinutes(20)); // Longer than the simulator itself waits, so that it can say what is wrong
         await Assert.That(end.Snapshot.ExitCode).IsEqualTo(0);
     }
 }

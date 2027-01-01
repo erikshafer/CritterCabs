@@ -18,6 +18,7 @@
     <ProjectReference Include="../../src/CritterCabs.AppHost/CritterCabs.AppHost.csproj" />
     <ProjectReference Include="../../src/CritterCabs.Dispatch/CritterCabs.Dispatch.csproj" />
     <ProjectReference Include="../../src/CritterCabs.Fleet/CritterCabs.Fleet.csproj" />
+    <ProjectReference Include="../../src/CritterCabs.Simulator/CritterCabs.Simulator.csproj" />
   </ItemGroup>
 
 </Project>

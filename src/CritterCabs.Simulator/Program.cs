@@ -8,8 +8,8 @@ Uri Address(string name) => new(settings[name] ?? throw new InvalidOperationExce
 
 var company = new Company(Address("Fleet"), Address("Terminals"), Address("Dispatch"));
 
-// Without a time it goes on until someone stops it. With one it sees every ride to its end, sends the drivers home, and says
-// whether all was well
+// Without a time it goes on until someone stops it, and says at once when it sees something wrong. With one it sees every ride to
+// its end, sends the drivers home, and says whether all was well
 var time = settings.GetValue<double?>("Seconds") is { } seconds ? TimeSpan.FromSeconds(seconds) : Timeout.InfiniteTimeSpan;
 var day = new Day(company, settings.GetValue<int?>("Cabs") ?? 20, settings.GetValue<int?>("Customers") ?? 25);
 
@@ -23,7 +23,7 @@ try
 }
 catch (OperationCanceledException) when (stop.IsCancellationRequested)
 {
-    return 0; // The rides that are open stay open. The next run takes the cabs over as they are
+    return day.Stopped() ? 0 : 1; // The rides that are open stay open. The next run takes the cabs over as they are
 }
 
 void Stop(PosixSignalContext signal)
