@@ -46,13 +46,13 @@ On the dashboard, press Start at `simulator` and open its log. 20 drivers start 
 00:00:35  Cab 16 has dropped its customer off
 ```
 
-When it sees something wrong, such as one ride in two cabs, the log says WRONG at once. Only a ride that never ends goes unseen, since a day like this has no end to compare with.
+When it sees something wrong, such as one ride in two cabs, the log says WRONG at once. A quiet log doesn't prove a good day, though. Some things are only checked at the end of a day, which this one doesn't have: whether every ride has ended, whether anybody was driven at all, and whether Dispatch says the same of each ride as its driver did.
 
-For a day that ends by itself, sees every ride to its end and says whether all was well, start the company with `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, and then press Start as before. `Simulator:Cabs` and `Simulator:Customers` change how many there are. With very few cabs the end can take more than 10 minutes, since Dispatch looks that long for a cab.
+For a day that ends by itself, makes those checks and says whether all was well, start the company with `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, and then press Start as before. `Simulator:Cabs` and `Simulator:Customers` change how many there are. With very few cabs the end can take more than 10 minutes, since Dispatch looks that long for a cab.
 
 ### Ask for a ride yourself
 
-Do it while the simulator runs, so that there are cabs. Take Dispatch's address from the dashboard, the one called `http` and not `grpc`, and put it in place of `http://localhost:5000`:
+Do it while the simulator runs, so that there are cabs. Take Dispatch's address from the dashboard, the one called `http` and not `grpc`, and put it in place of `http://localhost:5000`. The commands are for bash or PowerShell 7:
 
 ```sh
 curl -i http://localhost:5000/rides -H "Content-Type: application/json" -d '{"rideId":"7b0c1f5e-3c0e-4d0a-9a53-0d6f1c2b8e11","zone":"Harbour","address":"1 Pier Road"}'
