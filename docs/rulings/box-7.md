@@ -94,3 +94,11 @@ After spike 10, with no box open. The first is Erik's ruling. The other was prop
 After the move to WolverineFx 7.4.4, with no box open. Erik asked for a release v1.0.0, and for patch and minor releases from there. Ruled on a card:
 
 - `AGENTS.md` says what a release is and which number goes up. The last one is for a fix, a moved pin or a change to the docs, the middle one for something new that the company can do, and the first for a new scope. Erik says yes to each release and its notes, and not only to those with something new. (2027-01-01; the option Claude recommended.)
+
+## The fixes for v1.0.1
+
+After v1.0.0, with no box open. The first is Erik's ruling on a card. The other two are taken on the recommendation:
+
+- Three known faults are fixed now, for a v1.0.1 of their own, and don't wait for Wolverine 7.5: the simulator's "All is well" when no customer was driven, the README's line on a Bobcat bug that is fixed, and the state page's line on spike 10. This was no yes to publish v1.0.1. (2027-01-01; the option Claude recommended.)
+- A day on which no customer was dropped off is not well, and the simulator ends with exit code 1. That holds for a day so short that nobody asked for a ride too. To undo it, take the line out of `Tally.Verdict`. (2027-01-01; taken on the recommendation.)
+- The other two ways in which that verdict can be wrong stay open, with their trigger, since the card names only the first. (2027-01-01; taken on the recommendation.)

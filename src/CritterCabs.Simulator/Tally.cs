@@ -83,6 +83,9 @@ public partial class Tally
     /// <summary>The last lines, and whether all was well</summary>
     public bool Verdict()
     {
+        // Rides can all end without a cab, and a day like that is no good one
+        if (_rides.Values.All(ride => ride.Status != "Dropped off")) IsWrong("No customer has been driven anywhere");
+
         SayHowItGoes();
         Say($"== From the request to a cab: {Times(_rides.Values.Select(ride => ride.Waited).OfType<TimeSpan>())}");
         Say($"== From the yes to the address: {Times(_untilConfirmed)}");
