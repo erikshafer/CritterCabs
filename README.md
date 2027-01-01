@@ -46,7 +46,7 @@ On the dashboard, press Start at `simulator` and open its log. 20 drivers start 
 00:00:35  Cab 16 has dropped its customer off
 ```
 
-When it sees something wrong, such as one ride in two cabs, the log says WRONG at once. It doesn't notice a ride that never ends, since it has no end itself.
+When it sees something wrong, such as one ride in two cabs, the log says WRONG at once. Only a ride that never ends goes unseen, since a day like this has no end to compare with.
 
 For a day that ends by itself, sees every ride to its end and says whether all was well, start the company with `dotnet run --project src/CritterCabs.AppHost -- --Simulator:Seconds=60`, and then press Start as before. `Simulator:Cabs` and `Simulator:Customers` change how many there are. With very few cabs the end can take more than 10 minutes, since Dispatch looks that long for a cab.
 
