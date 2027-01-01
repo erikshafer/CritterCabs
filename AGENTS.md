@@ -108,6 +108,12 @@ For a pass and for a handoff, the squash commit's message then says that it merg
 - The SDK is pinned in `global.json`. Package versions are pinned in `Directory.Packages.props` and nowhere else.
 - Moving a pin is a ruled step. Check versions on NuGet, not from memory.
 
+## Releases
+
+- A release is a GitHub release with its tag, such as `v1.0.1`, on a commit of `main` whose CI is green.
+- The last number goes up for a fix, a moved pin or a change to the docs. The middle one goes up when the company can do something new. The first goes up only when Erik rules a new scope.
+- Erik says yes to each release and its notes.
+
 ## Git
 
 - Commit on Erik's yes, staging by path. A frozen handoff is that yes for commits and pushes on its own pass's branch. Only the look-over thread merges a pull request, a handoff's included, after its merge verdict: on that verdict alone where the conditions under "Who says yes" hold, and on Erik's yes that names the pull request everywhere else. Erik may merge any pull request himself.
